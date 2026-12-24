@@ -34,6 +34,12 @@ You execute `playbook/`. The design decisions are already made there. Your job: 
 - **R14 Secrets** (API tokens) live in `.env` only. Never print, commit or paste them.
 - **R15 One task per session.** Finish or block one task card, update STATUS.md, commit, then end the session; the next session starts again at "Session start". When you write a content JSON file and your setup supports schema-constrained output, use the matching schema from `schemas/`.
 
+## Documentation conventions (handoffs)
+- `STATUS.md` DONE lines: evidence only (paths, numbers, check results).
+- `DECISIONS.md`: one dated entry per non-obvious design choice you make (why X over Y, sizes you guessed, alternatives rejected).
+- `PLAYBOOK_FEEDBACK.md`: every deviation from a card, every library defect or environment gotcha with a repro, and anything that cost you a debug session — the next agent reads this before its first task.
+- If you break or change a convention another agent relies on, note it in PLAYBOOK_FEEDBACK.md, not just in code.
+
 ## Done means
 Task checks green, `make check` green, evidence written, STATUS updated, committed. "Should work" is not done.
 
