@@ -88,3 +88,8 @@ One entry per decision, newest first. Gate decisions use the title `G<n> <city> 
 ## 2026-12-24 A1.R5 find + A1 wrap-up
 - `process/find.py` + CLI `research find "<name>"`: case-insensitive substring search over named nodes/ways/relations of the city's own OSM source; type from a tag priority chain, district via scout district geometry, frame position via node/way/relation centroid. Empty result falls back to Nominatim bounded to the resolved city bbox for real cities (fixture: city-extract search always answers).
 - A1 "Done when" verification: `build --area all` + QA offline on the fixture — 14 chunks, minimap 78 tiles/zoom, QA 0 errors / 1 known warning (card-mandated lake level). The `qa` CLI subcommand stays a stub by design: QA runs as the last build stage (A1.14).
+
+## 2026-12-24 A2.1 app shell + profiles
+- `core/params.ts` (all 14 card URL params, flag forms for bench/debug, safe seed parsing) and `core/profiles.ts` (desktop/tablet per the card table; `resolveProfile` accepts auto with an isTabletLike UA hint, unknown ids fall back to desktop).
+- `core/shell.ts`: renderer per profile (pixel-ratio cap, antialias, PCF soft shadows, ACES filmic, sRGB), fixed-step accumulator 60 Hz with max 5 steps/frame then backlog shed, pause on hidden tab (accumulator drained), resize, WebGL failure panel instead of a hard crash. Fog starts at 55% of fogEnd.
+- main.ts keeps the physics demo scene but runs through the shell (onStep/onFrame callbacks); `__benchInfo` now reports three revision + `describeProfile(profile)` so `?profile=tablet` is visible in the debug overlay. Browser e2e check stays blocked (no Chromium in container) — verified by unit tests on params/profiles/overlay line.
