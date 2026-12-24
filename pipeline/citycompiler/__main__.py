@@ -140,16 +140,23 @@ def _median_in_polygon(grid, polygon) -> float:
 
 
 def cmd_research(args: argparse.Namespace) -> int:
-    if args.action != "landmarks":
-        print(f"research: {args.action!r} not implemented yet")
-        return 2
     from .process import landmarks as landmarks_mod
+    from .process import refs as refs_mod
 
-    area = args.area
-    if args.extra and not area:
-        area = args.extra[0]
-    landmarks_mod.run(config.load(args.city), area, write=args.write)
-    return 0
+    if args.action == "landmarks":
+        landmarks_mod.run(config.load(args.city), args.area,
+                          write=args.write)
+        return 0
+    if args.action == "refs":
+        lm_id = args.extra[0] if args.extra else ""
+        if not lm_id:
+            print("research refs: landmark id required "
+                  "(research refs <lm_id>)")
+            return 2
+        refs_mod.run(config.load(args.city), lm_id)
+        return 0
+    print(f"research: {args.action!r} not implemented yet")
+    return 2
 
 
 def cmd_scout(args: argparse.Namespace) -> int:
