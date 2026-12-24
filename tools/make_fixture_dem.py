@@ -51,7 +51,10 @@ def build_geotiff(rows: int, cols: int, data: bytes) -> bytes:
         3072, 0, 1, 25832,
     )
     pixel_scale = struct.pack("<3d", float(STEP), float(STEP), 0.0)
-    tiepoint = struct.pack("<6d", 0.0, 0.0, 0.0, E0 + STEP / 2, N0 - STEP / 2, 0.0)
+    # tiepoint at the centre of pixel (row 0, col 0) = north-west corner.
+    # Frame z = -(N - N0): content z -600..0 sits at N0+600..N0, so row 0
+    # (north edge) is at northing N0 + 600.
+    tiepoint = struct.pack("<6d", 0.0, 0.0, 0.0, E0 + STEP / 2, N0 + EXTENT_M - STEP / 2, 0.0)
 
     TYPE_BYTES = {1: 1, 2: 2, 3: 4, 4: 8, 12: 8}
     TYPE_FMT = {1: "B", 2: "H", 3: "I", 4: "I", 12: "d"}
@@ -124,8 +127,8 @@ def build_geotiff(rows: int, cols: int, data: bytes) -> bytes:
 
 def main() -> int:
     rows_bytes = bytearray()
-    for r in range(ROWS):  # row 0 = north edge (z = 0)
-        z = -r * STEP
+    for r in range(ROWS):  # row 0 = north edge: z = -600 + r (northings N0+600-r)
+        z = -EXTENT_M + r * STEP
         for c in range(COLS):
             rows_bytes += struct.pack("<f", height(c * STEP, z))
     data = bytes(rows_bytes)

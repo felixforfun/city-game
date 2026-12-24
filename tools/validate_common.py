@@ -111,8 +111,11 @@ def build_ids(city_dir: Path) -> dict[str, set[str]] | None:
     build = city_dir / "build"
     if not build.is_dir():
         return None
+    metas = sorted(build.rglob("meta.json"))
+    if not metas:
+        return None  # build started (work/ only) but no compiled ids yet
     result = {"poi": set(), "entrance": set()}
-    for meta_path in sorted(build.rglob("meta.json")):
+    for meta_path in metas:
         try:
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
         except Exception:

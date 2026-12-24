@@ -44,7 +44,13 @@ def build_parser() -> argparse.ArgumentParser:
     box.add_argument("--around", required=True, help="place name for Nominatim")
     box.add_argument("--size", type=float, required=True, help="square edge length in m")
 
-    for name in ("research", "fetch", "build", "qa"):
+    build = sub.add_parser("build", help="compile build/ from fetched sources")
+    build.add_argument("city")
+    build.add_argument("--area", required=True, help="pilot|district:<id>|all|box:<name>")
+    build.add_argument("--stage", default="",
+                       help="force a stage (and everything after it); default: all ready stages")
+
+    for name in ("research", "fetch", "qa"):
         stub = sub.add_parser(name, help=f"{name} (not implemented yet)")
         stub.add_argument("city", nargs="?", default="")
     return parser
@@ -247,6 +253,29 @@ def cmd_box(args: argparse.Namespace) -> int:
     return 0
 
 
+STAGES = ["terrain_raw", "roads", "water", "terrain_final", "buildings", "ground",
+          "props", "pois", "chunks", "minimap", "qa"]
+READY_STAGES = {"terrain_raw"}
+
+
+def cmd_build(args: argparse.Namespace) -> int:
+    city = config.load(args.city)
+    area = config.resolve_area(city, args.area)
+    stages = STAGES if not args.stage else STAGES[STAGES.index(args.stage):]
+    for stage in stages:
+        if stage not in READY_STAGES:
+            if args.stage and stage == args.stage:
+                print(f"build: stage {stage!r} not implemented yet")
+                return 2
+            break  # pipeline stops at the first stage that is not implemented yet
+        if stage == "terrain_raw":
+            from .process import terrain_raw
+
+            out = terrain_raw.run_terrain_raw(city, area, city.build_dir / "work")
+            print(f"build terrain_raw: {len(out)} chunk files in {city.build_dir / 'work' / 'terrain_raw'}")
+    return 0
+
+
 def cmd_stub(args: argparse.Namespace) -> int:
     print(f"{args.command}: not implemented")
     return 2
@@ -267,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.command:
         parser.print_help(sys.stderr)
         return 2
-    handlers = {"init": cmd_init, "scout": cmd_scout, "box": cmd_box}
+    handlers = {"init": cmd_init, "scout": cmd_scout, "box": cmd_box, "build": cmd_build}
     try:
         return handlers.get(args.command, cmd_stub)(args)
     except config.ConfigError as exc:
