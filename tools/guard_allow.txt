@@ -1,0 +1,2 @@
+# Justified guard exceptions, reviewed at gates (A0.6).
+# Format: path:line  term  reason
