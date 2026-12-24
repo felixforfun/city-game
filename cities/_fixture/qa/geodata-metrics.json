@@ -1,0 +1,65 @@
+{
+ "city": "_fixture",
+ "version": "c66ab9c-2026-12-24",
+ "generated": "2026-12-24T16:06:13+00:00",
+ "area": "box:test",
+ "metrics": {
+  "building_coverage": 0.0105,
+  "footprint_area_m2": 3763.4,
+  "hero_area_m2": 360000.0,
+  "road_emitted": 1.0,
+  "graph_lcc": 1.0,
+  "layer_merges": 0,
+  "ramp_steps": 0,
+  "terrain": {
+   "min": -7.96,
+   "max": 12.0,
+   "spikes_gt_2m": 1078,
+   "spikes_land": 0,
+   "spikes_water_carve": 1108,
+   "spikes_gt_2m_all_chunks": 3108,
+   "max_jump_m": 7.85
+  },
+  "water_depth_ok": 1.0,
+  "props": 200,
+  "prop_counts": {
+   "bench": 2,
+   "car_parked": 93,
+   "fountain": 1,
+   "lamp_street": 40,
+   "tree": 62,
+   "waste_basket": 2
+  },
+  "buildings": {
+   "lod2": 2,
+   "osm": 9,
+   "outward_ratio": 1.0,
+   "volume_ok": 2
+  },
+  "chunk_sizes": {
+   "total_bytes": 2760327,
+   "largest": {
+    "id": "c_1_0",
+    "bytes": 396811
+   },
+   "chunks": 16
+  },
+  "minimap_tiles": 78,
+  "ground_classes": {
+   "0": 983079,
+   "1": 10000,
+   "7": 4900,
+   "9": 13896
+  }
+ },
+ "seams": {
+  "terrain_step_shared_edges_max_m": 0.01,
+  "terrain_step_ok": true,
+  "duplicate_buildings": [],
+  "neighbouring_areas": []
+ },
+ "warnings": [
+  "w/200040: lake level from DEM median 2.00 m (QA warning per card)"
+ ],
+ "errors": []
+}

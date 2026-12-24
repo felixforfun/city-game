@@ -256,12 +256,15 @@ def cmd_box(args: argparse.Namespace) -> int:
 STAGES = ["terrain_raw", "roads", "water", "terrain_final", "buildings", "ground",
           "props", "pois", "chunks", "minimap", "qa"]
 READY_STAGES = {"terrain_raw", "roads", "water", "terrain_final", "buildings",
-                "ground", "props", "pois", "chunks", "minimap"}
+                "ground", "props", "pois", "chunks", "minimap", "qa"}
 
 
 def cmd_build(args: argparse.Namespace) -> int:
     city = config.load(args.city)
     area = config.resolve_area(city, args.area)
+    if args.stage and args.stage not in STAGES:
+        print(f"build: stage {args.stage!r} not implemented yet")
+        return 2
     stages = STAGES if not args.stage else STAGES[STAGES.index(args.stage):]
     for stage in stages:
         if stage not in READY_STAGES:
@@ -330,6 +333,10 @@ def cmd_build(args: argparse.Namespace) -> int:
             print(f"build minimap: {qa['tiles']} tiles "
                   f"per zoom {qa['per_zoom']}, "
                   f"coverage {qa['coverage_bounds']}")
+        elif stage == "qa":
+            from .process import qa_report
+
+            qa = qa_report.run_qa(city, area, city.build_dir / "work")
         elif stage == "terrain_final":
             from .process import terrain_final
 

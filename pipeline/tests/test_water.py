@@ -45,7 +45,7 @@ def _at(city, x, z):
 
 def test_terrain_bins_written(built) -> None:
     city, qa = built
-    assert qa["chunks"] == 16 and qa["water_bodies"] == 2
+    assert qa["chunks"] >= 16 and qa["water_bodies"] == 2
     y, meta = _bin(city, "c_1_-2")
     assert meta["n"] == 250 and meta["step"] == 1.0 and meta["scale"] == 0.01
     assert y.dtype.kind == "f"

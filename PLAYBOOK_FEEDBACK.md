@@ -34,3 +34,17 @@ Concerns or suggested improvements to `playbook/` go here (one entry per concern
 
 ## 2026-12-24 A1.9: no ESA WorldCover source exists in this pipeline
 - The card's "ESA WorldCover only where OSM has nothing" fallback has no adapter in A0/A1 sources, so the ground stage paints OSM-only; uncovered cells stay at class 0 (soil). If a real city needs it, add a raster adapter that writes the same class-id grid under `work/ground/` and let `run_ground` paint it as the last pre-default layer.
+
+## 2026-12-24 A1.14: terrain seams — fill nodata globally, never per chunk
+- The seam check (terrain step < 0.05 m at shared chunk edges) caught a real bug class: filling DEM nodata inside `sample_chunk` lets each chunk's apron see a different neighbourhood, so two chunks that share a border sample *different* fill values and the seam diverges by metres (fixture: up to 7.87 m). Fix: pad + fill + edge-extend the DEM **once** on the global grid before any chunk is sampled (`run_terrain_raw`), covering every area chunk plus a chunk-size apron.
+- Any future stage that post-processes terrain per chunk (water carve, flatten, smoothing) must derive from that one global grid, or the seam check will re-catch it. The seam check is cheap and belongs in every QA run.
+
+## 2026-12-24 A1.14: per-tier sample steps must divide the chunk size
+- Background chunks originally sampled at 8 m: 250/8 does not divide evenly (31 samples ≈ 248 m), which silently corrupts downstream grid indexing (QA mosaics broadcast-failed; `.n` and step disagreed). TIER_STEP is now {hero: 1.0, surrounding: 2.0, background: 10.0} — every step divides `chunk_size` exactly. Keep that invariant if chunk size or tiers change.
+
+## 2026-12-24 A1.14: bathymetry carve produces shoreline cliffs (known, not a bug)
+- The A1.6 water carve replaces terrain with `level − depth` inside the water polygon, with no shore blend. The fixture's river sits in a DEM gorge (−7.8 m) and the carve makes the bed shallow (−0.3 m), so adjacent-sample jumps of 5–8 m appear at every shoreline (1108 spike cells in the fixture, all within 3 m of a water polygon; land spikes: 0).
+- QA therefore splits terrain spikes into `spikes_land` (warn/error) and `spikes_water_carve` (context only). If a future card wants walkable shorelines, add a slope-limited shore blend in `_apply_water` — then the split metric becomes the regression check for it.
+
+## 2026-12-24 QA stage (A1.14): matplotlib `bbox_inches="tight"` can OOM in small containers
+- `fig.savefig(..., bbox_inches="tight")` triggered a canvas-expansion `MemoryError: std::bad_alloc` on this container for modest figures. Plots are saved without the tight bbox.

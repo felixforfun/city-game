@@ -1,5 +1,6 @@
 """A1.4 terrain_raw stage tests (fixture DEM)."""
 
+import json
 import time
 from pathlib import Path
 
@@ -7,6 +8,7 @@ import numpy as np
 import pytest
 
 from citycompiler import config
+from citycompiler.frame import Frame
 from citycompiler.process import terrain_raw
 from citycompiler.util import geotiff
 
@@ -31,10 +33,13 @@ def chunks(city, area):
     return {p.stem: np.load(p) for p in terrain_raw.run_terrain_raw(city, area, WORK)}
 
 
-def test_chunks_written_with_coverage(chunks) -> None:
+def test_chunks_written_with_coverage(chunks, city) -> None:
     assert len(chunks) >= 12  # 600 m DEM -> 3x4 chunks plus the 1 m slivers
+    steps = json.loads((WORK / "terrain_raw" / "steps.json").read_text())
+    chunk_size = Frame(city["frame"]).chunk_size
     for name, a in chunks.items():
-        assert a.shape == (251, 251), name  # hero tier: 1 m step
+        n = int(round(chunk_size / steps[name])) + 1
+        assert a.shape == (n, n), name
         assert not np.isnan(a).any(), name
 
 

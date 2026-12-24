@@ -184,7 +184,10 @@ def run_terrain_final(city, area, work_dir: Path) -> dict:
         out_dir = out_root / f"c_{ix}_{iz}"
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "terrain.bin").write_bytes(blob)
-        (out_dir / "meta.json").write_text(json.dumps({"terrain": meta}))
+        meta_p = out_dir / "meta.json"
+        merged = json.loads(meta_p.read_text()) if meta_p.is_file() else {}
+        merged["terrain"] = meta            # stages own their key, merge the rest
+        meta_p.write_text(json.dumps(merged))
         written += 1
     qa = {"chunks": written, "water_bodies": len(bodies), "flatten_specs": len(specs)}
     qa_dir = work_dir / "terrain_final"

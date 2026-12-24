@@ -18,7 +18,7 @@ from ..frame import Frame
 from ..util import geotiff
 
 NODATA = float("nan")
-STAGE_VERSION = "a1.4-2"  # bump to invalidate work/terrain_raw/.done on code changes
+STAGE_VERSION = "a1.4-6"  # bump to invalidate work/terrain_raw/.done on code changes
 
 
 def mosaic(paths: list[Path]):
@@ -124,7 +124,7 @@ def mask_buildings(heights: np.ndarray, min_e: float, min_n: float, step: float,
     return mask
 
 
-TIER_STEP = {"hero": 1.0, "surrounding": 2.0, "background": 8.0}
+TIER_STEP = {"hero": 1.0, "surrounding": 2.0, "background": 10.0}
 
 
 def chunk_tier(area: Area, cell) -> str:
@@ -175,7 +175,7 @@ def sample_chunk(frame: Frame, grid, ix: int, iz: int, step: float,
         except ImportError:
             pass
     if np.isfinite(heights).any():
-        heights = fill_nodata(heights)
+        heights = fill_nodata(heights)   # only the copernicus building holes
     return (heights[1:-1, 1:-1] - frame.h0)
 
 
@@ -227,6 +227,36 @@ def run_terrain_raw(city: City, area: Area, work_dir: Path,
 
     frame = Frame(city["frame"])
     grid = mosaic(dem_paths)
+    # Fill DEM nodata ONCE on a globally padded grid: per-chunk filling
+    # diverges at shared borders (each chunk's apron sees a different
+    # neighbourhood), so neighbouring chunks would not agree at their seam
+    # (A1.14 seam check). The pad covers every chunk of the area plus an
+    # apron, so no sample ever falls outside the filled grid.
+    pad = int(frame.chunk_size / grid.step) + 2
+    vals = np.asarray(grid.values, dtype=float).reshape(grid.rows, grid.cols)
+    padded = np.pad(vals, pad, "constant", constant_values=NODATA)
+    filled = fill_nodata(padded)
+    west = grid.west - pad * grid.step
+    north = grid.north + pad * grid.step
+    # extend by edge replication until the area polygon (+ 1 chunk apron)
+    # is fully inside the grid; keeps out-of-DEM terrain deterministic
+    # NOTE: array row 0 = geo-north = MINIMUM frame z (z = origin_n − north)
+    minx, minz, maxx, maxz = area.polygon.bounds
+    x_first = west - frame.origin_e              # frame x of column 0 (min x)
+    x_last = x_first + (filled.shape[1] - 1) * grid.step
+    z_top = frame.origin_n - north               # min frame z (row 0)
+    z_bottom = z_top + (filled.shape[0] - 1) * grid.step
+    grow_w = max(0, math.ceil(((minx - frame.chunk_size) - x_first) / grid.step))
+    grow_e = max(0, math.ceil(((maxx + frame.chunk_size) - x_last) / grid.step))
+    grow_top = max(0, math.ceil((z_top - (minz - frame.chunk_size)) / grid.step))
+    grow_bottom = max(0, math.ceil(((maxz + frame.chunk_size) - z_bottom) / grid.step))
+    if max(grow_w, grow_e, grow_top, grow_bottom):
+        filled = np.pad(filled, ((grow_top, grow_bottom), (grow_w, grow_e)), "edge")
+        west -= grow_w * grid.step
+        north += grow_top * grid.step
+    grid = type(grid)(grid.epsg, west, north, grid.step,
+                      filled.shape[0], filled.shape[1],
+                      filled.ravel().tolist())
     target_epsg = frame.crs.replace("EPSG:", "")
     transform_needed = grid.epsg != int(target_epsg)
     dem_poly = _dem_extent_poly(grid, frame, transform_needed, target_epsg)
@@ -267,7 +297,7 @@ def run_terrain_raw(city: City, area: Area, work_dir: Path,
             heights = gaussian_smooth(heights, 1.0)
         out = out_dir / f"{chunk_id}.npy"
         np.save(out, heights.astype(np.float32))
-        meta[chunk_id] = step
+        meta[chunk_id] = step   # step divides chunk_size exactly (1/2/10 m)
         written.append(out)
     (out_dir / "steps.json").write_text(json.dumps(meta))
     done_file.write_text(done_hash)
