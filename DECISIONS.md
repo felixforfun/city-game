@@ -2,6 +2,12 @@
 
 One entry per decision, newest first. Gate decisions use the title `G<n> <city> <date>`.
 
+## 2026-12-24 Shared helper semantics (A0.5)
+- decided: `headingToYaw(deg)` returns `-deg` in radians, so a three.js object with `rotation.y = yaw` (default forward −z) faces the compass heading; `seeded(seed, id)` hashes the string `"<seed>|<id>"` with FNV-1a-32 and feeds mulberry32 (canonical JS variant); chunk ids use `floor(x/S)`, `floor(z/S)`. Shared test vectors live in `tests/vectors.json` at the repo root (10+ cases per function), generated once from the Python implementation.
+- why: fixes the conventions from `foundations/02-conventions.md` into testable code; the root location serves both `engine/tests` (vitest, JSON import) and `pipeline/tests` (pytest).
+- by: agent (A0.5)
+- affects: engine/src/core/helpers.ts, pipeline/citycompiler/util/, tests/vectors.json, engine/tsconfig.json (`resolveJsonModule`)
+
 ## 2026-12-24 Pipeline scaffold dependencies
 - decided: pin the Python stack in `pipeline/pyproject.toml`: pyproj 3.8.0, shapely 2.2.0, numpy 2.5.5, lxml 6.2.1, mapbox-earcut 2.1.0, trimesh 5.2.6, pygltflib 1.16.5, Pillow 13.0.0, matplotlib 3.11.2, jsonschema 4.26.0, pyyaml 6.0.5, requests 2.34.2, pytest 9.2.0. Put rasterio 1.5.2 and osmium 4.4.0 in the optional `geo` extra because PyPI publishes no musl/Alpine wheels for them (checked on PyPI).
 - why: A0.3 scaffold; the core CLI and tests need no geospatial wheels, and `make setup` installs `pipeline[dev]` into `pipeline/.venv`.
