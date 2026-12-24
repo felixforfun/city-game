@@ -12,7 +12,7 @@ file are frame metres: x = east, z = −north; area x 0…600, z −600…0.
 
 | File | What |
 |---|---|
-| `osm/fixture.osm` | the OSM extract below (184 nodes, 34 ways, 3 relations) |
+| `osm/fixture.osm` | the OSM extract below (186 nodes, 34 ways, 3 relations); street crossings and the bridge ends are shared OSM junction nodes |
 | `dem/fixture_dem.tif` | 1 m DEM, 601 × 601 float32 samples, EPSG:25832, row 0 = north edge (northing N0+600 ↔ frame z = −600); regenerate with `python tools/make_fixture_dem.py` |
 | `lod2/fixture_lod2.gml` | 3 LoD2 buildings (see below) |
 

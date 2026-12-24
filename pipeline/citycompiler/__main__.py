@@ -255,7 +255,7 @@ def cmd_box(args: argparse.Namespace) -> int:
 
 STAGES = ["terrain_raw", "roads", "water", "terrain_final", "buildings", "ground",
           "props", "pois", "chunks", "minimap", "qa"]
-READY_STAGES = {"terrain_raw"}
+READY_STAGES = {"terrain_raw", "roads"}
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -273,6 +273,12 @@ def cmd_build(args: argparse.Namespace) -> int:
 
             out = terrain_raw.run_terrain_raw(city, area, city.build_dir / "work")
             print(f"build terrain_raw: {len(out)} chunk files in {city.build_dir / 'work' / 'terrain_raw'}")
+        elif stage == "roads":
+            from .process import roads
+
+            counts = roads.run_roads(city, area, city.build_dir / "work")
+            print(f"build roads: {counts['ways']} ways, road_emitted={counts['road_emitted']}, "
+                  f"graph_lcc={counts['graph_lcc']}, ramp_steps={counts['ramp_steps']}")
     return 0
 
 

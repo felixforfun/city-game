@@ -28,6 +28,13 @@ class OsmData:
         self.rel_members: dict[int, list[tuple[str, int, str]]] = {}
         self.rel_tags: dict[int, dict[str, str]] = {}
 
+    def merge(self, other: "OsmData") -> "OsmData":
+        """Combine two extracts (later wins on id collisions)."""
+        for attr in ("nodes", "node_tags", "way_nodes", "way_tags",
+                     "rel_members", "rel_tags"):
+            getattr(self, attr).update(getattr(other, attr))
+        return self
+
 
 def parse_osm(source: Path | str) -> OsmData:
     """Parse an .osm XML file or Overpass XML response string."""
@@ -93,13 +100,16 @@ GREEN = ("landuse", "leisure", "natural")
 
 
 def _way_record(osm: OsmData, wid: int, tags: dict, frame) -> dict | None:
+    refs = [r for r in osm.way_nodes.get(wid, []) if r in osm.nodes]
     pts = _xy(osm, osm.way_nodes.get(wid, []), frame)
     if len(pts) < 2:
         return None
     area = len(pts) >= 4 and pts[0] == pts[-1]
     if area:
         pts = pts[:-1]
-    return {"id": f"w/{wid}", "tags": tags, "points": pts, "area": area}
+        refs = refs[:-1] if len(refs) == len(pts) + 1 else refs
+    return {"id": f"w/{wid}", "tags": tags, "points": pts, "area": area,
+            "nodes": refs}
 
 
 def _relation_area(osm: OsmData, rid: int, tags: dict, frame) -> dict | None:

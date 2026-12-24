@@ -18,7 +18,7 @@ from ..frame import Frame
 from ..util import geotiff
 
 NODATA = float("nan")
-STAGE_VERSION = "a1.4-1"  # bump to invalidate work/terrain_raw/.done on code changes
+STAGE_VERSION = "a1.4-2"  # bump to invalidate work/terrain_raw/.done on code changes
 
 
 def mosaic(paths: list[Path]):
@@ -248,6 +248,7 @@ def run_terrain_raw(city: City, area: Area, work_dir: Path,
     from shapely.geometry import box as shp_box
 
     written: list[Path] = []
+    meta: dict[str, float] = {}
     skipped = 0
     for chunk_id in frame.chunks_for(area.polygon):
         _c, ix, iz = chunk_id.split("_")
@@ -266,7 +267,9 @@ def run_terrain_raw(city: City, area: Area, work_dir: Path,
             heights = gaussian_smooth(heights, 1.0)
         out = out_dir / f"{chunk_id}.npy"
         np.save(out, heights.astype(np.float32))
+        meta[chunk_id] = step
         written.append(out)
+    (out_dir / "steps.json").write_text(json.dumps(meta))
     done_file.write_text(done_hash)
     print(f"terrain_raw: wrote {len(written)} chunks, skipped {skipped} without DEM coverage")
     return written

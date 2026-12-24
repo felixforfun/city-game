@@ -94,6 +94,10 @@
   </node>
   <node id="1000029" lat="47.8546913" lon="9.0080209">
   </node>
+  <node id="1000180" lat="47.8546915" lon="9.0020052">
+  </node>
+  <node id="1000181" lat="47.8546914" lon="9.0060157">
+  </node>
   <node id="1000030" lat="47.8561311" lon="9.0013369">
   </node>
   <node id="1000031" lat="47.8561310" lon="9.0053474">
@@ -664,7 +668,11 @@
   </way>
   <way id="200100">
     <nd ref="1000016"/>
+    <nd ref="1000022"/>
     <nd ref="1000017"/>
+    <nd ref="1000025"/>
+    <nd ref="1000019"/>
+    <nd ref="1000020"/>
     <nd ref="1000018"/>
     <tag k="highway" v="primary"/>
     <tag k="lanes" v="2"/>
@@ -672,6 +680,7 @@
   </way>
   <way id="200101">
     <nd ref="1000021"/>
+    <nd ref="1000180"/>
     <nd ref="1000022"/>
     <nd ref="1000023"/>
     <tag k="highway" v="residential"/>
@@ -679,6 +688,7 @@
   </way>
   <way id="200102">
     <nd ref="1000024"/>
+    <nd ref="1000181"/>
     <nd ref="1000025"/>
     <nd ref="1000026"/>
     <tag k="highway" v="residential"/>
@@ -686,7 +696,9 @@
   </way>
   <way id="200103">
     <nd ref="1000027"/>
+    <nd ref="1000180"/>
     <nd ref="1000028"/>
+    <nd ref="1000181"/>
     <nd ref="1000029"/>
     <tag k="highway" v="residential"/>
     <tag k="name" v="Marktgasse"/>
