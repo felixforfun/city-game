@@ -256,7 +256,7 @@ def cmd_box(args: argparse.Namespace) -> int:
 STAGES = ["terrain_raw", "roads", "water", "terrain_final", "buildings", "ground",
           "props", "pois", "chunks", "minimap", "qa"]
 READY_STAGES = {"terrain_raw", "roads", "water", "terrain_final", "buildings",
-                "ground", "props"}
+                "ground", "props", "pois"}
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -306,6 +306,15 @@ def cmd_build(args: argparse.Namespace) -> int:
             qa = props.run_props(city, area, city.build_dir / "work")
             print(f"build props: {qa['props']} props, counts={qa['counts']}, "
                   f"skipped={qa['skipped']}")
+        elif stage == "pois":
+            from .process import meta as meta_stage
+
+            qa = meta_stage.run_pois(city, area, city.build_dir / "work")
+            print(f"build pois: {qa['pois']} POIs, {qa['entrances']} entrances "
+                  f"({qa['entrances_mapped']} mapped, "
+                  f"{qa['entrances_synthetic']} synthetic), "
+                  f"{qa['buildings']} building metas, "
+                  f"{qa['landmarks']} landmark anchors")
         elif stage == "terrain_final":
             from .process import terrain_final
 
