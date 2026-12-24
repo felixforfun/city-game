@@ -50,7 +50,17 @@ def build_parser() -> argparse.ArgumentParser:
     build.add_argument("--stage", default="",
                        help="force a stage (and everything after it); default: all ready stages")
 
-    for name in ("research", "fetch", "qa"):
+    research = sub.add_parser("research", help="research tools (landmarks, ...)")
+    research.add_argument("city")
+    research.add_argument("action", help="landmarks|culture-seed|refs|dims|find")
+    research.add_argument("extra", nargs="*", default=[])
+    research.add_argument("--area", default="city",
+                          help="city|pilot|district:<id> (landmarks)")
+    research.add_argument("--write", action="store_true",
+                          help="merge into content/landmarks.json (landmarks)")
+    research.add_argument("--n", type=int, default=20)
+
+    for name in ("fetch", "qa"):
         stub = sub.add_parser(name, help=f"{name} (not implemented yet)")
         stub.add_argument("city", nargs="?", default="")
     return parser
@@ -127,6 +137,19 @@ def _median_in_polygon(grid, polygon) -> float:
         return 0.0
     mid = len(samples) // 2
     return samples[mid] if len(samples) % 2 else (samples[mid - 1] + samples[mid]) / 2
+
+
+def cmd_research(args: argparse.Namespace) -> int:
+    if args.action != "landmarks":
+        print(f"research: {args.action!r} not implemented yet")
+        return 2
+    from .process import landmarks as landmarks_mod
+
+    area = args.area
+    if args.extra and not area:
+        area = args.extra[0]
+    landmarks_mod.run(config.load(args.city), area, write=args.write)
+    return 0
 
 
 def cmd_scout(args: argparse.Namespace) -> int:
@@ -388,7 +411,8 @@ def main(argv: list[str] | None = None) -> int:
     if not args.command:
         parser.print_help(sys.stderr)
         return 2
-    handlers = {"init": cmd_init, "scout": cmd_scout, "box": cmd_box, "build": cmd_build}
+    handlers = {"init": cmd_init, "scout": cmd_scout, "box": cmd_box,
+                "build": cmd_build, "research": cmd_research}
     try:
         return handlers.get(args.command, cmd_stub)(args)
     except config.ConfigError as exc:

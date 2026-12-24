@@ -1,0 +1,31 @@
+{
+ "generated": "2026-12-24T16:54:26+00:00",
+ "area": "pilot",
+ "items": [
+  {
+   "id": "lm_fixture_turm",
+   "name": "Fixture-Turm",
+   "name_en": null,
+   "category": "tower",
+   "district": "oldtown",
+   "osm": "w/200030",
+   "wikidata": "Q900001",
+   "pos_frame": [
+    235.0,
+    -210.0
+   ],
+   "footprint_wkt": "POLYGON ((229.99954059533775 -215.00554314628243, 240.00082201889018 -214.9948354344815, 240.00123686849838 -205.00307696405798, 229.99993859959068 -205.00267037097365, 229.99954059533775 -215.00554314628243))",
+   "signals": {
+    "tourism_listed": false,
+    "sitelinks": 0,
+    "visual": 1,
+    "has_footprint": true,
+    "photos": 0,
+    "gameplay_hook": true,
+    "memory": false
+   },
+   "importance": 35,
+   "source": "fixture extract"
+  }
+ ]
+}

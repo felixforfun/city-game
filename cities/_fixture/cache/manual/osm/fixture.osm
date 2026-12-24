@@ -460,6 +460,10 @@
     <tag k="roof:shape" v="pyramidal"/>
     <tag k="roof:height" v="4"/>
     <tag k="name" v="Fixture-Turm"/>
+    <tag k="man_made" v="tower"/>
+    <tag k="tourism" v="attraction"/>
+    <tag k="wikidata" v="Q900001"/>
+    <tag k="heritage" v="8"/>
   </way>
   <way id="200031">
     <nd ref="1000089"/>

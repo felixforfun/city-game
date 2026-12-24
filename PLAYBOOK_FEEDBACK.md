@@ -48,3 +48,7 @@ Concerns or suggested improvements to `playbook/` go here (one entry per concern
 
 ## 2026-12-24 QA stage (A1.14): matplotlib `bbox_inches="tight"` can OOM in small containers
 - `fig.savefig(..., bbox_inches="tight")` triggered a canvas-expansion `MemoryError: std::bad_alloc` on this container for modest figures. Plots are saved without the tight bbox.
+
+## 2026-12-24 A1.R1 lessons
+- Never monkeypatch `config.ROOT` + `sys.modules.pop` in tests to fake a city pack: after the pop, lazily-imported modules bind a NEW config module, so exceptions raised as `ConfigError` are a different class than the one collected test modules caught — caused a confusing cross-test failure in `test_sources` that passed in isolation. Fix: construct `config.City(id, yaml)` directly and override the plain `city.dir` attribute onto a tmp copy (copy the small files the step reads: content/, cache extract, build/work/districts geometry).
+- CLI subcommand tests that assert argparse stubs break when a stub becomes real (research): keep stub lists in sync with the parser; assert per-action stubs, not per-command.
