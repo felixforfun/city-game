@@ -1,0 +1,85 @@
+{
+ "districts": [
+  {
+   "id": "oldtown",
+   "name": "Oldtown (Fixture)",
+   "source": {
+    "osm": "r/300001"
+   },
+   "area_km2": 0.18,
+   "tier": "unassigned",
+   "maturity": "M0",
+   "metrics": {
+    "area_km2": 0.18,
+    "buildings": 12,
+    "road_km": {
+     "primary": 0.3,
+     "residential": 0.9
+    },
+    "footway_km": 0.36,
+    "water_km2": 0.0,
+    "relief_m": 1.6,
+    "railway_km": 0.2,
+    "stations": 0,
+    "airfield": false,
+    "parks_ha": 1.0,
+    "pedestrian_km": 0.0,
+    "pois": {
+     "shops": 4,
+     "food": 1
+    },
+    "landmarks": 0,
+    "landmark_importance": 0.0,
+    "lod3_coverage": 0.92
+   },
+   "score": 0.267,
+   "score_parts": {
+    "identity": 0.0,
+    "affordances": 0.1,
+    "culture": 1.0,
+    "distinct": 0.0,
+    "data": 0.92,
+    "cost": 0.0
+   }
+  },
+  {
+   "id": "harbour",
+   "name": "Harbour (Fixture)",
+   "source": {
+    "osm": "r/300002"
+   },
+   "area_km2": 0.18,
+   "tier": "unassigned",
+   "maturity": "M0",
+   "metrics": {
+    "area_km2": 0.18,
+    "buildings": 0,
+    "road_km": {
+     "primary": 0.335,
+     "residential": 0.9
+    },
+    "footway_km": 0.2,
+    "water_km2": 0.0139,
+    "relief_m": 19.8,
+    "railway_km": 0.262,
+    "stations": 0,
+    "airfield": false,
+    "parks_ha": 0.0,
+    "pedestrian_km": 0.0,
+    "pois": {},
+    "landmarks": 1,
+    "landmark_importance": 1.0,
+    "lod3_coverage": 0.0
+   },
+   "score": 0.5,
+   "score_parts": {
+    "identity": 1.0,
+    "affordances": 0.4,
+    "culture": 0.0,
+    "distinct": 0.0,
+    "data": 0.0,
+    "cost": 1.0
+   }
+  }
+ ]
+}

@@ -79,7 +79,7 @@ def test_contract_positions(layers) -> None:
 
 def test_admin_relation_rings(layers) -> None:
     oldtown = next(r for r in layers.admin if r["id"] == "r/300001")
-    assert oldtown["tags"]["name"].startswith("Altstadt")
+    assert oldtown["tags"]["name"].startswith("Oldtown")
     (ring,) = oldtown["rings"]["outer"]
     xs = [p[0] for p in ring]
     assert min(xs) == pytest.approx(0, abs=0.5) and max(xs) == pytest.approx(300, abs=0.5)

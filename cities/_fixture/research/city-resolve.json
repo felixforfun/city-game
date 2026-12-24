@@ -1,0 +1,23 @@
+{
+ "name": "Fixture Town",
+ "osm": "r/300000",
+ "wikidata": null,
+ "admin_level": 8,
+ "country": "DE",
+ "bbox_frame": [
+  0.0,
+  -600.0,
+  600.0,
+  0.0
+ ],
+ "centroid_frame": [
+  300.0,
+  -300.0
+ ],
+ "centroid_latlon": [
+  47.856041,
+  9.004011
+ ],
+ "source": "fixture extract",
+ "generated": "2026-12-24T16:22:02+00:00"
+}

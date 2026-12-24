@@ -1,6 +1,24 @@
 {
-  "districts": [
-    {"id": "oldtown", "name": "Altstadt (Fixture)", "source": {"osm": "r/300001"}, "area_km2": 0.18, "tier": "hero", "maturity": "M0", "order": 0},
-    {"id": "harbour", "name": "Hafen (Fixture)", "source": {"osm": "r/300002"}, "area_km2": 0.18, "tier": "hero", "maturity": "M0", "order": 1}
-  ]
+ "districts": [
+  {
+   "id": "oldtown",
+   "name": "Oldtown (Fixture)",
+   "source": {
+    "osm": "r/300001"
+   },
+   "area_km2": 0.18,
+   "tier": "unassigned",
+   "maturity": "M0"
+  },
+  {
+   "id": "harbour",
+   "name": "Harbour (Fixture)",
+   "source": {
+    "osm": "r/300002"
+   },
+   "area_km2": 0.18,
+   "tier": "unassigned",
+   "maturity": "M0"
+  }
+ ]
 }

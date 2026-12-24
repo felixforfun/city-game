@@ -1,0 +1,41 @@
+{
+ "type": "Feature",
+ "properties": {
+  "district": "oldtown",
+  "name": "Oldtown (Fixture)",
+  "reason": "second-best district (no memory/start point)",
+  "score": 0.267,
+  "area_km2": 0.18,
+  "buildings": 12,
+  "road_km": 1.2,
+  "landmarks": 0,
+  "note": "frame coordinates (x=east, z=south)"
+ },
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     299.99722403939813,
+     -0.0025931010022759438
+    ],
+    [
+     300.00348554423545,
+     -599.9972176635638
+    ],
+    [
+     0.0,
+     -600.0005460223183
+    ],
+    [
+     0.0,
+     0.0051910532638430595
+    ],
+    [
+     299.99722403939813,
+     -0.0025931010022759438
+    ]
+   ]
+  ]
+ }
+}

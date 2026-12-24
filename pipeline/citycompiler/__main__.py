@@ -33,10 +33,10 @@ def build_parser() -> argparse.ArgumentParser:
     init.add_argument("--region", default="")
     init.add_argument("--crs", default="EPSG:25832")
 
-    scout = sub.add_parser("scout", help="inspection steps that write nothing")
+    scout = sub.add_parser("scout", help="city research steps (write research/*)")
     scout.add_argument("city")
     scout.add_argument("--step", default="all",
-                       help="resolve|frame|water|districts|metrics|score|map|options|all")
+                       help="resolve|districts|metrics|score|map|water|options|all|frame")
 
     box = sub.add_parser("box", help="define a named working box around a place")
     box.add_argument("city")
@@ -134,9 +134,31 @@ def cmd_scout(args: argparse.Namespace) -> int:
     frame = Frame(city["frame"])
     terrain = city["sources"].get("terrain", {})
     folder = (terrain.get("params") or {}).get("folder")
-    if args.step != "frame":
+    from .process import scout as scout_mod
+
+    steps = ("resolve", "districts", "metrics", "score", "map", "water",
+             "options", "all", "frame")
+    if args.step not in steps:
         print(f"scout: step {args.step!r} not implemented yet")
         return 2
+    if args.step in ("all", "resolve"):
+        scout_mod.resolve(city)
+    if args.step in ("all", "districts"):
+        scout_mod.districts(city)
+    if args.step in ("all", "metrics"):
+        scout_mod.metrics(city)
+    if args.step in ("all", "score"):
+        scout_mod.score(city)
+    if args.step in ("all", "map"):
+        scout_mod.map_step(city)
+    if args.step in ("all", "water"):
+        scout_mod.water_step(city)
+    if args.step in ("all", "options"):
+        scout_mod.options(city)
+    if args.step == "all":
+        return 0
+    if args.step != "frame":
+        return 0
     if not folder:
         print("scout frame: city.yaml sources.terrain has no params.folder; nothing to read")
         return 2

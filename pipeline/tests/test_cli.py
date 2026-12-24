@@ -34,8 +34,8 @@ def test_stub_subcommands_print_not_implemented_and_exit_2() -> None:
     result = run_cli("_fixture", "build", "--area", "box:test", "--stage", "unimplemented")
     assert result.returncode == 2  # real build: stage not implemented yet
     assert "not implemented" in result.stdout
-    result = run_cli("_fixture", "scout")
-    assert result.returncode == 2  # scout --step other than frame
+    result = run_cli("_fixture", "scout", "--step", "nonsense")
+    assert result.returncode == 2  # scout --step other than the known ones
     assert "not implemented" in result.stdout
 
 

@@ -1,0 +1,49 @@
+{
+ "type": "Feature",
+ "properties": {
+  "district": "harbour",
+  "name": "Harbour (Fixture) + Oldtown (Fixture)",
+  "reason": "best playground, merged with oldtown (district < 0.5 km\u00b2)",
+  "score": 0.5,
+  "area_km2": 0.36,
+  "buildings": 0,
+  "road_km": 1.24,
+  "landmarks": 1,
+  "note": "frame coordinates (x=east, z=south)"
+ },
+ "geometry": {
+  "type": "Polygon",
+  "coordinates": [
+   [
+    [
+     599.9994933603448,
+     -599.9983461191878
+    ],
+    [
+     300.00348554423545,
+     -599.9972176635638
+    ],
+    [
+     0.0,
+     -600.0005460223183
+    ],
+    [
+     0.0,
+     0.0051910532638430595
+    ],
+    [
+     299.99722403939813,
+     -0.0025931010022759438
+    ],
+    [
+     600.0019309098134,
+     -0.003717740997672081
+    ],
+    [
+     599.9994933603448,
+     -599.9983461191878
+    ]
+   ]
+  ]
+ }
+}

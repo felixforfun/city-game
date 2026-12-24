@@ -744,13 +744,13 @@
     <tag k="type" v="boundary"/>
     <tag k="boundary" v="administrative"/>
     <tag k="admin_level" v="10"/>
-    <tag k="name" v="Altstadt (Fixture)"/>
+    <tag k="name" v="Oldtown (Fixture)"/>
   </relation>
   <relation id="300002">
     <member type="way" ref="200002" role="outer"/>
     <tag k="type" v="boundary"/>
     <tag k="boundary" v="administrative"/>
     <tag k="admin_level" v="10"/>
-    <tag k="name" v="Hafen (Fixture)"/>
+    <tag k="name" v="Harbour (Fixture)"/>
   </relation>
 </osm>

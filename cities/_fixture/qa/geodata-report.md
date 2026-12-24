@@ -1,6 +1,6 @@
 # geodata QA report — _fixture
 
-version `c66ab9c-2026-12-24`, generated 2026-12-24T16:06:13+00:00, area `box:test`
+version `16b5fac-2026-12-24`, generated 2026-12-24T16:21:46+00:00, area `box:test`
 
 ## Metrics
 
