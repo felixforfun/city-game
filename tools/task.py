@@ -5,7 +5,14 @@ A0.1 scaffold: every target prints "not implemented" until later tasks wire it u
 """
 
 import argparse
+import os
+import shutil
+import subprocess
 import sys
+import venv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 
 TARGETS = [
     "setup",
@@ -25,6 +32,28 @@ def not_implemented(target: str) -> int:
     return 0
 
 
+def run(cmd: list[str]) -> None:
+    print("+", " ".join(cmd), flush=True)
+    subprocess.run(cmd, cwd=ROOT, check=True)
+
+
+def setup() -> int:
+    venv_dir = ROOT / "pipeline" / ".venv"
+    if not venv_dir.exists():
+        print(f"creating virtualenv at {venv_dir}", flush=True)
+        venv.EnvBuilder(with_pip=True).create(venv_dir)
+    py = venv_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    run([str(py), "-m", "pip", "install", "--disable-pip-version-check", "-e", "pipeline[dev]"])
+    run(["npm", "--prefix", "engine", "ci"])
+    run(["npx", "--prefix", "engine", "playwright", "install", "chromium"])
+    if not shutil.which("osmium"):
+        print(
+            "warning: osmium-tool (osmium) not found on PATH; install it to parse OSM data",
+            file=sys.stderr,
+        )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="task.py",
@@ -32,7 +61,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="target", metavar="<target>")
 
-    for name in ("setup", "check", "release"):
+    setup_cmd = sub.add_parser("setup")
+    setup_cmd.set_defaults(func=lambda _args: setup())
+
+    for name in ("check", "release"):
         p = sub.add_parser(name)
         p.set_defaults(func=lambda _args, n=name: not_implemented(n))
 

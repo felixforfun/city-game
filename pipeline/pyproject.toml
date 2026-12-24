@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "citycompiler"
+version = "0.0.0"
+requires-python = ">=3.11"
+dependencies = [
+  "pyproj==3.8.0",
+  "shapely==2.2.0",
+  "numpy==2.5.5",
+  "lxml==6.2.1",
+  "mapbox-earcut==2.1.0",
+  "trimesh==5.2.6",
+  "pygltflib==1.16.5",
+  "Pillow==13.0.0",
+  "matplotlib==3.11.2",
+  "jsonschema==4.26.0",
+  "pyyaml==6.0.5",
+  "requests==2.34.2",
+]
+
+[project.optional-dependencies]
+# Raster/DEM and OpenStreetMap readers; pinned in the architecture stack.
+# Optional because musl/Alpine wheels are not published on PyPI.
+geo = [
+  "rasterio==1.5.2",
+  "osmium==4.4.0",
+]
+dev = [
+  "pytest==9.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["citycompiler*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

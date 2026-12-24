@@ -2,6 +2,12 @@
 
 One entry per decision, newest first. Gate decisions use the title `G<n> <city> <date>`.
 
+## 2026-12-24 Pipeline scaffold dependencies
+- decided: pin the Python stack in `pipeline/pyproject.toml`: pyproj 3.8.0, shapely 2.2.0, numpy 2.5.5, lxml 6.2.1, mapbox-earcut 2.1.0, trimesh 5.2.6, pygltflib 1.16.5, Pillow 13.0.0, matplotlib 3.11.2, jsonschema 4.26.0, pyyaml 6.0.5, requests 2.34.2, pytest 9.2.0. Put rasterio 1.5.2 and osmium 4.4.0 in the optional `geo` extra because PyPI publishes no musl/Alpine wheels for them (checked on PyPI).
+- why: A0.3 scaffold; the core CLI and tests need no geospatial wheels, and `make setup` installs `pipeline[dev]` into `pipeline/.venv`.
+- by: agent (A0.3)
+- affects: pipeline/pyproject.toml, pipeline/citycompiler, tools/task.py
+
 ## 2026-12-24 Engine scaffold dependencies
 - decided: pin exact versions in `engine/package.json`: vite 8.4.6, typescript 7.1.2, three 0.188.0, @types/three 0.188.0, @dimforge/rapier3d-compat 0.21.0, lil-gui 0.21.0, vitest 5.1.2, @playwright/test 1.66.1, eslint 10.17.0.
 - why: A0.2 scaffold; exact pins keep installs reproducible via `engine/package-lock.json`.
