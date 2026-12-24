@@ -42,3 +42,9 @@ One entry per decision, newest first. Gate decisions use the title `G<n> <city> 
 - why: permissive open-source licence suggested by playbook task A0.1; chosen by the human.
 - by: human
 - affects: LICENSE
+
+## 2026-12-24 A1.8 height semantics and building:part
+- decided: an explicit `height` tag is the eave/wall height (roof adds on top), matching the card's `building:levels x 3.0 (+ roof)` pattern; `building:part` ways replace their parent outline literally — the outline is not emitted when a part lies inside it, only the parts are built (fixture: w/200081 dropped, w/200082 built at 18 m).
+- why: card A1.8 wording "building:part replaces the outline"; treating `height` as eave keeps the LoD2 fixture consistent (levels 2 -> 6 m walls + 2.5 m roof = 8.5 ridge, same as the GML).
+- by: agent (A1.8)
+- affects: pipeline/citycompiler/process/buildings_osm.py, tests/test_buildings_osm.py

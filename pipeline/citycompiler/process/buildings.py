@@ -244,23 +244,28 @@ def _identity(city, tags: dict, bid: int) -> tuple[float, np.ndarray]:
     return 0.0, np.array([1.0, 1.0, 1.0, 1.0], dtype=np.float32)
 
 
-def _landmark_replace(city) -> dict[str, str]:
-    """gml id -> landmark id for buildings the landmark kit replaces (A8)."""
+def _landmark_replace(city) -> tuple[dict[str, str], set[str]]:
+    """(gml id -> landmark id, osm ids) for buildings landmark kits replace."""
     path = city.dir / "content" / "landmarks.json"
     out: dict[str, str] = {}
+    osm_ids: set[str] = set()
     if not path.is_file():
-        return out
+        return out, osm_ids
     data = json.loads(path.read_text())
     for lm in data.get("landmarks", []):
         if "replace" in (lm.get("model") or {}).get("strategy", ""):
             for gml_id in lm.get("lod2_ids", []) or []:
                 out[gml_id] = lm["id"]
-    return out
+            ref = (lm.get("ref") or {}).get("osm")
+            if ref:
+                osm_ids.add(ref)
+    return out, osm_ids
 
 
 def run_buildings(city, area, work_dir: Path) -> dict:
     from ..frame import Frame
     from ..sources.lod2_citygml import read_lod2
+    from .buildings_osm import _qa_surfaces, run_osm_pass
     from .inputs import load_layers
 
     frame = Frame(city["frame"])
@@ -280,7 +285,8 @@ def run_buildings(city, area, work_dir: Path) -> dict:
             osm_polys.append(poly)
             osm_metas.append(rec)
     tree = STRtree(osm_polys) if osm_polys else None
-    replace = _landmark_replace(city)
+    replace, landmark_osm = _landmark_replace(city)
+    covered: set[str] = set()
 
     verts0, tris0, norm0, uv0a, uv1a = [], [], [], [], []
     vertsb, trisb = [], []
@@ -288,7 +294,7 @@ def run_buildings(city, area, work_dir: Path) -> dict:
     colorb, styleb, bidb = [], [], []
     index: list[dict] = []
     bid = 0
-    volume_ok = tri_total = tri_ok = matched = skipped = 0
+    volume_ok = tri_total = tri_ok_total = matched = skipped = 0
     warnings: list[str] = []
     for gml in gml_files:
         for rec in read_lod2(gml):
@@ -311,7 +317,10 @@ def run_buildings(city, area, work_dir: Path) -> dict:
                     other = osm_polys[i]
                     inter = footprint.intersection(other).area
                     union = footprint.union(other).area
-                    if union > 0 and inter / union > IOU_JOIN:
+                    iou = inter / union if union > 0 else 0.0
+                    if iou >= 0.3:               # LoD2 represents this footprint
+                        covered.add(osm_metas[i]["id"])
+                    if iou > IOU_JOIN:
                         osm_id = osm_metas[i]["id"]
                         osm_tags = dict(osm_metas[i]["tags"])
                         matched += 1
@@ -344,25 +353,9 @@ def run_buildings(city, area, work_dir: Path) -> dict:
                 bid0.append(np.full(nv_s, float(bid), np.float32))
                 nv += nv_s
                 nt += len(s.tris)
-            # per-triangle winding QA
-            foot_p = prep(footprint)
-            for s in surfaces:
-                tv = s.verts[s.tris].astype(np.float64)
-                if not len(tv):
-                    continue
-                n_t = np.cross(tv[:, 1] - tv[:, 0], tv[:, 2] - tv[:, 0])
-                n_t /= np.maximum(np.linalg.norm(n_t, axis=1, keepdims=True),
-                                  1e-12)
-                if s.kind == "roof":
-                    ok = n_t[:, 1] > 0
-                elif s.kind == "ground":
-                    ok = n_t[:, 1] < 0
-                else:
-                    nudged = tv.mean(axis=1) + n_t * NUDGE
-                    ok = np.array([not foot_p.covers(Point(float(p[0]), float(p[2])))
-                                   for p in nudged])
-                tri_total += len(ok)
-                tri_ok += int(ok.sum())
+            tri_ok, tri_n, volume = _qa_surfaces(surfaces, footprint)
+            tri_total += tri_n
+            tri_ok_total += tri_ok
             ground_ys = [float(s.verts[:, 1].min()) for s in surfaces
                          if s.kind != "wall"]
             base_y = min(ground_ys) if ground_ys else \
@@ -371,10 +364,6 @@ def run_buildings(city, area, work_dir: Path) -> dict:
                        if s.kind == "roof"]
             roof_y = float(np.mean(roof_ys)) if roof_ys else \
                 base_y + (rec.height_m or 5.0)
-            vol_v = np.concatenate([s.verts for s in surfaces])
-            vol_t = np.concatenate([s.tris + off
-                                    for s, off in zip(surfaces, offsets)])
-            volume = _signed_volume(vol_v, vol_t)
             volume_ok += int(volume > 0)
             if nt > MAX_TRIS_WARN:
                 warnings.append(f"{rec.gml_id}: {nt} triangles (> {MAX_TRIS_WARN})")
@@ -415,7 +404,12 @@ def run_buildings(city, area, work_dir: Path) -> dict:
         bid2=np.concatenate(bidb) if bidb else np.zeros((0,), np.float32))
     (out_dir / "index.json").write_text(json.dumps(index, indent=1))
     qa = {"buildings": bid, "skipped_replaced": skipped, "matched_osm": matched,
-          "outward_ratio": round(tri_ok / tri_total, 4) if tri_total else 1.0,
+          "outward_ratio": round(tri_ok_total / tri_total, 4)
+          if tri_total else 1.0,
           "volume_ok": volume_ok, "tris": tri_total, "warnings": warnings}
+    if layers.buildings or layers.building_parts:
+        defaults = city.get("defaults", {})
+        qa.update(run_osm_pass(city, frame, layers, work_dir, covered,
+                               set(landmark_osm), bid, defaults.get("roof", {})))
     (out_dir / "qa.json").write_text(json.dumps(qa, indent=1))
     return qa
