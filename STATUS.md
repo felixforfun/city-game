@@ -3,12 +3,16 @@
 track: A            city: —            phase file: playbook/track-a-engine/A0-bootstrap.md
 
 ## Current task
-A0.1 — <one-sentence goal>
+A0.1 — create the repository skeleton and cross-platform task runner.
 Plan:
-- …
+- Add the repository layout placeholders from the architecture.
+- Add editor configuration, Makefile, and task runner.
+- Verify the task runner help and Makefile target listing.
+- Confirm the code licence with the human before adding LICENSE.
+- Record evidence and commit when the task is complete.
 
 ## Waiting
-none
+HUMAN INPUT REQUIRED — choose the code licence (A0.1; suggested: MIT).
 <!-- WAITING FOR GATE Gx — packet: <files> | WAITING FOR HUMAN: <what, and where to put files> -->
 
 ## Blocked

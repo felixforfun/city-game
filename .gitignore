@@ -1,16 +1,26 @@
-# local secrets
+# Secrets
 .env
 .env.*
+!.env.example
 
-# generated data and caches
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / browser tooling
+node_modules/
+dist/
+playwright-report/
+test-results/
+
+# Generated city data and caches
 cities/*/build/
 cities/*/cache/
 research/cache/
-dist/
-node_modules/
-.venv/
-__pycache__/
-*.pyc
+
+# OS
 .DS_Store
-playwright-report/
-test-results/
