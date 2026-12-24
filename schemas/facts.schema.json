@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "facts.schema.json",
+  "title": "content/facts.json",
+  "type": "object",
+  "required": [
+    "facts"
+  ],
+  "properties": {
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "claim_en",
+          "sources",
+          "verified",
+          "sensitivity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^fact_[a-z0-9_]+$"
+          },
+          "category": {
+            "enum": [
+              "identity",
+              "history",
+              "geography",
+              "food_drink",
+              "festival",
+              "dialect",
+              "sports",
+              "transport",
+              "legend",
+              "architecture",
+              "nature_weather",
+              "rivalry",
+              "product",
+              "nickname",
+              "civic",
+              "water_level",
+              "plate_code",
+              "other"
+            ]
+          },
+          "claim_en": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "claim_local": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "title",
+                "accessed",
+                "quality"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "pattern": "^https?://"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "publisher": {
+                  "type": "string"
+                },
+                "accessed": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                },
+                "quality": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "verified": {
+            "type": "boolean"
+          },
+          "sensitivity": {
+            "enum": [
+              "none",
+              "people",
+              "religion",
+              "politics",
+              "tragedy",
+              "minors"
+            ]
+          },
+          "used_in": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

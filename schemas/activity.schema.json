@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "activity.schema.json",
+  "title": "content/activities/<id>.json",
+  "type": "object",
+  "required": [
+    "id",
+    "archetype",
+    "title_key",
+    "desc_key",
+    "district",
+    "start",
+    "params",
+    "medals"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^act_[a-z0-9_]+$"
+    },
+    "archetype": {
+      "enum": [
+        "checkpoint_race",
+        "delivery_run",
+        "photo_hunt",
+        "collect_hunt",
+        "quiz_tour",
+        "precision_park",
+        "stunt_jump",
+        "taxi_fare",
+        "sliding_block_puzzle",
+        "food_stand",
+        "spray_clean",
+        "extinguish",
+        "throw_targets",
+        "minigolf",
+        "escort_follow",
+        "crane_stack",
+        "sling_load",
+        "moving_platform_run"
+      ]
+    },
+    "title_key": {
+      "type": "string"
+    },
+    "desc_key": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "start": {
+      "$ref": "#/$defs/place"
+    },
+    "heading_deg": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 360
+    },
+    "vehicle": {
+      "type": "string"
+    },
+    "params": {
+      "type": "object",
+      "description": "validated against schemas/archetypes/<archetype>.json"
+    },
+    "medals": {
+      "type": "object",
+      "required": [
+        "metric",
+        "better",
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "properties": {
+        "metric": {
+          "enum": [
+            "time_s",
+            "score",
+            "percent",
+            "moves",
+            "strokes",
+            "count"
+          ]
+        },
+        "better": {
+          "enum": [
+            "lower",
+            "higher"
+          ]
+        },
+        "bronze": {
+          "type": "number"
+        },
+        "silver": {
+          "type": "number"
+        },
+        "gold": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(ms|act)_[a-z0-9_]+$"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^fact_[a-z0-9_]+$"
+      }
+    },
+    "est_minutes": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "notes": {
+      "type": "string"
+    },
+    "daily": {
+      "description": "Daily challenge eligibility (A5.7b).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "eligible": {
+          "type": "boolean"
+        },
+        "exclude_modifiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "night",
+              "rain",
+              "fog",
+              "mirrored",
+              "vehicle_swap",
+              "time_attack",
+              "no_minimap",
+              "fragile"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "place": {
+      "description": "A place reference (foundations/02-conventions.md). Exactly one of poi, osm, landmark, entrance, pos.",
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "poi"
+          ]
+        },
+        {
+          "required": [
+            "osm"
+          ]
+        },
+        {
+          "required": [
+            "landmark"
+          ]
+        },
+        {
+          "required": [
+            "entrance"
+          ]
+        },
+        {
+          "required": [
+            "pos",
+            "src"
+          ]
+        }
+      ],
+      "properties": {
+        "poi": {
+          "type": "string",
+          "pattern": "^poi_[a-z0-9_]+$"
+        },
+        "osm": {
+          "type": "string",
+          "pattern": "^[nwr]/[0-9]+$"
+        },
+        "landmark": {
+          "type": "string",
+          "pattern": "^lm_[a-z0-9_]+$"
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "entrance": {
+          "type": "string",
+          "pattern": "^ent_[a-z0-9_]+$"
+        },
+        "pos": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "y": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "src": {
+          "type": "string",
+          "pattern": "^(picker|tool):"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

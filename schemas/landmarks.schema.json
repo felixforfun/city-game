@@ -1,0 +1,305 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "landmarks.schema.json",
+  "title": "content/landmarks.json",
+  "type": "object",
+  "required": [
+    "landmarks"
+  ],
+  "properties": {
+    "landmarks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/landmark"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "landmark": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "district",
+        "tier",
+        "importance",
+        "ref",
+        "model",
+        "discovery",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^lm_[a-z0-9_]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "name_en": {
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "church",
+            "tower",
+            "castle",
+            "civic",
+            "gate",
+            "bridge",
+            "statue",
+            "fountain",
+            "museum",
+            "station",
+            "harbour",
+            "lighthouse",
+            "square",
+            "park",
+            "viewpoint",
+            "industrial",
+            "house",
+            "other"
+          ]
+        },
+        "district": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        "importance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "signals": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "tourism_listed": {
+              "type": "boolean"
+            },
+            "sitelinks": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "visual": {
+              "enum": [
+                0,
+                0.5,
+                1
+              ]
+            },
+            "has_footprint": {
+              "type": "boolean"
+            },
+            "photos": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "gameplay_hook": {
+              "type": "boolean"
+            },
+            "memory": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "ref": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "osm": {
+              "type": "string",
+              "pattern": "^[nwr]/[0-9]+$"
+            },
+            "wikidata": {
+              "type": "string",
+              "pattern": "^Q[0-9]+$"
+            }
+          }
+        },
+        "lod2_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "measured": {
+          "type": "object",
+          "required": [
+            "w",
+            "d",
+            "h",
+            "source"
+          ],
+          "properties": {
+            "w": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "d": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "h": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "roof": {
+              "type": "string"
+            },
+            "source": {
+              "enum": [
+                "lod2",
+                "osm",
+                "tool"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^asset_[a-z0-9_]+$"
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tint": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "model": {
+          "type": "object",
+          "required": [
+            "strategy"
+          ],
+          "properties": {
+            "strategy": {
+              "enum": [
+                "lod2_only",
+                "lod2_plus_kit",
+                "kit_replace",
+                "external_glb"
+              ]
+            },
+            "spec": {
+              "type": "string",
+              "pattern": "^landmarks/lm_[a-z0-9_]+\\.spec\\.json$"
+            },
+            "glb": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "discovery": {
+          "type": "object",
+          "required": [
+            "radius_m",
+            "blurb_key"
+          ],
+          "properties": {
+            "radius_m": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "blurb_key": {
+              "type": "string"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^fact_[a-z0-9_]+$"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "status": {
+          "enum": [
+            "candidate",
+            "modelled",
+            "pending_review",
+            "approved",
+            "rejected"
+          ]
+        },
+        "mission_hooks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "strategy": {
+                    "enum": [
+                      "lod2_plus_kit",
+                      "kit_replace"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "model": {
+                "required": [
+                  "spec"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "model": {
+                "properties": {
+                  "strategy": {
+                    "const": "external_glb"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "model": {
+                "required": [
+                  "glb"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

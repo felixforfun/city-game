@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "districts.schema.json",
+  "title": "cities/<id>/districts.json",
+  "type": "object",
+  "required": [
+    "districts"
+  ],
+  "properties": {
+    "districts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "source",
+          "tier",
+          "maturity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object",
+            "minProperties": 1,
+            "maxProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "osm": {
+                "type": "string",
+                "pattern": "^[nwr]/[0-9]+$"
+              },
+              "polygon": {
+                "type": "string",
+                "pattern": "\\.geojson$"
+              },
+              "grid": {
+                "type": "string"
+              }
+            }
+          },
+          "area_km2": {
+            "type": "number",
+            "minimum": 0
+          },
+          "tier": {
+            "enum": [
+              "unassigned",
+              "hero",
+              "surrounding",
+              "background",
+              "excluded"
+            ]
+          },
+          "maturity": {
+            "enum": [
+              "M0",
+              "M1",
+              "M2",
+              "M3",
+              "M4"
+            ]
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "metrics": {
+            "type": "object"
+          },
+          "score": {
+            "type": "number"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,531 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "city.schema.json",
+  "title": "cities/<id>/city.yaml (loaded as JSON)",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "country",
+    "locales",
+    "profile",
+    "seed",
+    "frame",
+    "sources",
+    "districts",
+    "pilot"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^_?[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "country": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "region": {
+      "type": "string"
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "profile": {
+      "enum": [
+        "desktop",
+        "tablet"
+      ]
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "frame": {
+      "type": "object",
+      "required": [
+        "crs",
+        "origin_e",
+        "origin_n",
+        "h0",
+        "vertical_datum",
+        "chunk_size_m",
+        "frozen"
+      ],
+      "properties": {
+        "crs": {
+          "type": "string",
+          "pattern": "^EPSG:[0-9]{4,5}$"
+        },
+        "origin_e": {
+          "type": "number",
+          "multipleOf": 100
+        },
+        "origin_n": {
+          "type": "number",
+          "multipleOf": 100
+        },
+        "h0": {
+          "type": "number"
+        },
+        "vertical_datum": {
+          "type": "string"
+        },
+        "chunk_size_m": {
+          "enum": [
+            125,
+            250,
+            500
+          ]
+        },
+        "frozen": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "water_bodies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "match",
+          "level_m",
+          "level_source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "match": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "level_m": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Absolute water level in frame.vertical_datum (e.g. metres above NHN); null = DEM median. The build manifest stores it as frame y (level − h0)."
+          },
+          "level_source": {
+            "type": "string",
+            "pattern": "^(gauge:fact_[a-z0-9_]+|dem_median)$"
+          },
+          "bathymetry": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "shore_slope": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "max_depth_m": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "osm",
+        "buildings",
+        "terrain"
+      ],
+      "properties": {
+        "osm": {
+          "type": "object",
+          "required": [
+            "method"
+          ],
+          "properties": {
+            "method": {
+              "enum": [
+                "overpass",
+                "pbf",
+                "fixture"
+              ]
+            },
+            "extract": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "buildings": {
+          "$ref": "#/$defs/adapter"
+        },
+        "terrain": {
+          "$ref": "#/$defs/adapter"
+        },
+        "terrain_background": {
+          "$ref": "#/$defs/adapter"
+        },
+        "landcover_fallback": {
+          "$ref": "#/$defs/adapter"
+        }
+      },
+      "additionalProperties": false
+    },
+    "districts": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "osm_admin",
+            "osm_place",
+            "grid",
+            "manual"
+          ]
+        },
+        "admin_levels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 11
+          }
+        },
+        "grid_km": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "pilot": {
+      "type": "object",
+      "required": [
+        "selection",
+        "ring_l1_m",
+        "ring_l2_m"
+      ],
+      "properties": {
+        "selection": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "district"
+              ],
+              "properties": {
+                "district": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "option"
+              ],
+              "properties": {
+                "option": {
+                  "enum": [
+                    "opt1",
+                    "opt2",
+                    "opt3"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "polygon"
+              ],
+              "properties": {
+                "polygon": {
+                  "type": "string",
+                  "pattern": "\\.geojson$"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "ring_l1_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ring_l2_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "boxes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "frame_bbox",
+          "src"
+        ],
+        "properties": {
+          "frame_bbox": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "src": {
+            "type": "string",
+            "pattern": "^tool:"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "scout": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "weights": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "identity": {
+              "type": "number",
+              "minimum": 0
+            },
+            "affordances": {
+              "type": "number",
+              "minimum": 0
+            },
+            "culture": {
+              "type": "number",
+              "minimum": 0
+            },
+            "distinct": {
+              "type": "number",
+              "minimum": 0
+            },
+            "data": {
+              "type": "number",
+              "minimum": 0
+            },
+            "cost": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "start_point": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "query"
+              ],
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "required": [
+                "osm"
+              ],
+              "properties": {
+                "osm": {
+                  "type": "string",
+                  "pattern": "^[nwr]/[0-9]+$"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "art": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "style": {
+          "enum": [
+            "stylized_real",
+            "lowpoly"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "gameplay": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "vehicles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "on_foot",
+              "bicycle",
+              "cargo_bike",
+              "car",
+              "motorbike",
+              "soapbox",
+              "boat",
+              "plane",
+              "seaplane",
+              "helicopter",
+              "parachute"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "arcade_unlocked": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "defaults": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "roof": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "shape": {
+              "enum": [
+                "flat",
+                "gabled",
+                "hipped",
+                "pyramidal"
+              ]
+            },
+            "angle_deg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 70
+            }
+          },
+          "additionalProperties": false
+        },
+        "road_widths": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "targets": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "km2": {
+              "type": "number",
+              "minimum": 0
+            },
+            "landmarks_ab": {
+              "type": "number",
+              "minimum": 0
+            },
+            "activities": {
+              "type": "number",
+              "minimum": 0
+            },
+            "missions": {
+              "type": "number",
+              "minimum": 0
+            },
+            "discoverables": {
+              "type": "number",
+              "minimum": 0
+            },
+            "vehicle_types": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "guard_terms": {
+      "description": "Extra identifiers that must never appear in engine code (A0.6); the city id is always checked.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3
+      },
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "adapter": {
+      "type": "object",
+      "required": [
+        "adapter"
+      ],
+      "properties": {
+        "adapter": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "params": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

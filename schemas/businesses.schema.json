@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "businesses.schema.json",
+  "title": "content/businesses.json (invented shop names, AGENTS.md R3)",
+  "type": "object",
+  "required": [
+    "businesses"
+  ],
+  "properties": {
+    "businesses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "poi",
+          "name",
+          "category",
+          "fictional"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 40
+          },
+          "category": {
+            "type": "string"
+          },
+          "sign_style": {
+            "type": "string"
+          },
+          "fictional": {
+            "const": true
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
