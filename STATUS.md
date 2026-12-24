@@ -3,10 +3,11 @@
 track: A            city: —            phase file: playbook/track-a-engine/A0-bootstrap.md
 
 ## Current task
-A1.R5 — Find.
-Plan: read card A1.R5; `research find "<name>"`: search OSM names inside the city (cached extract / Overpass) + Nominatim, print candidates with OSM id, type, district, frame position; then full check + commit; then A1 wrap-up (Done when: fixture `build AREA=all` + QA offline — verify and record).
+A2.1 — Engine scaffold (Track A engine work begins; send phone notification when the built fixture city first loads in the browser).
+Plan: read card A2.1 in playbook/track-a-engine/A2-runtime-world.md; set up engine/ (vite + three + typescript pins per DECISIONS.md), load the fixture chunk GLBs; then full check + commit.
 
 ## Done (newest first)
+- DONE A1.R5 find + A1 wrap-up — `process/find.py` + CLI `research find "<name>"`: named node/way/relation search over the city extract (type chain, district via scout geometry, frame centroid), Nominatim-bounded fallback for real cities. Fixture: "Fixture" -> 10 candidates, "Marktplatz" -> plaza w/200020 [oldtown]. A1 Done-when verified: `build --area all` + QA offline (14 chunks, 0 errors, 1 known warning). Tests `test_find.py` 4 ✅; validate ok — **A1 city compiler complete**
 - DONE A1.R4 culture seed — `process/culture.py` + CLI `research culture-seed`: Wikipedia per locale + en and Wikivoyage (en + first locale) plain text via MediaWiki API -> research/sources/<site>-<lang>.md with provenance header (URL, revision, CC BY-SA 4.0, retrieved) + Researcher-input-only marker; missing article prints and continues. Fixture offline: 4 deterministic placeholder sources (committed). Tests `test_culture.py` 3 ✅; validate ok
 - DONE A1.R3 measured dimensions — `process/dims.py` + CLI `research dims <lm_id> [--write]`: w/d from min-rotated-rect of GroundSurface (long=width), h = max(roof top, height attr) − ground z, eave/ridge from roof-edge z (gable walls reach ridge — wall-top max is wrong), roof = gml roofType -> geometry fallback (2 sloped surfaces gabled / else hipped) -> OSM roof:shape. --write merges only on change (no fixture JSON reformat). Fixture: tower reproduces curated measured exactly (10×10×32 pyramid). Tests `test_dims.py` 4 ✅; validate ok
 - DONE A1.R2 reference images — `process/refs.py` + CLI `research refs <lm_id>`: live = Wikidata wbgetclaims (P18 + P373) -> Commons categorymembers at <= 1600 px -> research/refs/<lm_id>/commons_NN.* + ledger entries (reference_only, author/licence from extmetadata); fixture offline = synthetic stand-ins rendered from landmarks.json.measured for ledger-declared but missing files (idempotent, ledger untouched). Mapillary deferred (needs app token). Tests `test_refs.py` 4 ✅; validate ok

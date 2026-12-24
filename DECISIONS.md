@@ -84,3 +84,7 @@ One entry per decision, newest first. Gate decisions use the title `G<n> <city> 
 ## 2026-12-24 A1.R4 culture seed
 - `process/culture.py` + CLI `research culture-seed`: Wikipedia article per city locale + en, Wikivoyage (en + first locale) via MediaWiki API (prop=extracts|info, explaintext, redirects) -> research/sources/<site>-<lang>.md with provenance header (URL, revision id, CC BY-SA 4.0 licence, retrieved date) + "Researcher input only — never game text" marker. Missing article prints and continues (a real city can lack a Wikivoyage page).
 - Fixture (synthetic city, no real articles): deterministic placeholder files (stable within a day — no per-run timestamp, only the Retrieved date), so the offline check passes and the shape for real cities is visible. The placeholders are committed with the pack.
+
+## 2026-12-24 A1.R5 find + A1 wrap-up
+- `process/find.py` + CLI `research find "<name>"`: case-insensitive substring search over named nodes/ways/relations of the city's own OSM source; type from a tag priority chain, district via scout district geometry, frame position via node/way/relation centroid. Empty result falls back to Nominatim bounded to the resolved city bbox for real cities (fixture: city-extract search always answers).
+- A1 "Done when" verification: `build --area all` + QA offline on the fixture — 14 chunks, minimap 78 tiles/zoom, QA 0 errors / 1 known warning (card-mandated lake level). The `qa` CLI subcommand stays a stub by design: QA runs as the last build stage (A1.14).

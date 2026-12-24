@@ -155,6 +155,15 @@ def cmd_research(args: argparse.Namespace) -> int:
             return 2
         refs_mod.run(config.load(args.city), lm_id)
         return 0
+    if args.action == "find":
+        name = " ".join(args.extra) if args.extra else ""
+        if not name:
+            print('research find: name required (research find "<name>")')
+            return 2
+        from .process import find as find_mod
+
+        find_mod.run(config.load(args.city), name)
+        return 0
     if args.action == "culture-seed":
         from .process import culture as culture_mod
 
