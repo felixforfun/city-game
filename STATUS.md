@@ -8,12 +8,16 @@ Plan:
 - Add the repository layout placeholders from the architecture.
 - Add editor configuration, Makefile, and task runner.
 - Verify the task runner help and Makefile target listing.
-- Confirm the code licence with the human before adding LICENSE.
-- Record evidence and commit when the task is complete.
+- Record the MIT licence decision and add LICENSE.
+- Commit the completed task after verification.
 
 ## Waiting
-HUMAN INPUT REQUIRED — choose the code licence (A0.1; suggested: MIT).
-<!-- WAITING FOR GATE Gx — packet: <files> | WAITING FOR HUMAN: <what, and where to put files> -->
+none
+
+## Verification pending
+The implementation is committed, but runtime verification has not yet been run in a project environment:
+- `python tools/task.py --help`
+- `make help`
 
 ## Blocked
 none
