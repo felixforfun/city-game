@@ -28,3 +28,6 @@ Concerns or suggested improvements to `playbook/` go here (one entry per concern
 
 ## 2026-12-24 A1.8: Overture height source does not exist in this pipeline
 - The card's height resolution includes "Overture height" as a fallback, but no Overture source/adapter is configured in A0/A1 sources, so that step is a no-op here. If a real city adds an Overture buildings source later, wire it into `resolve_height` as the fallback between levels and type defaults.
+
+## 2026-12-24 A1.9: no ESA WorldCover source exists in this pipeline
+- The card's "ESA WorldCover only where OSM has nothing" fallback has no adapter in A0/A1 sources, so the ground stage paints OSM-only; uncovered cells stay at class 0 (soil). If a real city needs it, add a raster adapter that writes the same class-id grid under `work/ground/` and let `run_ground` paint it as the last pre-default layer.

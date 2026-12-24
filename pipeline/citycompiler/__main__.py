@@ -255,7 +255,8 @@ def cmd_box(args: argparse.Namespace) -> int:
 
 STAGES = ["terrain_raw", "roads", "water", "terrain_final", "buildings", "ground",
           "props", "pois", "chunks", "minimap", "qa"]
-READY_STAGES = {"terrain_raw", "roads", "water", "terrain_final", "buildings"}
+READY_STAGES = {"terrain_raw", "roads", "water", "terrain_final", "buildings",
+                "ground"}
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -292,6 +293,13 @@ def cmd_build(args: argparse.Namespace) -> int:
             print(f"build buildings: {qa['buildings']} built, "
                   f"{qa['skipped_replaced']} replaced, {qa['matched_osm']} OSM-matched, "
                   f"outward={qa['outward_ratio']}, volume_ok={qa['volume_ok']}/{qa['buildings']}")
+        elif stage == "ground":
+            from .process import ground
+
+            qa = ground.run_ground(city, area, city.build_dir / "work")
+            print(f"build ground: {qa['chunks']} ground.png chunks, "
+                  f"{qa['polys']} class polys, "
+                  f"classes={qa['classes']}")
         elif stage == "terrain_final":
             from .process import terrain_final
 
