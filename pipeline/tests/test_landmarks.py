@@ -80,12 +80,12 @@ def test_write_merges_and_keeps_hand_edited(tmp_path) -> None:
     assert tower["measured"]["h"] == 32.0
 
 
-def test_unknown_research_action_exits_2() -> None:
+def test_unknown_research_landmark_fails_cleanly() -> None:
     import subprocess
 
     r = subprocess.run(
         [sys.executable, "-m", "citycompiler", "_fixture", "research", "dims",
-         "lm_x"],
+         "lm_nope"],
         capture_output=True, text=True, cwd=ROOT / "pipeline")
-    assert r.returncode == 2
-    assert "not implemented" in r.stdout
+    assert r.returncode == 1
+    assert "unknown landmark" in r.stderr
