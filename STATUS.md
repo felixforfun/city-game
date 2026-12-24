@@ -3,10 +3,11 @@
 track: A            city: —            phase file: playbook/track-a-engine/A0-bootstrap.md
 
 ## Current task
-A0.9 — task driver plumbing beyond `check` (per card: recommended with open-weight models).
-Plan: read the A0.9 card, implement what it specifies.
+A1.1 (next phase file: playbook/track-a-engine/A1-city-compiler.md) — city compiler: `init`/`scout` subcommands.
+Plan: read the A1 phase file and card A1.1; implement, check, record.
 
 ## Done (newest first)
+- DONE A0.9 task driver — `tools/drive.py` (252 lines): reads the phase file + current task from STATUS.md (or `--task`), extracts the card by `### <id>` heading, appends `AS-vertical-slice.md` rows for `-thin` ids, builds the prompt (repo AGENTS.md + card + card Inputs under 400 lines inline / paths only for bigger files + last 20 STATUS lines) into `qa/logs/prompt-<id>.md`, runs `$AGENT_CMD` / `$AGENT_CMD_STRONG` from `.env` with `{prompt_file}`/`{task}` placeholders and `AGENT_TIMEOUT_MIN` (default 30), runs the card's backticked Check commands (make → `tools/task.py` mapping) plus `tools/task.py check`, logs to `qa/logs/drive-<date>.log`, 3 attempts then BLOCKED note, green → DONE line + commit; `python tools/drive.py --dry-run --task A0.1` prints prompt + would-run commands ✅, no-`--task` run picks A0.9 from STATUS.md ✅; `tools/task.py check` all green ✅
 - DONE A0.8 `make check` — `tools/task.py check` runs the card's ordered chain and stops at the first failure: `guard_engine.py` → `validate.py --self-test` → `validate.py` (all cities) → `pytest pipeline` (33 passed) → engine `typecheck` → `vitest` (9 passed) → `eslint` (new `engine/eslint.config.mjs`, `@eslint/js` 10.0.1 + `typescript-eslint` 8.77.0; exit 0, no findings); `pipeline/.venv/bin/python tools/task.py check` → "check: all green"; CI: GitHub Actions workflow `.github/workflows/check.yml` added (human answered yes, recorded in DECISIONS.md); engine `typescript` pin moved 7.1.2 → 6.0.3 because typescript-eslint 8.77 rejects the TS 7 API (superseding decision in DECISIONS.md)
 
 ## Waiting
