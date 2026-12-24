@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 PIPELINE_DIR = Path(__file__).resolve().parents[1]
-COMMANDS = ["init", "scout", "research", "fetch", "build", "qa"]
+COMMANDS = ["init", "scout", "box", "research", "fetch", "build", "qa"]
 
 
 def run_cli(*args: str) -> subprocess.CompletedProcess[str]:
@@ -26,11 +26,14 @@ def test_help_lists_subcommands() -> None:
         assert command in result.stdout
 
 
-def test_subcommands_print_not_implemented_and_exit_2() -> None:
-    for command in COMMANDS:
-        result = run_cli(command)
+def test_stub_subcommands_print_not_implemented_and_exit_2() -> None:
+    for command in ("research", "fetch", "build", "qa"):
+        result = run_cli(command, "somecity")
         assert result.returncode == 2, command
         assert "not implemented" in result.stdout, command
+    result = run_cli("_fixture", "scout")
+    assert result.returncode == 2  # scout --step other than frame
+    assert "not implemented" in result.stdout
 
 
 def test_no_subcommand_shows_help_and_exits_2() -> None:

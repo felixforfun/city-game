@@ -70,7 +70,7 @@ def build_geotiff(rows: int, cols: int, data: bytes) -> bytes:
         (284, 3, 1, 1),           # PlanarConfiguration
         (33550, 12, 3, pixel_scale),   # ModelPixelScaleTag
         (33922, 12, 6, tiepoint),      # ModelTiepointTag
-        (34735, 2, len(geo_keys) // 2, geo_keys),  # GeoKeyDirectoryTag
+        (34735, 3, len(geo_keys) // 2, geo_keys),  # GeoKeyDirectoryTag (SHORT)
         (339, 3, 1, 3),           # SampleFormat = float
     ]
     entries.sort(key=lambda e: e[0])
