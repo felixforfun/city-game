@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Cross-platform task runner for the city-game repository.
+
+A0.1 scaffold: every target prints "not implemented" until later tasks wire it up.
+"""
+
+import argparse
+import sys
+
+TARGETS = [
+    "setup",
+    "check",
+    "dev",
+    "city",
+    "shots",
+    "bench",
+    "probe",
+    "scorecard",
+    "release",
+]
+
+
+def not_implemented(target: str) -> int:
+    print(f"{target}: not implemented")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="task.py",
+        description="city-game task runner. Targets: " + ", ".join(TARGETS),
+    )
+    sub = parser.add_subparsers(dest="target", metavar="<target>")
+
+    for name in ("setup", "check", "release"):
+        p = sub.add_parser(name)
+        p.set_defaults(func=lambda _args, n=name: not_implemented(n))
+
+    dev = sub.add_parser("dev")
+    dev.add_argument("--city", default="", help="city id")
+    dev.set_defaults(func=lambda _args: not_implemented("dev"))
+
+    city = sub.add_parser("city")
+    city.add_argument("--city", default="", help="city id")
+    city.add_argument("--area", default="", help="area/box selector")
+    city.set_defaults(func=lambda _args: not_implemented("city"))
+
+    shots = sub.add_parser("shots")
+    shots.add_argument("--city", default="", help="city id")
+    shots.add_argument("--set", dest="shot_set", default="", help="shot set name")
+    shots.set_defaults(func=lambda _args: not_implemented("shots"))
+
+    for name in ("bench", "probe", "scorecard"):
+        p = sub.add_parser(name)
+        p.add_argument("--city", default="", help="city id")
+        if name == "scorecard":
+            p.add_argument("--area", default="", help="area selector")
+        p.set_defaults(func=lambda _args, n=name: not_implemented(n))
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not getattr(args, "func", None):
+        parser.print_help(sys.stderr)
+        return 2
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
