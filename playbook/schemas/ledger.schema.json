@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ledger.schema.json",
+  "title": "cities/<id>/ledger.json and engine/assets/ledger.json",
+  "type": "object",
+  "required": [
+    "assets"
+  ],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "url",
+          "licence",
+          "attribution",
+          "modified",
+          "retrieved"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^src_[a-z0-9_]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "licence_url": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "modified": {
+            "type": "boolean"
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "author",
+          "url",
+          "licence",
+          "usage",
+          "files",
+          "retrieved"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^asset_[a-z0-9_]+$"
+          },
+          "kind": {
+            "enum": [
+              "photo",
+              "texture",
+              "model",
+              "audio",
+              "font",
+              "data",
+              "image"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "author": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^(https?://|file:|own:)"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "licence_url": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "modified": {
+            "type": "boolean"
+          },
+          "usage": {
+            "enum": [
+              "reference_only",
+              "texture",
+              "model",
+              "audio",
+              "font",
+              "data",
+              "decal",
+              "portrait"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "retrieved": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

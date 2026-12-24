@@ -1,0 +1,658 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "landmark-spec.schema.json",
+  "title": "content/landmarks/<id>.spec.json (landmark kit, track-a-engine/A8)",
+  "type": "object",
+  "required": [
+    "id",
+    "anchor",
+    "measured",
+    "replaces",
+    "materials",
+    "parts"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^lm_[a-z0-9_]+$"
+    },
+    "anchor": {
+      "$ref": "#/$defs/place"
+    },
+    "measured": {
+      "type": "object",
+      "required": [
+        "w",
+        "d",
+        "h",
+        "source"
+      ],
+      "properties": {
+        "w": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "d": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "h": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "source": {
+          "enum": [
+            "lod2",
+            "osm",
+            "tool"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "replaces": {
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "replace",
+            "augment",
+            "none"
+          ]
+        },
+        "lod2_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "osm": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[nwr]/[0-9]+$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "materials": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "base"
+        ],
+        "properties": {
+          "base": {
+            "enum": [
+              "plaster",
+              "stone",
+              "brick",
+              "timber",
+              "tiles_red",
+              "tiles_glazed",
+              "slate",
+              "copper_green",
+              "gold",
+              "glass",
+              "wood",
+              "metal_dark",
+              "painted"
+            ]
+          },
+          "tint": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "bells": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "place": {
+      "description": "A place reference (foundations/02-conventions.md). Exactly one of poi, osm, landmark, entrance, pos.",
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "poi"
+          ]
+        },
+        {
+          "required": [
+            "osm"
+          ]
+        },
+        {
+          "required": [
+            "landmark"
+          ]
+        },
+        {
+          "required": [
+            "entrance"
+          ]
+        },
+        {
+          "required": [
+            "pos",
+            "src"
+          ]
+        }
+      ],
+      "properties": {
+        "poi": {
+          "type": "string",
+          "pattern": "^poi_[a-z0-9_]+$"
+        },
+        "osm": {
+          "type": "string",
+          "pattern": "^[nwr]/[0-9]+$"
+        },
+        "landmark": {
+          "type": "string",
+          "pattern": "^lm_[a-z0-9_]+$"
+        },
+        "offset": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "entrance": {
+          "type": "string",
+          "pattern": "^ent_[a-z0-9_]+$"
+        },
+        "pos": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "y": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "src": {
+          "type": "string",
+          "pattern": "^(picker|tool):"
+        }
+      },
+      "additionalProperties": false
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "box",
+            "prism",
+            "cylinder",
+            "cone",
+            "pyramid",
+            "footprint_extrude",
+            "lathe",
+            "roof",
+            "window_grid",
+            "door",
+            "arch_row",
+            "column_row",
+            "clock",
+            "balcony",
+            "railing",
+            "stairs",
+            "cornice",
+            "flag",
+            "light",
+            "statue",
+            "decal",
+            "group"
+          ]
+        },
+        "pos": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rot_y_deg": {
+          "type": "number"
+        },
+        "material": {
+          "type": "string"
+        },
+        "w": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "d": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "h": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "r": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "sides": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "profile": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "shape": {
+          "enum": [
+            "gable",
+            "hip",
+            "pyramid",
+            "dome",
+            "onion",
+            "helm",
+            "cone",
+            "mansard",
+            "flat"
+          ]
+        },
+        "overhang": {
+          "type": "number",
+          "minimum": 0
+        },
+        "face": {
+          "oneOf": [
+            {
+              "enum": [
+                "N",
+                "E",
+                "S",
+                "W"
+              ]
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inset": {
+          "type": "number",
+          "minimum": 0
+        },
+        "spacing": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "style": {
+          "type": "string"
+        },
+        "y": {
+          "type": "number"
+        },
+        "asset": {
+          "type": "string",
+          "pattern": "^asset_[a-z0-9_]+$"
+        },
+        "proxy": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        },
+        "rect": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/part"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "box",
+                  "pyramid"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "w",
+              "d",
+              "h"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "prism"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sides",
+              "r",
+              "h"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "cylinder",
+                  "cone"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "r",
+              "h"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "footprint_extrude"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "h"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "lathe"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "profile"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "roof"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "shape",
+              "w",
+              "d",
+              "h"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "window_grid"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "face",
+              "rows",
+              "cols",
+              "w",
+              "h"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "door",
+                  "clock",
+                  "balcony"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "face"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "arch_row"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "face",
+              "count",
+              "w",
+              "h"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "column_row"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "count",
+              "r",
+              "h",
+              "spacing"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "cornice"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "h",
+              "depth",
+              "y"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "statue"
+                ]
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "asset"
+                ]
+              },
+              {
+                "required": [
+                  "proxy"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "decal"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "asset",
+              "face",
+              "rect"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "group"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "children"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

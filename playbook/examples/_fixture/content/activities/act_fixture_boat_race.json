@@ -1,0 +1,26 @@
+{
+  "id": "act_fixture_boat_race",
+  "archetype": "checkpoint_race",
+  "title_key": "act.act_fixture_boat_race.title",
+  "desc_key": "act.act_fixture_boat_race.desc",
+  "district": "harbour",
+  "start": {"pos": [366, -380], "src": "tool:fixture-layout"},
+  "heading_deg": 45,
+  "vehicle": "boat_hire",
+  "params": {
+    "vehicle": "boat",
+    "checkpoints": [
+      {"pos": [386, -400], "src": "tool:fixture-layout"},
+      {"pos": [360, -426], "src": "tool:fixture-layout"},
+      {"pos": [334, -400], "src": "tool:fixture-layout"}
+    ],
+    "laps": 2,
+    "radius_m": 8
+  },
+  "medals": {"metric": "time_s", "better": "lower", "bronze": 40, "silver": 33, "gold": 28},
+  "tags": ["water", "vehicle", "pilot"],
+  "facts": [],
+  "est_minutes": 2,
+  "daily": {"eligible": true, "exclude_modifiers": ["vehicle_swap"]},
+  "notes": "Top-level vehicle = definition to spawn; params.vehicle = class for placement rules. Medals per B5.3: route ≈ 227.5 m, v_ref boat 9 m/s → t_ref ≈ 25.3 s; gold 1.10×, silver 1.30×, bronze 1.60×."
+}

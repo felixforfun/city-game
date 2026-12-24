@@ -1,0 +1,24 @@
+{
+  "landmarks": [
+    {
+      "id": "lm_fixture_tower",
+      "name": "Fixture-Turm",
+      "name_en": "Fixture Tower",
+      "category": "tower",
+      "district": "oldtown",
+      "tier": "A",
+      "importance": 72,
+      "signals": {"tourism_listed": true, "sitelinks": 4, "visual": 1, "has_footprint": true, "photos": 2, "gameplay_hook": true, "memory": false},
+      "ref": {"osm": "w/200030"},
+      "lod2_ids": ["FIXTURE_LOD2_0001"],
+      "measured": {"w": 10.0, "d": 10.0, "h": 32.0, "roof": "pyramid", "source": "lod2"},
+      "references": ["asset_fixture_tower_photo_1", "asset_fixture_tower_photo_2"],
+      "features": ["slender square stone tower", "pyramid roof in green glazed tiles", "clock on the south face", "open bell storey with arches"],
+      "model": {"strategy": "kit_replace", "spec": "landmarks/lm_fixture_tower.spec.json"},
+      "discovery": {"radius_m": 40, "blurb_key": "lm.lm_fixture_tower.blurb", "facts": ["fact_fixture_tower"]},
+      "status": "approved",
+      "mission_hooks": ["ms_fixture_prologue"],
+      "notes": "importance = 30·1 + 25·min(1, 4/20) + 15·1 + 10·1 + 10·min(1, 2/10) + 10·1 = 72"
+    }
+  ]
+}

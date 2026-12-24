@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#c7d6dc" />
+  <title>Maximilianstraße — Lindau</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="renderCanvas" aria-label="3D walk through Maximilianstraße in Lindau"></canvas>
+  <div id="loading" class="loading"><div class="loading-mark">L</div><div><strong>MAXIMILIANSTRASSE</strong><small>BUILDING THE STREET…</small></div></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-dot"></span><div><strong>LINDAU</strong><small>MAXIMILIANSTRASSE · FIELD RECONSTRUCTION</small></div></div>
+    <div class="top-meta"><span id="sceneStatus">BABYLON.JS · WEBGL</span><span class="meta-sep">/</span><span id="distance">0 m</span></div>
+  </header>
+  <div class="bottom-hint" id="hint">LEFT STICK TO WALK <i>·</i> DRAG RIGHT SIDE TO LOOK</div>
+  <div class="touch-controls" id="touchControls">
+    <div class="joystick" id="joystick"><div class="joystick-ring"></div><div class="joystick-knob" id="joystickKnob"></div><span>MOVE</span></div>
+    <div class="action-stack"><button id="runButton" class="control-button run">RUN</button><button id="resetButton" class="control-button">RESET VIEW</button></div>
+  </div>
+  <div class="desktop-help">W A S D MOVE <span>·</span> MOUSE LOOK <span>·</span> SHIFT RUN</div>
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <div class="eyebrow">A MEASURED SLICE OF THE LINDAU OLD TOWN</div>
+      <h1>Maximilianstraße</h1>
+      <p>Walk a 230-metre reconstruction with a 15-metre average street width, varied historic building massing, cobbled surfaces and street-level details. Import local building data for the next accuracy step.</p>
+      <button id="enterButton">ENTER THE STREET <span>→</span></button>
+      <small>Optimised for iPad Safari · no keyboard required</small>
+    </div>
+  </div>
+  <div class="error-panel" id="errorPanel" hidden>Babylon.js did not load. Check the internet connection and reload; the engine is currently loaded from its versioned CDN.</div>
+  <script src="https://cdn.jsdelivr.net/npm/babylonjs@9.40.0/babylon.js"></script>
+  <script src="bench-stats.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>

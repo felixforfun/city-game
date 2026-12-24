@@ -1,0 +1,11 @@
+{
+  "characters": [
+    {"id": "ch_fixture_aunt", "name": "Tante Hilde", "role": "mentor; runs the café", "quirk": "rates everything on a scale of one to five pretzels",
+     "home": {"entrance": "ent_osm_n100008"}, "voice_color": "#d97706", "fictional": true}
+  ],
+  "dialogues": [
+    {"id": "dlg_fixture_intro", "lines": [{"speaker": "narrator", "key": "dlg.dlg_fixture_intro.l1"}, {"speaker": "ch_fixture_aunt", "key": "dlg.dlg_fixture_intro.l2"}]},
+    {"id": "dlg_fixture_cafe", "lines": [{"speaker": "ch_fixture_aunt", "key": "dlg.dlg_fixture_cafe.l1"}, {"speaker": "player", "key": "dlg.dlg_fixture_cafe.l2"}, {"speaker": "ch_fixture_aunt", "key": "dlg.dlg_fixture_cafe.l3"}]},
+    {"id": "dlg_fixture_thanks", "lines": [{"speaker": "ch_fixture_aunt", "key": "dlg.dlg_fixture_thanks.l1"}]}
+  ]
+}

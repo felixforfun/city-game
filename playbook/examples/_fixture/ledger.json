@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {"id": "asset_fixture_tower_photo_1", "kind": "photo", "title": "Fixture Tower from the south (synthetic render)", "author": "fixture generator",
+     "url": "own:fixture", "licence": "CC0-1.0", "usage": "reference_only", "files": ["research/refs/lm_fixture_tower/south.png"],
+     "retrieved": "2027-01-01", "notes": "Stand-in for a real reference photo; real entries carry author, URL and licence from Commons or Mapillary."},
+    {"id": "asset_fixture_tower_photo_2", "kind": "photo", "title": "Fixture Tower from the east (synthetic render)", "author": "fixture generator",
+     "url": "own:fixture", "licence": "CC0-1.0", "usage": "reference_only", "files": ["research/refs/lm_fixture_tower/east.png"],
+     "retrieved": "2027-01-01"}
+  ]
+}

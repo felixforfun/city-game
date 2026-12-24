@@ -1,0 +1,60 @@
+# cities/lindau/city.yaml — example for Lindau (Bodensee).
+# Values marked VERIFY are proposals; B0 tasks confirm them with tools and facts.
+id: lindau
+name: "Lindau (Bodensee)"
+country: DE
+region: BY                      # Bavaria → lod2_de_by / dgm1_de_by
+locales: [de, en]               # local language first
+profile: desktop                # confirmed at G0 (desktop | tablet)
+seed: 20270104
+guard_terms: [Maximilianstraße]  # extra words that must never appear in engine code (A0.6); the city id is always checked
+
+frame:                          # proposed in B0.4, frozen at G0 (never change afterwards)
+  crs: "EPSG:25832"             # UTM 32N, the CRS of the Bavarian LoD2 and DGM1 data
+  origin_e: 551500              # VERIFY: near the old prototype origin (E 551462.5) rounded to 100 m
+  origin_n: 5266100             # VERIFY: near the old prototype origin (N 5266103.6) rounded to 100 m
+  h0: 395.0                     # VERIFY: round number near the lake level, metres above NHN
+  vertical_datum: DHHN2016
+  chunk_size_m: 250
+  frozen: false
+
+water_bodies:
+  - id: bodensee
+    match: {natural: water, name: Bodensee}
+    level_m: null               # replace with an official gauge mean + fact (B0.5)
+    level_source: dem_median
+    bathymetry: {shore_slope: 0.12, max_depth_m: 12}
+
+sources:
+  osm: {method: pbf}            # Geofabrik extract chosen automatically
+  buildings: {adapter: lod2_de_by}
+  terrain: {adapter: dgm1_de_by}
+  terrain_background: {adapter: copernicus_glo30}   # Austrian and Swiss shore, the Alps on the horizon
+  landcover_fallback: {adapter: worldcover}
+
+districts:
+  method: osm_admin             # switch to osm_place if OSM has few district boundaries (B1.1)
+  admin_levels: [10, 9]
+
+pilot:
+  selection: null               # set at G0; for Lindau the island via the known-city shortcut, e.g. {district: insel}
+  ring_l1_m: 250
+  ring_l2_m: 2500
+
+# boxes are written by tools, never by hand:
+#   slice:      python -m citycompiler lindau box slice --around "Maximilianstraße" --size 500   (vertical slice, AS.0)
+#               Most old-town ways on the island are footways, pedestrian or living streets. If the box has
+#               under 1 km of car road, move or enlarge it to include the road bridge and a mainland stretch.
+#   maxstrasse: migration task M3, only if the slice box does not contain the legacy corridor
+
+scout:
+  weights: {identity: 30, affordances: 25, culture: 15, distinct: 10, data: 10, cost: 10}
+  start_point: null             # e.g. {query: "Hafen Lindau"} if the human names one
+
+art: {style: stylized_real}
+gameplay:
+  vehicles: [on_foot, car, boat]   # confirmed at G0
+  arcade_unlocked: true
+defaults:
+  roof: {shape: gabled, angle_deg: 45}
+targets: null                   # city v1 targets, set at G4

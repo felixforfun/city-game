@@ -1,0 +1,15 @@
+# local browser automation state, not part of the project
+.playwright-cli/
+
+# local-only fetch caches (data is committed in assets/)
+*.log
+.DS_Store
+
+# python bytecode + raw intermediate rasters (terrain-grid.json is the committed derivative)
+__pycache__/
+*.pyc
+data/dgm1/
+
+# raw LoD2 CityGML source tile (50 MB) — regenerated into assets/lod2-buildings.json
+# by scripts/import_lod2_citygml.py; see data/lod2/README.txt for the authoritative source
+data/lod2/*.gml

@@ -1,0 +1,16 @@
+# local secrets
+.env
+.env.*
+
+# generated data and caches
+cities/*/build/
+cities/*/cache/
+research/cache/
+dist/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+playwright-report/
+test-results/

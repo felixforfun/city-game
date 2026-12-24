@@ -1,0 +1,24 @@
+{
+  "spawns": [
+    {"id": "sp_fixture_square", "district": "oldtown", "place": {"osm": "w/200020"}, "heading_deg": 0, "title_key": "world.spawn.sp_fixture_square", "modes": ["on_foot"], "unlocked": true},
+    {"id": "sp_fixture_harbour", "district": "harbour", "place": {"osm": "w/200010"}, "heading_deg": 0, "title_key": "world.spawn.sp_fixture_harbour", "modes": ["on_foot", "boat"], "unlocked": false}
+  ],
+  "vehicle_spots": [
+    {"id": "vs_fixture_boat", "district": "harbour", "place": {"pos": [366, -380], "src": "tool:fixture-layout"}, "heading_deg": 45, "vehicle": "boat_hire"},
+    {"id": "vs_fixture_car", "district": "oldtown", "place": {"pos": [120, -302], "src": "tool:fixture-layout"}, "heading_deg": 90, "vehicle": "car_compact"}
+  ],
+  "place_sign": {"text": "Fixture Town", "style": "de_place_sign"},
+  "plate": {"code": "FX", "format": "FX-AB 123", "fact": "fact_fixture_plate"},
+  "transit": {"name": "Fixturbus", "colors": ["#c8102e", "#ffffff"], "fictional": true},
+  "street_sign_style": "de_street_sign",
+  "chatter": [
+    {"district": "oldtown", "key": "world.chatter.oldtown.1"},
+    {"district": "harbour", "key": "world.chatter.harbour.1"}
+  ],
+  "doorbell_lines": [{"district": "oldtown", "key": "world.doorbell.oldtown.1"}],
+  "ambience": {"oldtown": {"day": ["old_town_day"], "night": ["old_town_night"]}, "harbour": {"day": ["harbour_day"], "night": ["harbour_night"]}},
+  "easter_eggs": [
+    {"id": "egg_fixture_duck_king", "district": "harbour", "place": {"pos": [400, -440], "src": "tool:fixture-layout"}, "kind": "visual_gag", "trigger": "proximity",
+     "text_key": "world.egg.egg_fixture_duck_king", "facts": [], "notes": "A giant rubber duck on the north shore of the pond, the set piece for the duck collectibles."}
+  ]
+}

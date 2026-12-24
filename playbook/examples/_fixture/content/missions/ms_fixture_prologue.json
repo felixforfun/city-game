@@ -1,0 +1,23 @@
+{
+  "id": "ms_fixture_prologue",
+  "chapter": 0,
+  "order": 0,
+  "title_key": "ms.ms_fixture_prologue.title",
+  "giver": "ch_fixture_aunt",
+  "district": "oldtown",
+  "start": {"poi": "poi_osm_n100003"},
+  "steps": [
+    {"id": "s1", "type": "cutscene", "params": {"shots": [{"place": {"landmark": "lm_fixture_tower", "offset": [-25, -40]}, "look_at": {"landmark": "lm_fixture_tower"}, "seconds": 5}], "dialogue": "dlg_fixture_intro"}},
+    {"id": "s2", "type": "go_to", "params": {"target": {"entrance": "ent_osm_n100008"}, "radius": 6, "mode": "on_foot"}, "objective_key": "ms.ms_fixture_prologue.s2"},
+    {"id": "s3", "type": "talk", "params": {"character": "ch_fixture_aunt", "dialogue": "dlg_fixture_cafe"}, "checkpoint": true},
+    {"id": "s4", "type": "spawn", "params": {"entity": "car_compact", "at": {"pos": [300, -302], "src": "tool:fixture-layout"}, "heading_deg": 90, "id": "aunts_car"}},
+    {"id": "s5", "type": "enter_vehicle", "params": {"vehicle": "spawned:aunts_car"}, "objective_key": "ms.ms_fixture_prologue.s5"},
+    {"id": "s6", "type": "deliver", "params": {"item": "crate_bread", "from": {"entrance": "ent_osm_n100007"}, "to": {"entrance": "ent_osm_n100008"}, "fragile": true},
+     "objective_key": "ms.ms_fixture_prologue.s6", "checkpoint": true, "fail_if": [{"type": "item_damaged", "max": 50}]},
+    {"id": "s7", "type": "talk", "params": {"character": "ch_fixture_aunt", "dialogue": "dlg_fixture_thanks"}}
+  ],
+  "fail_if": [{"type": "vehicle_destroyed"}],
+  "rewards": {"coins": 50, "unlock": {"activities": ["act_fixture_boat_race"], "spawns": ["sp_fixture_harbour"]}},
+  "facts": ["fact_fixture_bakery"],
+  "notes": "Teaches walking, talking, getting a car and a short fragile delivery. Under 5 minutes."
+}
