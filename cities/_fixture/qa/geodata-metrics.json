@@ -1,7 +1,7 @@
 {
  "city": "_fixture",
- "version": "e1474ab-2026-12-24",
- "generated": "2026-12-24T19:08:27+00:00",
+ "version": "3e48ada-2026-12-24",
+ "generated": "2026-12-24T19:25:35+00:00",
  "area": "box:test",
  "metrics": {
   "building_coverage": 0.0105,

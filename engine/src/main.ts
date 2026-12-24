@@ -11,6 +11,12 @@ import { ChunkStreamer } from "./world/chunk-streamer";
 import { GroundLayer } from "./world/ground-layer";
 import { paintFacadeAtlas } from "./world/facade-atlas";
 import { assignFacadeMaterials, createFacadeMaterial } from "./world/facade-material";
+import { createPhysicsWorld } from "./world/physics-world";
+import {
+  ChunkColliders,
+  chunkColliderData,
+  collectColliderMeshes,
+} from "./world/chunk-colliders";
 
 const params = parseParams(window.location.search);
 const profile = resolveProfile(params.profile || "desktop");
@@ -19,6 +25,9 @@ const container = document.getElementById("app");
 if (!container) throw new Error("missing #app container");
 
 const shell = createShell(profile);
+const physicsWorld = await createPhysicsWorld();
+const physics = await createPhysicsDemo(physicsWorld.world);
+shell.onStep(() => physics.step());
 const { scene, camera, sun } = shell;
 
 // Small physics demo markers (A0 scaffold sanity: loop + Rapier still run
@@ -54,6 +63,20 @@ void (async () => {
     const offUn = streamer.on("chunk:unloaded", (e) => groundLayer.remove(e.id));
     void offLoaded;
     void offUn;
+
+    // A3.1: static colliders for chunks at L0 (~300 m around the focus).
+    const colliders = new ChunkColliders(physicsWorld.world, physicsWorld.worldGroups);
+    const offColl = streamer.on("chunk:loaded", (e) => {
+      if (e.lod !== "l0") return;
+      void (async () => {
+        const data = await chunkColliderData(pack, e.id);
+        colliders.add(e.id, data, collectColliderMeshes(e.object));
+      })();
+    });
+    const offCollUn = streamer.on("chunk:unloaded", (e) => colliders.remove(e.id));
+    void offColl;
+    void offCollUn;
+    window.__colliders = () => colliders.size;
 
     // A2.4: facade + roof material on the streamed wall/roof meshes.
     // Temporary night rig (scene-wide time of day is A2.8; this only
@@ -137,7 +160,7 @@ void (async () => {
         `three r${THREE.REVISION} · ${describeProfile(profile)} · ` +
         `${pack.manifest.city} v${pack.manifest.version} · ` +
         `chunks ${st.visible}/${total} (pending ${st.pending}, ` +
-        `cached ${st.cached}) · facades ${facadeMeshes}`
+        `cached ${st.cached}) · facades ${facadeMeshes} · colliders ${colliders.size}`
       );
     };
     window.__benchInfo(); // populate before the first bench sample
@@ -149,8 +172,6 @@ void (async () => {
   }
 })();
 
-const physics = await createPhysicsDemo();
-shell.onStep(() => physics.step());
 shell.onFrame((dt) => {
   spinningCube.rotation.x += dt * 0.7;
   spinningCube.rotation.y += dt * 1.1;

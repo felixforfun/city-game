@@ -5,6 +5,7 @@ declare global {
     __benchInfo?: () => string;
     __cam?: import("three").PerspectiveCamera;
     __scene?: import("three").Scene;
+    __colliders?: () => number;
   }
 }
 

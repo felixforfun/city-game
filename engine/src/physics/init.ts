@@ -7,10 +7,12 @@ export interface PhysicsDemo {
   step: () => void;
 }
 
-export async function createPhysicsDemo(): Promise<PhysicsDemo> {
+export async function createPhysicsDemo(
+  shared?: RAPIER.World,
+): Promise<PhysicsDemo> {
   await RAPIER.init();
 
-  const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
+  const world = shared ?? new RAPIER.World({ x: 0, y: -9.81, z: 0 });
   const groundBody = world.createRigidBody(
     RAPIER.RigidBodyDesc.fixed().setTranslation(0, -0.5, 0),
   );

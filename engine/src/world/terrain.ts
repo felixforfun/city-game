@@ -31,6 +31,31 @@ export function decodeTerrain(bin: ArrayBuffer, meta: TerrainMeta): Float32Array
   return out;
 }
 
+/** Bilinear terrain height at world (x, z). Grid origin (x0, z0),
+ * (n+1)² row-major points with rows along +z, `meta.step` spacing. */
+export function sampleHeight(
+  heights: Float32Array,
+  meta: TerrainMeta,
+  x0: number,
+  z0: number,
+  x: number,
+  z: number,
+): number {
+  const fx = (x - x0) / meta.step;
+  const fz = (z - z0) / meta.step;
+  const j = Math.min(Math.max(fx, 0), meta.n);
+  const i = Math.min(Math.max(fz, 0), meta.n);
+  const j0 = Math.min(Math.floor(j), meta.n - 1);
+  const i0 = Math.min(Math.floor(i), meta.n - 1);
+  const tj = j - j0;
+  const ti = i - i0;
+  const h00 = heights[i0 * (meta.n + 1) + j0] ?? 0;
+  const h10 = heights[i0 * (meta.n + 1) + j0 + 1] ?? 0;
+  const h01 = heights[(i0 + 1) * (meta.n + 1) + j0] ?? 0;
+  const h11 = heights[(i0 + 1) * (meta.n + 1) + j0 + 1] ?? 0;
+  return (1 - ti) * ((1 - tj) * h00 + tj * h10) + ti * ((1 - tj) * h01 + tj * h11);
+}
+
 export interface TerrainGeometryOpts {
   /** Skirt drop below the edge vertices, metres (card: 2 m). */
   skirt?: number;

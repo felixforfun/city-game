@@ -115,3 +115,8 @@ One entry per decision, newest first. Gate decisions use the title `G<n> <city> 
 - Facade atlas is procedural canvas (8 styles x 3 variants, 128 px cells): wall pixels transparent (vertex tint shows through), glass alpha exactly 1 doubles as the night lit mask. GLTFLoader renames duplicate mesh names (walls_1, roofs_2...), so assignment matches by prefix, not equality.
 - ?time=night sets litRatio 0.38 + a temporary dark rig (shell.setNight: dark fog, hemi 0.5, sun 0.25). Scene-wide time of day stays A2.8; this rig only makes lit windows verifiable.
 - OrbitControls (three examples addon, touch: 1 finger rotate, 2 finger dolly/pan) wired to the shell canvas; default camera is now a low oblique view (max(50 m, 0.06*ext) up, 0.26*ext back) instead of the 250 m aerial that read as specks. Debug mode exposes window.__cam / window.__scene for verification and the A2.12 test API.
+
+## 2026-12-24 A3.1 physics colliders
+- Terrain colliders are decimated trimeshes (every 4th heightfield point, ~7.7k tris per chunk) instead of Rapier heightfields: the 0.21.0 compat build's heightfield narrow phase lets dynamic bodies fall through fields whose stored heights are provably correct (repro in PLAYBOOK_FEEDBACK). ChunkColliders opts {decimate: 1} gives the exact 251² grid where tests need it.
+- Static colliders attach at the streamer's L0 radius (~300 m) via chunk:loaded(lod=l0) and are removed on chunk:unloaded; building/bridge/pier trimeshes reuse the already-loaded GLB scene (matrixWorld applied), so collider geometry always matches what is rendered.
+- Props use a small shape catalog in chunk-colliders.ts (tree/lamp cylinder, bench cuboid, fountain disc) as approximation until A2.7 places real prop meshes; sizes are guesses flagged there.
