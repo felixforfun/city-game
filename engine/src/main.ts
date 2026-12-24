@@ -7,6 +7,7 @@ import { createFailurePanel, createShell } from "./core/shell";
 import { createPhysicsDemo } from "./physics/init";
 import { loadCityPack } from "./world/city-pack";
 import { ChunkStreamer } from "./world/chunk-streamer";
+import { GroundLayer } from "./world/ground-layer";
 
 const params = parseParams(window.location.search);
 const profile = resolveProfile(params.profile || "desktop");
@@ -44,6 +45,13 @@ void (async () => {
     });
     scene.add(streamer.object);
 
+    // A2.3: terrain ground under the streamed chunks.
+    const groundLayer = new GroundLayer(pack, scene);
+    const offLoaded = streamer.on("chunk:loaded", (e) => void groundLayer.add(e.id));
+    const offUn = streamer.on("chunk:unloaded", (e) => groundLayer.remove(e.id));
+    void offLoaded;
+    void offUn;
+
     // Frame the shadow frustum over the built chunk bounds.
     const s = pack.manifest.chunkSize;
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
@@ -56,17 +64,21 @@ void (async () => {
     const cx = (minX + maxX) / 2;
     const cz = (minZ + maxZ) / 2;
     const shadow = sun.shadow.camera;
+    shadow.near = 50;
+    shadow.far = 2000;   // sun sits ~800 m out; default far 500 clips the city
     shadow.left = -(maxX - minX) / 2;
     shadow.right = (maxX - minX) / 2;
     shadow.top = (maxZ - minZ) / 2;
     shadow.bottom = -(maxZ - minZ) / 2;
     shadow.updateProjectionMatrix();
+    sun.shadow.normalBias = 0.5; // large ortho: avoid acne on flat ground
     sun.position.set(cx + 0.4 * (maxX - minX), 600, cz + 0.3 * (maxZ - minZ));
     sun.target.position.set(cx, 0, cz);
     scene.add(sun.target);
 
-    camera.position.set(cx, 0.55 * (maxZ - minZ), cz + 0.7 * (maxZ - minZ));
-    camera.lookAt(cx, 0, cz);
+    const ext = Math.max(maxX - minX, maxZ - minZ);
+    camera.position.set(cx, 0.45 * ext, cz + 0.55 * ext);
+    camera.lookAt(cx, 0, cz - 0.05 * ext);
 
     const focus = new THREE.Vector2(cx, cz);
     shell.onFrame(() => streamer.update(focus));

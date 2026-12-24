@@ -54,8 +54,10 @@ export interface CityPack {
   content: Record<string, unknown>;
   /** content/i18n/<lang>.json key -> string. */
   i18n: Record<string, Record<string, string>>;
-  /** Absolute URL for a manifest-relative file. */
+  /** Absolute URL for a city-root-relative file (content/, ...). */
   url: (rel: string) => string;
+  /** Absolute URL for a manifest-relative file (chunks/..., water/...). */
+  file: (rel: string) => string;
 }
 
 async function fetchJson(url: string): Promise<unknown> {
@@ -110,5 +112,5 @@ export async function loadCityPack(
     }),
   );
 
-  return { manifest, content, i18n, url };
+  return { manifest, content, i18n, url, file: (rel) => base + "build/" + rel };
 }

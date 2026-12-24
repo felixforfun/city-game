@@ -46,6 +46,7 @@ function packWith(chunks: ChunkEntry[]) {
     content: {},
     i18n: {},
     url: (rel: string) => `http://test/${rel}`,
+    file: (rel: string) => `http://test/build/${rel}`,
   };
 }
 

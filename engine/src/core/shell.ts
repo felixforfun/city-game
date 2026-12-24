@@ -34,7 +34,7 @@ export function createRenderer(profile: Profile): THREE.WebGLRenderer {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap; // PCFSoft removed in r188
   return renderer;
 }
 
@@ -70,8 +70,8 @@ export function createShell(
   }))(renderer);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x12171b);
-  scene.fog = new THREE.Fog(0x12171b, profile.fogEnd * 0.55, profile.fogEnd);
+  scene.background = new THREE.Color(0x9db8d2);
+  scene.fog = new THREE.Fog(0x9db8d2, profile.fogEnd * 0.55, profile.fogEnd);
 
   const camera = new THREE.PerspectiveCamera(
     60,
@@ -80,8 +80,8 @@ export function createShell(
     profile.farPlane,
   );
 
-  scene.add(new THREE.HemisphereLight(0xdfe9f2, 0x6b6055, 1.2));
-  const sun = new THREE.DirectionalLight(0xffe0b0, 2.2);
+  scene.add(new THREE.HemisphereLight(0xcfe0f0, 0x8a7a68, 2.6));
+  const sun = new THREE.DirectionalLight(0xfff2dd, 3.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(profile.shadowMapSize, profile.shadowMapSize);
   sun.shadow.camera.far = profile.farPlane;

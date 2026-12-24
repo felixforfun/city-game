@@ -274,7 +274,7 @@ export class ChunkStreamer {
     const promise =
       hit && hit.lod === lod
         ? Promise.resolve(hit.entry)
-        : this.loader(this.pack.url(file));
+        : this.loader(this.pack.file(file));
     void promise
       .then((entry) => {
         this.pending.delete(id);
