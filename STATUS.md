@@ -3,10 +3,11 @@
 track: A            city: —            phase file: playbook/track-a-engine/A0-bootstrap.md
 
 ## Current task
-A0.8 — `make check`: wire `guard_engine.py`, validators, pytest, typecheck, vitest, eslint into `tools/task.py check`.
-Plan:
-- run the ordered checks from the card; ask (once) whether GitHub Actions CI is wanted
-- green on the repo as it stands
+A0.9 — task driver plumbing beyond `check` (per card: recommended with open-weight models).
+Plan: read the A0.9 card, implement what it specifies.
+
+## Done (newest first)
+- DONE A0.8 `make check` — `tools/task.py check` runs the card's ordered chain and stops at the first failure: `guard_engine.py` → `validate.py --self-test` → `validate.py` (all cities) → `pytest pipeline` (33 passed) → engine `typecheck` → `vitest` (9 passed) → `eslint` (new `engine/eslint.config.mjs`, `@eslint/js` 10.0.1 + `typescript-eslint` 8.77.0; exit 0, no findings); `pipeline/.venv/bin/python tools/task.py check` → "check: all green"; CI: GitHub Actions workflow `.github/workflows/check.yml` added (human answered yes, recorded in DECISIONS.md); engine `typescript` pin moved 7.1.2 → 6.0.3 because typescript-eslint 8.77 rejects the TS 7 API (superseding decision in DECISIONS.md)
 
 ## Waiting
 none

@@ -14,6 +14,45 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+
+def venv_python() -> str:
+    """Python that has the pipeline dependencies (falls back to the running one)."""
+    venv_dir = ROOT / "pipeline" / ".venv"
+    candidate = venv_dir / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    return str(candidate) if candidate.exists() else sys.executable
+
+
+def npm_cmd() -> list[str]:
+    return ["npm.cmd"] if os.name == "nt" else ["npm"]
+
+
+def run(cmd: list[str]) -> None:
+    print("+", " ".join(cmd), flush=True)
+    subprocess.run(cmd, cwd=ROOT, check=True)
+
+
+def check() -> int:
+    """A0.8: run the ordered repo checks, stopping at the first failure."""
+    py = venv_python()
+    steps: list[list[str]] = [
+        [py, "tools/guard_engine.py"],
+        [py, "tools/validate.py", "--self-test"],
+        [py, "tools/validate.py"],  # no city id -> validate every city
+        [py, "-m", "pytest", "pipeline", "-q"],
+        *([*npm_cmd(), "--prefix", "engine", "run", "typecheck"],
+          [*npm_cmd(), "--prefix", "engine", "test"],
+          [*npm_cmd(), "--prefix", "engine", "run", "lint"]),
+    ]
+    for cmd in steps:
+        try:
+            run(cmd)
+        except subprocess.CalledProcessError as exc:
+            print(f"check: FAILED at {' '.join(cmd)} (exit {exc.returncode})", file=sys.stderr)
+            return exc.returncode
+    print("check: all green")
+    return 0
+
+
 TARGETS = [
     "setup",
     "check",
@@ -30,11 +69,6 @@ TARGETS = [
 def not_implemented(target: str) -> int:
     print(f"{target}: not implemented")
     return 0
-
-
-def run(cmd: list[str]) -> None:
-    print("+", " ".join(cmd), flush=True)
-    subprocess.run(cmd, cwd=ROOT, check=True)
 
 
 def setup() -> int:
@@ -64,9 +98,10 @@ def build_parser() -> argparse.ArgumentParser:
     setup_cmd = sub.add_parser("setup")
     setup_cmd.set_defaults(func=lambda _args: setup())
 
-    for name in ("check", "release"):
-        p = sub.add_parser(name)
-        p.set_defaults(func=lambda _args, n=name: not_implemented(n))
+    check_cmd = sub.add_parser("check")
+    check_cmd.set_defaults(func=lambda _args: check())
+
+    sub.add_parser("release").set_defaults(func=lambda _args: not_implemented("release"))
 
     dev = sub.add_parser("dev")
     dev.add_argument("--city", default="", help="city id")

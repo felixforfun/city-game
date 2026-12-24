@@ -1,0 +1,24 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - name: Install pipeline deps (system python; task.py falls back to it without a venv)
+        run: pip install -e 'pipeline[dev]'
+      - name: Install engine deps
+        run: npm --prefix engine ci
+      - name: Run checks
+        run: python tools/task.py check

@@ -2,6 +2,17 @@
 
 One entry per decision, newest first. Gate decisions use the title `G<n> <city> <date>`.
 
+## 2026-12-24 CI runs `check` on GitHub Actions (A0.8)
+- decided: yes — `.github/workflows/check.yml` runs `python tools/task.py check` on every push to `main` and on PRs (ubuntu-latest, Python 3.12, Node 26; deps via `pip install -e pipeline[dev]` + `npm ci`; no Playwright browser download since `check` runs no e2e).
+- why: the A0.8 card asks the human once; answered in session.
+- by: human decision, recorded by agent (A0.8)
+
+## 2026-12-24 Engine TypeScript pinned to 6.0.3, not 7.1.2 (A0.8)
+- decided: engine `typescript` pin changed 7.1.2 → 6.0.3.
+- why: `typescript-eslint` 8.77.0 (the only line supporting ESLint 10's flat config in practice) rejects the TS 7 API at import time and its peer range is `<6.1.0`; TS 7's native parser is not yet consumable by it (issue typescript-eslint#10940). TS 6.0.3 satisfies both `tsc` and the linter; typecheck + vitest verified green on 6.0.3.
+- by: agent (A0.8), superseding the A0.2 pin decision
+- affects: engine/package.json, engine/package-lock.json
+
 ## 2026-12-24 Fixture manual data is committed (A0.7)
 - decided: `cities/_fixture/cache/**` is no longer gitignored (`!cities/_fixture/cache/` exception), so `fixture.osm`, the fixture DEM and the LoD2 CityGML are committed.
 - why: A0's done-when requires `make setup && make check` green on a fresh clone without network access; the fixture's manual inputs must ship with the repo. Real cities keep `cache/` ignored.
