@@ -21,8 +21,8 @@ water_bodies:
     bathymetry: {shore_slope: 0.2, max_depth_m: 4}
 sources:
   osm: {method: fixture, extract: cache/manual/osm/fixture.osm}
-  buildings: {adapter: lod2_manual, params: {folder: cache/manual/lod2, fallback_osm: true}}
-  terrain: {adapter: dem_manual, params: {folder: cache/manual/dem}}
+  buildings: {adapter: lod2_manual, params: {folder: cache/manual/lod2, licence: CC0-1.0, attribution: synthetic fixture LoD2 (own work), url: "own:fixture"}}
+  terrain: {adapter: dem_manual, params: {folder: cache/manual/dem, licence: CC0-1.0, attribution: synthetic fixture DEM (own work), url: "own:fixture"}}
 districts:
   method: osm_admin
   admin_levels: [10]

@@ -86,7 +86,7 @@ def test_admin_relation_rings(layers) -> None:
 
 
 def test_overpass_licence_and_parser() -> None:
-    info = adapters.OsmOverpass().licence()
+    info = adapters.OsmOverpass({}).licence()
     assert info.attribution and info.url and info.id
     xml = ('<osm version="0.6"><node id="1" lat="47.85" lon="9.00">'
            '<tag k="amenity" v="cafe"/></node>'

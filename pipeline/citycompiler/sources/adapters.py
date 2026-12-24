@@ -1,53 +1,18 @@
-"""Source adapters: overpass, pbf, fixture (A1.2)."""
+"""Source adapters: osm, buildings3d and dem (A1.2/A1.3)."""
 
 from __future__ import annotations
 
 import json
 import math
 import re
-from dataclasses import dataclass
+import shutil
 from pathlib import Path
 
-from .osm_parse import OsmData
-
-
-@dataclass
-class LicenceInfo:
-    id: str
-    url: str
-    attribution: str
-    modified_note: str
-
-
-@dataclass
-class Item:
-    """One planned download (bbox in WGS84 lat/lon; manual items carry a hint)."""
-
-    name: str
-    bbox: tuple[float, float, float, float] | None  # (south, west, north, east)
-    url: str = ""
-    manual: bool = False
-    hint: str = ""
-
-
-class SourceError(Exception):
-    pass
-
-
-class ManualDownloadNeeded(SourceError):
-    def __init__(self, files: list[str], folder: str) -> None:
-        super().__init__(f"manual download needed: {files} -> {folder}")
-        self.files = files
-        self.folder = folder
-
-
-OSM_LICENCE = LicenceInfo(
-    id="ODbL-1.0",
-    url="https://opendatacommons.org/licenses/odbl/1-0/",
-    attribution="© OpenStreetMap contributors",
-    modified_note="extracted and converted to the game frame",
-)
-
+from .base import Item, LicenceInfo, ManualDownloadNeeded, OSM_LICENCE, SourceError
+from .dem import CopernicusGlo30, DemGeoTiff, DemXyz
+from .lod2_citygml import Lod2CityGml
+from .osm_parse import OsmData, parse_osm
+from .state_de import Dgm1DeBy, Dgm1DeHe, Dgm1DeNw, Lod2DeBy, Lod2DeHe, Lod2DeNw
 
 def query_all(qbbox: tuple[float, float, float, float], timeout: int = 90) -> str:
     """Everything inside the bbox as OSM XML (recursively closed)."""
@@ -61,6 +26,9 @@ def query_all(qbbox: tuple[float, float, float, float], timeout: int = 90) -> st
 class OsmOverpass:
     id = "osm_overpass"
     kind = "osm"
+
+    def __init__(self, params: dict) -> None:
+        self.params = params
 
     def plan(self, area_ll: tuple[float, float, float, float]) -> list[Item]:
         s, w, n, e = area_ll
@@ -85,6 +53,9 @@ class OsmFixture:
 
     id = "osm_fixture"
     kind = "osm"
+
+    def __init__(self, params: dict) -> None:
+        self.params = params
 
     def plan(self, extract: Path) -> list[Item]:
         if not extract.is_file():
@@ -153,6 +124,9 @@ class OsmPbf:
     id = "osm_pbf"
     kind = "osm"
 
+    def __init__(self, params: dict) -> None:
+        self.params = params
+
     def plan(self, centre: tuple[float, float], cache) -> list[Item]:
         import requests
 
@@ -187,8 +161,6 @@ class OsmPbf:
 
 
 def shutil_which(name: str) -> str | None:
-    import shutil
-
     return shutil.which(name)
 
 
@@ -211,3 +183,34 @@ def read_pbf(path: Path) -> OsmData:
             data.rel_members[obj.id] = [(m.type, m.ref, m.role) for m in obj.members]
             data.rel_tags[obj.id] = {t.k: t.v for t in obj.tags}
     return data
+
+
+ADAPTERS: dict[str, type] = {
+    "osm_overpass": OsmOverpass,
+    "osm_pbf": OsmPbf,
+    "osm_fixture": OsmFixture,
+    "lod2_manual": Lod2CityGml,
+    "lod2_de_by": Lod2DeBy,
+    "lod2_de_nw": Lod2DeNw,
+    "lod2_de_he": Lod2DeHe,
+    "dem_manual": DemGeoTiff,
+    "dem_xyz": DemXyz,
+    "dgm1_de_by": Dgm1DeBy,
+    "dgm1_de_nw": Dgm1DeNw,
+    "dgm1_de_he": Dgm1DeHe,
+    "copernicus_glo30": CopernicusGlo30,
+}
+
+
+def make_adapter(adapter_id: str, params: dict | None = None):
+    if adapter_id not in ADAPTERS:
+        raise SourceError(f"unknown adapter {adapter_id!r}")
+    return ADAPTERS[adapter_id](params or {})
+
+import json
+import math
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from .osm_parse import OsmData
