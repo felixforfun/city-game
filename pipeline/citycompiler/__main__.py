@@ -155,6 +155,11 @@ def cmd_research(args: argparse.Namespace) -> int:
             return 2
         refs_mod.run(config.load(args.city), lm_id)
         return 0
+    if args.action == "culture-seed":
+        from .process import culture as culture_mod
+
+        written = culture_mod.run(config.load(args.city))
+        return 0
     if args.action == "dims":
         lm_id = args.extra[0] if args.extra else ""
         if not lm_id:
