@@ -8,6 +8,8 @@ import type { Profile } from "./profiles";
 
 export interface Shell {
   renderer: THREE.WebGLRenderer;
+  /** Canvas the renderer draws into (for input handlers). */
+  domElement: HTMLCanvasElement;
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   sun: THREE.DirectionalLight;
@@ -15,6 +17,8 @@ export interface Shell {
   onStep: (fn: (dt: number) => void) => void;
   /** Register a per-render-frame callback. */
   onFrame: (fn: (dt: number) => void) => void;
+  /** Temporary dark rig for `?time=night` until A2.8 time of day. */
+  setNight: () => void;
   start: () => void;
   dispose: () => void;
 }
@@ -80,7 +84,8 @@ export function createShell(
     profile.farPlane,
   );
 
-  scene.add(new THREE.HemisphereLight(0xcfe0f0, 0x8a7a68, 2.6));
+  const hemi = new THREE.HemisphereLight(0xcfe0f0, 0x8a7a68, 2.6);
+  scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff2dd, 3.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(profile.shadowMapSize, profile.shadowMapSize);
@@ -137,11 +142,18 @@ export function createShell(
 
   return {
     renderer,
+    domElement: renderer.domElement,
     scene,
     camera,
     sun,
     onStep: (fn) => stepFns.push(fn),
     onFrame: (fn) => frameFns.push(fn),
+    setNight: () => {
+      scene.fog!.color.set(0x0c1320);
+      hemi.intensity = 0.5;
+      sun.intensity = 0.25;
+      sun.castShadow = false;
+    },
     start,
     dispose: () => {
       running = false;

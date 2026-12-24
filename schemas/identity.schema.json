@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://city-game.local/schemas/identity.schema.json",
+  "title": "City identity (content/identity.json)",
+  "description": "Per-city visual identity: palettes, facade style mix rules, roof material rules and catalog variant mapping. Filled by city packs in B4; consumed by the engine facade material (A2.4).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "palettes", "styleMix"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "palettes": {
+      "type": "object",
+      "description": "Named hex colour lists (walls, roofs, shutters, window frames).",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["colors"],
+        "properties": {
+          "colors": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "minItems": 1
+          },
+          "weights": {
+            "type": "array",
+            "description": "Optional sampling weights, one per colour.",
+            "items": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        }
+      }
+    },
+    "styleMix": {
+      "type": "array",
+      "description": "Ordered rules mapping buildings to facade styles (first match wins).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["style"],
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "plaster_old_town", "gruenderzeit_stone", "timber_frame",
+              "modern_render", "postwar_block", "brick_industrial",
+              "villa", "glass_office"
+            ]
+          },
+          "district": { "type": "string", "description": "District id or district id prefix." },
+          "buildingType": { "type": "string" },
+          "buildingFunction": { "type": "string" },
+          "age": { "type": "string", "description": "Era tag, e.g. pre-1900, 1900-1950, post-1950." },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1,
+            "description": "Share of matching buildings that use this style (seeded sampling)." }
+        }
+      }
+    },
+    "roofs": {
+      "type": "object",
+      "description": "Roof material rules keyed by roof material tag.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["palette"],
+        "properties": {
+          "palette": { "type": "string", "description": "Palette name for roof tints." },
+          "texture": { "type": "string", "description": "Ledgered CC0 texture id (A2.4 upgrade)." },
+          "pitchRange": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "Min/max roof pitch in degrees for this tag."
+          }
+        }
+      }
+    },
+    "variants": {
+      "type": "object",
+      "description": "Catalog variant mapping: which atlas variant a ground floor uses.",
+      "additionalProperties": { "type": "string", "enum": ["shopfront", "door", "window"] }
+    },
+    "notes": { "type": "string" }
+  }
+}

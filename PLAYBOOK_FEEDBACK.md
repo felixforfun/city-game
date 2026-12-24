@@ -60,3 +60,8 @@ Concerns or suggested improvements to `playbook/` go here (one entry per concern
 ## 2026-12-24 A2.3 — texture sourcing + engine-API drift lessons
 - The card says "one CC0 texture set per class (Poly Haven/ambientCG, ledgered)" but gives no fetch/unzip/ledger recipe; that is a pipeline-sized task of its own. Deviation: procedural atlas first (zero licence risk, deterministic), CC0 upgrade noted. Suggest a dedicated card or script (tools/fetch-textures.py) so the sourcing step is one command.
 - Engine cards were written against an older three: r188 has no PCFSoftShadowMap and default shadow-camera far (500) is wrong for city-scale sun distances. Cards should pin the three minor and say "verify removed/renamed APIs against the installed version" (R8 already demands this — worth surfacing in the A2 phase file).
+
+## 2026-12-24 A2.4 — card/scope notes
+- Card paths: styles.json wanted at engine/assets/facades/styles.json but everything else in the card is TS modules; used a TS catalog (typed, no loader). Suggest the card either accept a TS module or add a schema for styles.json so data-driven styles in B4 have a contract.
+- Roof CC0 textures (item 7) not done: procedural world-UV striping instead, same licence-risk reasoning as the ground atlas. The identity.schema.json roofs.texture field is ready for the CC0 upgrade.
+- Check list includes "desktop budget holds with 2,000 buildings (synthetic stress scene)" — needs the A2.13 bench/shot modes to be meaningful; deferred rather than hand-rolling a throwaway stress harness.

@@ -3,6 +3,8 @@
 declare global {
   interface Window {
     __benchInfo?: () => string;
+    __cam?: import("three").PerspectiveCamera;
+    __scene?: import("three").Scene;
   }
 }
 

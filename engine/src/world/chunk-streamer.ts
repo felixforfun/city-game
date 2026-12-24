@@ -75,7 +75,8 @@ export class LruCache {
 }
 
 export type StreamEvents = {
-  "chunk:loaded": { id: string; lod: Lod };
+  /** Fired on first load and on every LOD swap of a visible chunk. */
+  "chunk:loaded": { id: string; lod: Lod; object: THREE.Object3D };
   "chunk:unloaded": { id: string };
 };
 
@@ -313,7 +314,7 @@ export class ChunkStreamer {
       if (this.cached.get(id)?.entry !== old.entry) old.entry.dispose();
     }
     this.visible.set(id, { lod, entry });
-    if (!old) this.emit("chunk:loaded", { id, lod });
+    this.emit("chunk:loaded", { id, lod, object: entry.scene });
   }
 
   private unload(id: string): void {

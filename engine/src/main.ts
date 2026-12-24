@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import "./style.css";
 import { installBenchOverlay } from "./debug/bench-overlay";
 import { parseParams } from "./core/params";
@@ -8,6 +9,8 @@ import { createPhysicsDemo } from "./physics/init";
 import { loadCityPack } from "./world/city-pack";
 import { ChunkStreamer } from "./world/chunk-streamer";
 import { GroundLayer } from "./world/ground-layer";
+import { paintFacadeAtlas } from "./world/facade-atlas";
+import { assignFacadeMaterials, createFacadeMaterial } from "./world/facade-material";
 
 const params = parseParams(window.location.search);
 const profile = resolveProfile(params.profile || "desktop");
@@ -52,6 +55,27 @@ void (async () => {
     void offLoaded;
     void offUn;
 
+    // A2.4: facade + roof material on the streamed wall/roof meshes.
+    // Temporary night rig (scene-wide time of day is A2.8; this only
+    // makes the lit windows verifiable until then).
+    const night = params.time === "night";
+    if (night) {
+      scene.background = new THREE.Color(0x0c1320);
+      shell.setNight();
+    }
+    const facadeCanvas = document.createElement("canvas");
+    facadeCanvas.width = 8 * 128;
+    facadeCanvas.height = 3 * 128;
+    paintFacadeAtlas(facadeCanvas.getContext("2d")!);
+    const facadeAtlas = new THREE.CanvasTexture(facadeCanvas);
+    facadeAtlas.flipY = false;
+    facadeAtlas.colorSpace = THREE.SRGBColorSpace;
+    facadeAtlas.minFilter = THREE.LinearFilter;
+    facadeAtlas.generateMipmaps = false;
+    // night lit windows: `?time=night` (values: day default, dusk, night)
+    const litRatio = night ? 0.38 : params.time === "dusk" ? 0.12 : 0;
+    const facadeMat = createFacadeMaterial({ atlas: facadeAtlas, litRatio });
+
     // Frame the shadow frustum over the built chunk bounds.
     const s = pack.manifest.chunkSize;
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
@@ -77,13 +101,35 @@ void (async () => {
     scene.add(sun.target);
 
     const ext = Math.max(maxX - minX, maxZ - minZ);
-    camera.position.set(cx, 0.45 * ext, cz + 0.55 * ext);
-    camera.lookAt(cx, 0, cz - 0.05 * ext);
+    // Low oblique view across the city — street-ish first impression
+    // instead of a 250 m aerial that reads as specks.
+    camera.position.set(cx, Math.max(50, 0.06 * ext), cz + 0.26 * ext);
+    camera.lookAt(cx, 8, cz - 0.12 * ext);
+
+    // Interactive look-around (touch: 1 finger orbit, 2 pinch/pan).
+    const controls = new OrbitControls(camera, shell.domElement);
+    controls.target.set(cx, 8, cz);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.maxPolarAngle = Math.PI * 0.49; // keep the camera above ground
+    controls.minDistance = 30;
+    controls.maxDistance = ext * 1.4;
+    shell.onFrame(() => controls.update());
 
     const focus = new THREE.Vector2(cx, cz);
     shell.onFrame(() => streamer.update(focus));
 
+    let facadeMeshes = 0;
+    const offFacadeCount = streamer.on("chunk:loaded", (e) => {
+      facadeMeshes += assignFacadeMaterials(e.object, facadeMat);
+    });
+    void offFacadeCount;
+
     installBenchOverlay();
+    if (params.debug) {
+      window.__cam = camera; // test API: camera manipulation in debug mode
+      window.__scene = scene;
+    }
     const total = pack.manifest.chunks.length;
     window.__benchInfo = () => {
       const st = streamer.stats();
@@ -91,7 +137,7 @@ void (async () => {
         `three r${THREE.REVISION} · ${describeProfile(profile)} · ` +
         `${pack.manifest.city} v${pack.manifest.version} · ` +
         `chunks ${st.visible}/${total} (pending ${st.pending}, ` +
-        `cached ${st.cached})`
+        `cached ${st.cached}) · facades ${facadeMeshes}`
       );
     };
     window.__benchInfo(); // populate before the first bench sample
