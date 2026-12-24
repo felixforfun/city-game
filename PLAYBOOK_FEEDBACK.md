@@ -29,5 +29,8 @@ Concerns or suggested improvements to `playbook/` go here (one entry per concern
 ## 2026-12-24 A1.8: Overture height source does not exist in this pipeline
 - The card's height resolution includes "Overture height" as a fallback, but no Overture source/adapter is configured in A0/A1 sources, so that step is a no-op here. If a real city adds an Overture buildings source later, wire it into `resolve_height` as the fallback between levels and type defaults.
 
+## 2026-12-24 A1.12: GLB attribute conventions vs current mesh data
+- The conventions require TEXCOORD_0/TEXCOORD_1/COLOR_0 on all meshes, but the roads meshes (A1.3/A1.4) store only verts+tris, and the L2 prisms carry no normals/UVs. The chunk exporter therefore ships roads as POSITION+NORMAL (flat) and recomputes L2 normals; the engine (A2) will need shader-side planar UVs for roads or the road stage must gain UVs before B-tiers. Building l0 keeps the full attribute set.
+
 ## 2026-12-24 A1.9: no ESA WorldCover source exists in this pipeline
 - The card's "ESA WorldCover only where OSM has nothing" fallback has no adapter in A0/A1 sources, so the ground stage paints OSM-only; uncovered cells stay at class 0 (soil). If a real city needs it, add a raster adapter that writes the same class-id grid under `work/ground/` and let `run_ground` paint it as the last pre-default layer.

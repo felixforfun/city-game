@@ -121,7 +121,7 @@ def test_building_poi_links(built) -> None:
 def test_landmark_anchor(built) -> None:
     _city, qa = built
     assert qa["landmarks"] == 1
-    lm = _chunk_items("landmarks")[0]
+    lm = _chunk_items("landmarkAnchors")[0]
     assert lm["id"] == "lm_fixture_tower"
     assert lm["osm"] == "w/200030"
     assert lm["pos"][0] == pytest.approx(235.0, abs=0.1)

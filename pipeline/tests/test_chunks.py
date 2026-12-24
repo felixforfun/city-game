@@ -1,0 +1,160 @@
+"""A1.12 chunk export and manifest tests against the fixture city."""
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+from pygltflib import GLTF2
+from shapely.geometry import box
+
+from citycompiler import config
+from citycompiler.process import chunks as chunks_mod
+
+BUILD = Path(__file__).resolve().parents[2] / "cities" / "_fixture" / "build"
+
+
+@pytest.fixture(scope="module")
+def built():
+    city = config.load("_fixture")
+    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    qa = chunks_mod.run_chunks(city, area, BUILD / "work")
+    manifest = json.loads((BUILD / "manifest.json").read_text())
+    return city, qa, manifest
+
+
+def _glb(rel: str) -> GLTF2:
+    return GLTF2().load(str(BUILD / rel))
+
+
+def test_manifest_shape(built) -> None:
+    _city, qa, m = built
+    assert m["city"] == "_fixture"
+    assert m["chunkSize"] == 250
+    assert m["frame"] == {"crs": "EPSG:25832", "origin": [500000, 5300000],
+                          "h0": 100}
+    assert m["roadGraph"] == "roads.graph.json"
+    assert len(m["chunks"]) == 16                  # every chunk in the area
+    assert {c["id"] for c in m["chunks"]} == {
+        f"c_{ix}_{iz}" for ix in (-1, 0, 1, 2) for iz in (-1, 0, -2, -3)}
+    for c in m["chunks"]:
+        assert c["tier"] == "hero"
+        for key, rel in c["files"].items():
+            assert (BUILD / rel).is_file(), (c["id"], key)
+            assert rel.startswith(f"chunks/{c['id']}/")
+        assert c["bytes"] == sum((BUILD / rel).stat().st_size
+                                 for rel in c["files"].values())
+
+
+def test_l0_attributes_and_mesh_names(built) -> None:
+    _city, _qa, m = built
+    g = _glb("chunks/c_0_-1/l0.glb")
+    names = [mesh.name for mesh in g.meshes]
+    assert "walls" in names and "roofs" in names
+    prim = g.meshes[0].primitives[0]
+    attrs = {k: v for k, v in prim.attributes.__dict__.items() if v is not None}
+    assert set(attrs) == {"POSITION", "NORMAL", "TEXCOORD_0", "TEXCOORD_1",
+                          "COLOR_0", "_STYLE", "_BID"}
+    acc = g.accessors[attrs["POSITION"]]
+    assert acc.min is not None and acc.max is not None
+    assert acc.min[1] >= -3.0                      # below any terrain base
+
+
+def test_l2_prisms_no_uvs(built) -> None:
+    _city, _qa, m = built
+    g = _glb("chunks/c_0_-1/l2.glb")
+    assert [mesh.name for mesh in g.meshes] == ["walls"]
+    prim = g.meshes[0].primitives[0]
+    attrs = {k: v for k, v in prim.attributes.__dict__.items() if v is not None}
+    assert set(attrs) == {"POSITION", "NORMAL", "COLOR_0", "_STYLE", "_BID"}
+
+
+def test_empty_chunk_l2_is_valid_empty_glb(built) -> None:
+    _city, _qa, m = built
+    corner = next(c for c in m["chunks"] if c["id"] == "c_-1_-3")
+    g = _glb(corner["files"]["l2"])
+    assert g.meshes == []
+
+
+def test_triangle_accounting(built) -> None:
+    """Everything built upstream is shipped: roads, l0 and l2 buildings."""
+    _city, _qa, m = built
+    roads_idx = json.loads((BUILD / "work/roads/index.json").read_text())
+    want_road = sum(e["tris"] for e in roads_idx)
+    seen_road = seen_l0 = seen_l2 = 0
+    for c in m["chunks"]:
+        gl = _glb(c["files"]["l0"])
+        for mesh in gl.meshes:
+            n = sum(gl.accessors[pr.indices].count for pr in mesh.primitives)
+            if mesh.name in ("roads", "sidewalks", "plazas", "bridges",
+                             "rail", "piers"):
+                seen_road += n // 3
+            else:
+                seen_l0 += n // 3
+        g2 = _glb(c["files"]["l2"])
+        for mesh in g2.meshes:
+            seen_l2 += sum(g2.accessors[pr.indices].count
+                           for pr in mesh.primitives) // 3
+    assert seen_road == want_road
+    npz_l0 = (len(np.load(BUILD / "work/buildings/buildings.npz")["tris0"])
+              + len(np.load(BUILD / "work/buildings/buildings_osm.npz")["tris0"]))
+    npz_l2 = (len(np.load(BUILD / "work/buildings/buildings.npz")["tris2"])
+              + len(np.load(BUILD / "work/buildings/buildings_osm.npz")["tris2"]))
+    assert seen_l0 == npz_l0
+    assert seen_l2 == npz_l2
+
+
+def test_props_json_format(built) -> None:
+    _city, _qa, m = built
+    props = json.loads((BUILD / "chunks/c_0_-2/props.json").read_text())
+    inst = props["instances"]
+    assert "tree" in inst and len(inst["tree"]) >= 10
+    for entry in inst["tree"]:
+        assert len(entry) == 5
+        x, y, z, heading, scale = entry
+        assert -3.0 < y < 40.0
+        assert 0.0 <= heading < 360.0
+        assert scale == 1.0
+    # every prop lands in its own chunk: x/z within c_0_-2 (0..250, -500..-250)
+    assert all(0 <= x < 250 and -500 <= z < -250
+               for x, _y, z, _h, _s in inst["tree"])
+
+
+def test_road_mesh_name_mapping(built) -> None:
+    _city, _qa, m = built
+    names = set()
+    for c in m["chunks"]:
+        names |= {mesh.name for mesh in _glb(c["files"]["l0"]).meshes}
+    assert {"roads", "sidewalks", "plazas", "bridges", "rail", "piers"} <= names
+    assert "railing" not in names and "bridge_deck" not in names
+
+
+def test_water_and_large_in_manifest(built) -> None:
+    _city, _qa, m = built
+    by_id = {w["id"]: w for w in m["water"]}
+    assert set(by_id) == {"w/200040", "w/200041"}
+    assert by_id["w/200040"]["level"] == pytest.approx(2.0)
+    assert (BUILD / by_id["w/200040"]["mesh"]).is_file()
+    # fixture has no multi-chunk buildings
+    assert m["large"] == []
+
+
+def test_size_report_and_licence(built) -> None:
+    _city, qa, m = built
+    assert qa["chunks"] == 16
+    assert qa["total_bytes"] == sum(c["bytes"] for c in m["chunks"])
+    assert qa["largest"]["bytes"] == max(c["bytes"] for c in m["chunks"])
+    assert qa["gltf_optimized"] is False    # gltf-transform not installed
+    licence = (BUILD / "LICENSE-DATA.txt").read_text()
+    assert "ODbL" in licence
+    assert "OpenStreetMap contributors" in licence
+    assert "CC0-1.0" in licence             # fixture DEM / LoD2 sources
+
+
+def test_deterministic(built) -> None:
+    city, _qa, _m = built
+    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    chunks_mod.run_chunks(city, area, BUILD / "work")
+    again = json.loads((BUILD / "manifest.json").read_text())
+    _city, _qa2, first = built
+    assert again["chunks"] == first["chunks"]

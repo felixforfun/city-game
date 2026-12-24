@@ -48,3 +48,8 @@ One entry per decision, newest first. Gate decisions use the title `G<n> <city> 
 - why: card A1.8 wording "building:part replaces the outline"; treating `height` as eave keeps the LoD2 fixture consistent (levels 2 -> 6 m walls + 2.5 m roof = 8.5 ridge, same as the GML).
 - by: agent (A1.8)
 - affects: pipeline/citycompiler/process/buildings_osm.py, tests/test_buildings_osm.py
+
+## 2026-12-24 A1.12 chunk export conventions
+- decided: roads are split per chunk by triangle centroid (verts duplicated at chunk borders); l1.glb is a byte copy of l0 (tier shaders differ engine-side per 02-conventions); building l0 triangles split into `walls`/`roofs` meshes by vertex normal (|ny| >= 0.5 -> roofs, ground caps included); L2 prisms ship as mesh `walls` with recomputed flat normals and no UVs; chunks without L2 content get a valid empty GLB (not an l0 copy).
+- why: the A1.7/A1.8 npz stores global triangle indices, so per-building extraction remaps against the full arrays; an l0-copy l2 would double background-tier download size for no benefit.
+- oversize rule: a building whose footprint spans more than one chunk goes to build/large/b_<bid>_l{0,2}.glb and is excluded from chunk GLBs (fixture: none). Tier is `hero` for all chunks while districts.json has no polygon geometry (fixture); polygon WKT lookup is implemented for real cities. manifest.version = git short hash + date.

@@ -256,7 +256,7 @@ def cmd_box(args: argparse.Namespace) -> int:
 STAGES = ["terrain_raw", "roads", "water", "terrain_final", "buildings", "ground",
           "props", "pois", "chunks", "minimap", "qa"]
 READY_STAGES = {"terrain_raw", "roads", "water", "terrain_final", "buildings",
-                "ground", "props", "pois"}
+                "ground", "props", "pois", "chunks"}
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -315,6 +315,14 @@ def cmd_build(args: argparse.Namespace) -> int:
                   f"{qa['entrances_synthetic']} synthetic), "
                   f"{qa['buildings']} building metas, "
                   f"{qa['landmarks']} landmark anchors")
+        elif stage == "chunks":
+            from .process import chunks
+
+            qa = chunks.run_chunks(city, area, city.build_dir / "work")
+            print(f"build chunks: {qa['chunks']} chunks, "
+                  f"total {qa['total_bytes'] / 1e6:.1f} MB, "
+                  f"largest {qa['largest']['id']} "
+                  f"({qa['largest']['bytes'] / 1e3:.0f} kB)")
         elif stage == "terrain_final":
             from .process import terrain_final
 

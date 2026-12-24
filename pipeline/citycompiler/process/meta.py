@@ -12,7 +12,7 @@ road). Landmark anchors resolve `anchor.osm` to the OSM footprint centroid
 on the final terrain.
 
 Everything is merged into the per-chunk meta.json (keys pois/entrances/
-buildings/landmarks) so the validator's build_ids check picks them up;
+buildings/landmarkAnchors) so the validator's build_ids check picks them up;
 QA counters go to work/pois/qa.json.
 """
 
@@ -172,7 +172,7 @@ def run_pois(city, area, work_dir: Path) -> dict:
     # ---- merge into per-chunk metas -------------------------------------------
     per_chunk: dict[str, dict] = {}
     for key, items in (("pois", pois), ("entrances", mapped + syn_entrances),
-                       ("buildings", buildings), ("landmarks", landmarks)):
+                       ("buildings", buildings), ("landmarkAnchors", landmarks)):
         for item in items:
             per_chunk.setdefault(item["chunk"], {}).setdefault(key, []).append(
                 {k: v for k, v in item.items() if k != "chunk"})
