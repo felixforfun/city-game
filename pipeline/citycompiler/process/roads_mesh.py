@@ -33,24 +33,35 @@ def _densify(coords: list[tuple[float, float]], max_len: float = MAX_EDGE) -> li
 
 
 def _triangulate(parts: list[Polygon]) -> tuple[np.ndarray, np.ndarray]:
-    """One (verts, tris) pair for a list of polygons with holes."""
+    """One (verts, tris) pair for a list of polygons with holes.
+
+    mapbox_earcut treats ring 0 as the outer ring and every later ring as a
+    hole of that single polygon, so each polygon is triangulated in its own
+    call and triangle indices are offset per polygon.
+    """
     verts: list[tuple[float, float]] = []
-    rings: list[int] = []
+    tris: list[np.ndarray] = []
     for poly in parts:
         if poly.is_empty:
             continue
         geoms = poly.geoms if isinstance(poly, MultiPolygon) else [poly]
         for g in geoms:
+            base = len(verts)
+            rings: list[int] = []
             for ring in (g.exterior, *g.interiors):
                 pts = _densify(list(ring.coords)[:-1])
                 verts.extend(pts)
                 rings.append(len(verts))
-    if len(verts) < 3:
+            if not rings:
+                continue
+            v = np.asarray(verts[base:], dtype=np.float32)
+            r = np.asarray(rings, dtype=np.uint32) - base
+            t = earcut.triangulate_float32(v, r).reshape(-1, 3)
+            if len(t):
+                tris.append(t + base)
+    if not tris:
         return np.zeros((0, 2), np.float32), np.zeros((0, 3), np.uint32)
-    v = np.asarray(verts, dtype=np.float32)
-    r = np.asarray(rings, dtype=np.uint32)
-    tris = earcut.triangulate_float32(v, r).reshape(-1, 3)
-    return v, tris
+    return np.asarray(verts, dtype=np.float32), np.concatenate(tris)
 
 
 def _profiles_at(ways, x: float, z: float) -> float | None:
@@ -96,7 +107,15 @@ class MeshSink:
         verts: list[np.ndarray] = []
         tris: list[np.ndarray] = []
         for meta, v, t in zip(self.meta, self.verts, self.tris):
+            # earcut drops collinear/duplicate ring points; keep only
+            # referenced vertices so meshes.npz carries no orphans
+            used = np.unique(t)
+            remap = np.full(len(v), -1, dtype=np.int64)
+            remap[used] = np.arange(len(used))
+            v = v[used]
+            t = remap[t]
             meta["i0"] = sum(len(a) for a in verts)  # final vertex offset
+            meta["nverts"] = int(len(v))
             verts.append(v)
             tris.append(t + meta["i0"])
         if verts:

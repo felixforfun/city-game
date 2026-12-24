@@ -115,18 +115,22 @@ def build_ids(city_dir: Path) -> dict[str, set[str]] | None:
     if not metas:
         return None  # build started (work/ only) but no compiled ids yet
     result = {"poi": set(), "entrance": set()}
+    used = False
     for meta_path in metas:
         try:
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
         except Exception:
             continue
+        if "pois" not in meta and "entrances" not in meta:
+            continue  # stage-only meta (terrain, roads) has no ids yet
+        used = True
         for field, target in (("pois", "poi"), ("entrances", "entrance")):
             for item in meta.get(field, []) or []:
                 if isinstance(item, str):
                     result[target].add(item)
                 elif isinstance(item, dict) and isinstance(item.get("id"), str):
                     result[target].add(item["id"])
-    return result
+    return result if used else None
 
 
 def is_place(node: Any) -> bool:
