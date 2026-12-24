@@ -113,7 +113,8 @@ export class ChunkColliders {
       if (!tri) continue;
       const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
       this.world.createCollider(
-        RAPIER.ColliderDesc.trimesh(tri.verts, tri.idx).setCollisionGroups(this.groups),
+        RAPIER.ColliderDesc.trimesh(tri.verts, tri.idx, RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES)
+          .setCollisionGroups(this.groups),
         body,
       );
       bodies.push(body);
@@ -161,28 +162,32 @@ export class ChunkColliders {
   }
 
   private terrainBody(t: TerrainColliderData): RAPIER.RigidBody | null {
-    const k = this.decimate;
-    const n = Math.floor(t.meta.n / k); // decimated point count per axis
+    const n = Math.floor(t.meta.n / this.decimate); // decimated point count
     if (n < 2) return null;
-    const step = t.meta.step * k;
-    const verts = new Float32Array((n + 1) * (n + 1) * 3);
-    for (let i = 0; i <= n; i++) {
-      for (let j = 0; j <= n; j++) {
-        const v = (i * (n + 1) + j) * 3;
+    // spacing covers the full chunk so the far edge lands exactly on the
+    // chunk border, plus one cell of overlap on each side: adjacent chunk
+    // trimeshes then share a patch of ground instead of meeting at a
+    // vertical seam plane (ghost walls block the character controller)
+    const step = t.size / n;
+    const m = n + 3; // points per axis incl. the ±1 overlap cells
+    const verts = new Float32Array(m * m * 3);
+    for (let i = -1; i <= n + 1; i++) {
+      for (let j = -1; j <= n + 1; j++) {
+        const v = ((i + 1) * m + (j + 1)) * 3;
         verts[v] = t.x0 + j * step;
         verts[v + 1] = sampleHeight(t.heights, t.meta, t.x0, t.z0,
           t.x0 + j * step, t.z0 + i * step);
         verts[v + 2] = t.z0 + i * step;
       }
     }
-    const idx = new Uint32Array(n * n * 6);
+    const idx = new Uint32Array((m - 1) * (m - 1) * 6);
     let w = 0;
-    for (let i = 0; i < n; i++) {
-      for (let j = 0; j < n; j++) {
-        const a = i * (n + 1) + j;
+    for (let i = 0; i < m - 1; i++) {
+      for (let j = 0; j < m - 1; j++) {
+        const a = i * m + j;
         const b = a + 1;
-        const c = a + (n + 1) + 1;
-        const d = a + (n + 1);
+        const c = a + m + 1;
+        const d = a + m;
         // CCW seen from +y so triangle normals point up
         idx[w++] = a; idx[w++] = d; idx[w++] = c;
         idx[w++] = a; idx[w++] = c; idx[w++] = b;
@@ -190,7 +195,8 @@ export class ChunkColliders {
     }
     const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
     this.world.createCollider(
-      RAPIER.ColliderDesc.trimesh(verts, idx).setCollisionGroups(this.groups),
+      RAPIER.ColliderDesc.trimesh(verts, idx, RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES)
+        .setCollisionGroups(this.groups),
       body,
     );
     return body;

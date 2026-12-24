@@ -68,3 +68,8 @@ Concerns or suggested improvements to `playbook/` go here (one entry per concern
 
 ## 2026-12-24 A3.1 — rapier3d-compat 0.21.0 heightfield defect (repro)
 - ColliderDesc.heightfield(nrows, ncols, heights, scale): scale is the FULL x/z extent (not per-quad spacing) and nrows/ncols are matrix point counts (quad counts crash the wasm with "unreachable"). With a correct 3x3 matrix (verified via collider.heightfieldHeights()), dynamic balls still fall through most of the field: flat fields rest fine, but any height variation breaks contacts in a patchy pattern; FIX_INTERNAL_EDGES does not help. Rebuild the terrain collider with heightfields when the library is fixed; until then the card's "heightfield collider" is a decimated trimesh (same API surface, ChunkColliders).
+
+## 2026-12-24 A3.2 — deviations and gotchas
+- Look controls: card asks for pointer-lock mouse + right-half touch look; currently look is OrbitControls drag/pinch (already interactive). Proper camera modes + look rework land in A3.3 (cameras).
+- Headless CDP verification gotcha: the karakeep sidecar Chrome renders at ~4 fps under the dev server, and the fixed-step loop sheds backlog, so real-time "hold W for 5 s" only advances ~0.2 s of sim. Deterministic browser checks must drive player.update + world.step directly in page.evaluate (600 steps = 10 sim-s), like the vitest rig does.
+- Character spawn must wait for the focus chunk's colliders (chunk:loaded l0 -> chunkColliderData resolved); spawning at t0 falls through the not-yet-built terrain.

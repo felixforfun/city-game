@@ -6,6 +6,9 @@ declare global {
     __cam?: import("three").PerspectiveCamera;
     __scene?: import("three").Scene;
     __colliders?: () => number;
+    __player?: import("../world/character-controller").OnFootController;
+    __input?: { moveX: number; moveY: number; run: boolean; jump: boolean };
+    __world?: import("@dimforge/rapier3d-compat").World;
   }
 }
 

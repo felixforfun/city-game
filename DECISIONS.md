@@ -120,3 +120,8 @@ One entry per decision, newest first. Gate decisions use the title `G<n> <city> 
 - Terrain colliders are decimated trimeshes (every 4th heightfield point, ~7.7k tris per chunk) instead of Rapier heightfields: the 0.21.0 compat build's heightfield narrow phase lets dynamic bodies fall through fields whose stored heights are provably correct (repro in PLAYBOOK_FEEDBACK). ChunkColliders opts {decimate: 1} gives the exact 251² grid where tests need it.
 - Static colliders attach at the streamer's L0 radius (~300 m) via chunk:loaded(lod=l0) and are removed on chunk:unloaded; building/bridge/pier trimeshes reuse the already-loaded GLB scene (matrixWorld applied), so collider geometry always matches what is rendered.
 - Props use a small shape catalog in chunk-colliders.ts (tree/lamp cylinder, bench cuboid, fountain disc) as approximation until A2.7 places real prop meshes; sizes are guesses flagged there.
+
+## 2026-12-24 A3.2 on-foot controller
+- Player body is kinematicPositionBased with gravity integrated in OnFootController (vy -= 9.81*dt), the pattern Rapier's KCC examples use; dynamic body would fight the controller's movement solving.
+- Terrain collider grids overlap by one cell on each side and the far edge lands exactly on the chunk border (step = size/n): adjacent chunk trimeshes share ground instead of meeting at a vertical seam plane. Without this, ghost internal walls between two separate colliders block the character at x=250 even with FIX_INTERNAL_EDGES (which only fixes edges inside one mesh).
+- Input layer maps to one ActionState (move/run/jump + edge-triggered interact/enter/camera/map/pause via takeActions()); gamepad polled on rAF, first connected pad wins.
