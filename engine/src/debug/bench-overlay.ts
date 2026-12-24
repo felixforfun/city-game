@@ -8,7 +8,10 @@ declare global {
     __colliders?: () => number;
     __player?: import("../world/character-controller").OnFootController;
     __input?: { moveX: number; moveY: number; run: boolean; jump: boolean };
+    __followCam?: import("../world/spring-arm").FollowCamera;
+    __v3?: (x: number, y: number, z: number) => import("three").Vector3;
     __world?: import("@dimforge/rapier3d-compat").World;
+    __rapier?: unknown;
   }
 }
 

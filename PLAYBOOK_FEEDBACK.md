@@ -73,3 +73,7 @@ Concerns or suggested improvements to `playbook/` go here (one entry per concern
 - Look controls: card asks for pointer-lock mouse + right-half touch look; currently look is OrbitControls drag/pinch (already interactive). Proper camera modes + look rework land in A3.3 (cameras).
 - Headless CDP verification gotcha: the karakeep sidecar Chrome renders at ~4 fps under the dev server, and the fixed-step loop sheds backlog, so real-time "hold W for 5 s" only advances ~0.2 s of sim. Deterministic browser checks must drive player.update + world.step directly in page.evaluate (600 steps = 10 sim-s), like the vitest rig does.
 - Character spawn must wait for the focus chunk's colliders (chunk:loaded l0 -> chunkColliderData resolved); spawning at t0 falls through the not-yet-built terrain.
+
+## 2026-12-24 A3.3 — deviations
+- Vehicle chase camera (distance 5.5→8 m, FOV 70→82) and driver's-seat camera are deferred to A3.4 (car) since they need the vehicle body to exist; cinematic cutscene path camera deferred to a polish pass.
+- Debug-only page hooks extended for deterministic in-browser checks: __followCam, __v3, __rapier. The rAF frame loop doesn't run during a synchronous page.evaluate, so camera e2e must call followCam.update(1/60, playerPos) inside the walk loop — sampling the live camera without doing that tests a stale position (caught this: first probe reported 0 hits while sampling the pre-walk camera).

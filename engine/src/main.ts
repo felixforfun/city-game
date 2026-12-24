@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import RAPIER from "@dimforge/rapier3d-compat";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import "./style.css";
 import { installBenchOverlay } from "./debug/bench-overlay";
@@ -18,6 +19,7 @@ import {
   collectColliderMeshes,
 } from "./world/chunk-colliders";
 import { OnFootController } from "./world/character-controller";
+import { FollowCamera } from "./world/spring-arm";
 import { createInputBindings } from "./input/bindings";
 
 const params = parseParams(window.location.search);
@@ -160,13 +162,80 @@ void (async () => {
     camera.position.set(cx, Math.max(50, 0.06 * ext), cz + 0.26 * ext);
     camera.lookAt(cx, 8, cz - 0.12 * ext);
 
-    // Interactive look-around (touch: 1 finger orbit, 2 pinch/pan).
+    // Interactive look-around: OrbitControls owns the free orbit mode.
     const controls = new OrbitControls(camera, shell.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.maxPolarAngle = Math.PI * 0.49; // keep the camera above ground
-    controls.minDistance = 30;
+    controls.minDistance = 1.2;
     controls.maxDistance = ext * 1.4;
+
+    // A3.3: third-person spring arm / first-person; C cycles modes.
+    const followCam = new FollowCamera(camera, physicsWorld.world, player.collider, {
+      distance: 4.5,
+    });
+    followCam.yaw = 0.5;   // boom back toward +x/+z at spawn
+    followCam.pitch = 0.25;
+    controls.enabled = false;
+
+    // look: drag rotates the follow camera (any pointer, incl. the
+    // right half of the screen); two-finger pinch zooms.
+    const dragLook = new Map<number, { x: number; y: number }>();
+    const pinchDist = () => {
+      const pts = [...dragLook.values()];
+      return pts.length < 2 ? 0
+        : Math.hypot((pts[0]?.x ?? 0) - (pts[1]?.x ?? 0),
+          (pts[0]?.y ?? 0) - (pts[1]?.y ?? 0));
+    };
+    let lastPinch = 0;
+    const onPointerDown = (e: PointerEvent) => {
+      dragLook.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (dragLook.size === 2) lastPinch = pinchDist();
+    };
+    const onPointerMove = (e: PointerEvent) => {
+      const prev = dragLook.get(e.pointerId);
+      if (!prev) return;
+      const dx = e.clientX - prev.x;
+      const dy = e.clientY - prev.y;
+      dragLook.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (followCam.mode === "orbit") return;
+      if (dragLook.size === 1) {
+        followCam.look(dx, dy);
+      } else if (dragLook.size === 2) {
+        const d = pinchDist();
+        if (lastPinch > 0 && d > 0) followCam.zoom(lastPinch / d);
+        lastPinch = d;
+      }
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      dragLook.delete(e.pointerId);
+      lastPinch = 0;
+    };
+    shell.domElement.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    const onWheel = (e: WheelEvent) => {
+      if (followCam.mode !== "orbit") {
+        followCam.zoom(1 + e.deltaY * 0.001);
+      }
+    };
+    shell.domElement.addEventListener("wheel", onWheel, { passive: true });
+
+    // camera mode action (C) cycles follow → first → orbit
+    const applyCameraMode = () => {
+      const orbit = followCam.mode === "orbit";
+      controls.enabled = orbit;
+      if (orbit) {
+        const p = player.body.translation();
+        controls.target.set(p.x, p.y + 0.4, p.z);
+      }
+      return followCam.mode;
+    };
+    shell.onStep(() => {
+      const fired = input.takeActions();
+      if (fired.includes("camera")) applyCameraMode();
+    });
 
     // fixed-step controller update; camera-relative wish direction
     const wish = new THREE.Vector3();
@@ -186,13 +255,18 @@ void (async () => {
     });
 
     const focus = new THREE.Vector2(cx, cz);
-    shell.onFrame(() => {
+    shell.onFrame((dt: number) => {
       streamer.update(focus);
-      controls.update();
-      // player mesh + orbit target follow the capsule
+      // player mesh + camera follow the capsule
       const p = player.body.translation();
       playerMesh.position.set(p.x, p.y, p.z);
-      controls.target.set(p.x, p.y + 0.4, p.z);
+      if (followCam.mode === "orbit") {
+        controls.target.set(p.x, p.y + 0.4, p.z);
+        controls.update();
+      } else {
+        playerMesh.visible = followCam.mode !== "first";
+        followCam.update(dt, new THREE.Vector3(p.x, p.y, p.z));
+      }
     });
 
     let facadeMeshes = 0;
@@ -208,6 +282,9 @@ void (async () => {
       window.__player = player;
       window.__input = input.state;
       window.__world = physicsWorld.world;
+      window.__rapier = RAPIER;
+      window.__followCam = followCam;
+      window.__v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
     }
     const total = pack.manifest.chunks.length;
     window.__benchInfo = () => {

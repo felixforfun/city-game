@@ -125,3 +125,7 @@ One entry per decision, newest first. Gate decisions use the title `G<n> <city> 
 - Player body is kinematicPositionBased with gravity integrated in OnFootController (vy -= 9.81*dt), the pattern Rapier's KCC examples use; dynamic body would fight the controller's movement solving.
 - Terrain collider grids overlap by one cell on each side and the far edge lands exactly on the chunk border (step = size/n): adjacent chunk trimeshes share ground instead of meeting at a vertical seam plane. Without this, ghost internal walls between two separate colliders block the character at x=250 even with FIX_INTERNAL_EDGES (which only fixes edges inside one mesh).
 - Input layer maps to one ActionState (move/run/jump + edge-triggered interact/enter/camera/map/pause via takeActions()); gamepad polled on rAF, first connected pad wins.
+
+## 2026-12-24 A3.3 follow camera
+- Spring arm clamps the boom with world.castRay (player collider excluded) instead of post-hoc camera correction: the camera position is ray-cast head→desired every frame, so it can never be pushed into a wall along the boom; sideways entry is additionally covered by the e2e (300 samples, 0 ball-intersection hits).
+- Start mode is follow (third person); orbit is kept as the free-view fallback via the C cycle. Initial view at spawn = 4.5 m behind the player (in-city impression) instead of the previous aerial; pinch/wheel zoom covers 1.2–400 m.
