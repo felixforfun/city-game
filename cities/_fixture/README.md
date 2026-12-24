@@ -68,9 +68,12 @@ Administration:
 - `r/300001` district `oldtown` (admin_level 10, x 0…300)
 - `r/300002` district `harbour` (admin_level 10, x 300…600)
 
-LoD2 CityGML (`cache/manual/lod2/fixture_lod2.gml`), 24 polygons total:
+LoD2 CityGML (`cache/manual/lod2/fixture_lod2.gml`), 24 polygons total, each
+wrapped in its semantic surface element (`bldg:GroundSurface` / `WallSurface`
+/ `RoofSurface`, classified by geometry — no horizontal projection → wall):
 - `FIXTURE_LOD2_0001` — tower `w/200030`, flat massing roof at 32 m (the
-  pyramidal roof comes from the landmark kit spec)
+  pyramidal roof comes from the landmark kit spec); replaced by the
+  landmark kit in the build (`kit_replace` in `content/landmarks.json`)
 - `FIXTURE_LOD2_0002` — bakery `w/200031`, gabled roof (eaves 6 m, ridge 8.5 m)
 - `FIXTURE_LOD2_0003` — café `w/200032`, hipped roof (eaves 6 m, ridge 8 m);
   its ground polygon has an interior ring (courtyard hole 4 × 4 m)

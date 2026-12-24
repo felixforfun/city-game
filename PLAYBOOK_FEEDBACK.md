@@ -2,6 +2,12 @@
 
 Concerns or suggested improvements to `playbook/` go here (one entry per concern).
 
+## 2026-12-24 A1.7: fixture LoD2 GML had no semantic surface classification
+- The card assumes CityGML surfaces arrive as `bldg:GroundSurface/WallSurface/RoofSurface`, but the fixture GML shipped bare `gml:Polygon` elements inside `gml:surfaceMember`, so `read_lod2` returned kind `unclassified` for all 24 polygons and the buildings stage had nothing to classify. Since the fixture is our own synthetic source, the file now wraps every polygon in its semantic element, classified by geometry (zero horizontal projected area → WallSurface; horizontal at global min height → GroundSurface; else RoofSurface). Real CityGML (e.g. LoD2 city models) always carries these elements; a production source without them would need a geometric fallback classifier in the reader.
+
+## 2026-12-24 A1.7: mesh index entries need triangle offsets, not only vertex offsets
+- The card's per-building index layout ("i0, nverts") is ambiguous once meshes are concatenated: earcut compacts vertices (see A1.6 lesson), so triangle arrays are NOT index-aligned with vertex arrays — slicing `tris0[i0:i0+ntris]` grabs the wrong triangles (fixture gave −960 signed volume for a correct mesh). Both buildings (`it0`/`it2`) and roads (`it0`) index entries now carry the final triangle offset alongside `i0`/`nverts`/`ntris`.
+
 ## 2026-12-24 A1.6: mapbox_earcut ring semantics (R8 lesson)
 - `earcut.triangulate_float32(verts, rings)` treats ring 0 as the outer ring and EVERY later ring as a hole of that one polygon — you cannot pass several polygons in one call. `_triangulate` now triangulates each geometry part separately and offsets indices. The first fixture build silently carved junction-shaped holes out of road groups and left ~2000 orphan vertices in the sidewalk group (82 tris for 2166 verts). Also: earcut internally drops collinear/duplicate ring points, so `MeshSink.save` compacts to referenced vertices (`nverts` in index.json); a flatten-vs-raw tie-break in `_apply_flatten` let a weight-0 carriageway spec override a weight-1 sidewalk spec (fixed to strongest-weight-wins).
 

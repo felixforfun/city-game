@@ -31,7 +31,7 @@ def test_stub_subcommands_print_not_implemented_and_exit_2() -> None:
         result = run_cli(command, "somecity")
         assert result.returncode == 2, command
         assert "not implemented" in result.stdout, command
-    result = run_cli("_fixture", "build", "--area", "box:test", "--stage", "buildings")
+    result = run_cli("_fixture", "build", "--area", "box:test", "--stage", "ground")
     assert result.returncode == 2  # real build: stage not implemented yet
     assert "not implemented" in result.stdout
     result = run_cli("_fixture", "scout")

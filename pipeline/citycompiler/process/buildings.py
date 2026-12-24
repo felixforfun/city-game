@@ -1,0 +1,421 @@
+"""A1.7 buildings from CityGML: triangulation, winding, skirts, UVs, L2.
+
+Reads the configured LoD2 source folder (adapter `lod2_manual`), converts
+surface polygons to frame coordinates, triangulates each planar polygon with
+earcut (holes supported), fixes winding (roofs ny > 0, ground ny < 0, walls
+outward via a 5 cm nudge against the ground footprint), extends wall bottoms
+1.5 m as skirts, computes wall/roof UVs and per-vertex attributes (_BID,
+_STYLE, COLOR_0). Joins OSM footprints by IoU to inherit tags. Emits L0/L1
+(full mesh) and L2 (simplified prism) geometry.
+
+Outputs under build/work/buildings/: buildings.npz (verts0/tris0 + attributes
+for the full mesh, verts2/tris2 for the simplified prisms), index.json (per
+building: offsets, footprint WKT, tags, matched OSM id, chunk), qa.json.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import mapbox_earcut as earcut
+import numpy as np
+from shapely.geometry import MultiPolygon, Point, Polygon
+from shapely.ops import unary_union
+from shapely.prepared import prep
+from shapely.strtree import STRtree
+
+SKIRT = 1.5               # wall bottoms extend this far below their base
+SIMPLIFY_M = 1.0          # Douglas-Peucker for L2 footprints
+IOU_JOIN = 0.5            # minimum overlap to inherit OSM tags
+NUDGE = 0.05              # outward-normal test distance
+MAX_TRIS_WARN = 2000
+
+KIND = {"GroundSurface": "ground", "FloorSurface": "ground",
+        "WallSurface": "wall", "InteriorWallSurface": "wall",
+        "RoofSurface": "roof"}
+
+
+@dataclass
+class Surface:
+    kind: str
+    verts: np.ndarray                  # (n, 3)
+    tris: np.ndarray                   # (m, 3) local indices
+    normal: np.ndarray                 # polygon Newell normal (oriented)
+    base_y: float
+    uv0: np.ndarray = field(default=None)
+    uv1: np.ndarray = field(default=None)
+
+
+def _newell(verts: np.ndarray) -> np.ndarray:
+    e1 = np.roll(verts, -1, axis=0) - verts
+    e2 = np.roll(verts, -2, axis=0) - np.roll(verts, -1, axis=0)
+    n = np.cross(e1, e2).sum(axis=0)
+    norm = np.linalg.norm(n)
+    return n / norm if norm > 1e-12 else np.array([0.0, 1.0, 0.0])
+
+
+def _basis(normal: np.ndarray, verts: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    for i in range(len(verts) - 1):
+        e = verts[i + 1] - verts[i]
+        e = e - normal * e.dot(normal)
+        if np.linalg.norm(e) > 1e-9:
+            u = e / np.linalg.norm(e)
+            return u, np.cross(normal, u)
+    ref = np.array([1.0, 0.0, 0.0])
+    if abs(normal.dot(ref)) > 0.9:
+        ref = np.array([0.0, 0.0, 1.0])
+    u = np.cross(normal, ref)
+    return u / np.linalg.norm(u), np.cross(normal, u)
+
+
+def _triangulate(outer: np.ndarray, inners: list[np.ndarray],
+                 normal: np.ndarray) -> np.ndarray:
+    """Triangulate one planar polygon with holes; local triangle indices."""
+    u, w = _basis(normal, outer)
+    verts2: list[list[float]] = []
+    rings: list[int] = []
+    for ring in (outer, *inners):
+        verts2.extend([float(p.dot(u)), float(p.dot(w))] for p in ring)
+        rings.append(len(verts2))
+    if len(verts2) < 3:
+        return np.zeros((0, 3), np.uint32)
+    v2 = np.asarray(verts2, dtype=np.float32)
+    r = np.asarray(rings, dtype=np.uint32)
+    return earcut.triangulate_float32(v2, r).reshape(-1, 3).astype(np.uint32)
+
+
+def _frame_ring(frame, ring: list[tuple[float, ...]]) -> np.ndarray:
+    pts = [frame.to_frame(p[0], p[1], p[2] if len(p) > 2 else frame.h0)
+           for p in ring]
+    return np.asarray(pts, dtype=np.float64)
+
+
+def _footprint_union(rings: list[tuple[np.ndarray, list]]) -> Polygon:
+    """2D footprint (x, z) from frame-converted ground rings."""
+    parts = []
+    for outer, inners in rings:
+        poly = Polygon([(q[0], q[2]) for q in outer],
+                       [[(q[0], q[2]) for q in ring] for ring in inners])
+        if not poly.is_empty:
+            parts.append(poly if poly.is_valid else poly.buffer(0))
+    if not parts:
+        return Polygon()
+    return unary_union(parts)
+
+
+def _orient(surface: Surface, footprint: Polygon) -> None:
+    """Flip polygon + triangles so the normal satisfies the kind's rule."""
+    if surface.kind == "roof":
+        flip = surface.normal[1] < 0
+    elif surface.kind == "ground":
+        flip = surface.normal[1] > 0
+    else:  # wall / other: outward via the nudged-centroid test
+        c = surface.verts.mean(axis=0)
+        nudged = c + surface.normal * NUDGE
+        flip = footprint.covers(Point(float(nudged[0]), float(nudged[2])))
+    if flip:
+        surface.normal = -surface.normal
+        surface.tris = surface.tris[:, ::-1] if len(surface.tris) else surface.tris
+
+
+def _skirt(surface: Surface) -> None:
+    drop = np.abs(surface.verts[:, 1] - surface.base_y) < 1e-6
+    surface.verts[drop, 1] -= SKIRT
+
+
+def _uv_wall(surface: Surface) -> None:
+    """u = horizontal distance along the wall, v = height above the base."""
+    verts = surface.verts
+    base_mask = np.abs(verts[:, 1] - (surface.base_y - SKIRT)) < 1e-6
+    base_pts = verts[base_mask]
+    if len(base_pts) < 2:                       # degenerate wall: horizontal
+        base_pts = verts[:2]
+    direction = base_pts[-1][[0, 2]] - base_pts[0][[0, 2]]
+    length = float(np.linalg.norm(direction))
+    if length < 1e-9:
+        direction = np.array([1.0, 0.0])
+    else:
+        direction /= length
+    u = (verts[:, [0, 2]] - base_pts[0][[0, 2]]).dot(direction)
+    v = verts[:, 1] - surface.base_y
+    surface.uv0 = np.column_stack([u, v]).astype(np.float32)
+    height = float(surface.verts[:, 1].max() - surface.base_y)
+    surface.uv1 = np.tile([length, height], (len(verts), 1)).astype(np.float32)
+
+
+def _uv_planar(surface: Surface) -> None:
+    u, w = _basis(surface.normal, surface.verts)
+    rel = surface.verts - surface.verts[0]
+    uv = np.column_stack([rel.dot(u), rel.dot(w)])
+    surface.uv0 = uv.astype(np.float32)
+    ext = uv.max(axis=0) - uv.min(axis=0)
+    surface.uv1 = np.tile(ext, (len(uv), 1)).astype(np.float32)
+
+
+def _build_surface(frame, poly, footprint: Polygon, kind: str) -> Surface | None:
+    outer = _frame_ring(frame, poly.outer)
+    inners = [_frame_ring(frame, ring) for ring in poly.inner]
+    allv = np.vstack([outer, *inners]) if inners else outer
+    normal = _newell(outer)
+    tris = _triangulate(outer, inners, normal)
+    if not len(tris):
+        return None
+    used = np.unique(tris)                      # earcut drops collinear points
+    remap = np.full(len(allv), -1, dtype=np.int64)
+    remap[used] = np.arange(len(used))
+    verts, tris = allv[used], remap[tris]
+    surface = Surface(kind, verts, tris, normal, float(verts[:, 1].min()))
+    _orient(surface, footprint)
+    if kind == "wall":
+        _skirt(surface)
+        _uv_wall(surface)
+    else:
+        _uv_planar(surface)
+    return surface
+
+
+def _prism(footprint: Polygon, base_y: float, top_y: float) -> tuple:
+    """L2: simplified footprint extruded into a closed prism."""
+    simple = footprint.simplify(SIMPLIFY_M)
+    if not simple.is_valid or simple.is_empty:
+        simple = footprint.buffer(0)
+    geoms = simple.geoms if isinstance(simple, MultiPolygon) else [simple]
+    verts: list[list[float]] = []
+    tris: list[np.ndarray] = []
+    cx0, cz0 = simple.centroid.x, simple.centroid.y
+    for g in geoms:
+        base = len(verts)
+        n_r = 0
+        for ring in (g.exterior, *g.interiors):
+            pts = np.asarray(ring.coords)[:-1]
+            n_r += len(pts)
+            for x, z in pts:
+                verts.append([float(x), base_y, float(z)])
+                verts.append([float(x), top_y, float(z)])
+        coords = np.array([[verts[base + 2 * k][0], verts[base + 2 * k][2]]
+                           for k in range(n_r)], dtype=np.float32)
+        cum = np.cumsum([len(np.asarray(r.coords)) - 1
+                         for r in (g.exterior, *g.interiors)])
+        t = earcut.triangulate_float32(coords, cum.astype(np.uint32)) \
+            .reshape(-1, 3).astype(np.int64)
+        bottom, top = t * 2 + base, t * 2 + base + 1
+        for cap, want_up in ((bottom, False), (top, True)):
+            if len(cap):
+                p = np.array([verts[i] for i in cap[0]])
+                ny = float(np.cross(p[1] - p[0], p[2] - p[0])[1])
+                tris.append(cap[:, ::-1] if (ny > 0) == want_up else cap)
+        start = base
+        for ring in (g.exterior, *g.interiors):
+            pts = np.asarray(ring.coords)[:-1]
+            n = len(pts)
+            for k in range(n):
+                a = start + 2 * k
+                b = start + 2 * ((k + 1) % n)
+                p0, p1, p2 = (np.array(verts[a]), np.array(verts[b]),
+                              np.array(verts[b + 1]))
+                nrm = np.cross(p1 - p0, p2 - p0)
+                out = np.array([(p0[0] + p1[0]) / 2 - cx0, 0.0,
+                                (p0[2] + p1[2]) / 2 - cz0])
+                if float(np.dot(nrm, out)) < 0:
+                    tris.append(np.array([[a, b + 1, b], [a, a + 1, b + 1]],
+                                         dtype=np.int64))
+                else:
+                    tris.append(np.array([[a, b, b + 1], [a, b + 1, a + 1]],
+                                         dtype=np.int64))
+            start += 2 * n
+    arr_v = np.asarray(verts, dtype=np.float32)
+    arr_t = (np.concatenate(tris) if tris
+             else np.zeros((0, 3), np.uint32)).astype(np.uint32)
+    return arr_v, arr_t
+
+
+def _signed_volume(verts: np.ndarray, tris: np.ndarray) -> float:
+    if not len(tris):
+        return 0.0
+    v = verts[tris].astype(np.float64)
+    return float(np.einsum("ij,ij->i", v[:, 0],
+                           np.cross(v[:, 1], v[:, 2])).sum() / 6.0)
+
+
+def _identity(city, tags: dict, bid: int) -> tuple[float, np.ndarray]:
+    """_STYLE index + COLOR_0 tint; style 0 and white until identity.json."""
+    return 0.0, np.array([1.0, 1.0, 1.0, 1.0], dtype=np.float32)
+
+
+def _landmark_replace(city) -> dict[str, str]:
+    """gml id -> landmark id for buildings the landmark kit replaces (A8)."""
+    path = city.dir / "content" / "landmarks.json"
+    out: dict[str, str] = {}
+    if not path.is_file():
+        return out
+    data = json.loads(path.read_text())
+    for lm in data.get("landmarks", []):
+        if "replace" in (lm.get("model") or {}).get("strategy", ""):
+            for gml_id in lm.get("lod2_ids", []) or []:
+                out[gml_id] = lm["id"]
+    return out
+
+
+def run_buildings(city, area, work_dir: Path) -> dict:
+    from ..frame import Frame
+    from ..sources.lod2_citygml import read_lod2
+    from .inputs import load_layers
+
+    frame = Frame(city["frame"])
+    out_dir = work_dir / "buildings"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cfg = city["sources"].get("buildings", {})
+    folder = city.dir / (cfg.get("params") or {}).get("folder", "")
+    gml_files = sorted(folder.glob("*.gml")) if folder.is_dir() else []
+    if not gml_files:
+        raise RuntimeError(f"buildings: no LoD2 .gml files in {folder}")
+
+    layers = load_layers(city, frame)
+    osm_polys, osm_metas = [], []
+    for rec in layers.buildings:
+        poly = Polygon(rec["points"]).buffer(0)
+        if not poly.is_empty:
+            osm_polys.append(poly)
+            osm_metas.append(rec)
+    tree = STRtree(osm_polys) if osm_polys else None
+    replace = _landmark_replace(city)
+
+    verts0, tris0, norm0, uv0a, uv1a = [], [], [], [], []
+    vertsb, trisb = [], []
+    color0, style0, bid0 = [], [], []
+    colorb, styleb, bidb = [], [], []
+    index: list[dict] = []
+    bid = 0
+    volume_ok = tri_total = tri_ok = matched = skipped = 0
+    warnings: list[str] = []
+    for gml in gml_files:
+        for rec in read_lod2(gml):
+            grounds = [p for p in rec.polygons if KIND.get(p.kind) == "ground"]
+            footprint = _footprint_union(
+                [(_frame_ring(frame, p.outer),
+                  [_frame_ring(frame, r) for r in p.inner]) for p in grounds])
+            if footprint.is_empty:
+                continue
+            if rec.gml_id in replace:
+                skipped += 1
+                index.append({"bid": None, "id": rec.gml_id,
+                              "height_m": rec.height_m,
+                              "replaced_by": replace[rec.gml_id]})
+                continue
+            osm_tags: dict = {}
+            osm_id = None
+            if tree is not None:
+                for i in tree.query(footprint):
+                    other = osm_polys[i]
+                    inter = footprint.intersection(other).area
+                    union = footprint.union(other).area
+                    if union > 0 and inter / union > IOU_JOIN:
+                        osm_id = osm_metas[i]["id"]
+                        osm_tags = dict(osm_metas[i]["tags"])
+                        matched += 1
+                        break
+            surfaces: list[Surface] = []
+            for p in rec.polygons:
+                kind = KIND.get(p.kind)
+                if kind is None:
+                    continue  # ClosureSurface & friends
+                s = _build_surface(frame, p, footprint, kind)
+                if s is not None:
+                    surfaces.append(s)
+            if not surfaces:
+                continue
+            style, tint = _identity(city, osm_tags, bid)
+            i0 = sum(len(a) for a in verts0)
+            it0 = sum(len(a) for a in tris0)
+            nv = nt = 0
+            offsets = []
+            for s in surfaces:
+                offsets.append(nv)
+                nv_s = len(s.verts)
+                verts0.append(s.verts.astype(np.float32))
+                tris0.append(s.tris + i0 + nv)
+                norm0.append(np.tile(s.normal, (nv_s, 1)).astype(np.float32))
+                uv0a.append(s.uv0)
+                uv1a.append(s.uv1)
+                color0.append(np.tile(tint, (nv_s, 1)))
+                style0.append(np.full(nv_s, style, np.float32))
+                bid0.append(np.full(nv_s, float(bid), np.float32))
+                nv += nv_s
+                nt += len(s.tris)
+            # per-triangle winding QA
+            foot_p = prep(footprint)
+            for s in surfaces:
+                tv = s.verts[s.tris].astype(np.float64)
+                if not len(tv):
+                    continue
+                n_t = np.cross(tv[:, 1] - tv[:, 0], tv[:, 2] - tv[:, 0])
+                n_t /= np.maximum(np.linalg.norm(n_t, axis=1, keepdims=True),
+                                  1e-12)
+                if s.kind == "roof":
+                    ok = n_t[:, 1] > 0
+                elif s.kind == "ground":
+                    ok = n_t[:, 1] < 0
+                else:
+                    nudged = tv.mean(axis=1) + n_t * NUDGE
+                    ok = np.array([not foot_p.covers(Point(float(p[0]), float(p[2])))
+                                   for p in nudged])
+                tri_total += len(ok)
+                tri_ok += int(ok.sum())
+            ground_ys = [float(s.verts[:, 1].min()) for s in surfaces
+                         if s.kind != "wall"]
+            base_y = min(ground_ys) if ground_ys else \
+                min(float(s.verts[:, 1].min()) for s in surfaces)
+            roof_ys = [float(s.verts[:, 1].mean()) for s in surfaces
+                       if s.kind == "roof"]
+            roof_y = float(np.mean(roof_ys)) if roof_ys else \
+                base_y + (rec.height_m or 5.0)
+            vol_v = np.concatenate([s.verts for s in surfaces])
+            vol_t = np.concatenate([s.tris + off
+                                    for s, off in zip(surfaces, offsets)])
+            volume = _signed_volume(vol_v, vol_t)
+            volume_ok += int(volume > 0)
+            if nt > MAX_TRIS_WARN:
+                warnings.append(f"{rec.gml_id}: {nt} triangles (> {MAX_TRIS_WARN})")
+            lv, lt = _prism(footprint, base_y, roof_y)
+            j0 = sum(len(a) for a in vertsb)
+            jt2 = sum(len(a) for a in trisb)
+            vertsb.append(lv)
+            trisb.append(lt + j0)
+            colorb.append(np.tile(tint, (len(lv), 1)))
+            styleb.append(np.full(len(lv), style, np.float32))
+            bidb.append(np.full(len(lv), float(bid), np.float32))
+            index.append({
+                "bid": bid, "id": rec.gml_id, "height_m": rec.height_m,
+                "chunk": frame.chunk_of(footprint.centroid.x, footprint.centroid.y),
+                "matched": osm_id, "tags": osm_tags,
+                "footprint": footprint.wkt, "base_y": round(base_y, 3),
+                "roof_y": round(roof_y, 3), "volume": round(volume, 2),
+                "l0": {"i0": i0, "it0": it0, "nverts": nv, "ntris": nt},
+                "l2": {"i0": j0, "it2": jt2, "nverts": len(lv), "ntris": int(len(lt))},
+                "centroid": [round(footprint.centroid.x, 2),
+                             round(footprint.centroid.y, 2)],
+            })
+            bid += 1
+    np.savez_compressed(
+        out_dir / "buildings.npz",
+        verts0=np.concatenate(verts0) if verts0 else np.zeros((0, 3), np.float32),
+        tris0=(np.concatenate(tris0) if tris0 else np.zeros((0, 3), np.uint32)),
+        norm0=np.concatenate(norm0) if norm0 else np.zeros((0, 3), np.float32),
+        uv0=np.concatenate(uv0a) if uv0a else np.zeros((0, 2), np.float32),
+        uv1=np.concatenate(uv1a) if uv1a else np.zeros((0, 2), np.float32),
+        color0=np.concatenate(color0) if color0 else np.zeros((0, 4), np.float32),
+        style0=np.concatenate(style0) if style0 else np.zeros((0,), np.float32),
+        bid0=np.concatenate(bid0) if bid0 else np.zeros((0,), np.float32),
+        verts2=np.concatenate(vertsb) if vertsb else np.zeros((0, 3), np.float32),
+        tris2=(np.concatenate(trisb) if trisb else np.zeros((0, 3), np.uint32)),
+        color2=np.concatenate(colorb) if colorb else np.zeros((0, 4), np.float32),
+        style2=np.concatenate(styleb) if styleb else np.zeros((0,), np.float32),
+        bid2=np.concatenate(bidb) if bidb else np.zeros((0,), np.float32))
+    (out_dir / "index.json").write_text(json.dumps(index, indent=1))
+    qa = {"buildings": bid, "skipped_replaced": skipped, "matched_osm": matched,
+          "outward_ratio": round(tri_ok / tri_total, 4) if tri_total else 1.0,
+          "volume_ok": volume_ok, "tris": tri_total, "warnings": warnings}
+    (out_dir / "qa.json").write_text(json.dumps(qa, indent=1))
+    return qa

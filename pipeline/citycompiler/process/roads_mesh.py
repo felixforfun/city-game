@@ -115,6 +115,7 @@ class MeshSink:
             v = v[used]
             t = remap[t]
             meta["i0"] = sum(len(a) for a in verts)  # final vertex offset
+            meta["it0"] = sum(len(a) for a in tris)  # final triangle offset
             meta["nverts"] = int(len(v))
             verts.append(v)
             tris.append(t + meta["i0"])

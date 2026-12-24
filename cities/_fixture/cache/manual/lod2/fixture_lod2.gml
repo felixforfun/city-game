@@ -12,24 +12,24 @@
           <gml:Solid srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="3">
             <gml:exterior>
               <gml:CompositeSurface>
-                <gml:surfaceMember><gml:Polygon>
+                <gml:surfaceMember><bldg:GroundSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500230.000 5300215.000 100.00 500240.000 5300215.000 100.00 500240.000 5300205.000 100.00 500230.000 5300205.000 100.00 500230.000 5300215.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:GroundSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500230.000 5300215.000 100.00 500240.000 5300215.000 100.00 500240.000 5300215.000 132.00 500230.000 5300215.000 132.00 500230.000 5300215.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500240.000 5300215.000 100.00 500240.000 5300205.000 100.00 500240.000 5300205.000 132.00 500240.000 5300215.000 132.00 500240.000 5300215.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500240.000 5300205.000 100.00 500230.000 5300205.000 100.00 500230.000 5300205.000 132.00 500240.000 5300205.000 132.00 500240.000 5300205.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500230.000 5300205.000 100.00 500230.000 5300215.000 100.00 500230.000 5300215.000 132.00 500230.000 5300205.000 132.00 500230.000 5300205.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:RoofSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500230.000 5300215.000 132.00 500240.000 5300215.000 132.00 500240.000 5300205.000 132.00 500230.000 5300205.000 132.00 500230.000 5300215.000 132.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
+                </gml:Polygon></bldg:RoofSurface></gml:surfaceMember>
               </gml:CompositeSurface>
             </gml:exterior>
           </gml:Solid>
@@ -44,33 +44,33 @@
           <gml:Solid srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="3">
             <gml:exterior>
               <gml:CompositeSurface>
-                <gml:surfaceMember><gml:Polygon>
+                <gml:surfaceMember><bldg:GroundSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500172.000 5300142.000 100.00 500188.000 5300142.000 100.00 500188.000 5300130.000 100.00 500172.000 5300130.000 100.00 500172.000 5300142.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:GroundSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500172.000 5300142.000 100.00 500188.000 5300142.000 100.00 500188.000 5300142.000 106.00 500172.000 5300142.000 106.00 500172.000 5300142.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500188.000 5300142.000 100.00 500188.000 5300130.000 100.00 500188.000 5300130.000 106.00 500188.000 5300142.000 106.00 500188.000 5300142.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500188.000 5300130.000 100.00 500172.000 5300130.000 100.00 500172.000 5300130.000 106.00 500188.000 5300130.000 106.00 500188.000 5300130.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500172.000 5300130.000 100.00 500172.000 5300142.000 100.00 500172.000 5300142.000 106.00 500172.000 5300130.000 106.00 500172.000 5300130.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:RoofSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500172.000 5300142.000 106.00 500188.000 5300142.000 106.00 500188.000 5300136.000 108.50 500172.000 5300136.000 108.50 500172.000 5300142.000 106.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:RoofSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:RoofSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500172.000 5300130.000 106.00 500188.000 5300130.000 106.00 500188.000 5300136.000 108.50 500172.000 5300136.000 108.50 500172.000 5300130.000 106.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:RoofSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500172.000 5300142.000 106.00 500172.000 5300130.000 106.00 500172.000 5300136.000 108.50 500172.000 5300142.000 106.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500188.000 5300142.000 106.00 500188.000 5300130.000 106.00 500188.000 5300136.000 108.50 500188.000 5300142.000 106.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
               </gml:CompositeSurface>
             </gml:exterior>
           </gml:Solid>
@@ -85,34 +85,34 @@
           <gml:Solid srsName="urn:ogc:def:crs:EPSG::25832" srsDimension="3">
             <gml:exterior>
               <gml:CompositeSurface>
-                <gml:surfaceMember><gml:Polygon>
+                <gml:surfaceMember><bldg:GroundSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500224.000 5300170.000 100.00 500240.000 5300170.000 100.00 500240.000 5300158.000 100.00 500224.000 5300158.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
             <gml:interior><gml:LinearRing><gml:posList>500230.000 5300166.000 100.00 500234.000 5300166.000 100.00 500234.000 5300162.000 100.00 500230.000 5300162.000 100.00</gml:posList></gml:LinearRing></gml:interior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:GroundSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500224.000 5300170.000 100.00 500240.000 5300170.000 100.00 500240.000 5300170.000 106.00 500224.000 5300170.000 106.00 500224.000 5300170.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500240.000 5300170.000 100.00 500240.000 5300158.000 100.00 500240.000 5300158.000 106.00 500240.000 5300170.000 106.00 500240.000 5300170.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500240.000 5300158.000 100.00 500224.000 5300158.000 100.00 500224.000 5300158.000 106.00 500240.000 5300158.000 106.00 500240.000 5300158.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:WallSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500224.000 5300158.000 100.00 500224.000 5300170.000 100.00 500224.000 5300170.000 106.00 500224.000 5300158.000 106.00 500224.000 5300158.000 100.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:WallSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:RoofSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500224.000 5300170.000 106.00 500240.000 5300170.000 106.00 500236.000 5300164.000 108.00 500228.000 5300164.000 108.00 500224.000 5300170.000 106.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:RoofSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:RoofSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500224.000 5300158.000 106.00 500240.000 5300158.000 106.00 500236.000 5300164.000 108.00 500228.000 5300164.000 108.00 500224.000 5300158.000 106.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:RoofSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:RoofSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500224.000 5300170.000 106.00 500224.000 5300158.000 106.00 500228.000 5300164.000 108.00 500224.000 5300170.000 106.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
-                <gml:surfaceMember><gml:Polygon>
+                </gml:Polygon></bldg:RoofSurface></gml:surfaceMember>
+                <gml:surfaceMember><bldg:RoofSurface><gml:Polygon>
             <gml:exterior><gml:LinearRing><gml:posList>500240.000 5300170.000 106.00 500240.000 5300158.000 106.00 500236.000 5300164.000 108.00 500240.000 5300170.000 106.00</gml:posList></gml:LinearRing></gml:exterior>
-                </gml:Polygon></gml:surfaceMember>
+                </gml:Polygon></bldg:RoofSurface></gml:surfaceMember>
               </gml:CompositeSurface>
             </gml:exterior>
           </gml:Solid>
