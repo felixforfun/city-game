@@ -3,8 +3,10 @@ import "./style.css";
 import { installBenchOverlay } from "./debug/bench-overlay";
 import { parseParams } from "./core/params";
 import { describeProfile, resolveProfile } from "./core/profiles";
-import { createShell } from "./core/shell";
+import { createFailurePanel, createShell } from "./core/shell";
 import { createPhysicsDemo } from "./physics/init";
+import { loadCityPack } from "./world/city-pack";
+import { ChunkStreamer } from "./world/chunk-streamer";
 
 const params = parseParams(window.location.search);
 const profile = resolveProfile(params.profile || "desktop");
@@ -15,14 +17,8 @@ if (!container) throw new Error("missing #app container");
 const shell = createShell(profile);
 const { scene, camera, sun } = shell;
 
-const ground = new THREE.Mesh(
-  new THREE.PlaneGeometry(20, 20),
-  new THREE.MeshStandardMaterial({ color: 0x2a3138, roughness: 0.9 }),
-);
-ground.rotation.x = -Math.PI / 2;
-ground.receiveShadow = true;
-scene.add(ground);
-
+// Small physics demo markers (A0 scaffold sanity: loop + Rapier still run
+// alongside the streamed city).
 const spinningCube = new THREE.Mesh(
   new THREE.BoxGeometry(1, 1, 1),
   new THREE.MeshStandardMaterial({ color: 0x4f9dde, roughness: 0.45 }),
@@ -37,9 +33,63 @@ const physicsCube = new THREE.Mesh(
 physicsCube.castShadow = true;
 scene.add(physicsCube);
 
-installBenchOverlay();
-window.__benchInfo = () =>
-  `three r${THREE.REVISION} · ${describeProfile(profile)}`;
+// A2.2: load the city pack and stream chunks around the camera focus.
+const cityId = params.city === "fixture" ? "_fixture" : params.city;
+void (async () => {
+  try {
+    const pack = await loadCityPack(cityId);
+    const streamer = new ChunkStreamer(pack, undefined, {
+      l0Distance: profile.l0Distance,
+      l1Distance: profile.l1Distance,
+    });
+    scene.add(streamer.object);
+
+    // Frame the shadow frustum over the built chunk bounds.
+    const s = pack.manifest.chunkSize;
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const c of pack.manifest.chunks) {
+      minX = Math.min(minX, c.ix * s);
+      maxX = Math.max(maxX, (c.ix + 1) * s);
+      minZ = Math.min(minZ, c.iz * s);
+      maxZ = Math.max(maxZ, (c.iz + 1) * s);
+    }
+    const cx = (minX + maxX) / 2;
+    const cz = (minZ + maxZ) / 2;
+    const shadow = sun.shadow.camera;
+    shadow.left = -(maxX - minX) / 2;
+    shadow.right = (maxX - minX) / 2;
+    shadow.top = (maxZ - minZ) / 2;
+    shadow.bottom = -(maxZ - minZ) / 2;
+    shadow.updateProjectionMatrix();
+    sun.position.set(cx + 0.4 * (maxX - minX), 600, cz + 0.3 * (maxZ - minZ));
+    sun.target.position.set(cx, 0, cz);
+    scene.add(sun.target);
+
+    camera.position.set(cx, 0.55 * (maxZ - minZ), cz + 0.7 * (maxZ - minZ));
+    camera.lookAt(cx, 0, cz);
+
+    const focus = new THREE.Vector2(cx, cz);
+    shell.onFrame(() => streamer.update(focus));
+
+    installBenchOverlay();
+    const total = pack.manifest.chunks.length;
+    window.__benchInfo = () => {
+      const st = streamer.stats();
+      return (
+        `three r${THREE.REVISION} · ${describeProfile(profile)} · ` +
+        `${pack.manifest.city} v${pack.manifest.version} · ` +
+        `chunks ${st.visible}/${total} (pending ${st.pending}, ` +
+        `cached ${st.cached})`
+      );
+    };
+    window.__benchInfo(); // populate before the first bench sample
+  } catch (err) {
+    createFailurePanel(
+      `Could not load city "${cityId}": ` +
+        (err instanceof Error ? err.message : String(err)),
+    );
+  }
+})();
 
 const physics = await createPhysicsDemo();
 shell.onStep(() => physics.step());
@@ -51,8 +101,4 @@ shell.onFrame((dt) => {
   physicsCube.position.set(p.x, p.y, p.z);
   physicsCube.quaternion.set(q.x, q.y, q.z, q.w);
 });
-
-camera.position.set(4, 3.2, 6);
-camera.lookAt(0, 1.2, 0);
-sun.position.set(5, 8, 4);
 shell.start();
