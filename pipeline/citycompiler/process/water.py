@@ -133,7 +133,9 @@ def _water_surface_mesh(poly: Polygon, level_at) -> tuple[np.ndarray, np.ndarray
     if not len(verts2):
         return np.zeros((0, 3), np.float32), tris
     ys = np.array([level_at(x, z) for x, z in verts2], dtype=float)
-    verts = np.column_stack([verts2, ys]).astype(np.float32)
+    # game axes (02-conventions): (x = east, y = height, z = south)
+    verts = np.column_stack([verts2[:, :1], ys, verts2[:, 1:2]]) \
+        .astype(np.float32)
     return verts, tris
 
 

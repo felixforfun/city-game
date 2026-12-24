@@ -1,7 +1,7 @@
 {
  "city": "_fixture",
- "version": "abf2a68-2026-12-24",
- "generated": "2026-12-24T17:50:41+00:00",
+ "version": "64da915-2026-12-24",
+ "generated": "2026-12-24T18:25:18+00:00",
  "area": "box:test",
  "metrics": {
   "building_coverage": 0.0105,
@@ -37,10 +37,10 @@
    "volume_ok": 2
   },
   "chunk_sizes": {
-   "total_bytes": 2760235,
+   "total_bytes": 2767671,
    "largest": {
-    "id": "c_1_0",
-    "bytes": 396765
+    "id": "c_0_-1",
+    "bytes": 352668
    },
    "chunks": 16
   },

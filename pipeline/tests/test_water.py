@@ -109,14 +109,14 @@ def test_no_road_vertex_below_terrain(built) -> None:
     verts = npz["verts"]
     bad = 0
     for v in verts[::37]:
-        x, z = float(v[0]), float(v[1])
+        x, z = float(v[0]), float(v[2])   # game axes: (x, height, z)
         # the 2 m blend shoulder rises right outside the road edge, so a
         # single sample at an edge vertex overestimates; require that no
         # terrain within 1.5 m is meaningfully above the vertex
         window = [sample(x + dx, z + dz)
                   for dx in (-1.5, 0.0, 1.5) for dz in (-1.5, 0.0, 1.5)]
         lowest = min(t for t in window if np.isfinite(t))
-        if float(v[2]) < lowest - 0.02:
+        if float(v[1]) < lowest - 0.02:
             bad += 1
     assert bad == 0
 

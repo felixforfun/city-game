@@ -1,6 +1,6 @@
 # geodata QA report — _fixture
 
-version `abf2a68-2026-12-24`, generated 2026-12-24T17:50:41+00:00, area `box:test`
+version `64da915-2026-12-24`, generated 2026-12-24T18:25:18+00:00, area `box:test`
 
 ## Metrics
 
@@ -16,7 +16,7 @@ version `abf2a68-2026-12-24`, generated 2026-12-24T17:50:41+00:00, area `box:tes
 | water_depth_ok | 1.0 |
 | props | 200 |
 | chunks total (MB) | 2.8 |
-| largest chunk | c_1_0 (397 kB) |
+| largest chunk | c_0_-1 (353 kB) |
 | terrain seam step (m) | 0.01 |
 | duplicate buildings | 0 |
 

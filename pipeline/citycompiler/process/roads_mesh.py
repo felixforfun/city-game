@@ -132,7 +132,9 @@ def _surface_tris(poly, drape, y_offset=0.0) -> tuple[np.ndarray, np.ndarray]:
     if not len(verts2):
         return np.zeros((0, 3), np.float32), tris
     ys = np.array([(drape(x, y) + y_offset) for x, y in verts2], dtype=float)
-    verts = np.column_stack([verts2, ys]).astype(np.float32)
+    # game axes (02-conventions): (x = east, y = height, z = south)
+    verts = np.column_stack([verts2[:, :1], ys, verts2[:, 1:2]]) \
+        .astype(np.float32)
     return verts, tris
 
 
@@ -210,7 +212,7 @@ def _bridge_mesh(sink, key, members, deck_poly, walks, ids) -> None:
     top, tris = _surface_tris(deck_poly, drape)
     bottom = top.copy()
     if len(top):
-        bottom[:, 2] -= DECK_THICKNESS
+        bottom[:, 1] -= DECK_THICKNESS
     sink.add(f"bridge_deck_top/{key[0]}/{key[1]}", "bridge_deck", top, tris, ids,
              collider=True)
     flipped = tris[:, ::-1] if len(tris) else tris
@@ -233,9 +235,9 @@ def _deck_walls(sink, key, deck_poly, drape, ids) -> None:
         for a, b in zip(ring, ring[1:]):
             ha, hb = drape(*a), drape(*b)
             base = len(verts)
-            verts.extend([[a[0], a[1], ha], [b[0], b[1], hb],
-                          [b[0], b[1], hb - DECK_THICKNESS],
-                          [a[0], a[1], ha - DECK_THICKNESS]])
+            verts.extend([[a[0], ha, a[1]], [b[0], hb, b[1]],
+                          [b[0], hb - DECK_THICKNESS, b[1]],
+                          [a[0], ha - DECK_THICKNESS, a[1]]])
             tris.extend([[base, base + 1, base + 2],
                          [base, base + 2, base + 3]])
     sink.add(f"bridge_deck_wall/{key[0]}/{key[1]}", "bridge_deck",
@@ -261,9 +263,9 @@ def _railing(sink, key, way, drape, ids) -> None:
             for a, b in zip(ring, ring[1:]):
                 ha, hb = drape(*a), drape(*b)
                 base = len(verts)
-                verts.extend([[a[0], a[1], ha], [b[0], b[1], hb],
-                              [b[0], b[1], hb + RAILING_HEIGHT],
-                              [a[0], a[1], ha + RAILING_HEIGHT]])
+                verts.extend([[a[0], ha, a[1]], [b[0], hb, b[1]],
+                              [b[0], hb + RAILING_HEIGHT, b[1]],
+                              [a[0], ha + RAILING_HEIGHT, a[1]]])
                 tris.extend([[base, base + 1, base + 2],
                              [base, base + 2, base + 3]])
         sink.add(f"railing/{key[0]}/{key[1]}/{side}", "railing",
@@ -292,7 +294,9 @@ def _pier_mesh(sink, way, water_polys: list[tuple]) -> None:
     verts2, tris = _triangulate([poly])
     if not len(verts2):
         return
-    verts = np.column_stack([verts2, np.full(len(verts2), level)]).astype(np.float32)
+    verts = np.column_stack([verts2[:, :1],
+                             np.full(len(verts2), level),
+                             verts2[:, 1:2]]).astype(np.float32)
     sink.add(f"pier/{way.id}", "pier", verts, tris, [way.id], collider=True)
 
 
@@ -315,12 +319,14 @@ def _rail_mesh(sink, way, terrain_at) -> None:
             for a, b in zip(ring, ring[1:]):
                 ha, hb = drape(*a), drape(*b)
                 base = len(verts)
-                verts.extend([[a[0] - 0.075, a[1], ha], [b[0] - 0.075, b[1], hb],
-                              [b[0] + 0.075, b[1], hb], [a[0] + 0.075, a[1], ha],
-                              [a[0] - 0.075, a[1], ha + RAIL_HEIGHT],
-                              [b[0] - 0.075, b[1], hb + RAIL_HEIGHT],
-                              [b[0] + 0.075, b[1], hb + RAIL_HEIGHT],
-                              [a[0] + 0.075, a[1], ha + RAIL_HEIGHT]])
+                verts.extend([[a[0] - 0.075, ha, a[1]],
+                              [b[0] - 0.075, hb, b[1]],
+                              [b[0] + 0.075, hb, b[1]],
+                              [a[0] + 0.075, ha, a[1]],
+                              [a[0] - 0.075, ha + RAIL_HEIGHT, a[1]],
+                              [b[0] - 0.075, hb + RAIL_HEIGHT, b[1]],
+                              [b[0] + 0.075, hb + RAIL_HEIGHT, b[1]],
+                              [a[0] + 0.075, ha + RAIL_HEIGHT, a[1]]])
                 tris.extend([[base + 4, base + 5, base + 6], [base + 4, base + 6, base + 7],
                              [base + 0, base + 5, base + 4], [base + 0, base + 1, base + 5],
                              [base + 1, base + 6, base + 5], [base + 1, base + 2, base + 6],

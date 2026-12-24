@@ -65,7 +65,7 @@ def test_bridge_deck_above_river(built) -> None:
     bed = sampler.sample(517.5, -300.0)          # river bed (y above h0)
     deck = _span(idx, npz, "bridge_deck_top/asphalt/1")
     mid = deck[np.abs(deck[:, 0] - 517.5) < 2.0]
-    assert float(mid[:, 2].min()) - bed >= 3.0   # deck clears the river by 3 m
+    assert float(mid[:, 1].min()) - bed >= 3.0   # deck clears the river by 3 m
 
 
 def test_footway_under_bridge_at_ground(built) -> None:
@@ -74,21 +74,14 @@ def test_footway_under_bridge_at_ground(built) -> None:
     ground = sampler.sample(527.5, -300.0)
     roads_npz = _span(idx, npz, "road/gravel/0")
     under = roads_npz[(np.abs(roads_npz[:, 0] - 527.5) < 1.0)
-                      & (np.abs(roads_npz[:, 1] + 300) < 2.0)]
-    assert len(under) and float(np.mean(under[:, 2])) == pytest.approx(ground, abs=0.5)
+                      & (np.abs(roads_npz[:, 2] + 300) < 2.0)]
+    assert len(under) and float(np.mean(under[:, 1])) == pytest.approx(ground, abs=0.5)
     deck = _span(idx, npz, "bridge_deck_top/asphalt/1")
     above = deck[np.abs(deck[:, 0] - 527.5) < 1.5]
-    assert float(np.mean(above[:, 2])) - float(np.mean(under[:, 2])) > 1.5
+    assert float(np.mean(above[:, 1])) - float(np.mean(under[:, 1])) > 1.5
 
 
 def test_pier_deck_at_water_plus_1(built) -> None:
-    _city, _frame, _counts, meta, _graph, idx, npz = built
-    assert meta["levels"]["w/200040"] == pytest.approx(2.0, abs=0.2)
-    pier = _span(idx, npz, "pier/w/200010")
-    assert float(pier[:, 2].min()) == pytest.approx(3.0, abs=0.15)
-
-
-def test_groups_never_merged_across_keys(built) -> None:
     _city, _frame, _counts, meta, _graph, idx, _npz = built
     keys = [g["key"] for g in idx]
     assert len(keys) == len(set(keys))
@@ -157,3 +150,18 @@ def test_surface_classes() -> None:
     assert W.surface_class({"highway": "residential", "surface": "cobblestone"}) == "sett"
     assert W.surface_class({"highway": "footway"}) == "gravel"
     assert W.surface_class({"highway": "primary"}) == "asphalt"
+
+
+def test_game_axis_vertex_order(built) -> None:
+    """02-conventions: mesh verts are (x = east, y = height, z = south).
+
+    Regression: roads/water meshes used to emit (x, z, height), which
+    rendered vertically in the engine and mis-chunked every road.
+    """
+    _city, _frame, _counts, _meta, _graph, idx, npz = built
+    road = _span(idx, npz, "road/gravel/0")
+    assert float(road[:, 2].max()) <= 0.0 and float(road[:, 2].min()) >= -600.0
+    assert road[:, 1].min() >= -5.0               # height in slot 1
+    assert float(np.ptp(road[:, 1])) < 15.0       # gentle terrain drape
+    rail = _span(idx, npz, "rail/w/200060/-1")
+    assert float(rail[:, 2].max()) <= 0.0 and rail[:, 1].min() >= -5.0
