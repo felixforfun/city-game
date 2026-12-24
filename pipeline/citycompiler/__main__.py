@@ -256,7 +256,7 @@ def cmd_box(args: argparse.Namespace) -> int:
 STAGES = ["terrain_raw", "roads", "water", "terrain_final", "buildings", "ground",
           "props", "pois", "chunks", "minimap", "qa"]
 READY_STAGES = {"terrain_raw", "roads", "water", "terrain_final", "buildings",
-                "ground", "props", "pois", "chunks"}
+                "ground", "props", "pois", "chunks", "minimap"}
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -323,6 +323,13 @@ def cmd_build(args: argparse.Namespace) -> int:
                   f"total {qa['total_bytes'] / 1e6:.1f} MB, "
                   f"largest {qa['largest']['id']} "
                   f"({qa['largest']['bytes'] / 1e3:.0f} kB)")
+        elif stage == "minimap":
+            from .process import minimap
+
+            qa = minimap.run_minimap(city, area, city.build_dir / "work")
+            print(f"build minimap: {qa['tiles']} tiles "
+                  f"per zoom {qa['per_zoom']}, "
+                  f"coverage {qa['coverage_bounds']}")
         elif stage == "terrain_final":
             from .process import terrain_final
 

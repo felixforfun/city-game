@@ -17,7 +17,7 @@ BUILD = Path(__file__).resolve().parents[2] / "cities" / "_fixture" / "build"
 @pytest.fixture(scope="module")
 def built():
     city = config.load("_fixture")
-    area = config.Area("box:test", shp_box(0, -600, 600, 0), 250, 2500)
+    area = config.resolve_area(city, "box:test")
     qa = ground.run_ground(city, area, BUILD / "work")
     return city, qa
 

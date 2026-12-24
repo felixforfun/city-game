@@ -17,7 +17,7 @@ BUILD = Path(__file__).resolve().parents[2] / "cities" / "_fixture" / "build"
 @pytest.fixture(scope="module")
 def built():
     city = config.load("_fixture")
-    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    area = config.resolve_area(city, "box:test")
     qa = chunks_mod.run_chunks(city, area, BUILD / "work")
     manifest = json.loads((BUILD / "manifest.json").read_text())
     return city, qa, manifest
@@ -153,7 +153,7 @@ def test_size_report_and_licence(built) -> None:
 
 def test_deterministic(built) -> None:
     city, _qa, _m = built
-    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    area = config.resolve_area(city, "box:test")
     chunks_mod.run_chunks(city, area, BUILD / "work")
     again = json.loads((BUILD / "manifest.json").read_text())
     _city, _qa2, first = built

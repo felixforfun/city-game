@@ -22,7 +22,7 @@ def props():
     city = config.load("_fixture")
     from shapely.geometry import box
 
-    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    area = config.resolve_area(city, "box:test")
     qa = props_mod.run_props(city, area, WORK / "work")
     list_ = json.loads((WORK / "work" / "props" / "props.json").read_text())
     return city, qa, list_
@@ -51,7 +51,7 @@ def test_deterministic(props) -> None:
     city = config.load("_fixture")
     from shapely.geometry import box
 
-    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    area = config.resolve_area(city, "box:test")
     props_mod.run_props(city, area, WORK / "work")
     again = json.loads((WORK / "work" / "props" / "props.json").read_text())
     assert again == list_

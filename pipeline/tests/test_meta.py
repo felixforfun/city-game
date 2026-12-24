@@ -27,7 +27,7 @@ def built():
     city = config.load("_fixture")
     from shapely.geometry import box
 
-    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    area = config.resolve_area(city, "box:test")
     qa = meta_stage.run_pois(city, area, WORK / "work")
     return city, qa
 
@@ -76,7 +76,7 @@ def test_synthetic_entrances_when_unmapped(built, monkeypatch) -> None:
                         lambda *a, **k: patched)
     from shapely.geometry import box
 
-    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    area = config.resolve_area(city, "box:test")
     qa = meta_stage.run_pois(city, area, WORK / "work")
     assert qa["entrances_mapped"] == 0
     assert qa["entrances_synthetic"] == 2    # bakery + café have roads <= 15 m

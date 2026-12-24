@@ -18,7 +18,7 @@ def built():
     city = config.load("_fixture")
     from shapely.geometry import box
 
-    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    area = config.resolve_area(city, "box:test")
     qa = buildings.run_buildings(city, area, WORK)
     npz = np.load(WORK / "buildings" / "buildings_osm.npz")
     index = json.loads((WORK / "buildings" / "index_osm.json").read_text())

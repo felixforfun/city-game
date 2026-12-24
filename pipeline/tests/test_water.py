@@ -20,7 +20,7 @@ def built():
     city = config.load("_fixture")
     from shapely.geometry import box
 
-    area = config.Area("box:test", box(0, -600, 600, 0), 250, 2500)
+    area = config.resolve_area(city, "box:test")
     terrain_raw.run_terrain_raw(city, area, WORK)
     roads.run_roads(city, area, WORK)
     water.run_water(city, area, WORK)

@@ -1,0 +1,22 @@
+{
+  "background": "#e8e4dc",
+  "order": ["water", "parks", "buildings", "rail", "roads"],
+  "water": {"fill": "#9cc0e0"},
+  "parks": {"fill": "#b5d4a0"},
+  "buildings": {"fill": "#cfc9bd", "stroke": "#a89f8f"},
+  "rail": {"stroke": "#8a8a8a", "width_m": 2.5},
+  "roads": {
+    "default": {"stroke": "#ffffff", "width_m": 4},
+    "primary": {"stroke": "#f0c860", "width_m": 9},
+    "secondary": {"stroke": "#f5d98a", "width_m": 7},
+    "tertiary": {"stroke": "#ffffff", "width_m": 6},
+    "residential": {"stroke": "#ffffff", "width_m": 5},
+    "service": {"stroke": "#f2f0eb", "width_m": 3.5},
+    "living_street": {"stroke": "#ffffff", "width_m": 4.5},
+    "footway": {"stroke": "#d9c9a8", "width_m": 1.5},
+    "path": {"stroke": "#d9c9a8", "width_m": 1.2},
+    "track": {"stroke": "#d9c9a8", "width_m": 2},
+    "pedestrian": {"stroke": "#e8e2d4", "width_m": 3},
+    "steps": {"stroke": "#d9c9a8", "width_m": 1.2}
+  }
+}
