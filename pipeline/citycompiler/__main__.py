@@ -256,7 +256,7 @@ def cmd_box(args: argparse.Namespace) -> int:
 STAGES = ["terrain_raw", "roads", "water", "terrain_final", "buildings", "ground",
           "props", "pois", "chunks", "minimap", "qa"]
 READY_STAGES = {"terrain_raw", "roads", "water", "terrain_final", "buildings",
-                "ground"}
+                "ground", "props"}
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -300,6 +300,12 @@ def cmd_build(args: argparse.Namespace) -> int:
             print(f"build ground: {qa['chunks']} ground.png chunks, "
                   f"{qa['polys']} class polys, "
                   f"classes={qa['classes']}")
+        elif stage == "props":
+            from .process import props
+
+            qa = props.run_props(city, area, city.build_dir / "work")
+            print(f"build props: {qa['props']} props, counts={qa['counts']}, "
+                  f"skipped={qa['skipped']}")
         elif stage == "terrain_final":
             from .process import terrain_final
 
