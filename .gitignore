@@ -5,6 +5,7 @@
 # generated data and caches
 cities/*/build/
 cities/*/cache/
+!cities/_fixture/cache/
 research/cache/
 dist/
 node_modules/

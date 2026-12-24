@@ -1,0 +1,6 @@
+{
+  "businesses": [
+    {"poi": "poi_osm_n100001", "name": "Bäckerei Morgenkruste", "category": "bakery", "sign_style": "painted_board", "fictional": true},
+    {"poi": "poi_osm_n100002", "name": "Café Hilde", "category": "cafe", "sign_style": "gold_letters", "fictional": true}
+  ]
+}

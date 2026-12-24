@@ -1,0 +1,17 @@
+{
+  "facts": [
+    {"id": "fact_fixture_bakery", "category": "food_drink",
+     "claim_en": "Fixture Town's bakeries sell a pretzel-shaped roll called the Fixturl (synthetic fixture fact).",
+     "claim_local": "Fixturstadts Bäckereien verkaufen ein brezelförmiges Brötchen namens Fixturl (synthetischer Testfakt).",
+     "sources": [{"url": "https://example.org/fixture-town/food", "title": "Fixture Town food guide (synthetic)", "accessed": "2027-01-01", "quality": "A"}],
+     "verified": true, "sensitivity": "none", "used_in": ["ms_fixture_prologue", "poi_osm_n100001"]},
+    {"id": "fact_fixture_tower", "category": "architecture",
+     "claim_en": "The Fixture Tower is the town's oldest building and has a green glazed-tile roof (synthetic fixture fact).",
+     "sources": [{"url": "https://example.org/fixture-town/tower", "title": "Fixture Town heritage list (synthetic)", "accessed": "2027-01-01", "quality": "A"}],
+     "verified": true, "sensitivity": "none", "used_in": ["lm_fixture_tower"]},
+    {"id": "fact_fixture_plate", "category": "plate_code",
+     "claim_en": "Vehicles registered in Fixture Town carry the code FX (synthetic fixture fact).",
+     "sources": [{"url": "https://example.org/fixture-town/plates", "title": "Registration codes (synthetic)", "accessed": "2027-01-01", "quality": "A"}],
+     "verified": true, "sensitivity": "none", "used_in": ["world.plate"]}
+  ]
+}

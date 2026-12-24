@@ -3,12 +3,10 @@
 track: A            city: —            phase file: playbook/track-a-engine/A0-bootstrap.md
 
 ## Current task
-A0.7 — Offline fixture city: copy `_fixture` pack, hand-written OSM XML, DEM generator, LoD2 CityGML, expected-counts README.
+A0.8 — `make check`: wire `guard_engine.py`, validators, pytest, typecheck, vitest, eslint into `tools/task.py check`.
 Plan:
-- copy `playbook/examples/_fixture/` to `cities/_fixture/`
-- author `cache/manual/osm/fixture.osm` inside the 600 m square with all required features
-- `tools/make_fixture_dem.py` (1 m GeoTIFF: hill, river valley, flat pond) and tiny LoD2 CityGML (3 buildings)
-- `cities/_fixture/README.md` with exact expected counts; `python tools/validate.py _fixture` green
+- run the ordered checks from the card; ask (once) whether GitHub Actions CI is wanted
+- green on the repo as it stands
 
 ## Waiting
 none
@@ -19,6 +17,7 @@ none
 <!-- BLOCKED <task> — command, last 30 lines of output, attempts, best hypothesis -->
 
 ## Done (newest first)
+- DONE A0.7 Fixture city — `cities/_fixture/` copied unchanged from the playbook examples; `cache/manual/osm/fixture.osm` (184 nodes, 34 ways, 3 relations: 4 streets + primary bridge deck, 2 footways + 2 park paths, square, 16-gon pond, 15 m river, pier, park, rail+platform, parking, 12 buildings + 1 building:part, 20 trees, tree row, 5 shops, 2 benches, fountain, 2 entrances, 3 admin relations); `tools/make_fixture_dem.py` (pure-Python GeoTIFF writer, 601×601 float32 1 m, 12 m hill, river valley, flat pond at 102 m); LoD2 `fixture_lod2.gml` (3 buildings: flat tower `FIXTURE_LOD2_0001`, gabled bakery, hipped café with courtyard hole); `cities/_fixture/README.md` exact counts; `pipeline/.venv/bin/python tools/validate.py _fixture` ✅; DEM tags and sample heights verified by re-reading the TIFF
 - DONE A0.6 Engine guard — `tools/guard_engine.py` collects city id + `guard_terms` from every `cities/*/city.yaml` except `_fixture`, whole-word case-insensitive scan over `engine/src`, `pipeline/citycompiler`, `tools` (`*.ts/tsx/js/mjs/py/glsl/wgsl`) and `engine/assets/**/*.json`, exceptions in `tools/guard_allow.txt`; `pipeline/tests/test_guard.py` (5 tests: fail/pass/allow/guard-term/fixture); `pipeline/.venv/bin/pytest pipeline -q` ✅ (33 passed), `pipeline/.venv/bin/python tools/guard_engine.py` ✅ (no guarded cities yet, exit 0)
 - DONE A0.5 Shared helpers — `engine/src/core/helpers.ts` + `pipeline/citycompiler/util/` (rng.py, geo.py): fnv1a32, mulberry32 (canonical, seed-0 first output matches published vector `4434b462`), seeded, headingToYaw (−deg rad), frameFromUTM/utmFromFrame, chunkOf; shared `tests/vectors.json` (10 cases/function) generated once from Python; vitest 9 ✅, pytest 28 ✅ (both languages pass the same vectors); tsconfig gained `resolveJsonModule`
 - DONE A0.4 Schemas and validator — copied 14 schemas to `schemas/`, implemented `tools/validate.py` (+ `validate_common.py`, `validate_lib.py`) with schema validation, archetype params hook, cross-file id/i18n/fact checks, medal ordering, build POI/entrance checks when a build exists, markdown `[fact_…]` checks, and `--self-test`; `pipeline/tests/test_validate.py` (19 tests including broken copies of every example file); `pipeline/.venv/bin/python tools/validate.py --self-test` ✅, `pipeline/.venv/bin/pytest pipeline -q` ✅ (22 passed), broken landmark copy prints `file: landmarks.0.category: …` and exits 1 ✅

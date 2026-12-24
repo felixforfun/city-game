@@ -1,0 +1,39 @@
+id: _fixture
+name: Fixture Town
+country: DE
+region: XX
+locales: [de, en]
+profile: desktop
+seed: 1
+frame:
+  crs: "EPSG:25832"
+  origin_e: 500000
+  origin_n: 5300000
+  h0: 100
+  vertical_datum: synthetic
+  chunk_size_m: 250
+  frozen: true
+water_bodies:
+  - id: fixture_pond
+    match: {natural: water, name: Fixture Pond}
+    level_m: null
+    level_source: dem_median
+    bathymetry: {shore_slope: 0.2, max_depth_m: 4}
+sources:
+  osm: {method: fixture, extract: cache/manual/osm/fixture.osm}
+  buildings: {adapter: lod2_manual, params: {folder: cache/manual/lod2, fallback_osm: true}}
+  terrain: {adapter: dem_manual, params: {folder: cache/manual/dem}}
+districts:
+  method: osm_admin
+  admin_levels: [10]
+pilot:
+  selection: {district: oldtown}
+  ring_l1_m: 100
+  ring_l2_m: 300
+art: {style: stylized_real}
+gameplay:
+  vehicles: [on_foot, car, boat]
+  arcade_unlocked: true
+defaults:
+  roof: {shape: gabled, angle_deg: 40}
+targets: null

@@ -1,0 +1,744 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="fixture-generator">
+  <node id="100001" lat="47.8545656" lon="9.0024063">
+    <tag k="shop" v="bakery"/>
+    <tag k="name" v="Backstube Nord"/>
+  </node>
+  <node id="100002" lat="47.8548175" lon="9.0031014">
+    <tag k="amenity" v="cafe"/>
+    <tag k="name" v="Café Ost"/>
+  </node>
+  <node id="100003" lat="47.8555013" lon="9.0034758">
+    <tag k="amenity" v="fountain"/>
+    <tag k="name" v="Marktbrunnen"/>
+  </node>
+  <node id="100007" lat="47.8546196" lon="9.0024063">
+    <tag k="entrance" v="main"/>
+  </node>
+  <node id="100008" lat="47.8547635" lon="9.0031014">
+    <tag k="entrance" v="main"/>
+  </node>
+  <node id="100010" lat="47.8538098" lon="9.0004010">
+    <tag k="shop" v="convenience"/>
+    <tag k="name" v="Tante Emma Fix"/>
+  </node>
+  <node id="100011" lat="47.8538098" lon="9.0009358">
+    <tag k="shop" v="books"/>
+    <tag k="name" v="Buchladen Ost"/>
+  </node>
+  <node id="100012" lat="47.8538098" lon="9.0014705">
+    <tag k="shop" v="hairdresser"/>
+    <tag k="name" v="Salon West"/>
+  </node>
+  <node id="100020" lat="47.8577957" lon="9.0008021">
+    <tag k="amenity" v="bench"/>
+  </node>
+  <node id="100021" lat="47.8557712" lon="9.0036095">
+    <tag k="amenity" v="bench"/>
+  </node>
+  <node id="1000001" lat="47.8533419" lon="9.0000000">
+  </node>
+  <node id="1000002" lat="47.8533417" lon="9.0080207">
+  </node>
+  <node id="1000003" lat="47.8587401" lon="9.0080215">
+  </node>
+  <node id="1000004" lat="47.8587404" lon="9.0000000">
+  </node>
+  <node id="1000005" lat="47.8533419" lon="9.0000000">
+  </node>
+  <node id="1000006" lat="47.8533419" lon="9.0000000">
+  </node>
+  <node id="1000007" lat="47.8533419" lon="9.0040103">
+  </node>
+  <node id="1000008" lat="47.8587403" lon="9.0040108">
+  </node>
+  <node id="1000009" lat="47.8587404" lon="9.0000000">
+  </node>
+  <node id="1000010" lat="47.8533419" lon="9.0000000">
+  </node>
+  <node id="1000011" lat="47.8533419" lon="9.0040103">
+  </node>
+  <node id="1000012" lat="47.8533417" lon="9.0080207">
+  </node>
+  <node id="1000013" lat="47.8587401" lon="9.0080215">
+  </node>
+  <node id="1000014" lat="47.8587403" lon="9.0040108">
+  </node>
+  <node id="1000015" lat="47.8533419" lon="9.0040103">
+  </node>
+  <node id="1000016" lat="47.8560412" lon="9.0000000">
+  </node>
+  <node id="1000017" lat="47.8560411" lon="9.0040105">
+  </node>
+  <node id="1000018" lat="47.8560409" lon="9.0080211">
+  </node>
+  <node id="1000019" lat="47.8560410" lon="9.0066842">
+  </node>
+  <node id="1000020" lat="47.8560409" lon="9.0071521">
+  </node>
+  <node id="1000021" lat="47.8533419" lon="9.0020052">
+  </node>
+  <node id="1000022" lat="47.8560412" lon="9.0020053">
+  </node>
+  <node id="1000023" lat="47.8587404" lon="9.0020054">
+  </node>
+  <node id="1000024" lat="47.8533418" lon="9.0060155">
+  </node>
+  <node id="1000025" lat="47.8560410" lon="9.0060158">
+  </node>
+  <node id="1000026" lat="47.8587402" lon="9.0060161">
+  </node>
+  <node id="1000027" lat="47.8546916" lon="9.0000000">
+  </node>
+  <node id="1000028" lat="47.8546915" lon="9.0040104">
+  </node>
+  <node id="1000029" lat="47.8546913" lon="9.0080209">
+  </node>
+  <node id="1000030" lat="47.8561311" lon="9.0013369">
+  </node>
+  <node id="1000031" lat="47.8561310" lon="9.0053474">
+  </node>
+  <node id="1000032" lat="47.8555911" lon="9.0070518">
+  </node>
+  <node id="1000033" lat="47.8564908" lon="9.0070519">
+  </node>
+  <node id="1000034" lat="47.8578407" lon="9.0006684">
+  </node>
+  <node id="1000035" lat="47.8578406" lon="9.0017380">
+  </node>
+  <node id="1000036" lat="47.8574808" lon="9.0012032">
+  </node>
+  <node id="1000037" lat="47.8582005" lon="9.0012032">
+  </node>
+  <node id="1000038" lat="47.8550964" lon="9.0028742">
+  </node>
+  <node id="1000039" lat="47.8550964" lon="9.0038099">
+  </node>
+  <node id="1000040" lat="47.8557262" lon="9.0038100">
+  </node>
+  <node id="1000041" lat="47.8557262" lon="9.0028742">
+  </node>
+  <node id="1000042" lat="47.8550964" lon="9.0028742">
+  </node>
+  <node id="1000043" lat="47.8569408" lon="9.0053475">
+  </node>
+  <node id="1000044" lat="47.8568031" lon="9.0053068">
+  </node>
+  <node id="1000045" lat="47.8566863" lon="9.0051908">
+  </node>
+  <node id="1000046" lat="47.8566083" lon="9.0050173">
+  </node>
+  <node id="1000047" lat="47.8565809" lon="9.0048127">
+  </node>
+  <node id="1000048" lat="47.8566083" lon="9.0046081">
+  </node>
+  <node id="1000049" lat="47.8566863" lon="9.0044346">
+  </node>
+  <node id="1000050" lat="47.8568031" lon="9.0043187">
+  </node>
+  <node id="1000051" lat="47.8569408" lon="9.0042780">
+  </node>
+  <node id="1000052" lat="47.8570786" lon="9.0043187">
+  </node>
+  <node id="1000053" lat="47.8571953" lon="9.0044346">
+  </node>
+  <node id="1000054" lat="47.8572733" lon="9.0046081">
+  </node>
+  <node id="1000055" lat="47.8573007" lon="9.0048128">
+  </node>
+  <node id="1000056" lat="47.8572733" lon="9.0050174">
+  </node>
+  <node id="1000057" lat="47.8571953" lon="9.0051909">
+  </node>
+  <node id="1000058" lat="47.8570785" lon="9.0053068">
+  </node>
+  <node id="1000059" lat="47.8569408" lon="9.0053475">
+  </node>
+  <node id="1000060" lat="47.8533417" lon="9.0068176">
+  </node>
+  <node id="1000061" lat="47.8533417" lon="9.0070181">
+  </node>
+  <node id="1000062" lat="47.8587402" lon="9.0070188">
+  </node>
+  <node id="1000063" lat="47.8587402" lon="9.0068183">
+  </node>
+  <node id="1000064" lat="47.8533417" lon="9.0068176">
+  </node>
+  <node id="1000065" lat="47.8565809" lon="9.0048127">
+  </node>
+  <node id="1000066" lat="47.8567429" lon="9.0048127">
+  </node>
+  <node id="1000067" lat="47.8573908" lon="9.0005348">
+  </node>
+  <node id="1000068" lat="47.8573908" lon="9.0018716">
+  </node>
+  <node id="1000069" lat="47.8582905" lon="9.0018717">
+  </node>
+  <node id="1000070" lat="47.8582905" lon="9.0005348">
+  </node>
+  <node id="1000071" lat="47.8573908" lon="9.0005348">
+  </node>
+  <node id="1000072" lat="47.8578406" lon="9.0024064">
+  </node>
+  <node id="1000073" lat="47.8578405" lon="9.0064171">
+  </node>
+  <node id="1000074" lat="47.8578766" lon="9.0034759">
+  </node>
+  <node id="1000075" lat="47.8578766" lon="9.0045454">
+  </node>
+  <node id="1000076" lat="47.8578586" lon="9.0045454">
+  </node>
+  <node id="1000077" lat="47.8578586" lon="9.0034759">
+  </node>
+  <node id="1000078" lat="47.8578766" lon="9.0034759">
+  </node>
+  <node id="1000079" lat="47.8551413" lon="9.0060826">
+  </node>
+  <node id="1000080" lat="47.8551412" lon="9.0067510">
+  </node>
+  <node id="1000081" lat="47.8555011" lon="9.0067510">
+  </node>
+  <node id="1000082" lat="47.8555012" lon="9.0060826">
+  </node>
+  <node id="1000083" lat="47.8551413" lon="9.0060826">
+  </node>
+  <node id="1000084" lat="47.8552764" lon="9.0030747">
+  </node>
+  <node id="1000085" lat="47.8552763" lon="9.0032084">
+  </node>
+  <node id="1000086" lat="47.8551864" lon="9.0032084">
+  </node>
+  <node id="1000087" lat="47.8551864" lon="9.0030747">
+  </node>
+  <node id="1000088" lat="47.8552764" lon="9.0030747">
+  </node>
+  <node id="1000089" lat="47.8546196" lon="9.0022993">
+  </node>
+  <node id="1000090" lat="47.8546196" lon="9.0025132">
+  </node>
+  <node id="1000091" lat="47.8545116" lon="9.0025132">
+  </node>
+  <node id="1000092" lat="47.8545116" lon="9.0022993">
+  </node>
+  <node id="1000093" lat="47.8546196" lon="9.0022993">
+  </node>
+  <node id="1000094" lat="47.8548715" lon="9.0029945">
+  </node>
+  <node id="1000095" lat="47.8548715" lon="9.0032084">
+  </node>
+  <node id="1000096" lat="47.8547635" lon="9.0032084">
+  </node>
+  <node id="1000097" lat="47.8547635" lon="9.0029945">
+  </node>
+  <node id="1000098" lat="47.8548715" lon="9.0029945">
+  </node>
+  <node id="1000099" lat="47.8537918" lon="9.0002674">
+  </node>
+  <node id="1000100" lat="47.8537918" lon="9.0005347">
+  </node>
+  <node id="1000101" lat="47.8536119" lon="9.0005347">
+  </node>
+  <node id="1000102" lat="47.8536119" lon="9.0002674">
+  </node>
+  <node id="1000103" lat="47.8537918" lon="9.0002674">
+  </node>
+  <node id="1000104" lat="47.8537918" lon="9.0008021">
+  </node>
+  <node id="1000105" lat="47.8537918" lon="9.0010694">
+  </node>
+  <node id="1000106" lat="47.8536119" lon="9.0010694">
+  </node>
+  <node id="1000107" lat="47.8536119" lon="9.0008021">
+  </node>
+  <node id="1000108" lat="47.8537918" lon="9.0008021">
+  </node>
+  <node id="1000109" lat="47.8537918" lon="9.0013368">
+  </node>
+  <node id="1000110" lat="47.8537918" lon="9.0016041">
+  </node>
+  <node id="1000111" lat="47.8536119" lon="9.0016041">
+  </node>
+  <node id="1000112" lat="47.8536119" lon="9.0013368">
+  </node>
+  <node id="1000113" lat="47.8537918" lon="9.0013368">
+  </node>
+  <node id="1000114" lat="47.8542417" lon="9.0002674">
+  </node>
+  <node id="1000115" lat="47.8542417" lon="9.0005347">
+  </node>
+  <node id="1000116" lat="47.8540617" lon="9.0005347">
+  </node>
+  <node id="1000117" lat="47.8540617" lon="9.0002674">
+  </node>
+  <node id="1000118" lat="47.8542417" lon="9.0002674">
+  </node>
+  <node id="1000119" lat="47.8542417" lon="9.0008021">
+  </node>
+  <node id="1000120" lat="47.8542417" lon="9.0010694">
+  </node>
+  <node id="1000121" lat="47.8540617" lon="9.0010694">
+  </node>
+  <node id="1000122" lat="47.8540617" lon="9.0008021">
+  </node>
+  <node id="1000123" lat="47.8542417" lon="9.0008021">
+  </node>
+  <node id="1000124" lat="47.8542417" lon="9.0013368">
+  </node>
+  <node id="1000125" lat="47.8542417" lon="9.0016042">
+  </node>
+  <node id="1000126" lat="47.8540617" lon="9.0016042">
+  </node>
+  <node id="1000127" lat="47.8540617" lon="9.0013368">
+  </node>
+  <node id="1000128" lat="47.8542417" lon="9.0013368">
+  </node>
+  <node id="1000129" lat="47.8551414" lon="9.0002674">
+  </node>
+  <node id="1000130" lat="47.8551414" lon="9.0005347">
+  </node>
+  <node id="1000131" lat="47.8549615" lon="9.0005347">
+  </node>
+  <node id="1000132" lat="47.8549615" lon="9.0002674">
+  </node>
+  <node id="1000133" lat="47.8551414" lon="9.0002674">
+  </node>
+  <node id="1000134" lat="47.8551414" lon="9.0008021">
+  </node>
+  <node id="1000135" lat="47.8551414" lon="9.0010695">
+  </node>
+  <node id="1000136" lat="47.8549615" lon="9.0010695">
+  </node>
+  <node id="1000137" lat="47.8549615" lon="9.0008021">
+  </node>
+  <node id="1000138" lat="47.8551414" lon="9.0008021">
+  </node>
+  <node id="1000139" lat="47.8567610" lon="9.0002674">
+  </node>
+  <node id="1000140" lat="47.8567610" lon="9.0008021">
+  </node>
+  <node id="1000141" lat="47.8565810" lon="9.0008021">
+  </node>
+  <node id="1000142" lat="47.8565810" lon="9.0002674">
+  </node>
+  <node id="1000143" lat="47.8567610" lon="9.0002674">
+  </node>
+  <node id="1000144" lat="47.8567250" lon="9.0004011">
+  </node>
+  <node id="1000145" lat="47.8567250" lon="9.0005882">
+  </node>
+  <node id="1000146" lat="47.8565990" lon="9.0005882">
+  </node>
+  <node id="1000147" lat="47.8565990" lon="9.0004011">
+  </node>
+  <node id="1000148" lat="47.8567250" lon="9.0004011">
+  </node>
+  <node id="1000149" lat="47.8559512" lon="9.0020053">
+  </node>
+  <node id="1000150" lat="47.8559512" lon="9.0021122">
+  </node>
+  <node id="1000151" lat="47.8559512" lon="9.0022192">
+  </node>
+  <node id="1000152" lat="47.8559512" lon="9.0023261">
+  </node>
+  <node id="1000153" lat="47.8559512" lon="9.0024331">
+  </node>
+  <node id="1000154" lat="47.8559512" lon="9.0025400">
+  </node>
+  <node id="1000155" lat="47.8574808" lon="9.0006417">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000156" lat="47.8574358" lon="9.0008021">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000157" lat="47.8575257" lon="9.0010027">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000158" lat="47.8574628" lon="9.0012032">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000159" lat="47.8575707" lon="9.0014037">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000160" lat="47.8574807" lon="9.0016043">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000161" lat="47.8580206" lon="9.0006684">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000162" lat="47.8581106" lon="9.0008690">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000163" lat="47.8580386" lon="9.0010695">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000164" lat="47.8581556" lon="9.0013369">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000165" lat="47.8580926" lon="9.0015374">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000166" lat="47.8579756" lon="9.0017380">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000167" lat="47.8558162" lon="9.0028074">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000168" lat="47.8558612" lon="9.0040105">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000169" lat="47.8563110" lon="9.0044116">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000170" lat="47.8563560" lon="9.0052137">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000171" lat="47.8538818" lon="9.0001337">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000172" lat="47.8543317" lon="9.0006684">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000173" lat="47.8545116" lon="9.0017379">
+    <tag k="natural" v="tree"/>
+  </node>
+  <node id="1000174" lat="47.8556811" lon="9.0062831">
+    <tag k="natural" v="tree"/>
+  </node>
+  <way id="200000">
+    <nd ref="1000001"/>
+    <nd ref="1000002"/>
+    <nd ref="1000003"/>
+    <nd ref="1000004"/>
+    <nd ref="1000005"/>
+
+  </way>
+  <way id="200001">
+    <nd ref="1000006"/>
+    <nd ref="1000007"/>
+    <nd ref="1000008"/>
+    <nd ref="1000009"/>
+    <nd ref="1000010"/>
+
+  </way>
+  <way id="200002">
+    <nd ref="1000011"/>
+    <nd ref="1000012"/>
+    <nd ref="1000013"/>
+    <nd ref="1000014"/>
+    <nd ref="1000015"/>
+
+  </way>
+  <way id="200010">
+    <nd ref="1000065"/>
+    <nd ref="1000066"/>
+    <tag k="man_made" v="pier"/>
+    <tag k="name" v="Fixturesteg"/>
+  </way>
+  <way id="200020">
+    <nd ref="1000038"/>
+    <nd ref="1000039"/>
+    <nd ref="1000040"/>
+    <nd ref="1000041"/>
+    <nd ref="1000042"/>
+    <tag k="highway" v="pedestrian"/>
+    <tag k="area" v="yes"/>
+    <tag k="name" v="Marktplatz"/>
+  </way>
+  <way id="200030">
+    <nd ref="1000084"/>
+    <nd ref="1000085"/>
+    <nd ref="1000086"/>
+    <nd ref="1000087"/>
+    <nd ref="1000088"/>
+    <tag k="building" v="yes"/>
+    <tag k="height" v="32"/>
+    <tag k="building:levels" v="9"/>
+    <tag k="roof:shape" v="pyramidal"/>
+    <tag k="roof:height" v="4"/>
+    <tag k="name" v="Fixture-Turm"/>
+  </way>
+  <way id="200031">
+    <nd ref="1000089"/>
+    <nd ref="1000090"/>
+    <nd ref="1000091"/>
+    <nd ref="1000092"/>
+    <nd ref="1000093"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="2"/>
+    <tag k="roof:shape" v="gabled"/>
+    <tag k="roof:height" v="2.5"/>
+  </way>
+  <way id="200032">
+    <nd ref="1000094"/>
+    <nd ref="1000095"/>
+    <nd ref="1000096"/>
+    <nd ref="1000097"/>
+    <nd ref="1000098"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="2"/>
+    <tag k="roof:shape" v="hipped"/>
+    <tag k="roof:height" v="2"/>
+  </way>
+  <way id="200033">
+    <nd ref="1000099"/>
+    <nd ref="1000100"/>
+    <nd ref="1000101"/>
+    <nd ref="1000102"/>
+    <nd ref="1000103"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="3"/>
+    <tag k="roof:shape" v="gabled"/>
+    <tag k="roof:height" v="2.5"/>
+  </way>
+  <way id="200034">
+    <nd ref="1000104"/>
+    <nd ref="1000105"/>
+    <nd ref="1000106"/>
+    <nd ref="1000107"/>
+    <nd ref="1000108"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="2"/>
+    <tag k="roof:shape" v="hipped"/>
+    <tag k="roof:height" v="2"/>
+  </way>
+  <way id="200035">
+    <nd ref="1000109"/>
+    <nd ref="1000110"/>
+    <nd ref="1000111"/>
+    <nd ref="1000112"/>
+    <nd ref="1000113"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="4"/>
+    <tag k="height" v="13"/>
+    <tag k="roof:shape" v="flat"/>
+  </way>
+  <way id="200036">
+    <nd ref="1000114"/>
+    <nd ref="1000115"/>
+    <nd ref="1000116"/>
+    <nd ref="1000117"/>
+    <nd ref="1000118"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="2"/>
+    <tag k="roof:shape" v="flat"/>
+  </way>
+  <way id="200037">
+    <nd ref="1000119"/>
+    <nd ref="1000120"/>
+    <nd ref="1000121"/>
+    <nd ref="1000122"/>
+    <nd ref="1000123"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="2"/>
+    <tag k="roof:shape" v="gabled"/>
+    <tag k="roof:height" v="2.5"/>
+  </way>
+  <way id="200038">
+    <nd ref="1000124"/>
+    <nd ref="1000125"/>
+    <nd ref="1000126"/>
+    <nd ref="1000127"/>
+    <nd ref="1000128"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="3"/>
+    <tag k="roof:shape" v="hipped"/>
+    <tag k="roof:height" v="2"/>
+  </way>
+  <way id="200039">
+    <nd ref="1000129"/>
+    <nd ref="1000130"/>
+    <nd ref="1000131"/>
+    <nd ref="1000132"/>
+    <nd ref="1000133"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="2"/>
+    <tag k="roof:shape" v="gabled"/>
+    <tag k="roof:height" v="2.5"/>
+  </way>
+  <way id="200040">
+    <nd ref="1000043"/>
+    <nd ref="1000044"/>
+    <nd ref="1000045"/>
+    <nd ref="1000046"/>
+    <nd ref="1000047"/>
+    <nd ref="1000048"/>
+    <nd ref="1000049"/>
+    <nd ref="1000050"/>
+    <nd ref="1000051"/>
+    <nd ref="1000052"/>
+    <nd ref="1000053"/>
+    <nd ref="1000054"/>
+    <nd ref="1000055"/>
+    <nd ref="1000056"/>
+    <nd ref="1000057"/>
+    <nd ref="1000058"/>
+    <nd ref="1000059"/>
+    <tag k="natural" v="water"/>
+    <tag k="water" v="pond"/>
+    <tag k="name" v="Fixture Pond"/>
+  </way>
+  <way id="200041">
+    <nd ref="1000060"/>
+    <nd ref="1000061"/>
+    <nd ref="1000062"/>
+    <nd ref="1000063"/>
+    <nd ref="1000064"/>
+    <tag k="natural" v="water"/>
+    <tag k="waterway" v="riverbank"/>
+    <tag k="name" v="Fixture River"/>
+  </way>
+  <way id="200050">
+    <nd ref="1000067"/>
+    <nd ref="1000068"/>
+    <nd ref="1000069"/>
+    <nd ref="1000070"/>
+    <nd ref="1000071"/>
+    <tag k="leisure" v="park"/>
+    <tag k="name" v="Fixturepark"/>
+  </way>
+  <way id="200060">
+    <nd ref="1000072"/>
+    <nd ref="1000073"/>
+    <tag k="railway" v="rail"/>
+    <tag k="usage" v="main"/>
+    <tag k="name" v="Fixturebahn"/>
+  </way>
+  <way id="200061">
+    <nd ref="1000074"/>
+    <nd ref="1000075"/>
+    <nd ref="1000076"/>
+    <nd ref="1000077"/>
+    <nd ref="1000078"/>
+    <tag k="railway" v="platform"/>
+  </way>
+  <way id="200070">
+    <nd ref="1000079"/>
+    <nd ref="1000080"/>
+    <nd ref="1000081"/>
+    <nd ref="1000082"/>
+    <nd ref="1000083"/>
+    <tag k="amenity" v="parking"/>
+    <tag k="surface" v="asphalt"/>
+  </way>
+  <way id="200080">
+    <nd ref="1000134"/>
+    <nd ref="1000135"/>
+    <nd ref="1000136"/>
+    <nd ref="1000137"/>
+    <nd ref="1000138"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="3"/>
+    <tag k="roof:shape" v="flat"/>
+  </way>
+  <way id="200081">
+    <nd ref="1000139"/>
+    <nd ref="1000140"/>
+    <nd ref="1000141"/>
+    <nd ref="1000142"/>
+    <nd ref="1000143"/>
+    <tag k="building" v="yes"/>
+    <tag k="building:levels" v="2"/>
+    <tag k="roof:shape" v="gabled"/>
+    <tag k="roof:height" v="2.5"/>
+  </way>
+  <way id="200082">
+    <nd ref="1000144"/>
+    <nd ref="1000145"/>
+    <nd ref="1000146"/>
+    <nd ref="1000147"/>
+    <nd ref="1000148"/>
+    <tag k="building:part" v="yes"/>
+    <tag k="height" v="18"/>
+    <tag k="building:levels" v="5"/>
+    <tag k="roof:shape" v="flat"/>
+  </way>
+  <way id="200090">
+    <nd ref="1000149"/>
+    <nd ref="1000150"/>
+    <nd ref="1000151"/>
+    <nd ref="1000152"/>
+    <nd ref="1000153"/>
+    <nd ref="1000154"/>
+    <tag k="natural" v="tree_row"/>
+    <tag k="name" v="Nordalleeren"/>
+  </way>
+  <way id="200100">
+    <nd ref="1000016"/>
+    <nd ref="1000017"/>
+    <nd ref="1000018"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="name" v="Nordallee"/>
+  </way>
+  <way id="200101">
+    <nd ref="1000021"/>
+    <nd ref="1000022"/>
+    <nd ref="1000023"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Westgasse"/>
+  </way>
+  <way id="200102">
+    <nd ref="1000024"/>
+    <nd ref="1000025"/>
+    <nd ref="1000026"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Ostgasse"/>
+  </way>
+  <way id="200103">
+    <nd ref="1000027"/>
+    <nd ref="1000028"/>
+    <nd ref="1000029"/>
+    <tag k="highway" v="residential"/>
+    <tag k="name" v="Marktgasse"/>
+  </way>
+  <way id="200110">
+    <nd ref="1000019"/>
+    <nd ref="1000020"/>
+    <tag k="highway" v="primary"/>
+    <tag k="lanes" v="2"/>
+    <tag k="name" v="Nordallee"/>
+    <tag k="bridge" v="yes"/>
+    <tag k="layer" v="1"/>
+  </way>
+  <way id="200200">
+    <nd ref="1000030"/>
+    <nd ref="1000031"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="200201">
+    <nd ref="1000034"/>
+    <nd ref="1000035"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="200202">
+    <nd ref="1000036"/>
+    <nd ref="1000037"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <way id="200210">
+    <nd ref="1000032"/>
+    <nd ref="1000033"/>
+    <tag k="highway" v="footway"/>
+  </way>
+  <relation id="300000">
+    <member type="way" ref="200000" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="8"/>
+    <tag k="name" v="Fixture Town"/>
+  </relation>
+  <relation id="300001">
+    <member type="way" ref="200001" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="10"/>
+    <tag k="name" v="Altstadt (Fixture)"/>
+  </relation>
+  <relation id="300002">
+    <member type="way" ref="200002" role="outer"/>
+    <tag k="type" v="boundary"/>
+    <tag k="boundary" v="administrative"/>
+    <tag k="admin_level" v="10"/>
+    <tag k="name" v="Hafen (Fixture)"/>
+  </relation>
+</osm>

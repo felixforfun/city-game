@@ -1,0 +1,10 @@
+{
+  "sets": [
+    {"id": "cs_fixture_ducks", "title_key": "cs.cs_fixture_ducks.title", "desc_key": "cs.cs_fixture_ducks.desc", "reward": {"coins": 30},
+     "items": [
+       {"id": "col_fixture_duck_1", "place": {"osm": "w/200010"}, "district": "harbour", "hint_key": "col.col_fixture_duck_1.hint"},
+       {"id": "col_fixture_duck_2", "place": {"poi": "poi_osm_n100003"}, "district": "oldtown", "hint_key": "col.col_fixture_duck_2.hint"},
+       {"id": "col_fixture_duck_3", "place": {"landmark": "lm_fixture_tower", "offset": [0, 8]}, "district": "oldtown", "hint_key": "col.col_fixture_duck_3.hint"}
+     ]}
+  ]
+}

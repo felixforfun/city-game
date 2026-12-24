@@ -2,6 +2,12 @@
 
 One entry per decision, newest first. Gate decisions use the title `G<n> <city> <date>`.
 
+## 2026-12-24 Fixture manual data is committed (A0.7)
+- decided: `cities/_fixture/cache/**` is no longer gitignored (`!cities/_fixture/cache/` exception), so `fixture.osm`, the fixture DEM and the LoD2 CityGML are committed.
+- why: A0's done-when requires `make setup && make check` green on a fresh clone without network access; the fixture's manual inputs must ship with the repo. Real cities keep `cache/` ignored.
+- by: agent (A0.7)
+- affects: .gitignore, cities/_fixture/cache/**
+
 ## 2026-12-24 Shared helper semantics (A0.5)
 - decided: `headingToYaw(deg)` returns `-deg` in radians, so a three.js object with `rotation.y = yaw` (default forward −z) faces the compass heading; `seeded(seed, id)` hashes the string `"<seed>|<id>"` with FNV-1a-32 and feeds mulberry32 (canonical JS variant); chunk ids use `floor(x/S)`, `floor(z/S)`. Shared test vectors live in `tests/vectors.json` at the repo root (10+ cases per function), generated once from the Python implementation.
 - why: fixes the conventions from `foundations/02-conventions.md` into testable code; the root location serves both `engine/tests` (vitest, JSON import) and `pipeline/tests` (pytest).
