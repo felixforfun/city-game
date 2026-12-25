@@ -6268,5 +6268,6 @@
   "Ärztehaus am Paradiesplatz 1",
   "Österreich",
   "Über die Grenze"
- ]
+ ],
+ "districts_note": "The slice box (island old town + harbor) has no district polygon yet; slice chunk entries carry district ''. Use 'insel' (conventions doc example slug for the island) as the district value for slice content; the three districts below exist only outside the slice box."
 }
