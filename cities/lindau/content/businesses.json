@@ -1,0 +1,12 @@
+{
+  "businesses": [
+    {
+      "poi": "poi_osm_w51558158",
+      "name": "Uferkrug am Werftsteg",
+      "category": "biergarten",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional beer garden sign decorating the sole in-slice food-service POI in the kit: Biergarten 'Zur Alten Werft'."
+    }
+  ]
+}
