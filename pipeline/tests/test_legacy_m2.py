@@ -78,8 +78,13 @@ def _to_frame(cents: list[tuple[float, float]]) -> list[tuple[float, float]]:
 
 def _current_centroids() -> list[tuple[float, float]]:
     index = json.loads((CITY / "build" / "work" / "buildings" / "index.json").read_text())
+    # LoD2 entries filtered out as bridge stand-ins carry no footprint
+    # (e.g. the road bridge over the rail tracks); they cannot contribute a
+    # centroid and are not current buildings.
     return [
-        list(shp_wkt.loads(b["footprint"]).centroid.coords)[0] for b in index
+        list(shp_wkt.loads(b["footprint"]).centroid.coords)[0]
+        for b in index
+        if isinstance(b.get("footprint"), str) and b["footprint"]
     ]
 
 
