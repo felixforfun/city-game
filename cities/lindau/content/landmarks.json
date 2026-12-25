@@ -93,10 +93,7 @@
       },
       "discovery": {
         "radius_m": 30,
-        "blurb_key": "lm.lm_neues_rathaus.blurb",
-        "facts": [
-          "fact_free_imperial_city"
-        ]
+        "blurb_key": "lm.lm_neues_rathaus.blurb"
       },
       "status": "candidate",
       "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
