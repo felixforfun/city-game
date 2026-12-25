@@ -10,6 +10,7 @@ from validate_content import validate_content
 from validate_common import (
     FACT_REF_RE,
     GLOBS,
+    ROOT,
     Error,
     build_ids,
     check_duplicates,
