@@ -1,22 +1,32 @@
 {
  "districts": [
   {
+   "id": "insel",
+   "name": "Insel",
+   "source": {
+    "grid": "n/3398751193"
+   },
+   "area_km2": 13.0122,
+   "tier": "unassigned",
+   "maturity": "M0"
+  },
+  {
    "id": "hoyren",
    "name": "Hoyren",
    "source": {
     "grid": "n/148430381"
    },
-   "area_km2": 1.7604,
+   "area_km2": 3.7465,
    "tier": "unassigned",
    "maturity": "M0"
   },
   {
-   "id": "heimesreutin",
-   "name": "Heimesreutin",
+   "id": "reutin",
+   "name": "Reutin",
    "source": {
-    "grid": "n/7817119033"
+    "grid": "n/148431387"
    },
-   "area_km2": 0.1589,
+   "area_km2": 3.4046,
    "tier": "unassigned",
    "maturity": "M0"
   },
@@ -26,7 +36,37 @@
    "source": {
     "grid": "n/8393512041"
    },
-   "area_km2": 0.0057,
+   "area_km2": 1.988,
+   "tier": "unassigned",
+   "maturity": "M0"
+  },
+  {
+   "id": "aeschach",
+   "name": "Aeschach",
+   "source": {
+    "grid": "n/148431354"
+   },
+   "area_km2": 1.93,
+   "tier": "unassigned",
+   "maturity": "M0"
+  },
+  {
+   "id": "heimesreutin",
+   "name": "Heimesreutin",
+   "source": {
+    "grid": "n/7817119033"
+   },
+   "area_km2": 0.6174,
+   "tier": "unassigned",
+   "maturity": "M0"
+  },
+  {
+   "id": "hochbuch",
+   "name": "Hochbuch",
+   "source": {
+    "grid": "n/148430715"
+   },
+   "area_km2": 0.3012,
    "tier": "unassigned",
    "maturity": "M0"
   }

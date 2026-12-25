@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np
 from shapely import wkt as shp_wkt
 import shapely
-from shapely.geometry import LineString, MultiPoint, Point, Polygon, shape
+from shapely.geometry import LineString, MultiPoint, Point, Polygon, shape, box
 from shapely.ops import unary_union
 
 from ..frame import Frame
@@ -160,7 +160,13 @@ def districts(city) -> list[dict]:
             vor = shapely.voronoi_polygons(pts)
             cells = sorted(vor.geoms if hasattr(vor, "geoms") else [vor],
                            key=lambda c: (c.centroid.x, c.centroid.y))
-            for (rid, name, _pt), cell in zip(nodes, cells):
+            # Each place node belongs to the cell that CONTAINS its point.
+            # Pairing the two independently sorted lists is wrong (real-data
+            # bug: the "Insel" point landed in a cell 4 km away, and the
+            # three whole-city districts carried other nodes' geometry).
+            for rid, name, pt in nodes:
+                point = Point(pt)
+                cell = min(cells, key=lambda c: c.distance(point))
                 cell = cell.intersection(city_area)
                 if not cell.is_empty:
                     got = cell if isinstance(cell, Polygon) else \
@@ -217,7 +223,18 @@ def _strip(d: dict) -> dict:
 
 
 def _city_boundary(city, frame, layers) -> Polygon | None:
-    """Union of admin boundaries NOT used as districts (the city envelope)."""
+    """Union of admin boundaries NOT used as districts (the city envelope).
+
+    The extract bbox clips admin relation rings; ring reconstruction can
+    then bridge the clip gap with straight lines far outside the area
+    (real-data bug: Deutschland/Österreich fragments spanned 400+ km and
+    the "city envelope" intersected away most Voronoi district cells,
+    including the island's). Two guards fix this: parts must lie inside
+    the extract bbox, and the union must cover the frame origin — the
+    city centre is inside the municipality by construction. Otherwise
+    there is no usable envelope and the caller falls back to the
+    research bbox.
+    """
     levels = _district_levels(city)
     parts = []
     for rec in layers.admin:
@@ -235,8 +252,37 @@ def _city_boundary(city, frame, layers) -> Polygon | None:
             if poly.is_empty:
                 continue
         parts.append(poly)
-    valid = [p for p in parts if p.is_valid and not p.is_empty]
-    return unary_union(valid) if valid else None
+    if not parts:
+        return None
+    # plausibility window: the extract bbox (with margin)
+    from ..sources.osm_parse import parse_osm
+    osm = None
+    for path in sorted((city.dir / "cache" / "osm_overpass").glob("*.osm")):
+        data = parse_osm(path)
+        osm = data if osm is None else osm.merge(data)
+    if (extract := city["sources"].get("osm", {}).get("extract")) and (
+            city.dir / extract).is_file():
+        osm = parse_osm(city.dir / extract)
+    if osm is not None and osm.nodes:
+        lats = [v[0] for v in osm.nodes.values()]
+        lons = [v[1] for v in osm.nodes.values()]
+        margin = 0.2  # degrees, generous
+        xs, zs = [], []
+        for lat, lon in ((min(lats) - margin, min(lons) - margin),
+                         (min(lats) - margin, max(lons) + margin),
+                         (max(lats) + margin, min(lons) - margin),
+                         (max(lats) + margin, max(lons) + margin)):
+            x, z = frame.ll_to_frame(lat, lon)[:2]
+            xs.append(x)
+            zs.append(z)
+        window = box(min(xs), min(zs), max(xs), max(zs))
+        parts = [p for p in parts if window.contains(p)]
+        if not parts:
+            return None
+    union = unary_union([p for p in parts if p.is_valid and not p.is_empty])
+    if union.is_empty or not union.contains(Point(0, 0)):
+        return None
+    return union
 
 
 def _place_nodes(city) -> list[tuple[str, str, tuple[float, float]]]:
