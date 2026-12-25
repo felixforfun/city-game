@@ -4,16 +4,17 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**B0 lindau DONE (live). Next card in order: AS.0–AS.1 (vertical slice), see `playbook/track-a-engine/AS-vertical-slice.md`.** A3.5 (tuning track) parked: needs a browser and the human's hands.
+**AS.1 slice built on real data, QA 0 errors, committed 11af586, staged at `http://10.88.88.10:5173/?city=lindau`. Browser-verified in CDP Chrome (boots, streams, spawn grounded, facades/ground/physics live). Next: AS.1 thin-row table (audit `engine/src/` first), then M2 legacy regression.** A3.5 (tuning track) parked: needs a browser and the human's hands.
 
 ## Waiting
 - WAITING FOR GATE Gx: none. Next gate after AS is GS (fun check) — per playbook order AS comes first.
-- Open question for the human: official Bodensee water-level source (gauge mean) for `water_bodies[].level_m` — currently `dem_median` (h0 395 m, DHHN2016), fine for the slice.
 - Whole-city OSM fetch (B1/B2): needs osmium-tool in a glibc container or per-box Overpass (see DECISIONS 2026-12-25).
-- WAITING FOR HUMAN (nice to have): a faster browser (glibc Chromium); sidecar Chrome over CDP works (~4 fps).
-- G0 lindau decisions given 2026-12-24 (island, desktop, stylized_real, on_foot+car+boat, de+en); frame FROZEN 2026-12-25.
+- CDP sidecar Chrome moved to `172.19.0.8:9222` (was .24); software WebGL ~1-11 fps — usable for checks, not for tuning.
+- Visual gaps observed (engine-side, upcoming A2.x tasks): roads render but have no asphalt material (white streaks on ground), content files world/collectibles/landmarks/businesses.json not authored for lindau (4 benign 404s).
+- G0 lindau decisions given 2026-12-24 (island, desktop, stylized_real, on_foot+car+boat, de+en); frame FROZEN 2026-12-25. Bodensee level now gauge-sourced (fact_lindau_water_mean 395.29 m NHN).
 
 ## Done (newest first)
+- DONE AS.1 first real-data Lindau slice build — full chain exits 0, QA errors 0 / warnings 21 (accepted-by-card: dem-median lake levels, road LCC 0.038 = pedestrian-zone geography, terrain spikes). Real-data bug cluster fixed: DGM1 -9999 sentinel masked; inverted `grow_w` in terrain_raw (grid coverage → bit-identical seams); `water_bodies` schema `match` + `level_m − h0`; Bodensee multipolygon relation rings now included; clip_osm at all call sites; STRtree road drape; per-triangle building orientation; degenerate-data guards. `11af586` pushed.
 - DONE B0 lindau live — box slice (5.6 km car road, 79 landmarks, frame bbox [-290,-257,210,243]), fetch overpass + LoD2 550_5266 + DGM1 551_5265/66 via WMS grid (sha256 in sources.lock.json), districts (place-Voronoi fallback, 3 districts, 39% cov), frame check (h0 395 confirmed) + frozen G0. Real-data bug cluster fixed (R-13): degenerate rings, osm_place fixture-only, shapely 2 voronoi, City.id type bug; geotiff LZW decoder verified vs Pillow + tests. validate ok, `task.py check` all green.
 - DONE review+fixes 2026-12-24 — clean-state `task.py check` green (191 pytest, 115 vitest, lint, typecheck, build). Fixed: hermetic pytest (`conftest.py` rebuilds the fixture build), `fetch` implemented (+7 tests), `qa` command, `build` auto-runs districts, `init` default adapters, `task.py city/dev` wired and stubs exit 2, guard hit in an engine comment. Details: REVIEW.md, PLAYBOOK_FEEDBACK.md.
 - DONE B0 (offline part) lindau — `cities/lindau/city.yaml` valid; frame proposal, sources, G0 answers; networked steps listed in its README.
