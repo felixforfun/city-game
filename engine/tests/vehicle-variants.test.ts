@@ -40,7 +40,7 @@ describe.each(defs.map((d) => [d.id, d] as const))("A3.6 %s — headless table",
     rig.step(600);
     const p1 = rig.car.state().position;
     expect(Math.hypot(p1.x - p0.x, p1.z - p0.z)).toBeLessThan(0.05);
-  });
+  }, 30000); // 600 sync physics steps blow the 5 s default under worker load
 
   it("acceleration time is inside the window", async () => {
     const rig = await makeRig({ def, spawnY });
@@ -63,7 +63,7 @@ describe.each(defs.map((d) => [d.id, d] as const))("A3.6 %s — headless table",
     const v = rig.car.state().speedKmh;
     expect(v).toBeGreaterThanOrEqual(topWin[0]);
     expect(v).toBeLessThanOrEqual(topWin[1]);
-  });
+  }, 30000);
 
   it("full brake stops within the distance (and not implausibly fast)", async () => {
     const rig = await makeRig({ def, spawnY });
@@ -77,7 +77,7 @@ describe.each(defs.map((d) => [d.id, d] as const))("A3.6 %s — headless table",
     const dist = Math.hypot(p1.x - p0.x, p1.z - p0.z);
     expect(dist).toBeLessThanOrEqual(brakeMax);
     expect(dist).toBeGreaterThan(((brakeFrom * KMH) ** 2) / (2 * 1.6 * 9.81)); // harder than 1.6 g is not credible
-  });
+  }, 30000);
 
   it("turning circle at low speed is inside the window", async () => {
     const rig = await makeRig({ def, spawnY });
@@ -100,7 +100,7 @@ describe.each(defs.map((d) => [d.id, d] as const))("A3.6 %s — headless table",
     const d = (2 * pts.reduce((a, p) => a + Math.hypot(p.x - cx, p.z - cz), 0)) / pts.length;
     expect(d).toBeGreaterThanOrEqual(turnWin[0]);
     expect(d).toBeLessThanOrEqual(turnWin[1]);
-  });
+  }, 30000);
 
   it("full lock at 85 % of top speed: roll below the limit, never upside down", async () => {
     const rig = await makeRig({ def, spawnY });
@@ -115,7 +115,7 @@ describe.each(defs.map((d) => [d.id, d] as const))("A3.6 %s — headless table",
     }
     expect(rig.car.state().upsideDown).toBe(false);
     expect(maxRoll).toBeLessThan(rollMax);
-  });
+  }, 30000);
 
   it("drop from 1.5 m settles within the limit", async () => {
     const rig = await makeRig({ def, spawnY: 1.5 + spawnY });
@@ -128,5 +128,5 @@ describe.each(defs.map((d) => [d.id, d] as const))("A3.6 %s — headless table",
     expect(landed).toBeGreaterThan(0);
     expect(settled).toBeGreaterThan(0);
     expect(settled - landed).toBeLessThan(settleMax);
-  });
+  }, 30000);
 });

@@ -90,33 +90,39 @@ describe("A3.1 physics world and colliders", () => {
     expect(Array.from(tri.idx.slice(0, 3))).toEqual([0, 1, 2]);
   });
 
-  it("dropped sphere rests on fixture terrain at the sampled height ±0.05 m", async () => {
-    const data = await chunkColliderData(packStub(), "c_0_-1");
-    expect(data).not.toBeNull();
-    const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
-    const colliders = new ChunkColliders(
-      world, interactionGroups(["world"], ["world", "player"]), { decimate: 1 },
-    );
-    expect(colliders.add("c_0_-1", data!)).toBe(1);
-    expect(colliders.add("c_0_-1", data!)).toBe(0); // idempotent
+  it(
+    "dropped sphere rests on fixture terrain at the sampled height ±0.05 m",
+    async () => {
+      const data = await chunkColliderData(packStub(), "c_0_-1");
+      expect(data).not.toBeNull();
+      const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
+      const colliders = new ChunkColliders(
+        world, interactionGroups(["world"], ["world", "player"]), { decimate: 1 },
+      );
+      expect(colliders.add("c_0_-1", data!)).toBe(1);
+      expect(colliders.add("c_0_-1", data!)).toBe(0); // idempotent
 
-    const x = data!.x0 + data!.size / 2;
-    const z = data!.z0 + data!.size / 2;
-    const h0 = sampleHeight(data!.heights, data!.meta, data!.x0, data!.z0, x, z);
-    const rb = world.createRigidBody(
-      RAPIER.RigidBodyDesc.dynamic().setTranslation(x, h0 + 5, z).setCcdEnabled(true),
-    );
-    world.createCollider(RAPIER.ColliderDesc.ball(0.5).setRestitution(0), rb);
-    for (let s = 0; s < 900; s++) world.step();
-    const t = rb.translation();
-    const expected = sampleHeight(data!.heights, data!.meta, data!.x0, data!.z0, t.x, t.z);
-    expect(Math.abs(t.y - 0.5 - expected)).toBeLessThanOrEqual(0.05);
+      const x = data!.x0 + data!.size / 2;
+      const z = data!.z0 + data!.size / 2;
+      const h0 = sampleHeight(data!.heights, data!.meta, data!.x0, data!.z0, x, z);
+      const rb = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic().setTranslation(x, h0 + 5, z).setCcdEnabled(true),
+      );
+      world.createCollider(RAPIER.ColliderDesc.ball(0.5).setRestitution(0), rb);
+      for (let s = 0; s < 900; s++) world.step();
+      const t = rb.translation();
+      const expected = sampleHeight(data!.heights, data!.meta, data!.x0, data!.z0, t.x, t.z);
+      expect(Math.abs(t.y - 0.5 - expected)).toBeLessThanOrEqual(0.05);
 
-    expect(colliders.terrainHeight(x, z)).toBeCloseTo(h0, 3);
-    colliders.remove("c_0_-1");
-    expect(colliders.size).toBe(0);
-    expect(colliders.terrainHeight(x, z)).toBeNull();
-  });
+      expect(colliders.terrainHeight(x, z)).toBeCloseTo(h0, 3);
+      colliders.remove("c_0_-1");
+      expect(colliders.size).toBe(0);
+      expect(colliders.terrainHeight(x, z)).toBeNull();
+    },
+    // 900 synchronous trimesh steps blow the 5 s default under parallel
+    // worker load (flake in full-suite runs, passes solo).
+    30000,
+  );
 
   it("decodeTerrain + sampleHeight: rows run along +z, cols along +x", () => {
     const meta = { step: 2, n: 2, min: 0, scale: 1 };

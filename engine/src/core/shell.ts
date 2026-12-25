@@ -13,6 +13,7 @@ export interface Shell {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
   sun: THREE.DirectionalLight;
+  hemi: THREE.HemisphereLight;
   /** Register a per-step callback (60 Hz fixed step). */
   onStep: (fn: (dt: number) => void) => void;
   /** Register a per-render-frame callback. */
@@ -146,6 +147,7 @@ export function createShell(
     scene,
     camera,
     sun,
+    hemi,
     onStep: (fn) => stepFns.push(fn),
     onFrame: (fn) => frameFns.push(fn),
     setNight: () => {

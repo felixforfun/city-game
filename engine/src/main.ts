@@ -3,6 +3,8 @@ import RAPIER from "@dimforge/rapier3d-compat";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import "./style.css";
 import { installBenchOverlay } from "./debug/bench-overlay";
+import { installGameApi, installPositionPicker } from "./core/game-api";
+import { installShotMode } from "./core/shot-mode";
 import { parseParams } from "./core/params";
 import { describeProfile, resolveProfile } from "./core/profiles";
 import { createFailurePanel, createShell, FIXED_STEP_HZ } from "./core/shell";
@@ -11,6 +13,10 @@ import { loadCityPack } from "./world/city-pack";
 import { ChunkStreamer } from "./world/chunk-streamer";
 import { GroundLayer } from "./world/ground-layer";
 import { paintFacadeAtlas } from "./world/facade-atlas";
+import { assignRoadMaterials, createRoadMaterials } from "./world/roads-material";
+import { PropsLayer } from "./world/props-layer";
+import { WaterLayer } from "./world/water-layer";
+import { SkyDome, parseTimeParam, type TimeOfDay } from "./world/sky";
 import { assignFacadeMaterials, createFacadeMaterial } from "./world/facade-material";
 import { createPhysicsWorld } from "./world/physics-world";
 import {
@@ -50,20 +56,22 @@ scene.add(playerMesh);
 const input = createInputBindings();
 
 // Small physics demo markers (A0 scaffold sanity: loop + Rapier still run
-// alongside the streamed city).
+// alongside the streamed city). Real cities don't get them: they sit in
+// the streamed world otherwise.
+const demoMarkers = params.city === "fixture";
 const spinningCube = new THREE.Mesh(
   new THREE.BoxGeometry(1, 1, 1),
   new THREE.MeshStandardMaterial({ color: 0x4f9dde, roughness: 0.45 }),
 );
 spinningCube.position.set(-1.2, 2.2, 0);
-scene.add(spinningCube);
+if (demoMarkers) scene.add(spinningCube);
 
 const physicsCube = new THREE.Mesh(
   new THREE.BoxGeometry(0.6, 0.6, 0.6),
   new THREE.MeshStandardMaterial({ color: 0xe08a3c, roughness: 0.5 }),
 );
 physicsCube.castShadow = true;
-scene.add(physicsCube);
+if (demoMarkers) scene.add(physicsCube);
 
 // A2.2: load the city pack and stream chunks around the camera focus.
 const cityId = params.city === "fixture" ? "_fixture" : params.city;
@@ -82,6 +90,23 @@ void (async () => {
     const offUn = streamer.on("chunk:unloaded", (e) => groundLayer.remove(e.id));
     void offLoaded;
     void offUn;
+
+    // A2.6-thin: baked water meshes at their body level, water shader.
+    const waterLayer = new WaterLayer(pack, scene);
+    void waterLayer.loadAll();
+
+    // A2.7-thin: instanced simple props (tree / lamp / bench) per chunk.
+    const propsLayer = new PropsLayer(pack, scene);
+    const offProps = streamer.on("chunk:loaded", (e) => void propsLayer.add(e.id));
+    const offPropsUn = streamer.on("chunk:unloaded", (e) => propsLayer.remove(e.id));
+    void offProps;
+    void offPropsUn;
+
+    // A3.2 spawn handshake: window.__game.ready() resolves on first spawn.
+    let signalSpawned: () => void = () => {};
+    const spawnPromise = new Promise<boolean>((resolve) => {
+      signalSpawned = () => resolve(true);
+    });
 
     // A3.1: static colliders for chunks at L0 (~300 m around the focus).
     const colliders = new ChunkColliders(physicsWorld.world, physicsWorld.worldGroups);
@@ -106,6 +131,7 @@ void (async () => {
               controls.target.set(cx, spawnH + 1.2, cz);
               camera.position.set(cx + 14, spawnH + 9, cz + 26);
               playerSpawned = true;
+              signalSpawned();
             }
           }
         }
@@ -117,13 +143,12 @@ void (async () => {
     window.__colliders = () => colliders.size;
 
     // A2.4: facade + roof material on the streamed wall/roof meshes.
-    // Temporary night rig (scene-wide time of day is A2.8; this only
-    // makes the lit windows verifiable until then).
-    const night = params.time === "night";
-    if (night) {
-      scene.background = new THREE.Color(0x0c1320);
-      shell.setNight();
-    }
+    // A2.8-thin: fixed time of day — sky dome, fog colour, light levels
+    // (?time=day|dusk|night); the dome also drives the facade lit windows.
+    const time: TimeOfDay = parseTimeParam(params.time);
+    const sky = new SkyDome(scene, profile.farPlane * 0.9, time);
+    sky.apply(time, { fog: scene.fog as THREE.Fog, hemi: shell.hemi, sun: shell.sun });
+    const night = time === "night";
     const facadeCanvas = document.createElement("canvas");
     facadeCanvas.width = 8 * 128;
     facadeCanvas.height = 3 * 128;
@@ -273,8 +298,11 @@ void (async () => {
     });
 
     const focus = new THREE.Vector2(cx, cz);
+    let shotActive = false;
     shell.onFrame((dt: number) => {
       streamer.update(focus);
+      sky.follow(camera);
+      if (shotActive) return; // shot mode owns the camera
       // player mesh + camera follow the capsule
       const p = player.body.translation();
       playerMesh.position.set(p.x, p.y, p.z);
@@ -296,6 +324,24 @@ void (async () => {
     });
     void offFacadeCount;
 
+    // A2.5-thin: asphalt + cobble on the streamed road meshes.
+    let roadMeshes = 0;
+    const roadMats = createRoadMaterials();
+    const offRoadCount = streamer.on("chunk:loaded", (e) => {
+      roadMeshes += assignRoadMaterials(e.object, roadMats);
+    });
+    void offRoadCount;
+    const roadCount = () => roadMeshes;
+
+    // A2.13-thin: `?shot=<id>` pins the camera and reports SHOT_READY.
+    void installShotMode(pack, camera, {
+      streamerIdle: () => streamer.stats().pending === 0,
+      onRendered: (fn) => shell.onFrame(() => fn()),
+    }).then((active) => {
+      shotActive = active;
+      if (active) playerMesh.visible = false;
+    });
+
     installBenchOverlay();
     if (params.debug) {
       window.__cam = camera; // test API: camera manipulation in debug mode
@@ -307,6 +353,38 @@ void (async () => {
       window.__followCam = followCam;
       window.__driving = driving ?? undefined;
       window.__v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+
+      // A2.12-thin: game test API + click position picker.
+      let fpsAccum = 0;
+      let fpsFrames = 0;
+      let fpsValue = 0;
+      shell.onFrame((dt) => {
+        fpsAccum += dt;
+        fpsFrames++;
+        if (fpsAccum >= 1) {
+          fpsValue = Math.round(fpsFrames / fpsAccum);
+          fpsAccum = 0;
+          fpsFrames = 0;
+        }
+      });
+      installGameApi({
+        playerSpawned: () => spawnPromise,
+        terrainHeight: (x, z) => colliders.terrainHeight(x, z),
+        spawn: (x, yFeet, z) => player.spawn(x, yFeet, z),
+        playerPos: () => player.body.translation(),
+        grounded: () => player.isGrounded,
+        streamerStats: () => streamer.stats(),
+        facadeCount: () => facadeMeshes,
+        roadCount,
+        propCount: () => propsLayer.meshCount,
+        fps: () => fpsValue,
+        groundMeshes: () => groundLayer.objects(),
+      });
+      installPositionPicker(
+        shell.renderer.domElement,
+        camera,
+        { groundMeshes: () => groundLayer.objects() },
+      );
     }
     const total = pack.manifest.chunks.length;
     window.__benchInfo = () => {
@@ -332,11 +410,13 @@ void (async () => {
 })();
 
 shell.onFrame((dt) => {
-  spinningCube.rotation.x += dt * 0.7;
-  spinningCube.rotation.y += dt * 1.1;
-  const p = physics.boxBody.translation();
-  const q = physics.boxBody.rotation();
-  physicsCube.position.set(p.x, p.y, p.z);
-  physicsCube.quaternion.set(q.x, q.y, q.z, q.w);
+  if (demoMarkers) {
+    spinningCube.rotation.x += dt * 0.7;
+    spinningCube.rotation.y += dt * 1.1;
+    const p = physics.boxBody.translation();
+    const q = physics.boxBody.rotation();
+    physicsCube.position.set(p.x, p.y, p.z);
+    physicsCube.quaternion.set(q.x, q.y, q.z, q.w);
+  }
 });
 shell.start();

@@ -102,4 +102,9 @@ export class GroundLayer {
   get count(): number {
     return this.meshes.size;
   }
+
+  /** Ground meshes (for raycasting, e.g. the A2.12 position picker). */
+  objects(): THREE.Mesh[] {
+    return [...this.meshes.values()];
+  }
 }
