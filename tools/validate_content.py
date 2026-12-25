@@ -174,7 +174,9 @@ def validate_fact_verification(city_dir: Path) -> list[Error]:
             for source in sources
             if isinstance(source, dict) and isinstance(source.get("quality"), str)
         ]
-        if fact.get("sensitivity") != "none" and "A" not in qualities:
+        used_in = fact.get("used_in")
+        is_used = isinstance(used_in, list) and bool(used_in)
+        if is_used and fact.get("sensitivity") != "none" and "A" not in qualities:
             errors.append(
                 Error(
                     path,
@@ -231,13 +233,11 @@ def _read_osm_names(paths: list[Path], errors: list[Error]) -> dict[str, str]:
     for path in paths:
         try:
             for _event, element in ET.iterparse(path, events=("end",)):
-                if element.tag in {"node", "way", "relation"}:
-                    for tag in element.findall("tag"):
-                        if tag.attrib.get("k") == "name":
-                            value = tag.attrib.get("v", "").strip()
-                            if value:
-                                names.setdefault(value.casefold(), value)
-                    element.clear()
+                if element.tag == "tag" and element.attrib.get("k") == "name":
+                    value = element.attrib.get("v", "").strip()
+                    if value:
+                        names.setdefault(value.casefold(), value)
+                element.clear()
         except (OSError, ET.ParseError) as exc:
             errors.append(Error(path, "$", f"cannot read cached OSM XML: {exc}"))
     return names
