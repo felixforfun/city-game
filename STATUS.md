@@ -4,7 +4,7 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**Unblocking Lindau content: found+fixed real pipeline bug — `clip_osm` dropped standalone tagged nodes (all 89 in-slice shop POIs, real entrances, landmark nodes); fixed in `osm_parse.py`, regression test added to `test_osm_clip.py`. Rebuilding `build --area box:slice --stage pois` now; next: re-export content-kit POIs, author ~25 businesses anchored to real shop POIs (ChatGPT delivered 1 of 20-40), validate, merge, push.**
+**User-reported blue floor fixed + pushed (`90db115`): ground layer now retries failed chunk fetches (4× backoff), sky dome goes dark below the horizon — hard-refresh `http://10.88.88.10:5173/?city=lindau` to see it. Pipeline clip_osm bug fixed (standalone POI nodes survived now: 1584 POIs/620 named in slice); 37 fictional businesses authored and validated; all pushed. Known remaining: hairline road-ribbon cracks (A1.5 full card, logged). Full pipeline test suite queued as background check.**
 
 ## Waiting
 - WAITING FOR GATE Gx: none. Next gate after AS is GS (fun check) — per playbook order AS comes first.
