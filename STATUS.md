@@ -4,7 +4,7 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**User-reported blue floor fixed + pushed (`90db115`): ground layer now retries failed chunk fetches (4× backoff), sky dome goes dark below the horizon — hard-refresh `http://10.88.88.10:5173/?city=lindau` to see it. Pipeline clip_osm bug fixed (standalone POI nodes survived now: 1584 POIs/620 named in slice); 37 fictional businesses authored and validated; all pushed. Known remaining: hairline road-ribbon cracks (A1.5 full card, logged). Full pipeline test suite queued as background check.**
+**Live-rendering + streaming bug cluster fixed and pushed (`b95a7e9`): (1) terrain was invisible on real GPUs because the normal buffer omitted skirt vertices (ANGLE rejected the draw; software renderer tolerated it) — fixed + draw-validity test; (2) car fell through visible ground past ~300 m from spawn: streaming focus now follows the car/player, on-foot + car A3 safety nets added; (3) slice builds exported 758 whole-city large buildings without bboxes (all at origin, starving chunks); pipeline now filters large entries to the built area with bbox — slice has 66, rebuild done (18.2 MB, QA errors 0, warnings 21); (4) mobile touch: profile=mobile alias for tablet, ACT enters/exits car, joystick rim runs. Verified in CDP: 9/9 ground meshes, player spawned at -125,3.1,-125, zero exceptions, brown ground. Full engine vitest running. Next: AS.2 drive-by-hand check (10 min) / AS.3 one activity.**
 
 ## Waiting
 - WAITING FOR GATE Gx: none. Next gate after AS is GS (fun check) — per playbook order AS comes first.
