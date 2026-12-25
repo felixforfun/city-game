@@ -56,7 +56,13 @@ varying vec3 vDir;
 void main() {
   float t = clamp(vDir.y, 0.0, 1.0);
   // horizon band eases into the fog colour so buildings fade correctly
-  gl_FragColor = vec4(mix(uHorizon, uZenith, pow(t, 0.55)), 1.0);
+  vec3 col = mix(uHorizon, uZenith, pow(t, 0.55));
+  // below the horizon: fade to dark haze. The dome covers the whole sphere,
+  // and a bright horizon colour down there reads as "calm blue ground" when
+  // terrain fails to stream (live bug); dark makes the hole obvious.
+  float below = clamp(-vDir.y, 0.0, 1.0);
+  col = mix(col, uHorizon * 0.3, smoothstep(0.02, 0.3, below));
+  gl_FragColor = vec4(col, 1.0);
 }`;
 
 export class SkyDome {

@@ -12,6 +12,15 @@ export class GroundLayer {
   private readonly meshes = new Map<string, THREE.Mesh>();
   private readonly pending = new Set<string>();
   private readonly atlas: THREE.Texture;
+  /** Consecutive failure count per chunk (retry budget). */
+  private readonly failures = new Map<string, number>();
+  private readonly retries = new Map<string, ReturnType<typeof setTimeout>>();
+  /** Retry policy: dev servers 404 transiently while a chunk rebuild is
+   * rewriting files; one failed fetch must not lose the terrain forever
+   * (live bug: the sky dome's horizon-coloured floor then read as a calm
+   * blue "ground"). Retries are cleared by remove() and dispose(). */
+  static readonly MAX_ATTEMPTS = 4;
+  static readonly RETRY_MS = 1500;
 
   constructor(
     private readonly pack: CityPack,
@@ -79,12 +88,32 @@ export class GroundLayer {
       this.meshes.set(id, mesh);
     } catch (err) {
       console.warn(`ground layer ${id}:`, err);
+      this.scheduleRetry(id);
     } finally {
       this.pending.delete(id);
     }
   }
 
+  /** Re-attempt a failed chunk load with backoff, up to MAX_ATTEMPTS. */
+  private scheduleRetry(id: string): void {
+    const attempts = (this.failures.get(id) ?? 0) + 1;
+    this.failures.set(id, attempts);
+    if (attempts >= GroundLayer.MAX_ATTEMPTS || this.retries.has(id)) return;
+    const delay = GroundLayer.RETRY_MS * 2 ** (attempts - 1);
+    const timer = setTimeout(() => {
+      this.retries.delete(id);
+      void this.add(id);
+    }, delay);
+    this.retries.set(id, timer);
+  }
+
   remove(id: string): void {
+    const retry = this.retries.get(id);
+    if (retry) {
+      clearTimeout(retry);
+      this.retries.delete(id);
+    }
+    this.failures.delete(id);
     const mesh = this.meshes.get(id);
     if (!mesh) return;
     this.meshes.delete(id);
@@ -97,6 +126,19 @@ export class GroundLayer {
       }
     }
     mat.dispose();
+  }
+
+  /** Clear every pending retry (page teardown). */
+  dispose(): void {
+    for (const timer of this.retries.values()) clearTimeout(timer);
+    this.retries.clear();
+    this.failures.clear();
+    for (const mesh of this.meshes.values()) {
+      this.scene.remove(mesh);
+      mesh.geometry.dispose();
+      (mesh.material as THREE.MeshStandardMaterial).dispose();
+    }
+    this.meshes.clear();
   }
 
   get count(): number {

@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import * as THREE from "three";
 
+import { GroundLayer } from "../src/world/ground-layer";
 import {
   assignRoadMaterials,
   createRoadMaterials,
@@ -225,6 +226,120 @@ describe("A2.6-thin water", () => {
     const layer = new WaterLayer(pack, scene);
     expect(await layer.loadAll()).toBe(0);
     expect(layer.meshCount).toBe(0);
+  });
+});
+
+describe("A2.3-thin ground layer retry", () => {
+  const g = globalThis as unknown as Record<string, unknown>;
+  const saved: Record<string, unknown> = {};
+
+  // minimal 2d-context stub for the atlas canvas
+  const ctxStub = {
+    fillStyle: "", strokeStyle: "", lineWidth: 1,
+    fillRect: () => {}, beginPath: () => {},
+    moveTo: () => {}, lineTo: () => {}, stroke: () => {},
+  };
+  const canvasStub = {
+    width: 0, height: 0,
+    getContext: () => ctxStub,
+  };
+
+  function stubEnv(failGroundPngTimes: number): string[] {
+    saved.document = g.document;
+    saved.createImageBitmap = g.createImageBitmap;
+    saved.fetch = g.fetch;
+    g.document = { createElement: () => canvasStub };
+    g.createImageBitmap = async () => ({ width: 4, height: 4 });
+    const urls: string[] = [];
+    let pngFails = failGroundPngTimes;
+    g.fetch = (async (input: string | URL) => {
+      const url = String(input);
+      urls.push(url);
+      if (url.endsWith("g.png") && pngFails-- > 0) {
+        return new Response("missing", { status: 404 });
+      }
+      if (url.endsWith("m.json")) {
+        return new Response(JSON.stringify({
+          terrain: { step: 5, n: 2, min: 1, scale: 0.01 },
+          ground: { step: 5, n: 2 },
+        }), { status: 200 });
+      }
+      // terrain.bin: (n+1)^2 little-endian uint16
+      const bin = new Uint16Array(9).buffer;
+      return url.endsWith("g.png")
+        ? new Response(new ArrayBuffer(4), { status: 200 })
+        : new Response(bin, { status: 200 });
+    }) as typeof fetch;
+    return urls;
+  }
+
+  function restoreEnv(): void {
+    g.document = saved.document;
+    g.createImageBitmap = saved.createImageBitmap;
+    g.fetch = saved.fetch;
+  }
+
+  function chunkPack(): CityPack {
+    const pack = packWith();
+    pack.manifest.chunks = [{
+      id: "c_0_0", ix: 0, iz: 0,
+      tier: "hero", district: "",
+      files: { terrain: "t.bin", meta: "m.json", ground: "g.png" },
+    }];
+    return pack;
+  }
+
+  it("retries a transiently failed chunk and adds its mesh", async () => {
+    vi.useFakeTimers();
+    stubEnv(1);
+    try {
+      const layer = new GroundLayer(chunkPack(), new THREE.Scene());
+      await layer.add("c_0_0");
+      expect(layer.count).toBe(0); // fetch failed -> no mesh yet
+      await vi.advanceTimersByTimeAsync(1500);
+      expect(layer.count).toBe(1); // retry succeeded
+      layer.dispose();
+    } finally {
+      restoreEnv();
+      vi.useRealTimers();
+    }
+  });
+
+  it("gives up after MAX_ATTEMPTS (negative control: permanent failure)", async () => {
+    vi.useFakeTimers();
+    const urls = stubEnv(Number.POSITIVE_INFINITY);
+    try {
+      const layer = new GroundLayer(chunkPack(), new THREE.Scene());
+      await layer.add("c_0_0");
+      for (let i = 0; i < GroundLayer.MAX_ATTEMPTS; i++) {
+        await vi.advanceTimersByTimeAsync(60000);
+      }
+      expect(layer.count).toBe(0); // never added
+      const pngFetches = urls.filter((u) => u.endsWith("g.png")).length;
+      expect(pngFetches).toBe(GroundLayer.MAX_ATTEMPTS); // bounded retries
+      layer.dispose();
+      await vi.advanceTimersByTimeAsync(60000); // no late timers
+      expect(layer.count).toBe(0);
+    } finally {
+      restoreEnv();
+      vi.useRealTimers();
+    }
+  });
+
+  it("remove() cancels a pending retry (chunk left the stream range)", async () => {
+    vi.useFakeTimers();
+    stubEnv(1);
+    try {
+      const layer = new GroundLayer(chunkPack(), new THREE.Scene());
+      await layer.add("c_0_0");
+      expect(layer.count).toBe(0);
+      layer.remove("c_0_0");
+      await vi.advanceTimersByTimeAsync(60000);
+      expect(layer.count).toBe(0); // retry was cancelled
+    } finally {
+      restoreEnv();
+      vi.useRealTimers();
+    }
   });
 });
 
