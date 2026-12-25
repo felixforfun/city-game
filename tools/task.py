@@ -146,7 +146,11 @@ def build_parser() -> argparse.ArgumentParser:
     shots = sub.add_parser("shots")
     shots.add_argument("--city", default="", help="city id")
     shots.add_argument("--set", dest="shot_set", default="", help="shot set name")
-    shots.set_defaults(func=lambda _args: not_implemented("shots"))
+    shots.set_defaults(func=lambda args: subprocess.run(
+        [venv_python(), "tools/shots.py", args.city, "--set", args.shot_set],
+        cwd=ROOT,
+    ).returncode if args.city and args.shot_set else
+        (print("shots: need --city <id> and --set <name>", file=sys.stderr) or 2))
 
     for name in ("bench", "probe", "scorecard"):
         p = sub.add_parser(name)
