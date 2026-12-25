@@ -39,6 +39,12 @@ You execute `playbook/`. The design decisions are already made there. Your job: 
 - **R19 STATUS.md stays small.** One section per heading, `Done` newest first, each entry at most ~600 characters (what, evidence, deviations by reference). Details go to DECISIONS.md or PLAYBOOK_FEEDBACK.md, never into STATUS.md. Never duplicate a heading.
 - **R20 Document every quirk.** When an environment quirk, library defect or card error costs you more than a few minutes, add a PLAYBOOK_FEEDBACK.md entry: *symptom, cause, fix, how to detect it next time*. The next agent reads that file before it starts a card in the same area.
 
+## Documentation conventions (handoffs)
+- `STATUS.md` DONE lines: evidence only (paths, numbers, check results).
+- `DECISIONS.md`: one dated entry per non-obvious design choice you make (why X over Y, sizes you guessed, alternatives rejected).
+- `PLAYBOOK_FEEDBACK.md`: every deviation from a card, every library defect or environment gotcha with a repro, and anything that cost you a debug session — the next agent reads that file before it starts a card in the same area (R20).
+- If you break or change a convention another agent relies on, note it in PLAYBOOK_FEEDBACK.md, not just in code.
+
 ## Done means
 Task checks green, `make check` green, evidence written, STATUS updated, committed. "Should work" is not done.
 
