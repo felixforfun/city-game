@@ -532,8 +532,14 @@ def validate_archetype_params(
         if not isinstance(archetype, str) or "params" not in data:
             continue
         schema_path = schema_root / "archetypes" / f"{archetype}.json"
-        schema = _read_json(schema_path) if schema_path.is_file() else None
-        if schema is None:
+        if not schema_path.is_file():
+            continue
+        try:
+            schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            errors.append(
+                Error(schema_path, "$", f"cannot read archetype params schema: {exc}")
+            )
             continue
         errors.extend(_validate_with_schema(path, data["params"], schema, "params"))
     return errors
