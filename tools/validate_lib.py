@@ -5,14 +5,12 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-
 from validate_content import validate_content
 
 from validate_common import (
     FACT_REF_RE,
     GLOBS,
     ROOT,
-    SCHEMAS,
     Error,
     build_ids,
     check_duplicates,
@@ -23,6 +21,7 @@ from validate_common import (
     schema_validate,
     walk,
 )
+
 
 def validate_city(city_dir: Path) -> tuple[list[Error], int]:
     errors: list[Error] = []
