@@ -389,11 +389,16 @@ void (async () => {
     const total = pack.manifest.chunks.length;
     window.__benchInfo = () => {
       const st = streamer.stats();
+      const failed = groundLayer.failedIds();
       return (
         `three r${THREE.REVISION} · ${describeProfile(profile)} · ` +
+        `WebGL2 ${shell.renderer.capabilities.isWebGL2 ? "yes" : "NO"} ` +
+        `maxTex ${shell.renderer.capabilities.maxTextureSize} · ` +
         `${pack.manifest.city} v${pack.manifest.version} · ` +
         `chunks ${st.visible}/${total} (pending ${st.pending}, ` +
-        `cached ${st.cached}) · facades ${facadeMeshes} · colliders ${colliders.size}`
+        `cached ${st.cached}) · facades ${facadeMeshes} · colliders ${colliders.size}` +
+        ` · ground ${groundLayer.count}` +
+        (failed.length ? ` (FAILED ${failed.join(",")})` : "")
       ) +
       ` · player ${player.body.translation().x.toFixed(0)},` +
       `${player.body.translation().y.toFixed(1)},` +

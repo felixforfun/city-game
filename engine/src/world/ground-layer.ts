@@ -145,6 +145,13 @@ export class GroundLayer {
     return this.meshes.size;
   }
 
+  /** Chunk ids that exhausted their retries (for the bench overlay). */
+  failedIds(): string[] {
+    return [...this.failures.entries()]
+      .filter(([, n]) => n >= GroundLayer.MAX_ATTEMPTS)
+      .map(([id]) => id);
+  }
+
   /** Ground meshes (for raycasting, e.g. the A2.12 position picker). */
   objects(): THREE.Mesh[] {
     return [...this.meshes.values()];
