@@ -69,6 +69,24 @@ def validate_archetype_params(
         errors.extend(_validate_with_schema(path, data["params"], schema, "params"))
     return errors
 
+def validate_identity(
+    city_dir: Path, *, schema_root: Path = SCHEMAS
+) -> list[Error]:
+    """Validate optional content/identity.json against the identity schema."""
+    path = city_dir / "content" / "identity.json"
+    if not path.is_file():
+        return []
+    data = _read_json(path)
+    if data is None:
+        return [Error(path, "$", "invalid JSON")]
+    schema_path = schema_root / "identity.schema.json"
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        return [Error(schema_path, "$", f"cannot read identity schema: {exc}")]
+    return _validate_with_schema(path, data, schema, "$")
+
+
 def validate_content(
     city_dir: Path,
     city_config: Any = None,
@@ -84,6 +102,7 @@ def validate_content(
     errors.extend(validate_business_names(city_dir, city_config, repo_root=repo_root))
     errors.extend(validate_archetype_params(city_dir, schema_root=schema_root))
     errors.extend(validate_step_params(city_dir))
+    errors.extend(validate_identity(city_dir, schema_root=schema_root))
     return errors
 
 

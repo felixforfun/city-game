@@ -95,6 +95,47 @@ def test_clip_keeps_local_parts_and_drops_far_geometry() -> None:
     assert 12 not in out.nodes
 
 
+def test_clip_keeps_line_with_one_inside_node_and_crossing_way() -> None:
+    """A way entering the box with only one node inside must not vanish.
+
+    Real case: Thierschbruecke (bridge=yes) starts inside the slice box and
+    ends outside; dropping it removed the bridge from the road graph.
+    """
+    from shapely.geometry import box
+
+    d, frame = _osm()
+    ll = lambda x, z: frame.frame_to_ll(x, z)  # noqa: E731
+    # dangling way: inside node 2 -> outside node far_sw, via outside node 1
+    d.way_nodes[11] = [1, 2]
+    d.way_tags[11] = {"highway": "residential", "bridge": "yes", "name": "bridge"}
+    # crossing way: both endpoints outside, passes through an inside node
+    d.nodes[41] = ll(-2000, -2000)
+    d.nodes[42] = ll(2000, 2000)
+    d.nodes[43] = ll(0, 0)
+    d.way_nodes[12] = [41, 43, 42]
+    d.way_tags[12] = {"highway": "residential", "name": "crossing"}
+
+    x0, z0 = frame.ll_to_frame(*sw(frame))
+    x1, z1 = frame.ll_to_frame(*ne(frame))
+    clip = box(min(x0, x1), min(z0, z1), max(x0, x1), max(z0, z1))
+    out = osm_parse.clip_osm(d, clip, frame)
+
+    refs = out.way_nodes.get(11)
+    assert refs is not None and len(refs) == 2
+    assert 2 in refs                      # original inside node kept
+    assert any(r < 0 for r in refs)       # synthetic boundary endpoint added
+    assert all(r in out.nodes for r in refs)
+
+    refs2 = out.way_nodes.get(12)
+    assert refs2 is not None and len(refs2) >= 3
+    assert 43 in refs2 and all(r in out.nodes for r in refs2)
+
+    layers = osm_parse.to_layers(out, frame)
+    bridge = next(r for r in layers.highways if r["id"] == "w/11")
+    assert bridge["tags"]["bridge"] == "yes"
+    assert len(bridge["points"]) == 2
+
+
 def test_clip_keeps_standalone_poi_nodes() -> None:
     """Standalone tagged nodes survive the clip (R-13 live bug #2).
 
@@ -158,3 +199,20 @@ def ne(frame: Frame):
 
 def far(frame: Frame):
     return frame.frame_to_ll(3000, 3000)
+
+
+def test_parse_duplicate_skeleton_way_keeps_tags() -> None:
+    """Overpass repeats relation-member ways as untagged skeletons."""
+    xml = """<?xml version="1.0"?>
+<osm version="0.6">
+  <node id="1" lat="47.54" lon="9.68"/>
+  <node id="2" lat="47.541" lon="9.681"/>
+  <way id="10"><nd ref="1"/><nd ref="2"/><tag k="highway" v="residential"/><tag k="bridge" v="yes"/></way>
+  <node id="1" lat="47.54" lon="9.68"/>
+  <node id="2" lat="47.541" lon="9.681"/>
+  <way id="10"><nd ref="1"/><nd ref="2"/></way>
+</osm>
+"""
+    d = osm_parse.parse_osm(xml)
+    assert d.way_tags[10].get("highway") == "residential"
+    assert d.way_tags[10].get("bridge") == "yes"

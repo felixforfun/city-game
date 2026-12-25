@@ -221,6 +221,20 @@ describe("A3.4 car — behaviours", () => {
     expect(gmax).toBeLessThanOrEqual(hi);
   });
 
+  it("coasts to a stop within 15 s after the throttle is released", async () => {
+    const rig = await makeRig();
+    settle(rig, 1);
+    rig.launch(30 * KMH);
+    rig.car.setInput({ throttle: 0 });
+    let stoppedAt = NaN;
+    for (let i = 0; i < 60 * 15 && Number.isNaN(stoppedAt); i++) {
+      rig.step();
+      if (rig.car.state().speedKmh < 1) stoppedAt = (i + 1) * DT;
+    }
+    expect(stoppedAt).not.toBeNaN();
+    expect(rig.car.state().speedKmh).toBeLessThan(1);
+  });
+
   it("reverses from standstill when brake is held, and brakes first if rolling forward", async () => {
     const rig = await makeRig();
     settle(rig, 1);

@@ -341,7 +341,8 @@ def run_osm_pass(city, frame, layers, work_dir: Path, covered: set[str],
         base_y = final_height(chunk_root, cent.x, cent.y, chunk_size)
         for s in surfaces:                       # shift onto the terrain
             s.verts[:, 1] += base_y
-        style, tint = 0.0, np.array([1.0, 1.0, 1.0, 1.0], dtype=np.float32)
+        from .identity import assign_identity
+        style, tint = assign_identity(city, tags, bid)
         i0 = sum(len(a) for a in verts)
         it0 = sum(len(a) for a in tris)
         nv = nt = 0

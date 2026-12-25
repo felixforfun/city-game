@@ -21,7 +21,7 @@ from pathlib import Path
 
 import mapbox_earcut as earcut
 import numpy as np
-from shapely.geometry import MultiPolygon, Point, Polygon
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.ops import unary_union
 from shapely.prepared import prep
 from shapely.strtree import STRtree
@@ -31,6 +31,8 @@ SIMPLIFY_M = 1.0          # Douglas-Peucker for L2 footprints
 IOU_JOIN = 0.5            # minimum overlap to inherit OSM tags
 NUDGE = 0.05              # outward-normal test distance
 MAX_TRIS_WARN = 2000
+BRIDGE_BUFFER_M = 6.0      # corridor half-width for OSM bridge ways
+BRIDGE_OVERLAP = 0.5       # LoD2 footprint mostly on a bridge = bridge structure
 
 KIND = {"GroundSurface": "ground", "FloorSurface": "ground",
         "WallSurface": "wall", "InteriorWallSurface": "wall",
@@ -276,8 +278,9 @@ def _signed_volume(verts: np.ndarray, tris: np.ndarray) -> float:
 
 
 def _identity(city, tags: dict, bid: int) -> tuple[float, np.ndarray]:
-    """_STYLE index + COLOR_0 tint; style 0 and white until identity.json."""
-    return 0.0, np.array([1.0, 1.0, 1.0, 1.0], dtype=np.float32)
+    """_STYLE index + COLOR_0 tint from content/identity.json when present."""
+    from .identity import assign_identity
+    return assign_identity(city, tags, bid)
 
 
 def _landmark_replace(city) -> tuple[dict[str, str], set[str]]:
@@ -296,6 +299,34 @@ def _landmark_replace(city) -> tuple[dict[str, str], set[str]]:
             if ref:
                 osm_ids.add(ref)
     return out, osm_ids
+
+
+def _bridge_corridor(layers):
+    """Union of OSM road/rail bridge corridors (A1.7 data quirk).
+
+    The Bavarian LoD2 dataset contains some bridges (for example a road
+    bridge over rail) as low building solids with the bridge deck footprint.
+    Rendering them as buildings puts facade windows over the bridge and a
+    solid collider blocks the road, so these records are dropped in favour
+    of the A1.5 bridge road mesh.
+    """
+    parts = []
+    for rec in (*layers.highways, *layers.railways):
+        tags = rec.get("tags") or {}
+        if tags.get("bridge") in (None, "no"):
+            continue
+        pts = rec.get("points") or []
+        if len(pts) >= 2:
+            parts.append(LineString(pts).buffer(BRIDGE_BUFFER_M))
+    return unary_union(parts) if parts else None
+
+
+def _mostly_on_bridge(footprint, corridor) -> bool:
+    if corridor is None or footprint.is_empty or footprint.area <= 0:
+        return False
+    if not corridor.intersects(footprint):
+        return False
+    return footprint.intersection(corridor).area / footprint.area >= BRIDGE_OVERLAP
 
 
 def run_buildings(city, area, work_dir: Path) -> dict:
@@ -322,6 +353,7 @@ def run_buildings(city, area, work_dir: Path) -> dict:
             osm_metas.append(rec)
     tree = STRtree(osm_polys) if osm_polys else None
     replace, landmark_osm = _landmark_replace(city)
+    bridge_corridor = _bridge_corridor(layers)
     covered: set[str] = set()
 
     verts0, tris0, norm0, uv0a, uv1a = [], [], [], [], []
@@ -331,6 +363,7 @@ def run_buildings(city, area, work_dir: Path) -> dict:
     index: list[dict] = []
     bid = 0
     volume_ok = tri_total = tri_ok_total = matched = skipped = 0
+    skipped_bridge = 0
     warnings: list[str] = []
     for gml in gml_files:
         for rec in read_lod2(gml):
@@ -345,6 +378,12 @@ def run_buildings(city, area, work_dir: Path) -> dict:
                 index.append({"bid": None, "id": rec.gml_id,
                               "height_m": rec.height_m,
                               "replaced_by": replace[rec.gml_id]})
+                continue
+            if _mostly_on_bridge(footprint, bridge_corridor):
+                skipped_bridge += 1
+                index.append({"bid": None, "id": rec.gml_id,
+                              "height_m": rec.height_m,
+                              "skipped": "bridge_structure"})
                 continue
             osm_tags: dict = {}
             osm_id = None
@@ -439,7 +478,8 @@ def run_buildings(city, area, work_dir: Path) -> dict:
         style2=np.concatenate(styleb) if styleb else np.zeros((0,), np.float32),
         bid2=np.concatenate(bidb) if bidb else np.zeros((0,), np.float32))
     (out_dir / "index.json").write_text(json.dumps(index, indent=1))
-    qa = {"buildings": bid, "skipped_replaced": skipped, "matched_osm": matched,
+    qa = {"buildings": bid, "skipped_replaced": skipped,
+          "skipped_bridge": skipped_bridge, "matched_osm": matched,
           "outward_ratio": round(tri_ok_total / tri_total, 4)
           if tri_total else 1.0,
           "volume_ok": volume_ok, "tris": tri_total, "warnings": warnings}

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "palettes": {
+    "walls": {
+      "colors": [
+        "#efe7d6",
+        "#e8d8b8",
+        "#f2efe8",
+        "#d9c7a7",
+        "#e7c9a9",
+        "#c9d6d2",
+        "#d8b6a0",
+        "#f0e2c8",
+        "#d6c4b0",
+        "#b98f74"
+      ],
+      "weights": [1.2, 1.1, 1.0, 1.0, 0.9, 0.6, 0.7, 0.8, 0.7, 0.4]
+    },
+    "roofs": {
+      "colors": ["#7a4a3a", "#6a5148", "#8a5a44", "#55504c", "#a06a50"]
+    }
+  },
+  "styleMix": [
+    { "style": "plaster_old_town", "weight": 0.34 },
+    { "style": "gruenderzeit_stone", "weight": 0.20 },
+    { "style": "timber_frame", "weight": 0.08 },
+    { "style": "modern_render", "weight": 0.14 },
+    { "style": "postwar_block", "weight": 0.12 },
+    { "style": "brick_industrial", "weight": 0.05 },
+    { "style": "villa", "weight": 0.03 },
+    { "style": "glass_office", "weight": 0.04 }
+  ],
+  "roofs": {},
+  "variants": {
+    "shop": "shopfront",
+    "cafe": "shopfront",
+    "restaurant": "shopfront",
+    "bakery": "shopfront",
+    "books": "shopfront",
+    "clothes": "shopfront",
+    "gift": "shopfront",
+    "house": "door",
+    "apartments": "door"
+  },
+  "notes": "Pilot slice placeholder identity: pastel old-town walls and varied generic facade styles; refine from B4 street-level palette research at G3."
+}

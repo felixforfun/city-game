@@ -17,6 +17,7 @@ import { assignRoadMaterials, createRoadMaterials } from "./world/roads-material
 import { PropsLayer } from "./world/props-layer";
 import { WaterLayer } from "./world/water-layer";
 import { SkyDome, parseTimeParam, type TimeOfDay } from "./world/sky";
+import { installStreetHud } from "./world/street-hud";
 import { assignFacadeMaterials, createFacadeMaterial } from "./world/facade-material";
 import { createPhysicsWorld } from "./world/physics-world";
 import {
@@ -145,6 +146,27 @@ void (async () => {
     void offColl;
     void offCollUn;
     window.__colliders = () => colliders.size;
+
+    // Street-name HUD (optional): fetch the road graph once and show the
+    // nearest named street at the top centre. Failures are silent.
+    if (pack.manifest.roadGraph) {
+      void fetch(pack.file(pack.manifest.roadGraph))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((graph) => {
+          if (!graph?.edges) return;
+          const hud = installStreetHud(graph, {
+            active: () => playerSpawned,
+            position: () => {
+              const c = driving?.carPosition();
+              if (c) return { x: c.x, z: c.z };
+              const p = player.body.translation();
+              return { x: p.x, z: p.z };
+            },
+          });
+          shell.onFrame((dt) => hud.update(dt));
+        })
+        .catch(() => { /* street names are non-essential */ });
+    }
 
     // A2.4: facade + roof material on the streamed wall/roof meshes.
     // A2.8-thin: fixed time of day — sky dome, fog colour, light levels

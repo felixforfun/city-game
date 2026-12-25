@@ -173,3 +173,25 @@ def test_chunk_assignment(built) -> None:
             continue
         cx, cz = e["centroid"]
         assert e["chunk"] == f"c_{int(cx // 250)}_{int(cz // 250)}"
+
+
+def test_lod2_bridge_structure_filter() -> None:
+    """LoD2 sometimes encodes a road bridge as a low building solid."""
+    from shapely.geometry import LineString, Polygon, box
+
+    from citycompiler.process.buildings import _bridge_corridor, _mostly_on_bridge
+
+    class Layers:
+        highways = [{"tags": {"bridge": "yes", "highway": "residential"},
+                     "points": [[-20.0, 0.0], [20.0, 0.0]]}]
+        railways = []
+
+    corridor = _bridge_corridor(Layers)
+    bridge_footprint = Polygon([(-22, -4), (22, -4), (22, 4), (-22, 4)])
+    assert _mostly_on_bridge(bridge_footprint, corridor) is True
+
+    # negative controls: a house beside the bridge and absent corridor
+    beside = box(-10, 12, 10, 24)
+    assert _mostly_on_bridge(beside, corridor) is False
+    assert _mostly_on_bridge(bridge_footprint, None) is False
+    assert _bridge_corridor(type("L", (), {"highways": [], "railways": []})()) is None

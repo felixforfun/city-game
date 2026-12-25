@@ -71,6 +71,7 @@
     "fullSensitivitySpeed": 30
   },
   "engine": {
+    "coastDecelG": 0.12,
     "forceCurve": [
       [
         0,

@@ -38,6 +38,8 @@ export interface VehicleDef {
     reverseMaxSpeed: number;
     /** Peak service-brake deceleration in g (wheel brakes are not friction-limited in Rapier). */
     brakeDecelG: number;
+    /** Engine-braking deceleration in g when coasting (throttle and brake released). */
+    coastDecelG?: number;
     /** Peak handbrake deceleration in g (rear wheels while rolling, all wheels parked). */
     handbrakeDecelG: number;
     /** Rear friction-slip multiplier while the handbrake is held. */

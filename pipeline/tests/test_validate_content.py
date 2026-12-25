@@ -18,6 +18,7 @@ from validate_content import (  # noqa: E402
     validate_business_names,
     validate_content,
     validate_fact_verification,
+    validate_identity,
     validate_i18n_coverage,
     validate_ledger_completeness,
     validate_step_params,
@@ -269,6 +270,27 @@ def test_empty_activity_and_mission_sets_pass(tmp_path: Path) -> None:
     (city / "content" / "missions").mkdir(parents=True)
 
     assert validate_step_params(city) == []
+
+
+def test_identity_schema_validation_positive_and_negative(tmp_path: Path) -> None:
+    city = tmp_path / "city"
+    write_json(city / "content" / "identity.json", {
+        "version": 1,
+        "palettes": {"walls": {"colors": ["#efe7d6"]}},
+        "styleMix": [{"style": "plaster_old_town", "weight": 1}],
+    })
+    assert validate_identity(city, schema_root=ROOT / "schemas") == []
+
+    write_json(city / "content" / "identity.json", {
+        "version": 1,
+        "palettes": {"walls": {"colors": ["not-a-colour"]}},
+        "styleMix": [],
+        "unexpected": True,
+    })
+    errors = validate_identity(city, schema_root=ROOT / "schemas")
+    assert errors
+    (city / "content" / "identity.json").unlink()
+    assert validate_identity(city, schema_root=ROOT / "schemas") == []
 
 
 @pytest.mark.skipif(

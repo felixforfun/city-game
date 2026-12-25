@@ -238,6 +238,20 @@ export class Car implements VehicleController {
       const drag = d.aero.dragK * speed + d.aero.rollingResistance / speed;
       this.body.addForce({ x: -v.x * drag, y: 0, z: -v.z * drag }, true);
     }
+    // Engine braking when coasting (throttle and brake released). Drag alone
+    // is tiny at urban speeds, so the car would glide for a minute after
+    // letting go. Capped below the 20 % slope gravity component (0.2 g) so
+    // a car still rolls downhill with the handbrake off.
+    if (Math.abs(thr) < 0.02 && brake < 0.02 && !inp.handbrake &&
+        speed > 0.2 && this.groundedCount() >= 2) {
+      const decel = (d.engine.coastDecelG ?? 0.12) * 9.81 * d.mass;
+      const hs = Math.hypot(v.x, v.z);
+      if (hs > 1e-3) {
+        this.body.addForce(
+          { x: (-v.x / hs) * decel, y: 0, z: (-v.z / hs) * decel }, true,
+        );
+      }
+    }
     if (this.groundedCount() > 0) {
       this.body.addForce({ x: 0, y: -d.aero.downforceK * speed * speed, z: 0 }, true);
     }

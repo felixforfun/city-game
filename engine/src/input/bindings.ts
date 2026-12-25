@@ -142,7 +142,8 @@ export function createInputBindings(): InputBindings {
     state.moveX = dx / stickR;
     state.moveY = -dy / stickR; // up on screen = forward
     // pushing the stick to the rim runs, like holding Shift on desktop
-    state.run = state.run || len > stickR * 0.85;
+    // (recompute each move so pulling back to the centre stops running)
+    state.run = keys.has("shift") || len > stickR * 0.85;
   };
   const stickDown = (e: PointerEvent) => {
     if (stickId !== null) return;
@@ -155,10 +156,26 @@ export function createInputBindings(): InputBindings {
     stickId = null;
     state.moveX = 0;
     state.moveY = 0;
-    state.run = false;
+    state.run = keys.has("shift");
     knob.style.left = "41px";
     knob.style.top = "41px";
   };
+  // Touch browsers can drop pointer capture (e.g. when a swipe leaves the
+  // element or the tablet loses focus), leaving the stick latched at its
+  // last position and the car driving without a finger on the glass.
+  const resetTouch = () => {
+    stickId = null;
+    jumpId = null;
+    actId = null;
+    state.moveX = 0;
+    state.moveY = 0;
+    state.jump = false;
+    state.run = keys.has("shift");
+    knob.style.left = "41px";
+    knob.style.top = "41px";
+  };
+  const onVisibility = () => { if (document.hidden) resetTouch(); };
+  const onWindowBlur = () => resetTouch();
   const jumpDown = (e: PointerEvent) => {
     if (jumpId !== null) return;
     jumpId = e.pointerId;
@@ -184,12 +201,25 @@ export function createInputBindings(): InputBindings {
   stick.addEventListener("pointermove", stickMove);
   stick.addEventListener("pointerup", stickUp);
   stick.addEventListener("pointercancel", stickUp);
+  stick.addEventListener("lostpointercapture", stickUp);
+  // window-level fallbacks: pointerup fires on the captured element only
+  // if capture is still held
+  window.addEventListener("pointerup", stickUp);
+  window.addEventListener("pointercancel", stickUp);
   jumpBtn.addEventListener("pointerdown", jumpDown);
   jumpBtn.addEventListener("pointerup", jumpUp);
   jumpBtn.addEventListener("pointercancel", jumpUp);
+  jumpBtn.addEventListener("lostpointercapture", jumpUp);
+  window.addEventListener("pointerup", jumpUp);
+  window.addEventListener("pointercancel", jumpUp);
   actBtn.addEventListener("pointerdown", actDown);
   actBtn.addEventListener("pointerup", actUp);
   actBtn.addEventListener("pointercancel", actUp);
+  actBtn.addEventListener("lostpointercapture", actUp);
+  window.addEventListener("pointerup", actUp);
+  window.addEventListener("pointercancel", actUp);
+  window.addEventListener("blur", onWindowBlur);
+  document.addEventListener("visibilitychange", onVisibility);
   for (const el of [stick, jumpBtn, actBtn]) {
     el.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
   }
@@ -212,6 +242,14 @@ export function createInputBindings(): InputBindings {
     dispose: () => {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
+      window.removeEventListener("pointerup", stickUp);
+      window.removeEventListener("pointercancel", stickUp);
+      window.removeEventListener("pointerup", jumpUp);
+      window.removeEventListener("pointercancel", jumpUp);
+      window.removeEventListener("pointerup", actUp);
+      window.removeEventListener("pointercancel", actUp);
+      window.removeEventListener("blur", onWindowBlur);
+      document.removeEventListener("visibilitychange", onVisibility);
       stick.remove();
       jumpBtn.remove();
       actBtn.remove();

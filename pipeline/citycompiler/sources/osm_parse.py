@@ -47,18 +47,30 @@ def parse_osm(source: Path | str) -> OsmData:
         if el.tag == "node":
             nid = int(el.attrib["id"])
             data.nodes[nid] = (float(el.attrib["lat"]), float(el.attrib["lon"]))
-            data.node_tags[nid] = _tags(el)
+            tags = _tags(el)
+            if tags or nid not in data.node_tags:
+                data.node_tags[nid] = {**data.node_tags.get(nid, {}), **tags}
             el.clear()
         elif el.tag == "way":
             wid = int(el.attrib["id"])
-            data.way_nodes[wid] = [int(nd.attrib["ref"]) for nd in el.findall("nd")]
-            data.way_tags[wid] = _tags(el)
+            refs = [int(nd.attrib["ref"]) for nd in el.findall("nd")]
+            if refs or wid not in data.way_nodes:
+                data.way_nodes[wid] = refs
+            tags = _tags(el)
+            # Overpass `out body; >; out skel qt` repeats relation-member
+            # ways as untagged skeletons; never let those erase real tags
+            if tags or wid not in data.way_tags:
+                data.way_tags[wid] = {**data.way_tags.get(wid, {}), **tags}
             el.clear()
         elif el.tag == "relation":
             rid = int(el.attrib["id"])
-            data.rel_members[rid] = [(m.attrib["type"], int(m.attrib["ref"]),
-                                      m.attrib.get("role", "")) for m in el.findall("member")]
-            data.rel_tags[rid] = _tags(el)
+            members = [(m.attrib["type"], int(m.attrib["ref"]),
+                        m.attrib.get("role", "")) for m in el.findall("member")]
+            if members or rid not in data.rel_members:
+                data.rel_members[rid] = members
+            tags = _tags(el)
+            if tags or rid not in data.rel_tags:
+                data.rel_tags[rid] = {**data.rel_tags.get(rid, {}), **tags}
             el.clear()
     return data
 
@@ -188,6 +200,52 @@ def clip_osm(osm: OsmData, polygon, frame) -> OsmData:
                 cur = []
         return best if len(best) >= 2 else None
 
+    from shapely.geometry import LineString
+
+    extra_nodes: dict[int, tuple[float, float]] = {}
+    syn_node = -1
+
+    def clip_line(refs: list[int]) -> list[int] | None:
+        """Clip a non-closed way to the polygon when no 2-node inside run exists.
+
+        Partial crossing ways (for example a bridge entering the slice box
+        with only its inside endpoint present) used to vanish completely.
+        Keep the longest clipped piece and add synthetic nodes on the boundary.
+        """
+        nonlocal syn_node
+        pts = [frame.ll_to_frame(*osm.nodes[r]) for r in refs
+               if r in osm.nodes]
+        if len(pts) < 2:
+            return None
+        inter = LineString(pts).intersection(polygon)
+        if isinstance(inter, LineString):
+            parts = [inter]
+        else:
+            parts = [g for g in getattr(inter, "geoms", [])
+                     if isinstance(g, LineString)]
+        if not parts:
+            return None
+        coords = list(max(parts, key=lambda g: g.length).coords)
+        if len(coords) < 2:
+            return None
+        kept = {}
+        for r in refs:
+            if r in kept_nodes:
+                x, z = frame.ll_to_frame(*osm.nodes[r])
+                kept[(round(x, 3), round(z, 3))] = r
+        new_refs: list[int] = []
+        for x, z in coords:
+            match = kept.get((round(x, 3), round(z, 3)))
+            if match is not None:
+                ref = match
+            else:
+                extra_nodes[syn_node] = frame.frame_to_ll(x, z)
+                ref = syn_node
+                syn_node -= 1
+            if not new_refs or new_refs[-1] != ref:
+                new_refs.append(ref)
+        return new_refs if len(new_refs) >= 2 else None
+
     for wid, refs in sorted(osm.way_nodes.items()):
         closed = len(refs) >= 4 and refs[0] == refs[-1]
         if closed:
@@ -198,16 +256,20 @@ def clip_osm(osm: OsmData, polygon, frame) -> OsmData:
             run = run_keep(refs)
             if run is not None:
                 out.way_nodes[wid] = run
+            else:
+                clipped = clip_line(refs)
+                if clipped is not None:
+                    out.way_nodes[wid] = clipped
         if wid in out.way_nodes:
             out.way_tags[wid] = osm.way_tags.get(wid, {})
 
     out.nodes = {nid: osm.nodes[nid] for nid in kept_nodes}
+    out.nodes.update(extra_nodes)
     out.node_tags = {nid: t for nid, t in osm.node_tags.items()
                      if nid in kept_nodes}
 
     # relations: keep multipolygon/boundary areas, clipped, as synthetic ways
     syn_way = -1
-    syn_node = -1
     for rid, tags in sorted(osm.rel_tags.items()):
         if tags.get("type") not in ("multipolygon", "boundary"):
             continue
