@@ -1,0 +1,213 @@
+# Hand-maintained exact-name denylist for real-world business brands.
+# Sources used to seed and periodically review this list:
+# - Interbrand Best Global Brands: https://interbrand.com/best-global-brands/
+# - Brand Finance Global 500: https://brandirectory.com/rankings/global/table
+# - National Retail Federation retailer research: https://nrf.com/research-insights/top-retailers
+# - European retail and pharmacy brand directories (company-owned brand websites).
+# Exact, case-insensitive matches only; this list intentionally does not do fuzzy matching.
+
+# Supermarkets, grocery and general retail
+Aldi
+Lidl
+Edeka
+Rewe
+Kaufland
+Netto
+Penny
+Carrefour
+Tesco
+Sainsbury's
+Asda
+Walmart
+Target
+Costco
+Whole Foods Market
+Trader Joe's
+7-Eleven
+Spar
+Auchan
+Metro
+Iceland
+Morrisons
+Waitrose
+Coop
+Migros
+Colruyt
+Woolworths
+Loblaws
+Ahold
+# Pharmacy, drugstores and health retail
+dm
+Rossmann
+Müller
+Boots
+Walgreens
+CVS
+Rite Aid
+DocMorris
+LloydsPharmacy
+# Electronics, home and online retail
+MediaMarkt
+Saturn
+Best Buy
+Fnac
+Currys
+IKEA
+Leroy Merlin
+Home Depot
+Lowe's
+B&Q
+OBI
+Hornbach
+Apple
+Samsung
+Sony
+Microsoft
+Google
+Amazon
+eBay
+AliExpress
+# Fast food, cafés and casual dining
+McDonald's
+Burger King
+KFC
+Subway
+Starbucks
+Domino's
+Pizza Hut
+Taco Bell
+Wendy's
+Chipotle
+Dunkin'
+Five Guys
+Popeyes
+Shake Shack
+Costa Coffee
+Pret A Manger
+Tim Hortons
+Nando's
+# Clothing, footwear, sports and cosmetics
+H&M
+Zara
+Mango
+Uniqlo
+Primark
+C&A
+Nike
+Adidas
+Puma
+Levi's
+Gap
+The North Face
+Patagonia
+New Balance
+Under Armour
+Decathlon
+Foot Locker
+JD Sports
+Lacoste
+Ralph Lauren
+Hugo Boss
+Prada
+Gucci
+Louis Vuitton
+Chanel
+Sephora
+Douglas
+L'Oréal
+# Banks, payment networks and financial services
+HSBC
+Barclays
+Santander
+Deutsche Bank
+Commerzbank
+ING
+BNP Paribas
+UBS
+UniCredit
+JPMorgan Chase
+Bank of America
+Wells Fargo
+Citibank
+Goldman Sachs
+Morgan Stanley
+Visa
+Mastercard
+American Express
+PayPal
+Revolut
+# Streaming, media and entertainment
+Netflix
+Disney+
+Max
+Hulu
+Amazon Prime Video
+YouTube
+Spotify
+Apple Music
+Deezer
+Paramount+
+Peacock
+DAZN
+# Automotive and mobility
+Volkswagen
+BMW
+Mercedes-Benz
+Audi
+Porsche
+Opel
+Ford
+Toyota
+Honda
+Nissan
+Hyundai
+Kia
+Renault
+Peugeot
+Citroën
+Fiat
+Volvo
+Tesla
+BYD
+Škoda
+SEAT
+Mini
+Lexus
+Jeep
+Land Rover
+Ferrari
+Lamborghini
+Maserati
+# Telecommunications and connectivity
+Deutsche Telekom
+Telekom
+Vodafone
+O2
+Orange
+Telefónica
+Verizon
+AT&T
+T-Mobile
+Swisscom
+Sunrise
+Three
+EE
+BT
+Comcast
+Rogers
+# Travel, lodging and delivery
+Booking.com
+Airbnb
+Uber
+Bolt
+DHL
+FedEx
+UPS
+Marriott
+Hilton
+Hyatt
+Accor
+Ibis
+Ryanair
+Lufthansa
+Emirates
