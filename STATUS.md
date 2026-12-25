@@ -4,18 +4,17 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**Next card in order: B0 for Lindau (finish), then AS (vertical slice).** See HANDOVER.md §Next steps. A3.5 (tuning track) is parked: it needs a browser and the human's hands.
-Plan: (1) human/homelab runs the networked steps in `cities/lindau/README.md`; (2) on return: AS.0 slice box, AS.1 world in the browser.
+**B0 lindau DONE (live). Next card in order: AS.0–AS.1 (vertical slice), see `playbook/track-a-engine/AS-vertical-slice.md`.** A3.5 (tuning track) parked: needs a browser and the human's hands.
 
 ## Waiting
-- WAITING FOR HUMAN: run the networked Lindau steps (`cities/lindau/README.md` steps 1–5) on a machine with internet + `osmium-tool`; manual LoD2/DGM1 tile download from geodaten.bayern.de.
-- WAITING FOR HUMAN (nice to have): a faster browser for the agent. Today: Playwright's Chromium does not run in the Alpine/musl container; the first agent used a sidecar Chrome over CDP (relay `city-dev-relay`, ~4 fps) which is enough for screenshots and deterministic checks but not real-time play. A Debian/Ubuntu container or host Chromium removes this limit.
-- G0 lindau decisions given 2026-12-24 (island, desktop, stylized_real, on_foot+car+boat, de+en); frame NOT frozen yet (needs real data).
-
-## Blocked
-none
+- WAITING FOR GATE Gx: none. Next gate after AS is GS (fun check) — per playbook order AS comes first.
+- Open question for the human: official Bodensee water-level source (gauge mean) for `water_bodies[].level_m` — currently `dem_median` (h0 395 m, DHHN2016), fine for the slice.
+- Whole-city OSM fetch (B1/B2): needs osmium-tool in a glibc container or per-box Overpass (see DECISIONS 2026-12-25).
+- WAITING FOR HUMAN (nice to have): a faster browser (glibc Chromium); sidecar Chrome over CDP works (~4 fps).
+- G0 lindau decisions given 2026-12-24 (island, desktop, stylized_real, on_foot+car+boat, de+en); frame FROZEN 2026-12-25.
 
 ## Done (newest first)
+- DONE B0 lindau live — box slice (5.6 km car road, 79 landmarks, frame bbox [-290,-257,210,243]), fetch overpass + LoD2 550_5266 + DGM1 551_5265/66 via WMS grid (sha256 in sources.lock.json), districts (place-Voronoi fallback, 3 districts, 39% cov), frame check (h0 395 confirmed) + frozen G0. Real-data bug cluster fixed (R-13): degenerate rings, osm_place fixture-only, shapely 2 voronoi, City.id type bug; geotiff LZW decoder verified vs Pillow + tests. validate ok, `task.py check` all green.
 - DONE review+fixes 2026-12-24 — clean-state `task.py check` green (191 pytest, 115 vitest, lint, typecheck, build). Fixed: hermetic pytest (`conftest.py` rebuilds the fixture build), `fetch` implemented (+7 tests), `qa` command, `build` auto-runs districts, `init` default adapters, `task.py city/dev` wired and stubs exit 2, guard hit in an engine comment. Details: REVIEW.md, PLAYBOOK_FEEDBACK.md.
 - DONE B0 (offline part) lindau — `cities/lindau/city.yaml` valid; frame proposal, sources, G0 answers; networked steps listed in its README.
 - DONE A3.6 vehicle variants — taxi, van, classic_car, bus, tractor; `tests/vehicle-variants.test.ts` runs the table per definition (42 tests); `engine/assets/vehicles/README.md`.
@@ -34,6 +33,6 @@ A2.5–A2.13, A3.5, A4, A5, A6, A7 (except A7.1/A7.2 validator parts), A8, AS, M
 - [ ] MA1 pilot-ready   - [ ] MP portability proven   - [ ] MA2 Ruhrside parity
 
 ## City checklist (lindau)
-- [~] B0 intake: city.yaml + sources + frame proposal done offline; resolve/districts/box/fetch/frame-freeze pending (networked)
-- [~] G0: decisions given by the human, frame not frozen
+- [x] B0 intake: city.yaml + sources + frame proposal done offline; resolve/districts/box/fetch/frame-freeze DONE live 2026-12-25
+- [x] G0: decisions given by the human, frame frozen 2026-12-25
 - [ ] B1 research (dossier, memory interview postponed by the human)   - [ ] B2 … B10

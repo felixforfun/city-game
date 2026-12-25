@@ -6,6 +6,13 @@
 cities/*/build/
 cities/*/cache/
 !cities/_fixture/cache/
+# lindau DGM1 tiles are committed as test data for the LZW decoder
+# (git cannot negate into an ignored dir -> un-ignore each level)
+!cities/lindau/cache/
+cities/lindau/cache/*
+!cities/lindau/cache/manual/
+cities/lindau/cache/manual/*
+!cities/lindau/cache/manual/dgm1_de_by/
 research/cache/
 dist/
 node_modules/

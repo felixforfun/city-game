@@ -165,3 +165,19 @@ One entry per decision, newest first. Gate decisions use the title `G<n> <city> 
 ## 2026-12-24 A3.3 follow camera
 - Spring arm clamps the boom with world.castRay (player collider excluded) instead of post-hoc camera correction: the camera position is ray-cast head→desired every frame, so it can never be pushed into a wall along the boom; sideways entry is additionally covered by the e2e (300 samples, 0 ball-intersection hits).
 - Start mode is follow (third person); orbit is kept as the free-view fallback via the C cycle. Initial view at spawn = 4.5 m behind the player (in-city impression) instead of the previous aerial; pinch/wheel zoom covers 1.2–400 m.
+
+## 2026-12-25 B0 lindau: OSM source method overpass (for the slice), pbf deferred for whole city
+- No `osmium` CLI on this Alpine container (R-11), so the pbf path (Geofabrik download + `osmium extract`) cannot run here. The card's ≤4 km² Overpass rule applies to the whole-city bbox (~87 km²), but B0/AS only need the 0.5 km² slice box: `fetch --area box:slice` with `method: overpass` fetched it live (SHA-256 in `sources.lock.json`).
+- Whole-city fetch for B1/B2 will need one of: osmium-tool in a glibc container, Overpass per-box queries, or a hosted extraction service. Decision deferred until B1; noted in STATUS Waiting.
+
+## 2026-12-25 B0 lindau: slice box placement (AS.0 pre-work)
+- `box slice --around "Maximilianstraße, Lindau" --size 500`: 5.6 km of car road inside the box (requirement ≥1 km), 79 landmark candidates, centre at frame (−40, −7) → lat/lon 47.5441–47.5486, 9.6806–9.6872 (island core, bridges + harbour within reach). No need for the Landtorbrücke 700 m fallback.
+- Box spans UTM32 tiles E 550–551 km, N 5266–5268 km → two DGM1 tiles (551_5265, 551_5266) and one LoD2 tile (550_5266) cover it.
+
+## 2026-12-25 B0 lindau: manual tiles fetched via the opengeodata WMS grid service
+- LoD2/DGM1 are "manual download" cards, but the browser UI is only a frontend for a WMS grid service; `GetFeatureInfo` per grid cell returns the direct `bayernwolke.de` URL, so the agent fetched the three tiles itself (no human round-trip). Tiles live in `cities/lindau/cache/manual/` (DGM1 committed as LZW test data; LoD2 50 MB stays local, sha256 in `sources.lock.json`).
+- Attribution verified from the Nutzungsbedingungen FAQ: "Geobasisdaten: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, Lizenz: CC BY 4.0" (recorded per source in city.yaml params).
+
+## 2026-12-25 G0 lindau: frame frozen
+- `scout --step frame` on the real DGM1 tiles suggests origin_e 551400, origin_n 5265800, h0 395. The existing proposal (E 551500 / N 5266100 / h0 395.0, EPSG:25832, DHHN2016) was kept: it already centers the slice box, the h0 matches the DEM's lake-side median, and A2/M2 legacy assets were authored against it. `frozen: true` from now on (R6).
+- DHHN2016 lake surface ≈ 395 m also resolves the Bodensee water level for B0.5 pragmatically: `level_m: null` + `level_source: dem_median` stays until the human supplies an official gauge mean (open question).

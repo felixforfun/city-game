@@ -138,3 +138,29 @@ Concerns or suggested improvements to `playbook/` go here (one entry per concern
 ## 2026-12-24 A3.3 — deviations
 - Vehicle chase camera (distance 5.5→8 m, FOV 70→82) and driver's-seat camera are deferred to A3.4 (car) since they need the vehicle body to exist; cinematic cutscene path camera deferred to a polish pass.
 - Debug-only page hooks extended for deterministic in-browser checks: __followCam, __v3, __rapier. The rAF frame loop doesn't run during a synchronous page.evaluate, so camera e2e must call followCam.update(1/60, playerPos) inside the walk loop — sampling the live camera without doing that tests a stale position (caught this: first probe reported 0 hits while sampling the pre-walk camera).
+
+## 2026-12-25 B0 live run on the first real city: bug cluster (R-13)
+The first live OSM fetch ran the real-data paths for the first time (REVIEW predicted this). Found and fixed:
+- `scout districts`: bbox-clipped admin relations produce degenerate rings → shapely `ValueError` (only IndexError/KeyError were caught) and invalid polygons → `unary_union` TopologyException. Fix: catch ValueError + `buffer(0)` repair, drop empties.
+- `osm_place` fallback was fixture-only (`raise RuntimeError` for method != fixture). Now reads the same cached Overpass extracts as `load_layers`.
+- `shapely 2.x`: `MultiPoint.voronoi_diagram()` is gone → `shapely.voronoi_polygons(multiplier)` (module function). The fixture never exercised this path.
+- `config.hero_polygons` passed a `City` object to `load_districts(city: str)` — type bug never hit because the fixture has districts.
+- Detection heuristic: any path that only the fixture exercised is suspect on first real data. Before calling a scout/build step "done", run it on the real city once.
+- Symptom in city.yaml terms: Lindau island has NO admin_level 9/10 boundaries (only levels 2–8, mostly bbox-cut garbage) → districts fall back to place-Voronoi (39% coverage). Districts are re-visited at B1.2 (osm_place/grid choice); not load-bearing for the AS slice.
+
+## 2026-12-25 B0: minimal GeoTIFF reader needed LZW + Deflate (real DGM1 tiles)
+- Real Bavarian DGM1 tiles are LZW-compressed (compression tag 5) float32 — the A1.1 reader ("what our DEM sources produce" = uncompressed) rejected them, and there is no osmium/rasterio here to convert. `util/geotiff.py` now decodes LZW + zlib strips with optional horizontal-diff predictor. Verified byte-identical against Pillow's independent decoder on both committed tiles (`pipeline/tests/test_geotiff_lzw.py`, negative control: truncated file must raise).
+- TIFF-LZW gotcha #1: the code-width switch happens at table size `2^width − 1`, NOT `2^width` (libtiff early-change). Rule "2^width" decodes garbage — found by brute-forcing both rules against Pillow output.
+- TIFF-LZW gotcha #2: the KwKwK case (code == next-free table entry) needs `table[code] if code < len(table)`; and a strip decodes to `rows_per_strip × cols × 4` bytes, NOT its compressed byte count.
+- Pillow's own LZW *encoder* uses the other early-change convention → the regression test uses the real committed tiles (`cities/lindau/cache/manual/dgm1_de_by/`, ~3 MB, un-ignored in .gitignore), not a PIL-written synthetic.
+- Negative-control order gotcha: writing `broken.tif` into the globbed tile dir polluted the sibling test (TILES is computed at import). Write scratch files to a temp dir.
+
+## 2026-12-25 B0: Bavarian manual tiles are fetchable without a browser
+- The opengeodata detail pages are JS SPAs, but the tile grid is a WMS: `GetFeatureInfo` on `https://geoservices.bayern.de/od/wms/grid/v1/opendatagrid?service=wms&...&query_layers=<lod2|dgm1>&srs=EPSG:25832&bbox=<x,y,x+100,y+100>&width=200&height=200&x=100&y=100&info_format=text/html` returns the direct download URL (`download1.bayernwolke.de`). LoD2 tiles are 2 km (`550_5266.gml`, 50 MB), DGM1 1 km (`551_5265.tif`/`551_5266.tif`, ~3 MB). Detection: the `abgabe_link` in `opengeodata_datensaetze.json` names the grid service.
+- Exact attribution wording (from geodaten.bayern.de Nutzungsbedingungen/FAQ): "Geobasisdaten: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, Lizenz: CC BY 4.0". Recorded in `city.yaml sources.*.params.attribution` (schema has no top-level attribution; the DeStateSource adapters prefer params.attribution over the placeholder).
+
+## 2026-12-25 B0: fetch without osmium / README step order
+- No `osmium` CLI on Alpine (R-11) → `fetch --area box:slice` switched `sources.osm.method` from `pbf` to `overpass` (whole-city bbox is ~87 km², above the card's 4 km² Overpass limit — see DECISIONS.md; full-city fetch at B1/B2 needs osmium in a glibc container or per-box Overpass).
+- `cities/<c>/README.md` step order is wrong: `scout --step districts` requires a cached OSM extract, so `box` + `fetch` must run BEFORE districts (README lists districts as step 2, fetch as step 4). Correct order: box → fetch → districts → frame.
+- `scout --step frame` needs `sources.terrain.params.folder` (the DEM directory) in city.yaml; without it it exits 2 with "nothing to read" — the init template doesn't set it for manual-download adapters.
+- CLI nit: `fetch` printed "error: osmium CLI not on PATH" but exited 0 (reported under its own fetch line); the task's overall contract (exit 3 on ManualDownloadNeeded) is fine, but the internal error path should exit non-zero too.

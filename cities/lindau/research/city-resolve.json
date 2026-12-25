@@ -1,0 +1,19 @@
+{
+ "name": "Lindau (Bodensee)",
+ "osm": "r/959426",
+ "wikidata": null,
+ "country": "DE",
+ "admin_level": null,
+ "bbox_latlon": [
+  47.5336565,
+  47.6120659,
+  9.6362276,
+  9.7408416
+ ],
+ "centroid_latlon": [
+  47.5728668,
+  9.6961919
+ ],
+ "source": "nominatim",
+ "generated": "2026-12-25T08:12:54+00:00"
+}

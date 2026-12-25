@@ -34,6 +34,13 @@ class DeStateSource:
         raise ManualDownloadNeeded([f"{self.product} package"], folder)
 
     def licence(self) -> LicenceInfo:
+        # city.yaml sources.<id>.attribution overrides the placeholder
+        # (R4: exact wording is verified from the product page at download
+        # time and recorded in city.yaml).
+        if self.params.get("attribution"):
+            return LicenceInfo(
+                self.licence_info.id, self.licence_info.url,
+                self.params["attribution"], self.licence_info.modified_note)
         return self.licence_info
 
 
@@ -41,7 +48,8 @@ class Lod2DeBy(DeStateSource):
     id = "lod2_de_by"
     licence_info = LicenceInfo(
         "CC-BY-4.0", "https://geodaten.bayern.de/opengeodata/",
-        "© Bayerische Vermessungsverwaltung (product page wording to be verified)",
+        "Geobasisdaten: Bayerische Vermessungsverwaltung – "
+        "www.geodaten.bayern.de, Lizenz: CC BY 4.0",
         DE_COORD)
     portal = "https://geodaten.bayern.de/opengeodata"
     product = "LoD2 2 km tiles"
@@ -72,7 +80,8 @@ class Dgm1DeBy(Lod2DeBy):
     kind = "dem"
     licence_info = LicenceInfo(
         "CC-BY-4.0", "https://geodaten.bayern.de/opengeodata/",
-        "© Bayerische Vermessungsverwaltung (product page wording to be verified)",
+        "Geobasisdaten: Bayerische Vermessungsverwaltung – "
+        "www.geodaten.bayern.de, Lizenz: CC BY 4.0",
         DE_COORD + "; 1 m DGM1 GeoTIFF")
     product = "DGM1 1 km GeoTIFF"
 

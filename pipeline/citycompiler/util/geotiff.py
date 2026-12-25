@@ -41,6 +41,66 @@ class DemGrid:
                 self.easting(self.cols - 1), self.northing(0))
 
 
+def _lzw_decode(data: bytes, expected: int) -> bytes:
+    """TIFF LZW (compression 5): MSB-first codes, 256 clear, 257 EOD.
+
+    Code width grows to 10/11/12 bits when the table reaches 512/1024/2048
+    entries (entries 0-511 all assigned at 512 -> the next code no longer
+    fits in 9 bits). Stops early once `expected` bytes are decoded.
+    """
+    out = bytearray()
+    table = [bytes([i]) for i in range(256)] + [b"", b""]  # 256 clear, 257 EOD
+    width = 9
+    prev: bytes | None = None
+    bitbuf = 0
+    bitcnt = 0
+    pos = 0
+    n = len(data)
+    while len(out) < expected:
+        while bitcnt < width:
+            if pos >= n:
+                raise ValueError("lzw: truncated stream")
+            bitbuf = (bitbuf << 8) | data[pos]
+            pos += 1
+            bitcnt += 8
+        code = (bitbuf >> (bitcnt - width)) & ((1 << width) - 1)
+        bitcnt -= width
+        if code == 256:
+            table = [bytes([i]) for i in range(256)] + [b"", b""]
+            width = 9
+            prev = None
+            continue
+        if code == 257:
+            break
+        entry = table[code] if code < len(table) else b""
+        if not entry:
+            if prev is None:
+                raise ValueError(f"lzw: undefined code {code}")
+            entry = prev + prev[:1]
+        out += entry
+        if prev is not None and len(table) < 4096:
+            table.append(prev + entry[:1])
+            # switch width early: once entries 0..2^width-2 all exist, the
+            # next code would not fit (verified against Pillow's decoder
+            # on a real DGM1 tile — rule "2^width" decodes garbage)
+            if len(table) >= (1 << width) - 1:
+                width = min(width + 1, 12)
+        prev = entry
+    return bytes(out[:expected])
+
+
+def _strip_bytes(data: bytes, compression: int, raw: bytes, expected: int) -> bytes:
+    if compression == 1:
+        return raw
+    if compression == 5:
+        return _lzw_decode(raw, expected)
+    if compression in (8, 32946):
+        import zlib
+
+        return zlib.decompress(raw)[:expected]
+    raise ValueError(f"TIFF compression {compression} not supported")
+
+
 def read(path: Path) -> DemGrid:
     data = Path(path).read_bytes()
     if data[:2] == b"MM":
@@ -63,17 +123,34 @@ def read(path: Path) -> DemGrid:
         return list(struct.unpack("<" + TYPE_FMT[typ] * cnt, raw))
 
     rows, cols = int(tags[257][2]), int(tags[256][2])
-    if tags.get(259, (0, 0, 1))[2] != 1:
-        raise ValueError(f"{path}: compressed TIFF not supported")
+    compression = tags.get(259, (0, 0, 1))[2]
+    if compression not in (1, 5, 8, 32946):
+        raise ValueError(f"{path}: compressed TIFF not supported "
+                         f"(compression={compression})")
     bits, fmt = tags[258][2], tags.get(339, (0, 0, 1))[2]
     if bits != 32 or fmt != 3:
         raise ValueError(f"{path}: only float32 DEMs supported (bits={bits}, sampleformat={fmt})")
     rows_per_strip = tags[278][2]
     offsets, counts = plain(273), plain(279)
+    predictor = plain(317)[0] if 317 in tags else 1
     values: list[float] = []
     for strip, (off, cnt) in enumerate(zip(offsets, counts)):
-        n = cnt // 4
-        values.extend(struct.unpack_from(f"<{n}f", data, off))
+        n_rows = min(rows_per_strip, rows - strip * rows_per_strip)
+        expected = n_rows * cols * 4
+        raw = _strip_bytes(data, compression, data[off:off + cnt], expected)
+        if predictor == 2:  # horizontal byte differencing: undiff per strip
+            row_bytes = rows_per_strip * cols * 4
+            b = bytearray(raw)
+            for r in range(rows_per_strip):
+                base = r * cols * 4
+                for i in range(4):  # channel planes, byte order LE
+                    for c in range(1, cols):
+                        b[base + c * 4 + i] = (b[base + (c - 1) * 4 + i]
+                                               + b[base + c * 4 + i]) & 0xFF
+            raw = bytes(b)
+        elif predictor != 1:
+            raise ValueError(f"{path}: predictor {predictor} not supported")
+        values.extend(struct.unpack_from(f"<{expected // 4}f", raw, 0))
         if len(values) >= rows * cols:
             break
     if len(values) < rows * cols:

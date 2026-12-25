@@ -91,7 +91,7 @@ def hero_polygons(city: City) -> BaseGeometry | None:
     polys = district_polygons(city)
     if not polys:
         return None
-    hero = [poly for d in load_districts(city)
+    hero = [poly for d in load_districts(city.id)
             if (poly := polys.get(d["id"])) is not None and d.get("tier", "hero") == "hero"]
     return unary_union(hero) if hero else None
 

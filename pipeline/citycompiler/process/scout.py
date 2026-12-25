@@ -17,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 from shapely import wkt as shp_wkt
+import shapely
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, shape
 from shapely.ops import unary_union
 
@@ -140,7 +141,10 @@ def districts(city) -> list[dict]:
             continue
         try:
             poly = _poly_of(rec)
-        except (IndexError, KeyError):
+        except (IndexError, KeyError, ValueError):
+            # IndexError/KeyError: malformed record; ValueError: degenerate
+            # ring from a relation clipped by the extract bbox (real-data
+            # bug found live on the first real city, see PLAYBOOK_FEEDBACK R-13).
             continue
         if poly.is_valid and not poly.is_empty:
             polys.append((rec["id"], rec["tags"].get("name", rec["id"]), poly))
@@ -152,8 +156,9 @@ def districts(city) -> list[dict]:
         nodes = _place_nodes(city)
         if len(nodes) >= 3:
             city_area = city_poly or _grid_area(city)
-            vor = MultiPoint([n[2] for n in nodes]).voronoi_diagram()
-            cells = sorted(vor.geoms,
+            pts = MultiPoint([n[2] for n in nodes])
+            vor = shapely.voronoi_polygons(pts)
+            cells = sorted(vor.geoms if hasattr(vor, "geoms") else [vor],
                            key=lambda c: (c.centroid.x, c.centroid.y))
             for (rid, name, _pt), cell in zip(nodes, cells):
                 cell = cell.intersection(city_area)
@@ -220,10 +225,18 @@ def _city_boundary(city, frame, layers) -> Polygon | None:
         if lvl is None or int(lvl) in levels:
             continue
         try:
-            parts.append(_poly_of(rec))
-        except (IndexError, KeyError):
-            continue
-    return unary_union(parts) if parts else None
+            poly = _poly_of(rec)
+        except (IndexError, KeyError, ValueError):
+            continue  # clipped/degenerate relation (see R-13)
+        # rings clipped by the extract bbox can still be constructed but be
+        # self-invalid; repair with buffer(0), drop if that fails (R-13)
+        if not poly.is_valid:
+            poly = poly.buffer(0)
+            if poly.is_empty:
+                continue
+        parts.append(poly)
+    valid = [p for p in parts if p.is_valid and not p.is_empty]
+    return unary_union(valid) if valid else None
 
 
 def _place_nodes(city) -> list[tuple[str, str, tuple[float, float]]]:
@@ -234,7 +247,16 @@ def _place_nodes(city) -> list[tuple[str, str, tuple[float, float]]]:
     if cfg.get("method") == "fixture":
         osm = osm_parse.parse_osm(city.dir / cfg["extract"])
     else:
-        raise RuntimeError("osm_place fallback needs a cached OSM extract")
+        # same cached extracts load_layers uses (live bug R-13: the
+        # osm_place fallback previously only worked for fixture cities)
+        osm = None
+        for path in sorted((city.dir / "cache" / "osm_overpass").glob("*.osm")):
+            data = osm_parse.parse_osm(path)
+            osm = data if osm is None else osm.merge(data)
+        if osm is None:
+            raise RuntimeError(
+                f"{city.id}: osm_place fallback needs a cached OSM extract; "
+                "run fetch first")
     frame = Frame(city["frame"])
     return [(f"n/{nid}", tags.get("name", f"place/{nid}"),
              frame.ll_to_frame(*osm.nodes[nid])[:2])
