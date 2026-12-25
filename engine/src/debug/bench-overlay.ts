@@ -10,6 +10,7 @@ declare global {
     __input?: { moveX: number; moveY: number; run: boolean; jump: boolean };
     __followCam?: import("../world/spring-arm").FollowCamera;
     __driving?: import("../vehicles/driving").Driving;
+    __audio?: import("../audio/driving-audio").DrivingAudio;
     __v3?: (x: number, y: number, z: number) => import("three").Vector3;
     __world?: import("@dimforge/rapier3d-compat").World;
     __rapier?: unknown;

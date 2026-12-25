@@ -32,6 +32,7 @@ import { createInputBindings } from "./input/bindings";
 import { installDriving, type Driving } from "./vehicles/driving";
 import { AmbientLife } from "./life/ambient-life";
 import type { RoadGraph } from "./life/road-network";
+import { createDrivingAudio } from "./audio/driving-audio";
 
 const params = parseParams(window.location.search);
 const profile = resolveProfile(params.profile || "desktop");
@@ -264,6 +265,10 @@ void (async () => {
       groundQuery: (x, z) => colliders.terrainHeight(x, z),
       voidY: VOID_Y,
     });
+    // A5.10-thin: synthesized engine pitch + one CC0 ambience bed.
+    const drivingAudio = createDrivingAudio({
+      ambienceUrl: new URL("../assets/audio/ambience-oldtown.wav", import.meta.url).href,
+    });
     // A3 step 6 safety net on foot: last safe spot + void floor.
     player.setSafety((x, z) => colliders.terrainHeight(x, z), VOID_Y);
     followCam.yaw = 0.5;   // boom back toward +x/+z at spawn
@@ -385,6 +390,8 @@ void (async () => {
         ambientLife.update(dt);
         ambientLife.sync();
       }
+      const drivenCar = driving?.isDriving ? driving.system.driven : null;
+      drivingAudio.update(dt, !!drivenCar, drivenCar?.state().speedMs ?? 0);
       sky.follow(camera);
       if (shotActive) return; // shot mode owns the camera
       // player mesh + camera follow the capsule
@@ -435,6 +442,7 @@ void (async () => {
       window.__rapier = RAPIER;
       window.__followCam = followCam;
       window.__driving = driving ?? undefined;
+      window.__audio = drivingAudio;
       window.__v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
       // A2.12-thin: game test API + click position picker.
