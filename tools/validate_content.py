@@ -12,9 +12,62 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any
 
-from validate_common import Error, ROOT, SCHEMAS
+from jsonschema import Draft202012Validator
+
+from validate_common import Error, ROOT, SCHEMAS, jp
 from validate_steps import validate_step_params
 
+
+def _validate_with_schema(
+    path: Path,
+    instance: Any,
+    schema: dict[str, Any],
+    prefix: str,
+) -> list[Error]:
+    errors: list[Error] = []
+    try:
+        validator = Draft202012Validator(schema)
+        validation_errors = validator.iter_errors(instance)
+        for error in sorted(
+            validation_errors,
+            key=lambda item: [str(part) for part in item.absolute_path],
+        ):
+            errors.append(
+                Error(path, jp(prefix, *error.absolute_path) or prefix, error.message)
+            )
+    except Exception as exc:  # noqa: BLE001 - malformed hand-authored schema
+        errors.append(Error(path, prefix, f"invalid params schema: {exc}"))
+    return errors
+
+
+def validate_archetype_params(
+    city_dir: Path, *, schema_root: Path = SCHEMAS
+) -> list[Error]:
+    """Validate activity params whenever their archetype schema is available."""
+    errors: list[Error] = []
+    activity_dir = city_dir / "content" / "activities"
+    if not activity_dir.is_dir():
+        return errors
+
+    for path in sorted(activity_dir.glob("*.json")):
+        data = _read_json(path)
+        if not isinstance(data, dict):
+            continue
+        archetype = data.get("archetype")
+        if not isinstance(archetype, str) or "params" not in data:
+            continue
+        schema_path = schema_root / "archetypes" / f"{archetype}.json"
+        if not schema_path.is_file():
+            continue
+        try:
+            schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            errors.append(
+                Error(schema_path, "$", f"cannot read archetype params schema: {exc}")
+            )
+            continue
+        errors.extend(_validate_with_schema(path, data["params"], schema, "params"))
+    return errors
 
 def validate_content(
     city_dir: Path,
