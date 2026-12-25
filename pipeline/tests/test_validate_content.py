@@ -175,6 +175,23 @@ def test_business_file_may_be_absent(tmp_path: Path) -> None:
     assert validate_business_names(city, repo_root=tmp_path) == []
 
 
+def test_business_names_warn_when_osm_cache_is_absent(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    city = repo / "cities" / "demo"
+    brands = repo / "tools" / "data" / "brands.txt"
+    brands.parent.mkdir(parents=True)
+    brands.write_text("# brand list\nKnown Global Brand\n", encoding="utf-8")
+    write_json(
+        city / "content" / "businesses.json",
+        {"businesses": [{"name": "Fictional Bakery"}]},
+    )
+
+    with pytest.warns(RuntimeWarning, match="no cached OSM XML extract"):
+        errors = validate_business_names(city, repo_root=repo)
+
+    assert errors == []
+
+
 def test_archetype_params_are_checked_when_schema_exists(tmp_path: Path) -> None:
     city = tmp_path / "city"
     schema_root = tmp_path / "schemas"
