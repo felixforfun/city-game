@@ -1,3 +1,539 @@
 {
-  "facts": []
+  "facts": [
+    {
+      "id": "fact_island_old_town",
+      "category": "identity",
+      "claim_en": "Lindau's historic old town occupies an island in the eastern part of Lake Constance; the wider municipality also includes mainland districts.",
+      "claim_local": "Lindaus historische Altstadt liegt auf einer Insel im östlichen Bodensee; zur Stadt gehören auch Festlandsteile.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/lindau-entdecken/",
+          "title": "Lindau entdecken: Altstadt, Hafen und Parks am Bodensee",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_name_linden_island",
+      "category": "history",
+      "claim_en": "A document written by a monk from St. Gall in 882 records the name Lindau and explains it as the island where lime trees grow.",
+      "claim_local": "Eine Urkunde eines St. Galler Mönchs aus dem Jahr 882 belegt den Namen Lindau und deutet ihn als „Insel, auf der Lindenbäume wachsen“.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Stadtgeschichte/",
+          "title": "Lindaus Stadtgeschichte",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_womens_convent",
+      "category": "history",
+      "claim_en": "A noble women's convent stood on Lindau island by 882; local tradition dates its foundation to around 800.",
+      "claim_local": "Auf der Lindauer Insel bestand spätestens 882 ein adliges Frauenkloster; der Überlieferung nach wurde es um 800 gegründet.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Stadtgeschichte/",
+          "title": "Lindaus Stadtgeschichte",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "religion",
+      "notes": "The c. 800 foundation is presented by the city as a legend/tradition, not a securely documented date."
+    },
+    {
+      "id": "fact_market_moves_island",
+      "category": "history",
+      "claim_en": "In 1079 Lindau's market moved from Aeschach on the mainland to the island for greater security.",
+      "claim_local": "1079 wurde der Markt aus Sicherheitsgründen von Aeschach auf dem Festland auf die Insel verlegt.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Stadtgeschichte/",
+          "title": "Lindaus Stadtgeschichte",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_free_imperial_city",
+      "category": "history",
+      "claim_en": "King Rudolf I granted Lindau important liberties and rights in 1274/75, leading to its development as a Free Imperial City with self-government.",
+      "claim_local": "König Rudolf I. verlieh Lindau 1274/75 wichtige Freiheiten und Rechte; daraus entwickelte sich die Freie Reichsstadt mit Selbstverwaltung.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Stadtgeschichte/",
+          "title": "Lindaus Stadtgeschichte",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "politics"
+    },
+    {
+      "id": "fact_island_bridge",
+      "category": "transport",
+      "claim_en": "A bridge has connected Lindau island with the mainland since probably the 14th century.",
+      "claim_local": "Wohl seit dem 14. Jahrhundert verbindet eine Brücke die Lindauer Insel mit dem Festland.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Stadtgeschichte/",
+          "title": "Lindaus Stadtgeschichte",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none",
+      "notes": "The city history explicitly qualifies the dating with 'wohl' (probably)."
+    },
+    {
+      "id": "fact_three_country_lake",
+      "category": "geography",
+      "claim_en": "Lake Constance lies at the meeting point of Germany, Austria and Switzerland; Lindau is on its German, Bavarian shore.",
+      "claim_local": "Der Bodensee liegt im Dreiländereck Deutschland, Österreich und Schweiz; Lindau liegt am bayerischen Ufer.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Traditionsveranstaltungen/",
+          "title": "Traditionsveranstaltungen in Lindau am Bodensee",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_small_lake_bridges",
+      "category": "geography",
+      "claim_en": "The Kleine See lies between Lindau island and the mainland and is bounded by the railway embankment and the Seebrücke.",
+      "claim_local": "Der Kleine See liegt zwischen Lindauer Insel und Festland und wird durch Bahndamm und Seebrücke begrenzt.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/lindau-erleben/wasser-freizeit/baden/",
+          "title": "Badeparadies Bodensee",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_railway_dam",
+      "category": "transport",
+      "claim_en": "The railway reached Lindau island across a newly built dam in 1853/54.",
+      "claim_local": "Die Eisenbahn erreichte die Lindauer Insel 1853/54 über den damals errichteten Bahndamm.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Stadtgeschichte/",
+          "title": "Lindaus Stadtgeschichte",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_harbour_opening",
+      "category": "history",
+      "claim_en": "Lindau's new harbour was completed and ceremonially opened in 1856 as a connection point for steamships and the railway.",
+      "claim_local": "Der neue Lindauer Seehafen wurde 1856 fertiggestellt und als Schnittstelle von Dampfschifffahrt und Eisenbahn feierlich eröffnet.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/vom-handel-zum-fremdenverkehr/",
+          "title": "Vom Handel zum Fremdenverkehr",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        },
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Stadtgeschichte/",
+          "title": "Lindaus Stadtgeschichte",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_bavarian_lion",
+      "category": "architecture",
+      "claim_en": "The harbour's Bavarian Lion is a six-metre Kelheim sandstone statue by Munich sculptor Johann von Halbig; it weighs about 50 tonnes and dates to 1856.",
+      "claim_local": "Der Bayerische Löwe am Hafen ist eine sechs Meter hohe Statue aus Kelheimer Sandstein von Johann von Halbig aus dem Jahr 1856; sie wiegt rund 50 Tonnen.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/addresses/lindauer-hafeneinfahrt/",
+          "title": "Lindauer Hafeneinfahrt",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_new_lighthouse",
+      "category": "architecture",
+      "claim_en": "Lindau's New Lighthouse is 36 metres tall and has 139 steps to its viewing platform.",
+      "claim_local": "Der Neue Leuchtturm in Lindau ist 36 Meter hoch; 139 Stufen führen zur Aussichtsplattform.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/addresses/lindauer-hafeneinfahrt/",
+          "title": "Lindauer Hafeneinfahrt",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_harbour_pairing",
+      "category": "identity",
+      "claim_en": "Lindau's harbour entrance is marked by an unusual paired landmark: a Bavarian lion on one mole and a lighthouse on the other.",
+      "claim_local": "Die Lindauer Hafeneinfahrt besitzt ein ungewöhnliches Wahrzeichen-Ensemble: den Bayerischen Löwen auf einer Mole und den Leuchtturm auf der gegenüberliegenden Mole.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/addresses/lindauer-hafeneinfahrt/",
+          "title": "Lindauer Hafeneinfahrt",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_mangturm_medieval",
+      "category": "architecture",
+      "claim_en": "The Mangturm is a square stone tower built in the 12th century as part of Lindau's medieval town fortifications.",
+      "claim_local": "Der Mangturm ist ein quadratischer Steinbau aus dem 12. Jahrhundert und Teil der mittelalterlichen Stadtbefestigung.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/addresses/mangturm/",
+          "title": "Mangturm",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_mangturm_signals",
+      "category": "history",
+      "claim_en": "The Mangturm served as a watch and signal tower; fire baskets outside it were used to send signals to shipping on Lake Constance.",
+      "claim_local": "Der Mangturm diente als Wach- und Signalturm; außen angebrachte Feuerkörbe übermittelten Signale an die Schifffahrt auf dem Bodensee.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/addresses/mangturm/",
+          "title": "Mangturm",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_mangturm_roof",
+      "category": "architecture",
+      "claim_en": "After the New Lighthouse was completed in 1856, the Mangturm lost its signalling role, gained another storey and received its distinctive glazed-tile roof.",
+      "claim_local": "Nach Fertigstellung des Neuen Leuchtturms 1856 verlor der Mangturm seine Signalfunktion, erhielt ein zusätzliches Geschoss und sein markantes Dach aus glasierten Ziegeln.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/addresses/mangturm/",
+          "title": "Mangturm",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_pfaender_panorama",
+      "category": "geography",
+      "claim_en": "The Austrian Pfänder rises to 1,064 metres and overlooks Lindau island and Lake Constance; on clear days the view can include around 240 Alpine peaks.",
+      "claim_local": "Der österreichische Pfänder ist 1.064 Meter hoch und bietet einen Blick auf die Lindauer Insel und den Bodensee; bei klarer Sicht sind rund 240 Alpengipfel zu sehen.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/addresses/pfaender/",
+          "title": "Pfänder",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_regional_cuisine_mix",
+      "category": "food_drink",
+      "claim_en": "Lindau's Lake Constance cuisine reflects Bavarian, Swabian, Austrian and Swiss culinary influences.",
+      "claim_local": "Die Lindauer Bodenseeküche ist von bayerischen, schwäbischen, österreichischen und Schweizer Einflüssen geprägt.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/lindau-erleben/genuss-kulinarik/",
+          "title": "Genuss & Kulinarik Gastronomie",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_lake_fish",
+      "category": "food_drink",
+      "claim_en": "Fish commonly featured on Lindau restaurant menus includes Lake Constance whitefish (Felchen), pike-perch, perch and pike.",
+      "claim_local": "Auf Lindauer Speisekarten finden sich Bodenseefische wie Felchen, Zander, Barsch und Hecht.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/lindau-entdecken/empfehlungen/winter/",
+          "title": "Den Winter in Lindau am Bodensee genießen",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_bodensee_apples",
+      "category": "food_drink",
+      "claim_en": "Apples and other orchard produce are characteristic regional products around Lindau and Lake Constance.",
+      "claim_local": "Äpfel und weiteres Obst aus den Streu- und Erwerbsobstanlagen gehören zu den typischen Produkten der Region Lindau und des Bodensees.",
+      "sources": [
+        {
+          "url": "https://www.landkreis-lindau.de/Themen/Mobilit%C3%A4t-und-Tourismus/Freizeit-und-Tourismus/Regionaler-Genuss/Heimische-Produkte/",
+          "title": "Heimische Produkte",
+          "publisher": "Landkreis Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_local_wine_brandy",
+      "category": "food_drink",
+      "claim_en": "The Lindau area produces local wines and fruit brandies, alongside juices and cider.",
+      "claim_local": "In der Region Lindau werden lokale Weine und Obstbrände sowie Säfte und Most erzeugt.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/lindau-erleben/genuss-kulinarik/",
+          "title": "Genuss & Kulinarik Gastronomie",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        },
+        {
+          "url": "https://www.landkreis-lindau.de/Themen/Mobilit%C3%A4t-und-Tourismus/Freizeit-und-Tourismus/Regionaler-Genuss/Heimische-Produkte/",
+          "title": "Heimische Produkte",
+          "publisher": "Landkreis Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_radle_taverns",
+      "category": "food_drink",
+      "claim_en": "Seasonal wine taverns known locally as Rädlewirtschaften are part of Lindau's food-and-drink culture.",
+      "claim_local": "Saisonal geöffnete Weinwirtschaften, die hier Rädlewirtschaften heißen, gehören zur Lindauer Genusskultur.",
+      "sources": [
+        {
+          "url": "https://www.lindau.de/lindau-erleben/genuss-kulinarik/",
+          "title": "Genuss & Kulinarik Gastronomie",
+          "publisher": "Lindau Tourismus",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_hafenweihnacht",
+      "category": "festival",
+      "claim_en": "Lindau's Hafenweihnacht is a recurring Christmas market held on the four weekends before Christmas, from Thursday to Sunday.",
+      "claim_local": "Die Lindauer Hafenweihnacht findet regelmäßig an den vier Wochenenden vor Weihnachten von Donnerstag bis Sonntag statt.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Traditionsveranstaltungen/",
+          "title": "Traditionsveranstaltungen in Lindau am Bodensee",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_kinderfest",
+      "category": "festival",
+      "claim_en": "Lindau's traditional Kinderfest has a history of more than 360 years and takes place on the last Wednesday before the Bavarian summer holidays.",
+      "claim_local": "Das traditionelle Lindauer Kinderfest hat eine über 360-jährige Geschichte und findet am letzten Mittwoch vor den bayerischen Sommerferien statt.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Traditionsveranstaltungen/",
+          "title": "Traditionsveranstaltungen in Lindau am Bodensee",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_rund_um_regatta",
+      "category": "festival",
+      "claim_en": "The RUND UM is a recurring night-time sailing regatta on Lake Constance, held in June.",
+      "claim_local": "Die RUND UM ist eine jährlich wiederkehrende Nacht-Segelregatta auf dem Bodensee und findet im Juni statt.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Traditionsveranstaltungen/",
+          "title": "Traditionsveranstaltungen in Lindau am Bodensee",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_city_festival",
+      "category": "festival",
+      "claim_en": "Lindau's Stadtfest is held in July and features performances by local clubs, including music, cabaret and food.",
+      "claim_local": "Das Lindauer Stadtfest findet im Juli statt und bietet Darbietungen von Vereinen mit Musik, Kleinkunst und Gastronomie.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Traditionsveranstaltungen/",
+          "title": "Traditionsveranstaltungen in Lindau am Bodensee",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_lindau_fair",
+      "category": "festival",
+      "claim_en": "Lindau's traditional Jahrmarkt combines a traders' market with a large amusement fair and is scheduled for the weekend after All Saints' Day.",
+      "claim_local": "Der traditionelle Lindauer Jahrmarkt verbindet Krämermarkt und großen Vergnügungspark und findet am Wochenende nach Allerheiligen statt.",
+      "sources": [
+        {
+          "url": "https://www.stadtlindau.de/Unsere-Stadt/Traditionsveranstaltungen/",
+          "title": "Traditionsveranstaltungen in Lindau am Bodensee",
+          "publisher": "Stadt Lindau",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_ship_city_lindau",
+      "category": "history",
+      "claim_en": "The Bavarian paddle steamer Stadt Lindau sank in 1887 after colliding with the Austrian steamer Habsburg; the wreck was later raised and the damaged vessel scrapped.",
+      "claim_local": "Der bayerische Raddampfer Stadt Lindau sank 1887 nach einer Kollision mit dem österreichischen Dampfer Habsburg; das Wrack wurde später gehoben und das beschädigte Schiff verschrottet.",
+      "sources": [
+        {
+          "url": "https://www.bgfu.de/projekte-in-seen-1/bodensee/prospektionen-2005/",
+          "title": "Bodensee 2005 – Forschung in der Forschungslücke",
+          "publisher": "Bayerische Gesellschaft für Unterwasserarchäologie e. V.",
+          "accessed": "2026-12-25",
+          "quality": "B"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "tragedy",
+      "notes": "This is the historical steamer Stadt Lindau, not an exposed wreck visible today. The source says it was raised and scrapped; no verified 'Poet Abbey' connection was found."
+    },
+    {
+      "id": "fact_li_registration_code",
+      "category": "plate_code",
+      "claim_en": "The vehicle registration distinguishing mark LI is assigned to Lindau (Bodensee); the 1960 federal regulation explicitly lists LI for Lindau in the Lake Constance area.",
+      "claim_local": "Das Kfz-Unterscheidungszeichen LI gehört zu Lindau (Bodensee); die Bundesverordnung von 1960 führt LI ausdrücklich für Lindau im Bodensee auf.",
+      "sources": [
+        {
+          "url": "https://media.offenegesetze.de/bgbl1/1960/bgbl1_1960_35.pdf#page=40",
+          "title": "Verordnung zur Änderung von Vorschriften des Straßenverkehrsrechts (1960), Anlage I",
+          "publisher": "Bundesgesetzblatt",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none"
+    },
+    {
+      "id": "fact_lindau_water_mean",
+      "category": "water_level",
+      "claim_en": "The long-period annual mean water level at the Lindau / Bodensee gauge is 395.29 m NHN (DHHN2016).",
+      "claim_local": "Der langjährige Jahresmittelwert des Wasserstands am Pegel Lindau / Bodensee beträgt 395,29 m NHN (DHHN2016).",
+      "sources": [
+        {
+          "url": "https://www.gkd.bayern.de/de/seen/wasserstand/iller_lech/lindau-20001001/statistik",
+          "title": "Statistik Lindau / Bodensee",
+          "publisher": "Bayerisches Landesamt für Umwelt, Gewässerkundlicher Dienst",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        },
+        {
+          "url": "https://www.gkd.bayern.de/de/seen/wasserstand/iller_lech/lindau-20001001",
+          "title": "Stammdaten Lindau / Bodensee",
+          "publisher": "Bayerisches Landesamt für Umwelt, Gewässerkundlicher Dienst",
+          "accessed": "2026-12-25",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none",
+      "notes": "Datum: NHN, DHHN2016. Gauge: Lindau / Bodensee, Messstellen-Nr. 20001001; gauge zero is 391.84 m NHN (DHHN2016). 395.29 m NHN is the annual MW (arithmetic mean of daily values) for the published 1871–2025 statistical period, not a current reading. MW definition and period are on the statistics page."
+    }
+  ]
 }
