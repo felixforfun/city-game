@@ -95,6 +95,44 @@ def test_clip_keeps_local_parts_and_drops_far_geometry() -> None:
     assert 12 not in out.nodes
 
 
+def test_clip_keeps_standalone_poi_nodes() -> None:
+    """Standalone tagged nodes survive the clip (R-13 live bug #2).
+
+    The slice build lost all 89 in-slice shop nodes plus real entrances and
+    landmark nodes: the final 're-collect used nodes' pass kept only nodes
+    referenced by a way, silently dropping every standalone POI.
+    """
+    from shapely.geometry import box
+
+    d, frame = _osm()
+    # a standalone shop node and an entrance node, both inside the box
+    d.node_tags[50] = {"shop": "bakery", "name": "Test bakery"}
+    d.nodes[50] = frame.frame_to_ll(0, 50)
+    d.node_tags[51] = {"entrance": "yes"}
+    d.nodes[51] = frame.frame_to_ll(50, 0)
+    # an untagged node inside the box, referenced by no way: may vanish
+    d.nodes[52] = frame.frame_to_ll(100, 100)
+
+    x0, z0 = frame.ll_to_frame(*sw(frame))
+    x1, z1 = frame.ll_to_frame(*ne(frame))
+    clip = box(min(x0, x1), min(z0, z1), max(x0, x1), max(z0, z1))
+    out = osm_parse.clip_osm(d, clip, frame)
+
+    assert out.nodes[50] == d.nodes[50]
+    assert out.node_tags[50]["shop"] == "bakery"
+    assert 51 in out.nodes and out.node_tags[51].get("entrance") == "yes"
+    # negative control: with the bug reintroduced (keep only way-referenced
+    # nodes) both would vanish — these asserts fail against the old code.
+
+    # untagged, unreferenced node is dropped (it is pure geometry)
+    assert 52 not in out.nodes
+
+    # to_layers must now classify the shop as a POI
+    layers = osm_parse.to_layers(out, frame)
+    poi_ids = {rec["id"] for rec in layers.pois}
+    assert "n/50" in poi_ids
+
+
 def test_clip_huge_polygon_is_noop() -> None:
     """Negative control: a clip polygon covering everything keeps all rings."""
     from shapely.geometry import box

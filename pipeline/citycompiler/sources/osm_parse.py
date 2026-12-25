@@ -251,9 +251,14 @@ def clip_osm(osm: OsmData, polygon, frame) -> OsmData:
         out.rel_tags[rid] = tags
         out.rel_members[rid] = members
 
-    # nodes referenced only by dropped ways vanish; re-collect used nodes
+    # nodes referenced only by dropped ways vanish; re-collect used nodes.
+    # Standalone TAGGED nodes (shop/amenity/tourism/historic/entrance POIs)
+    # are content in their own right — keep them even though no way refs
+    # them (real-data bug: the slice build lost all 89 in-slice shop nodes,
+    # real entrances and landmark nodes, leaving only way-attached POIs).
     used = {r for refs in out.way_nodes.values() for r in refs}
-    out.nodes = {nid: out.nodes[nid] for nid in out.nodes if nid in used}
+    out.nodes = {nid: out.nodes[nid] for nid in out.nodes
+                 if nid in used or nid in out.node_tags}
     # node members whose node fell outside the clip are labels — drop them
     out.rel_members = {
         rid: [m for m in mem if m[0] != "node" or m[1] in out.nodes]

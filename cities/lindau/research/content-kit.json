@@ -29,6 +29,919 @@
  ],
  "pois": [
   {
+   "id": "poi_osm_n184287869",
+   "osm": "n/184287869",
+   "category": "attraction",
+   "name": "Diebsturm",
+   "pos": [
+    -208.6,
+    -36.7
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n482794462",
+   "osm": "n/482794462",
+   "category": "theatre",
+   "name": "Zeughaus",
+   "pos": [
+    -177.1,
+    -107.7
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n601669402",
+   "osm": "n/601669402",
+   "category": "pub",
+   "name": "Mike's Irish Pub",
+   "pos": [
+    -49.6,
+    -98.4
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n684014191",
+   "osm": "n/684014191",
+   "category": "toilets",
+   "name": "",
+   "pos": [
+    -235.3,
+    -202.6
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n687438394",
+   "osm": "n/687438394",
+   "category": "bicycle_parking",
+   "name": "Lindenschanze",
+   "pos": [
+    -238.9,
+    -203.8
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n687476561",
+   "osm": "n/687476561",
+   "category": "restaurant",
+   "name": "da capo",
+   "pos": [
+    -1.7,
+    -29.4
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n687476611",
+   "osm": "n/687476611",
+   "category": "bakery",
+   "name": "Holderied",
+   "pos": [
+    -65.8,
+    -76.3
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n687476643",
+   "osm": "n/687476643",
+   "category": "pub",
+   "name": "Scotch",
+   "pos": [
+    -26.0,
+    -145.5
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n687510480",
+   "osm": "n/687510480",
+   "category": "fast_food",
+   "name": "Nordsee",
+   "pos": [
+    -44.7,
+    -16.6
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n829903641",
+   "osm": "n/829903641",
+   "category": "community_centre",
+   "name": "Xtra",
+   "pos": [
+    -178.2,
+    -119.3
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n829903750",
+   "osm": "n/829903750",
+   "category": "photo",
+   "name": "Photo Video Schiffer",
+   "pos": [
+    -44.0,
+    -49.2
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n920420307",
+   "osm": "n/920420307",
+   "category": "post_box",
+   "name": "",
+   "pos": [
+    -116.2,
+    -68.3
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n920420329",
+   "osm": "n/920420329",
+   "category": "waste_disposal",
+   "name": "",
+   "pos": [
+    -230.2,
+    -201.5
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n1379334200",
+   "osm": "n/1379334200",
+   "category": "attraction",
+   "name": "Glockengiesserei",
+   "pos": [
+    -199.6,
+    -49.7
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n1379339985",
+   "osm": "n/1379339985",
+   "category": "drinking_water",
+   "name": "",
+   "pos": [
+    -55.2,
+    -10.4
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n1379340392",
+   "osm": "n/1379340392",
+   "category": "books",
+   "name": "Osiander",
+   "pos": [
+    -54.9,
+    -16.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n1379342093",
+   "osm": "n/1379342093",
+   "category": "cafe",
+   "name": "Café Mokka",
+   "pos": [
+    -78.7,
+    -9.1
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n1379344761",
+   "osm": "n/1379344761",
+   "category": "attraction",
+   "name": "Haus Zum Pflug",
+   "pos": [
+    -87.1,
+    -5.2
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n1379352637",
+   "osm": "n/1379352637",
+   "category": "restaurant",
+   "name": "Gambrinus Haus",
+   "pos": [
+    -45.4,
+    -100.8
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n1379352638",
+   "osm": "n/1379352638",
+   "category": "restaurant",
+   "name": "Khana Khazana",
+   "pos": [
+    -3.2,
+    -119.0
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n1719296388",
+   "osm": "n/1719296388",
+   "category": "bank",
+   "name": "HypoVereinsbank",
+   "pos": [
+    -204.4,
+    -144.0
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n2421932134",
+   "osm": "n/2421932134",
+   "category": "hotel",
+   "name": "The Medusa Hotel",
+   "pos": [
+    -98.8,
+    -54.1
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n2421932135",
+   "osm": "n/2421932135",
+   "category": "guest_house",
+   "name": "Gästehaus Lädine",
+   "pos": [
+    -84.9,
+    -68.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n2421932137",
+   "osm": "n/2421932137",
+   "category": "hotel",
+   "name": "Hotel Möve garni",
+   "pos": [
+    -24.8,
+    -166.1
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n2442745771",
+   "osm": "n/2442745771",
+   "category": "pub",
+   "name": "Milchpilz Lindau",
+   "pos": [
+    -134.6,
+    -184.0
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n2601630625",
+   "osm": "n/2601630625",
+   "category": "books",
+   "name": "Der Gutenberg-Laden",
+   "pos": [
+    -24.1,
+    -107.5
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n2829997428",
+   "osm": "n/2829997428",
+   "category": "restaurant",
+   "name": "Pizzeria Lindo",
+   "pos": [
+    -12.9,
+    -117.0
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n3599574178",
+   "osm": "n/3599574178",
+   "category": "fountain",
+   "name": "",
+   "pos": [
+    -86.3,
+    -149.7
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n3616202593",
+   "osm": "n/3616202593",
+   "category": "fountain",
+   "name": "Narrenbrunnen",
+   "pos": [
+    -176.2,
+    -99.8
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n3699903275",
+   "osm": "n/3699903275",
+   "category": "restaurant",
+   "name": "Cafe/Bar/Restaurant Großstadt",
+   "pos": [
+    -98.9,
+    -64.7
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n4621313060",
+   "osm": "n/4621313060",
+   "category": "supermarket",
+   "name": "REWE City",
+   "pos": [
+    -239.8,
+    -85.2
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n5009429839",
+   "osm": "n/5009429839",
+   "category": "hotel",
+   "name": "Hotel Engel",
+   "pos": [
+    -96.2,
+    -28.4
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n5139073922",
+   "osm": "n/5139073922",
+   "category": "bakery",
+   "name": "Mayer",
+   "pos": [
+    -231.8,
+    -80.1
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n5156915221",
+   "osm": "n/5156915221",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    -135.1,
+    -143.6
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n8621399807",
+   "osm": "n/8621399807",
+   "category": "attraction",
+   "name": "Mang Haus",
+   "pos": [
+    -185.0,
+    -61.1
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n8621399808",
+   "osm": "n/8621399808",
+   "category": "attraction",
+   "name": "Haus zum Glogge",
+   "pos": [
+    -167.9,
+    -77.5
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n8621399809",
+   "osm": "n/8621399809",
+   "category": "restaurant",
+   "name": "La Fontana",
+   "pos": [
+    -124.9,
+    -86.1
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n8621432119",
+   "osm": "n/8621432119",
+   "category": "attraction",
+   "name": "Haus zum Storchen",
+   "pos": [
+    -75.4,
+    -89.8
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n8621777625",
+   "osm": "n/8621777625",
+   "category": "kiosk",
+   "name": "Inseltreff",
+   "pos": [
+    -240.7,
+    -32.5
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9140563151",
+   "osm": "n/9140563151",
+   "category": "cafe",
+   "name": "HUGO",
+   "pos": [
+    -67.8,
+    -6.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9692224664",
+   "osm": "n/9692224664",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -117.2,
+    -246.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9705109468",
+   "osm": "n/9705109468",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    -103.0,
+    -78.8
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9705118208",
+   "osm": "n/9705118208",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    -98.6,
+    -10.0
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9754123525",
+   "osm": "n/9754123525",
+   "category": "gallery",
+   "name": "Allgäuer Art Galerie",
+   "pos": [
+    -55.7,
+    -51.6
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9855904036",
+   "osm": "n/9855904036",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -209.2,
+    -242.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9855904043",
+   "osm": "n/9855904043",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -207.9,
+    -242.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9855904047",
+   "osm": "n/9855904047",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -189.9,
+    -234.7
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9855904048",
+   "osm": "n/9855904048",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -211.7,
+    -243.2
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9855904063",
+   "osm": "n/9855904063",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -206.3,
+    -242.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9858453417",
+   "osm": "n/9858453417",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -43.7,
+    -0.7
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n9893703214",
+   "osm": "n/9893703214",
+   "category": "bakery",
+   "name": "Bäckerei & Konditorei Hamma",
+   "pos": [
+    -4.4,
+    -10.3
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n10109931715",
+   "osm": "n/10109931715",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -111.1,
+    -75.8
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n10255964765",
+   "osm": "n/10255964765",
+   "category": "music",
+   "name": "Isle Of Records",
+   "pos": [
+    -239.8,
+    -10.0
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n11012143034",
+   "osm": "n/11012143034",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -157.8,
+    -37.5
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n11307857354",
+   "osm": "n/11307857354",
+   "category": "car_sharing",
+   "name": "BodenseeMobil",
+   "pos": [
+    -139.8,
+    -27.2
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n11464049575",
+   "osm": "n/11464049575",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -110.8,
+    -238.2
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n11465328782",
+   "osm": "n/11465328782",
+   "category": "clothes",
+   "name": "engbers",
+   "pos": [
+    -0.9,
+    -10.5
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n11465350390",
+   "osm": "n/11465350390",
+   "category": "optician",
+   "name": "Ströbele",
+   "pos": [
+    -15.9,
+    -6.3
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n11465517919",
+   "osm": "n/11465517919",
+   "category": "fast_food",
+   "name": "Helin Döner & Pizza",
+   "pos": [
+    -98.8,
+    -41.3
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n11465526139",
+   "osm": "n/11465526139",
+   "category": "cafe",
+   "name": "Die Schokoladenflüsterin",
+   "pos": [
+    -11.2,
+    -104.6
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n11465534642",
+   "osm": "n/11465534642",
+   "category": "interior_decoration",
+   "name": "Wiedemann",
+   "pos": [
+    -76.3,
+    -71.1
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n11465558040",
+   "osm": "n/11465558040",
+   "category": "hearing_aids",
+   "name": "Amplifon",
+   "pos": [
+    -57.8,
+    -92.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12308402559",
+   "osm": "n/12308402559",
+   "category": "restaurant",
+   "name": "Engelstube",
+   "pos": [
+    -96.3,
+    -25.4
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12607877183",
+   "osm": "n/12607877183",
+   "category": "apartment",
+   "name": "Zur Färb",
+   "pos": [
+    -48.0,
+    -163.3
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12694893885",
+   "osm": "n/12694893885",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    -163.7,
+    -190.3
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12696212345",
+   "osm": "n/12696212345",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -246.9,
+    -192.7
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12696212348",
+   "osm": "n/12696212348",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -236.3,
+    -190.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12696212349",
+   "osm": "n/12696212349",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -231.2,
+    -188.2
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12696212350",
+   "osm": "n/12696212350",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -248.0,
+    -187.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12696258623",
+   "osm": "n/12696258623",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -245.4,
+    -175.4
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12977384773",
+   "osm": "n/12977384773",
+   "category": "variety_store",
+   "name": "EuroShop",
+   "pos": [
+    -19.3,
+    -25.0
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12977387131",
+   "osm": "n/12977387131",
+   "category": "clothes",
+   "name": "Tom Tailor",
+   "pos": [
+    -31.7,
+    -21.9
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n12996879872",
+   "osm": "n/12996879872",
+   "category": "restaurant",
+   "name": "Biero",
+   "pos": [
+    -69.2,
+    -85.2
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n13231519186",
+   "osm": "n/13231519186",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    -211.5,
+    -92.8
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n13231519926",
+   "osm": "n/13231519926",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    -10.2,
+    -193.8
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n13233368860",
+   "osm": "n/13233368860",
+   "category": "clothes",
+   "name": "Ulrike Ehnes",
+   "pos": [
+    -104.1,
+    -17.6
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n13235075053",
+   "osm": "n/13235075053",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -127.0,
+    -184.6
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n13235082520",
+   "osm": "n/13235082520",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    -247.8,
+    -115.4
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n13294629328",
+   "osm": "n/13294629328",
+   "category": "cafe",
+   "name": "Hermannos",
+   "pos": [
+    -37.7,
+    -90.3
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n13356600278",
+   "osm": "n/13356600278",
+   "category": "artwork",
+   "name": "",
+   "pos": [
+    -47.7,
+    -0.8
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n13819526690",
+   "osm": "n/13819526690",
+   "category": "anime",
+   "name": "comic-fantasy",
+   "pos": [
+    -236.5,
+    -2.6
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n14292719714",
+   "osm": "n/14292719714",
+   "category": "parking",
+   "name": "",
+   "pos": [
+    -155.6,
+    -49.6
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
+   "id": "poi_osm_n14293122638",
+   "osm": "n/14293122638",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -199.9,
+    -32.0
+   ],
+   "chunk": "c_-1_-1"
+  },
+  {
    "id": "poi_osm_w620908511",
    "osm": "w/620908511",
    "category": "fountain",
@@ -117,158 +1030,1390 @@
    "chunk": "c_-1_-1"
   },
   {
-   "id": "poi_osm_w1551627130",
-   "osm": "w/1551627130",
+   "id": "poi_osm_n8880330118",
+   "osm": "n/8880330118",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -32.0,
+    -250.4
+   ],
+   "chunk": "c_-1_-2"
+  },
+  {
+   "id": "poi_osm_n8880330119",
+   "osm": "n/8880330119",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -24.9,
+    -257.0
+   ],
+   "chunk": "c_-1_-2"
+  },
+  {
+   "id": "poi_osm_n184295043",
+   "osm": "n/184295043",
+   "category": "attraction",
+   "name": "Neues Rathaus",
+   "pos": [
+    -43.7,
+    12.8
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n255460712",
+   "osm": "n/255460712",
+   "category": "parcel_locker",
+   "name": "Postfachanlage Lindau-Insel",
+   "pos": [
+    -237.1,
+    67.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n476091584",
+   "osm": "n/476091584",
+   "category": "bank",
+   "name": "BodenseeBank Lindau-Insel",
+   "pos": [
+    -158.1,
+    58.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n476091592",
+   "osm": "n/476091592",
+   "category": "pharmacy",
+   "name": "Insel Apotheke",
+   "pos": [
+    -170.2,
+    40.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n481479569",
+   "osm": "n/481479569",
+   "category": "bicycle_rental",
+   "name": "Fahrrad Unger",
+   "pos": [
+    -128.6,
+    139.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n601669400",
+   "osm": "n/601669400",
+   "category": "pub",
+   "name": "Galerie und Weinstube Zur Fischerin",
+   "pos": [
+    -157.1,
+    167.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n659261813",
+   "osm": "n/659261813",
+   "category": "hotel",
+   "name": "Hotel Reutemann",
+   "pos": [
+    -111.7,
+    179.8
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n659261815",
+   "osm": "n/659261815",
+   "category": "cafe",
+   "name": "Café Schreier",
+   "pos": [
+    -68.0,
+    161.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n659261817",
+   "osm": "n/659261817",
+   "category": "hotel",
+   "name": "Hotel Helvetia",
+   "pos": [
+    -83.3,
+    174.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n659261819",
+   "osm": "n/659261819",
+   "category": "cafe",
+   "name": "Seehafen Café Graf",
+   "pos": [
+    -22.9,
+    161.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n659261825",
+   "osm": "n/659261825",
+   "category": "restaurant",
+   "name": "Lindauer Hof",
+   "pos": [
+    -16.4,
+    132.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n683852527",
+   "osm": "n/683852527",
+   "category": "doctors",
+   "name": "Dr. med. Thomas Freytag",
+   "pos": [
+    -87.0,
+    123.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n684014209",
+   "osm": "n/684014209",
+   "category": "toilets",
+   "name": "",
+   "pos": [
+    -43.4,
+    28.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n687250514",
+   "osm": "n/687250514",
    "category": "parking",
    "name": "",
    "pos": [
-    -95.0,
-    -693.3
+    -4.9,
+    64.0
    ],
-   "chunk": "c_-1_-3"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w1549021794",
-   "osm": "w/1549021794",
+   "id": "poi_osm_n687476066",
+   "osm": "n/687476066",
+   "category": "information",
+   "name": "Lindau Tourismus und Kongress GmbH",
+   "pos": [
+    -206.9,
+    203.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n687476072",
+   "osm": "n/687476072",
+   "category": "pub",
+   "name": "Café&Bar Ginger's",
+   "pos": [
+    -214.7,
+    186.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n687476131",
+   "osm": "n/687476131",
+   "category": "cafe",
+   "name": "Corner Café",
+   "pos": [
+    -167.2,
+    240.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n687476421",
+   "osm": "n/687476421",
+   "category": "pub",
+   "name": "Treibgut",
+   "pos": [
+    -100.7,
+    82.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n687476436",
+   "osm": "n/687476436",
+   "category": "restaurant",
+   "name": "Osteria Shardana",
+   "pos": [
+    -87.7,
+    104.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n687494536",
+   "osm": "n/687494536",
    "category": "parking",
    "name": "",
    "pos": [
-    -4.6,
-    -1708.5
+    -166.0,
+    50.0
    ],
-   "chunk": "c_-1_-7"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w1549021797",
-   "osm": "w/1549021797",
-   "category": "parking",
+   "id": "poi_osm_n829903657",
+   "osm": "n/829903657",
+   "category": "bar",
+   "name": "Seegarten Bar",
+   "pos": [
+    -130.9,
+    158.8
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n829903666",
+   "osm": "n/829903666",
+   "category": "restaurant",
+   "name": "Thai House",
+   "pos": [
+    -30.9,
+    67.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n829903694",
+   "osm": "n/829903694",
+   "category": "cafe",
+   "name": "Piú",
+   "pos": [
+    -65.5,
+    7.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n829903705",
+   "osm": "n/829903705",
+   "category": "shoes",
+   "name": "ShoeTown Werdich",
+   "pos": [
+    -218.1,
+    79.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n829903747",
+   "osm": "n/829903747",
+   "category": "tea",
+   "name": "Teebazar",
+   "pos": [
+    -169.9,
+    180.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n829903754",
+   "osm": "n/829903754",
+   "category": "wine",
+   "name": "Weinhaus Frey",
+   "pos": [
+    -88.2,
+    19.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n829903757",
+   "osm": "n/829903757",
+   "category": "handicraft",
+   "name": "Villa, Raum für Ideen",
+   "pos": [
+    -36.3,
+    59.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n920420305",
+   "osm": "n/920420305",
+   "category": "newspaper",
+   "name": "Lindauer Zeitung",
+   "pos": [
+    -181.6,
+    67.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n945213943",
+   "osm": "n/945213943",
+   "category": "restaurant",
+   "name": "Mediterraneo - Mittelmeerspezialitäten",
+   "pos": [
+    -95.7,
+    115.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n1379337160",
+   "osm": "n/1379337160",
+   "category": "hotel",
+   "name": "Gasthof Inselgraben",
+   "pos": [
+    -146.6,
+    83.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n2421932139",
+   "osm": "n/2421932139",
+   "category": "hotel",
+   "name": "Inselhotel Lindau",
+   "pos": [
+    -149.4,
+    28.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n2601630622",
+   "osm": "n/2601630622",
+   "category": "books",
+   "name": "Insel Buch",
+   "pos": [
+    -65.0,
+    40.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n2845953601",
+   "osm": "n/2845953601",
+   "category": "attraction",
+   "name": "Touristeninformation",
+   "pos": [
+    -212.1,
+    199.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n3399873046",
+   "osm": "n/3399873046",
+   "category": "kitchen",
+   "name": "KB Exclusive Küchen",
+   "pos": [
+    -216.5,
+    56.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n3559602549",
+   "osm": "n/3559602549",
+   "category": "ice_cream",
+   "name": "La Gelateria",
+   "pos": [
+    -112.2,
+    11.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n3608856414",
+   "osm": "n/3608856414",
+   "category": "hotel",
+   "name": "Bayerischer Hof",
+   "pos": [
+    -175.4,
+    230.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n3616200392",
+   "osm": "n/3616200392",
+   "category": "fountain",
    "name": "",
    "pos": [
-    -17.6,
-    -1731.5
+    -123.6,
+    26.1
    ],
-   "chunk": "c_-1_-7"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w248084441",
-   "osm": "w/248084441",
-   "category": "parking",
-   "name": "Besucherparkplatz Asklepios Klinik Lindau",
-   "pos": [
-    -162.0,
-    -1848.3
-   ],
-   "chunk": "c_-1_-8"
-  },
-  {
-   "id": "poi_osm_w248084444",
-   "osm": "w/248084444",
-   "category": "parking",
-   "name": "Parkplatz Asklepios Klinik Lindau",
-   "pos": [
-    -191.7,
-    -1892.9
-   ],
-   "chunk": "c_-1_-8"
-  },
-  {
-   "id": "poi_osm_w390079380",
-   "osm": "w/390079380",
-   "category": "parking",
+   "id": "poi_osm_n3630060755",
+   "osm": "n/3630060755",
+   "category": "bench",
    "name": "",
    "pos": [
-    -78.6,
-    -1838.8
+    -130.4,
+    29.8
    ],
-   "chunk": "c_-1_-8"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w390079382",
-   "osm": "w/390079382",
-   "category": "parking",
+   "id": "poi_osm_n3630060756",
+   "osm": "n/3630060756",
+   "category": "bench",
    "name": "",
    "pos": [
-    -111.9,
-    -1878.2
+    -128.5,
+    28.8
    ],
-   "chunk": "c_-1_-8"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w400827957",
-   "osm": "w/400827957",
-   "category": "parking",
-   "name": "",
+   "id": "poi_osm_n3664807592",
+   "osm": "n/3664807592",
+   "category": "cafe",
+   "name": "Kunst Café",
    "pos": [
-    -12.0,
-    -1756.5
+    -197.2,
+    46.4
    ],
-   "chunk": "c_-1_-8"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w563997656",
-   "osm": "w/563997656",
+   "id": "poi_osm_n3684779933",
+   "osm": "n/3684779933",
    "category": "bicycle_parking",
    "name": "",
    "pos": [
-    -96.9,
-    -1882.9
+    -160.4,
+    45.6
    ],
-   "chunk": "c_-1_-8"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w563997657",
-   "osm": "w/563997657",
+   "id": "poi_osm_n3974709943",
+   "osm": "n/3974709943",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -233.0,
+    233.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n3974709944",
+   "osm": "n/3974709944",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -231.3,
+    233.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n3974709945",
+   "osm": "n/3974709945",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -229.7,
+    233.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n3974709948",
+   "osm": "n/3974709948",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -230.0,
+    232.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n4148865782",
+   "osm": "n/4148865782",
+   "category": "hostel",
+   "name": "Inselhostel Lindau",
+   "pos": [
+    -222.8,
+    107.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n4151549031",
+   "osm": "n/4151549031",
+   "category": "hotel",
+   "name": "Hotel vis à vis",
+   "pos": [
+    -224.4,
+    165.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n4151549032",
+   "osm": "n/4151549032",
+   "category": "clothes",
+   "name": "NKD",
+   "pos": [
+    -196.2,
+    72.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n4155291094",
+   "osm": "n/4155291094",
+   "category": "hairdresser",
+   "name": "Seehaarfee",
+   "pos": [
+    -18.6,
+    114.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n4157804305",
+   "osm": "n/4157804305",
+   "category": "bank",
+   "name": "Sparkasse Schwaben-Bodensee, Geschäftsstelle Lindau-Insel",
+   "pos": [
+    -183.3,
+    8.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n4157804308",
+   "osm": "n/4157804308",
+   "category": "post_box",
+   "name": "",
+   "pos": [
+    -189.5,
+    12.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n4320825042",
+   "osm": "n/4320825042",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -237.1,
+    233.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n4320825043",
+   "osm": "n/4320825043",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -234.7,
+    233.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n4493630390",
+   "osm": "n/4493630390",
+   "category": "cafe",
+   "name": "Café Collodium",
+   "pos": [
+    -95.2,
+    94.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n5140999796",
+   "osm": "n/5140999796",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -229.9,
+    182.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n5141003105",
+   "osm": "n/5141003105",
+   "category": "tattoo",
+   "name": "White Star Tatoo",
+   "pos": [
+    -174.5,
+    183.8
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n5527710821",
+   "osm": "n/5527710821",
+   "category": "parking_space",
+   "name": "",
+   "pos": [
+    -110.9,
+    144.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n5634184893",
+   "osm": "n/5634184893",
+   "category": "bicycle",
+   "name": "Radinsel Lindau",
+   "pos": [
+    -228.8,
+    12.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n6301902627",
+   "osm": "n/6301902627",
+   "category": "museum",
+   "name": "Kunstforum Hundertwasser",
+   "pos": [
+    -244.8,
+    67.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n7817952976",
+   "osm": "n/7817952976",
+   "category": "restaurant",
+   "name": "Pizzeria Piccola",
+   "pos": [
+    -233.3,
+    4.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n7931177474",
+   "osm": "n/7931177474",
+   "category": "shoes",
+   "name": "Riana",
+   "pos": [
+    -74.7,
+    11.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n7931177475",
+   "osm": "n/7931177475",
+   "category": "interior_decoration",
+   "name": "Ambiente",
+   "pos": [
+    -119.8,
+    38.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n8093657523",
+   "osm": "n/8093657523",
+   "category": "charging_station",
+   "name": "",
+   "pos": [
+    -195.6,
+    213.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n8622057241",
+   "osm": "n/8622057241",
+   "category": "gift",
+   "name": "CrazySox & Concept",
+   "pos": [
+    -116.6,
+    131.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n10064798926",
+   "osm": "n/10064798926",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    -192.8,
+    210.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11012144214",
+   "osm": "n/11012144214",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -104.2,
+    14.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11307688685",
+   "osm": "n/11307688685",
+   "category": "car_sharing",
+   "name": "BodenseeMobil",
+   "pos": [
+    -233.1,
+    97.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11377344335",
+   "osm": "n/11377344335",
    "category": "parking",
    "name": "",
    "pos": [
-    -84.5,
-    -1900.2
+    -232.5,
+    151.3
    ],
-   "chunk": "c_-1_-8"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w882316341",
-   "osm": "w/882316341",
-   "category": "hospital",
-   "name": "Asklepios Klinik Lindau",
+   "id": "poi_osm_n11465331254",
+   "osm": "n/11465331254",
+   "category": "clothes",
+   "name": "Street One",
    "pos": [
-    -68.3,
-    -1908.8
+    -118.7,
+    14.7
    ],
-   "chunk": "c_-1_-8"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w1549021805",
-   "osm": "w/1549021805",
+   "id": "poi_osm_n11465341635",
+   "osm": "n/11465341635",
+   "category": "clothes",
+   "name": "s.Oliver",
+   "pos": [
+    -168.8,
+    60.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11465367744",
+   "osm": "n/11465367744",
+   "category": "clothes",
+   "name": "Cecil",
+   "pos": [
+    -157.5,
+    33.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11465436602",
+   "osm": "n/11465436602",
+   "category": "mobile_phone",
+   "name": "sagatel",
+   "pos": [
+    -223.7,
+    103.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11465466227",
+   "osm": "n/11465466227",
+   "category": "fast_food",
+   "name": "TKS",
+   "pos": [
+    -176.5,
+    31.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11465502755",
+   "osm": "n/11465502755",
+   "category": "convenience",
+   "name": "Tamtam, Asia & Afrika Lebensmittel",
+   "pos": [
+    -225.2,
+    113.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11465510893",
+   "osm": "n/11465510893",
+   "category": "clothes",
+   "name": "Steingass Trend",
+   "pos": [
+    -197.5,
+    25.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11465518177",
+   "osm": "n/11465518177",
+   "category": "estate_agent",
+   "name": "Kensington Finest Properties International",
+   "pos": [
+    -208.4,
+    53.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n11792879250",
+   "osm": "n/11792879250",
+   "category": "ice_cream",
+   "name": "Jean & Jacques Lindau",
+   "pos": [
+    -72.4,
+    175.5
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n12192670212",
+   "osm": "n/12192670212",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -147.6,
+    44.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n12192686001",
+   "osm": "n/12192686001",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -142.5,
+    41.8
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n12192686101",
+   "osm": "n/12192686101",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -150.3,
+    45.8
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n12320231383",
+   "osm": "n/12320231383",
+   "category": "restaurant",
+   "name": "Boto Sushi",
+   "pos": [
+    -139.0,
+    29.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n12977347877",
+   "osm": "n/12977347877",
+   "category": "gift",
+   "name": "",
+   "pos": [
+    -12.8,
+    7.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n12977370991",
+   "osm": "n/12977370991",
+   "category": "cafe",
+   "name": "Werkraum, Himmel&Erde / Keramikstudio Henn",
+   "pos": [
+    -12.3,
+    12.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n12977386880",
+   "osm": "n/12977386880",
+   "category": "clothes",
+   "name": "Raphael Fashion House",
+   "pos": [
+    -132.2,
+    23.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n12977400257",
+   "osm": "n/12977400257",
+   "category": "gift",
+   "name": "Geschenke & Souvenirs",
+   "pos": [
+    -125.9,
+    18.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n12977553083",
+   "osm": "n/12977553083",
+   "category": "furniture",
+   "name": "Viktor Einrichtungen",
+   "pos": [
+    -4.1,
+    34.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13026822072",
+   "osm": "n/13026822072",
+   "category": "hotel",
+   "name": "Das Ludwig",
+   "pos": [
+    -101.6,
+    123.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13026822073",
+   "osm": "n/13026822073",
+   "category": "electronics",
+   "name": "Inselelektriker Hartmann",
+   "pos": [
+    -124.1,
+    123.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031027068",
+   "osm": "n/13031027068",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -120.7,
+    217.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031040740",
+   "osm": "n/13031040740",
+   "category": "information",
+   "name": "Mangturm",
+   "pos": [
+    -70.5,
+    205.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031055250",
+   "osm": "n/13031055250",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -115.1,
+    215.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031063276",
+   "osm": "n/13031063276",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -116.4,
+    212.8
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031064920",
+   "osm": "n/13031064920",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -120.2,
+    220.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031066787",
+   "osm": "n/13031066787",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -117.7,
+    217.8
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031069743",
+   "osm": "n/13031069743",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -114.2,
+    211.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031070254",
+   "osm": "n/13031070254",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -116.5,
+    220.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031071449",
+   "osm": "n/13031071449",
+   "category": "information",
+   "name": "",
+   "pos": [
+    -120.0,
+    223.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031072722",
+   "osm": "n/13031072722",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -113.2,
+    216.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031077533",
+   "osm": "n/13031077533",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -112.4,
+    213.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13031078407",
+   "osm": "n/13031078407",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -108.8,
+    213.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13116251874",
+   "osm": "n/13116251874",
+   "category": "dentist",
+   "name": "Zahnarztpraxis Dr. Göllner",
+   "pos": [
+    -222.3,
+    112.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13116291378",
+   "osm": "n/13116291378",
+   "category": "dentist",
+   "name": "Dr. Roman Schilling",
+   "pos": [
+    -220.5,
+    114.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13116296605",
+   "osm": "n/13116296605",
+   "category": "information",
+   "name": "Lindau entdecken",
+   "pos": [
+    -214.5,
+    204.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13116301764",
+   "osm": "n/13116301764",
+   "category": "information",
+   "name": "",
+   "pos": [
+    -155.2,
+    44.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13116305915",
+   "osm": "n/13116305915",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -170.7,
+    51.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13116307660",
+   "osm": "n/13116307660",
+   "category": "information",
+   "name": "Bismarckplatz",
+   "pos": [
+    -36.8,
+    19.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13116310207",
+   "osm": "n/13116310207",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -235.7,
+    233.2
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13116310208",
+   "osm": "n/13116310208",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -36.5,
+    16.3
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13231504412",
+   "osm": "n/13231504412",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -194.9,
+    234.0
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13233356992",
+   "osm": "n/13233356992",
+   "category": "chemist",
+   "name": "Gradmann",
+   "pos": [
+    -97.2,
+    5.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13233366946",
+   "osm": "n/13233366946",
+   "category": "ice_cream",
+   "name": "Dolce Vita",
+   "pos": [
+    -104.4,
+    26.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13233368675",
+   "osm": "n/13233368675",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -95.5,
+    8.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13233379006",
+   "osm": "n/13233379006",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -229.9,
+    121.6
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13355267082",
+   "osm": "n/13355267082",
+   "category": "massage",
+   "name": "bonbori",
+   "pos": [
+    -179.0,
+    190.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13355284084",
+   "osm": "n/13355284084",
+   "category": "shoes",
+   "name": "Ober Orthopädie Schuh & Technik",
+   "pos": [
+    -66.5,
+    54.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13355307375",
+   "osm": "n/13355307375",
+   "category": "cafe",
+   "name": "Khaledos",
+   "pos": [
+    -76.8,
+    92.4
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13355735180",
+   "osm": "n/13355735180",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -116.8,
+    20.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13356721213",
+   "osm": "n/13356721213",
+   "category": "artwork",
+   "name": "",
+   "pos": [
+    -25.1,
+    28.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13356733763",
+   "osm": "n/13356733763",
+   "category": "artwork",
+   "name": "",
+   "pos": [
+    -43.0,
+    1.1
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13357301547",
+   "osm": "n/13357301547",
+   "category": "clock",
+   "name": "",
+   "pos": [
+    -239.5,
+    167.9
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13357934752",
+   "osm": "n/13357934752",
+   "category": "clock",
+   "name": "",
+   "pos": [
+    -21.9,
+    27.7
+   ],
+   "chunk": "c_-1_0"
+  },
+  {
+   "id": "poi_osm_n13362271449",
+   "osm": "n/13362271449",
    "category": "parking",
    "name": "",
    "pos": [
-    -75.6,
-    -1791.3
+    -226.2,
+    173.5
    ],
-   "chunk": "c_-1_-8"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w1549078403",
-   "osm": "w/1549078403",
-   "category": "parking",
-   "name": "",
+   "id": "poi_osm_n13704441201",
+   "osm": "n/13704441201",
+   "category": "art",
+   "name": "Villa - Raum für Ideen",
    "pos": [
-    -130.6,
-    -1833.0
+    -33.5,
+    58.2
    ],
-   "chunk": "c_-1_-8"
+   "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w389908270",
-   "osm": "w/389908270",
-   "category": "parking",
-   "name": "",
+   "id": "poi_osm_n14038813468",
+   "osm": "n/14038813468",
+   "category": "studio",
+   "name": "BR-Studio Lindau",
    "pos": [
-    -71.9,
-    -2012.3
+    -154.8,
+    110.1
    ],
-   "chunk": "c_-1_-9"
+   "chunk": "c_-1_0"
   },
   {
    "id": "poi_osm_w390928212",
@@ -304,81 +2449,279 @@
    "chunk": "c_-1_0"
   },
   {
-   "id": "poi_osm_w969599437",
-   "osm": "w/969599437",
-   "category": "memorial",
-   "name": "Löwendenkmal",
+   "id": "poi_osm_n713184457",
+   "osm": "n/713184457",
+   "category": "library",
+   "name": "Stadtarchiv und Ehemals Reichsstädtische Bibliothek Lindau am Bodensee",
    "pos": [
-    -33.9,
-    336.5
+    -259.8,
+    50.9
    ],
-   "chunk": "c_-1_1"
+   "chunk": "c_-2_0"
   },
   {
-   "id": "poi_osm_w1305361941",
-   "osm": "w/1305361941",
-   "category": "parking",
+   "id": "poi_osm_n713184567",
+   "osm": "n/713184567",
+   "category": "library",
+   "name": "Stadtbücherei Lindau/Bodensee",
+   "pos": [
+    -263.3,
+    54.4
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n1748659835",
+   "osm": "n/1748659835",
+   "category": "post_box",
    "name": "",
    "pos": [
-    -245.9,
-    335.8
+    -267.2,
+    76.0
    ],
-   "chunk": "c_-1_1"
+   "chunk": "c_-2_0"
   },
   {
-   "id": "poi_osm_w886517651",
-   "osm": "w/886517651",
-   "category": "parking",
-   "name": "Parkplatz Westliche Insel",
-   "pos": [
-    -423.0,
-    -43.3
-   ],
-   "chunk": "c_-2_-1"
-  },
-  {
-   "id": "poi_osm_w391112450",
-   "osm": "w/391112450",
-   "category": "parking",
-   "name": "Parkplatz Tennisclub",
-   "pos": [
-    -322.7,
-    -1302.8
-   ],
-   "chunk": "c_-2_-6"
-  },
-  {
-   "id": "poi_osm_w486869516",
-   "osm": "w/486869516",
-   "category": "parking",
+   "id": "poi_osm_n4320825034",
+   "osm": "n/4320825034",
+   "category": "bench",
    "name": "",
    "pos": [
-    -456.4,
-    -2086.0
+    -259.8,
+    241.5
    ],
-   "chunk": "c_-2_-9"
+   "chunk": "c_-2_0"
   },
   {
-   "id": "poi_osm_w672449652",
-   "osm": "w/672449652",
-   "category": "parking",
+   "id": "poi_osm_n4320825050",
+   "osm": "n/4320825050",
+   "category": "bench",
    "name": "",
    "pos": [
-    -294.8,
-    -2066.3
+    -274.8,
+    192.2
    ],
-   "chunk": "c_-2_-9"
+   "chunk": "c_-2_0"
   },
   {
-   "id": "poi_osm_w880551459",
-   "osm": "w/880551459",
-   "category": "kindergarten",
-   "name": "Kindergarten Hoyren",
+   "id": "poi_osm_n4320825052",
+   "osm": "n/4320825052",
+   "category": "vending_machine",
+   "name": "",
    "pos": [
-    -492.5,
-    -2118.8
+    -275.8,
+    186.8
    ],
-   "chunk": "c_-2_-9"
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n4320825053",
+   "osm": "n/4320825053",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -260.1,
+    180.1
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n4320825054",
+   "osm": "n/4320825054",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -289.8,
+    203.5
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n4320825056",
+   "osm": "n/4320825056",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -277.8,
+    176.5
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n4320825057",
+   "osm": "n/4320825057",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -280.2,
+    164.7
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n5141021027",
+   "osm": "n/5141021027",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -261.4,
+    131.1
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n6111663676",
+   "osm": "n/6111663676",
+   "category": "toilets",
+   "name": "",
+   "pos": [
+    -251.5,
+    224.4
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n12196718544",
+   "osm": "n/12196718544",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -257.6,
+    75.2
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n12732165872",
+   "osm": "n/12732165872",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    -262.5,
+    240.2
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n12732165875",
+   "osm": "n/12732165875",
+   "category": "clock",
+   "name": "",
+   "pos": [
+    -289.2,
+    192.9
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n12732165876",
+   "osm": "n/12732165876",
+   "category": "clock",
+   "name": "",
+   "pos": [
+    -274.8,
+    101.0
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n12732165877",
+   "osm": "n/12732165877",
+   "category": "clock",
+   "name": "",
+   "pos": [
+    -282.2,
+    145.6
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n13114589261",
+   "osm": "n/13114589261",
+   "category": "recycling",
+   "name": "",
+   "pos": [
+    -262.5,
+    162.6
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n13114610798",
+   "osm": "n/13114610798",
+   "category": "information",
+   "name": "Lindau",
+   "pos": [
+    -259.2,
+    173.9
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n13114611233",
+   "osm": "n/13114611233",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    -261.3,
+    169.3
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n13114620334",
+   "osm": "n/13114620334",
+   "category": "information",
+   "name": "Lindau",
+   "pos": [
+    -259.8,
+    171.4
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n13116095820",
+   "osm": "n/13116095820",
+   "category": "atm",
+   "name": "",
+   "pos": [
+    -271.6,
+    232.6
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n13116098366",
+   "osm": "n/13116098366",
+   "category": "information",
+   "name": "",
+   "pos": [
+    -264.9,
+    236.2
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n13116296606",
+   "osm": "n/13116296606",
+   "category": "recycling",
+   "name": "",
+   "pos": [
+    -256.9,
+    95.5
+   ],
+   "chunk": "c_-2_0"
+  },
+  {
+   "id": "poi_osm_n13116300043",
+   "osm": "n/13116300043",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    -259.1,
+    133.6
+   ],
+   "chunk": "c_-2_0"
   },
   {
    "id": "poi_osm_w390928470",
@@ -388,28 +2731,6 @@
    "pos": [
     -261.3,
     124.2
-   ],
-   "chunk": "c_-2_0"
-  },
-  {
-   "id": "poi_osm_w889176619",
-   "osm": "w/889176619",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -383.3,
-    56.5
-   ],
-   "chunk": "c_-2_0"
-  },
-  {
-   "id": "poi_osm_w930154693",
-   "osm": "w/930154693",
-   "category": "hospital",
-   "name": "Bodenseeklinik",
-   "pos": [
-    -494.8,
-    113.1
    ],
    "chunk": "c_-2_0"
   },
@@ -436,134 +2757,937 @@
    "chunk": "c_-2_0"
   },
   {
-   "id": "poi_osm_w389445988",
-   "osm": "w/389445988",
-   "category": "parking",
-   "name": "DB BahnPark Parkplatz Lindau Hbf",
+   "id": "poi_osm_n654421833",
+   "osm": "n/654421833",
+   "category": "antiques",
+   "name": "Gold & Antikhandel",
    "pos": [
-    -266.6,
-    289.4
-   ],
-   "chunk": "c_-2_1"
-  },
-  {
-   "id": "poi_osm_w1208446569",
-   "osm": "w/1208446569",
-   "category": "yes",
-   "name": "",
-   "pos": [
-    -378.6,
-    295.5
-   ],
-   "chunk": "c_-2_1"
-  },
-  {
-   "id": "poi_osm_w491732639",
-   "osm": "w/491732639",
-   "category": "bench",
-   "name": "",
-   "pos": [
-    -570.7,
-    -85.3
-   ],
-   "chunk": "c_-3_-1"
-  },
-  {
-   "id": "poi_osm_w943605514",
-   "osm": "w/943605514",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -748.2,
-    -1920.0
-   ],
-   "chunk": "c_-3_-8"
-  },
-  {
-   "id": "poi_osm_w880551458",
-   "osm": "w/880551458",
-   "category": "school",
-   "name": "Grundschule Hoyren",
-   "pos": [
-    -534.9,
-    -2086.5
-   ],
-   "chunk": "c_-3_-9"
-  },
-  {
-   "id": "poi_osm_w1102289534",
-   "osm": "w/1102289534",
-   "category": "bench",
-   "name": "",
-   "pos": [
-    -532.5,
-    183.8
-   ],
-   "chunk": "c_-3_0"
-  },
-  {
-   "id": "poi_osm_w1208446568",
-   "osm": "w/1208446568",
-   "category": "yes",
-   "name": "",
-   "pos": [
-    -644.7,
-    16.4
-   ],
-   "chunk": "c_-3_0"
-  },
-  {
-   "id": "poi_osm_w1208446571",
-   "osm": "w/1208446571",
-   "category": "yes",
-   "name": "",
-   "pos": [
-    -668.6,
-    69.6
-   ],
-   "chunk": "c_-3_0"
-  },
-  {
-   "id": "poi_osm_w53353241",
-   "osm": "w/53353241",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -922.0,
-    -2368.0
-   ],
-   "chunk": "c_-4_-10"
-  },
-  {
-   "id": "poi_osm_w1240497990",
-   "osm": "w/1240497990",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -842.1,
-    -2159.7
-   ],
-   "chunk": "c_-4_-9"
-  },
-  {
-   "id": "poi_osm_w54615598",
-   "osm": "w/54615598",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    228.8,
-    -9.2
+    66.1,
+    -145.1
    ],
    "chunk": "c_0_-1"
   },
   {
-   "id": "poi_osm_w282466673",
-   "osm": "w/282466673",
-   "category": "parking",
+   "id": "poi_osm_n659289220",
+   "osm": "n/659289220",
+   "category": "alcohol",
+   "name": "Steinhauser -Brand Store-",
+   "pos": [
+    85.0,
+    -54.6
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n659395852",
+   "osm": "n/659395852",
+   "category": "restaurant",
+   "name": "Zum Stift",
+   "pos": [
+    185.6,
+    -80.2
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n687427524",
+   "osm": "n/687427524",
+   "category": "fountain",
+   "name": "Linggbrunnen",
+   "pos": [
+    153.5,
+    -20.7
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n687428156",
+   "osm": "n/687428156",
+   "category": "fountain",
    "name": "",
    "pos": [
-    238.7,
-    -54.5
+    145.7,
+    -116.2
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n687476691",
+   "osm": "n/687476691",
+   "category": "restaurant",
+   "name": "Valentin",
+   "pos": [
+    16.9,
+    -122.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n687476698",
+   "osm": "n/687476698",
+   "category": "cafe",
+   "name": "Theatercafé",
+   "pos": [
+    161.7,
+    -40.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n687476730",
+   "osm": "n/687476730",
+   "category": "cafe",
+   "name": "Heimat",
+   "pos": [
+    204.5,
+    -133.7
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n687476732",
+   "osm": "n/687476732",
+   "category": "bakery",
+   "name": "Fidelis 1505",
+   "pos": [
+    192.2,
+    -131.4
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n829903749",
+   "osm": "n/829903749",
+   "category": "craft",
+   "name": "Enderlin",
+   "pos": [
+    133.1,
+    -95.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n829903753",
+   "osm": "n/829903753",
+   "category": "second_hand",
+   "name": "Rot-Kreuz-Kleiderladen",
+   "pos": [
+    70.8,
+    -70.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n829907418",
+   "osm": "n/829907418",
+   "category": "restaurant",
+   "name": "Sünfzen",
+   "pos": [
+    70.3,
+    -28.4
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n890567691",
+   "osm": "n/890567691",
+   "category": "gift",
+   "name": "Edgar Haser",
+   "pos": [
+    208.7,
+    -80.7
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n922433250",
+   "osm": "n/922433250",
+   "category": "supermarket",
+   "name": "Netto City",
+   "pos": [
+    144.4,
+    -183.3
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n922433262",
+   "osm": "n/922433262",
+   "category": "clothes",
+   "name": "Insel Outlet",
+   "pos": [
+    154.3,
+    -135.7
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n1379353261",
+   "osm": "n/1379353261",
+   "category": "hotel",
+   "name": "Hotel Garni Spiegel",
+   "pos": [
+    89.1,
+    -115.5
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n1379353272",
+   "osm": "n/1379353272",
+   "category": "attraction",
+   "name": "Alte Hauptwache",
+   "pos": [
+    181.2,
+    -90.5
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n1851721446",
+   "osm": "n/1851721446",
+   "category": "restaurant",
+   "name": "Wissinger`s im Schlechterbräu",
+   "pos": [
+    6.9,
+    -122.2
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n2601630624",
+   "osm": "n/2601630624",
+   "category": "coffee",
+   "name": "TINTO Kaffeeröster",
+   "pos": [
+    111.9,
+    -92.2
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n2724081159",
+   "osm": "n/2724081159",
+   "category": "fountain",
+   "name": "Trommlerbrunnen",
+   "pos": [
+    8.4,
+    -35.5
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n3124681922",
+   "osm": "n/3124681922",
+   "category": "alcohol",
+   "name": "Steinhauser -Brand Store-",
+   "pos": [
+    85.8,
+    -51.7
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n3664807597",
+   "osm": "n/3664807597",
+   "category": "biergarten",
+   "name": "Stift",
+   "pos": [
+    198.5,
+    -63.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n3684779937",
+   "osm": "n/3684779937",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    173.4,
+    -124.4
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n3684779938",
+   "osm": "n/3684779938",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    184.0,
+    -127.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n4078250416",
+   "osm": "n/4078250416",
+   "category": "restaurant",
+   "name": "Restaurant Akropolis",
+   "pos": [
+    36.5,
+    -109.5
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n4210453315",
+   "osm": "n/4210453315",
+   "category": "bag",
+   "name": "Taschen Tony",
+   "pos": [
+    130.5,
+    -107.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n4796540571",
+   "osm": "n/4796540571",
+   "category": "yes",
+   "name": "",
+   "pos": [
+    78.5,
+    -32.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n4838769046",
+   "osm": "n/4838769046",
+   "category": "mobile_phone",
+   "name": "Telekom Shop",
+   "pos": [
+    16.2,
+    -33.3
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n5156915222",
+   "osm": "n/5156915222",
+   "category": "clothes",
+   "name": "zero",
+   "pos": [
+    23.1,
+    -13.6
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n5604940563",
+   "osm": "n/5604940563",
+   "category": "restaurant",
+   "name": "Zum Alten Rathaus",
+   "pos": [
+    13.2,
+    -14.6
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n5969941367",
+   "osm": "n/5969941367",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    173.0,
+    -232.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n6080017304",
+   "osm": "n/6080017304",
+   "category": "fabric",
+   "name": "Marie Lind",
+   "pos": [
+    92.3,
+    -24.0
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7614970050",
+   "osm": "n/7614970050",
+   "category": "coffee",
+   "name": "Hensler Kaffee",
+   "pos": [
+    198.6,
+    -169.6
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7616094353",
+   "osm": "n/7616094353",
+   "category": "artwork",
+   "name": "Engel der Kulturen",
+   "pos": [
+    161.7,
+    -10.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106160",
+   "osm": "n/7931106160",
+   "category": "clothes",
+   "name": "Spiegel",
+   "pos": [
+    106.2,
+    -85.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106161",
+   "osm": "n/7931106161",
+   "category": "ice_cream",
+   "name": "Il Gelato",
+   "pos": [
+    143.6,
+    -104.0
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106162",
+   "osm": "n/7931106162",
+   "category": "clothes",
+   "name": "Parys",
+   "pos": [
+    72.3,
+    -64.0
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106163",
+   "osm": "n/7931106163",
+   "category": "stationery",
+   "name": "Kaspar",
+   "pos": [
+    107.5,
+    -70.5
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106164",
+   "osm": "n/7931106164",
+   "category": "stationery",
+   "name": "Papier-Enderlin",
+   "pos": [
+    123.6,
+    -102.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106165",
+   "osm": "n/7931106165",
+   "category": "houseware",
+   "name": "Hans Erath",
+   "pos": [
+    88.8,
+    -43.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106166",
+   "osm": "n/7931106166",
+   "category": "clothes",
+   "name": "Marc O‘Polo",
+   "pos": [
+    94.2,
+    -78.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106167",
+   "osm": "n/7931106167",
+   "category": "clothes",
+   "name": "oui",
+   "pos": [
+    116.6,
+    -96.3
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106168",
+   "osm": "n/7931106168",
+   "category": "tea",
+   "name": "Tee-Shop",
+   "pos": [
+    138.7,
+    -99.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931106169",
+   "osm": "n/7931106169",
+   "category": "clothes",
+   "name": "ABT",
+   "pos": [
+    77.4,
+    -72.2
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n7931177476",
+   "osm": "n/7931177476",
+   "category": "convenience",
+   "name": "Tobias Stibi",
+   "pos": [
+    56.5,
+    -20.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n9160287475",
+   "osm": "n/9160287475",
+   "category": "restaurant",
+   "name": "KARRisma",
+   "pos": [
+    67.5,
+    -125.0
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n9343973502",
+   "osm": "n/9343973502",
+   "category": "atm",
+   "name": "",
+   "pos": [
+    148.8,
+    -122.5
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n9643740417",
+   "osm": "n/9643740417",
+   "category": "restaurant",
+   "name": "Lindauer Bräustube",
+   "pos": [
+    206.3,
+    -90.0
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n9692235458",
+   "osm": "n/9692235458",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    158.7,
+    -232.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n9753772525",
+   "osm": "n/9753772525",
+   "category": "clothes",
+   "name": "manufaktur No 71",
+   "pos": [
+    129.5,
+    -84.5
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n9754541138",
+   "osm": "n/9754541138",
+   "category": "clothes",
+   "name": "Adenauer & Co",
+   "pos": [
+    47.0,
+    -42.0
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n9754541139",
+   "osm": "n/9754541139",
+   "category": "clothes",
+   "name": "Juvia",
+   "pos": [
+    57.9,
+    -47.6
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n9754541140",
+   "osm": "n/9754541140",
+   "category": "antiques",
+   "name": "Auktionshaus Michael Zeller",
+   "pos": [
+    102.8,
+    -7.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n10227748885",
+   "osm": "n/10227748885",
+   "category": "marketplace",
+   "name": "Marktplatz Lindau",
+   "pos": [
+    208.5,
+    -115.7
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n10228721535",
+   "osm": "n/10228721535",
+   "category": "drinking_water",
+   "name": "",
+   "pos": [
+    196.1,
+    -207.3
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n11307861584",
+   "osm": "n/11307861584",
+   "category": "car_sharing",
+   "name": "BodenseeMobil",
+   "pos": [
+    205.8,
+    -43.7
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n11384231792",
+   "osm": "n/11384231792",
+   "category": "bicycle_rental",
+   "name": "sigo E-Lastenrad Sharing",
+   "pos": [
+    158.1,
+    -235.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n11465334296",
+   "osm": "n/11465334296",
+   "category": "clothes",
+   "name": "BONITA",
+   "pos": [
+    61.5,
+    -20.3
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n11465530825",
+   "osm": "n/11465530825",
+   "category": "fast_food",
+   "name": "König Pizza & Kebap",
+   "pos": [
+    123.5,
+    -127.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n11465534937",
+   "osm": "n/11465534937",
+   "category": "fabric",
+   "name": "Pfaff",
+   "pos": [
+    2.2,
+    -108.3
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n11465559037",
+   "osm": "n/11465559037",
+   "category": "gift",
+   "name": "Taschenzeit",
+   "pos": [
+    65.1,
+    -113.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n11465562131",
+   "osm": "n/11465562131",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    51.7,
+    -119.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n11465562132",
+   "osm": "n/11465562132",
+   "category": "clothes",
+   "name": "Schiesser Outlet Store",
+   "pos": [
+    138.9,
+    -128.0
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12085025389",
+   "osm": "n/12085025389",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    66.6,
+    -176.7
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12087693950",
+   "osm": "n/12087693950",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    159.9,
+    -222.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12087693951",
+   "osm": "n/12087693951",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    170.3,
+    -223.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12087693952",
+   "osm": "n/12087693952",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    185.3,
+    -225.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12093131753",
+   "osm": "n/12093131753",
+   "category": "kindergarten",
+   "name": "Kinderhaus St. Stephan",
+   "pos": [
+    109.7,
+    -132.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12095696066",
+   "osm": "n/12095696066",
+   "category": "estate_agent",
+   "name": "Engel & Völkers",
+   "pos": [
+    65.9,
+    -160.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12097580072",
+   "osm": "n/12097580072",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    155.4,
+    -221.2
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12097580073",
+   "osm": "n/12097580073",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    173.8,
+    -224.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12247858101",
+   "osm": "n/12247858101",
+   "category": "cafe",
+   "name": "Kaffee Laden",
+   "pos": [
+    65.7,
+    -42.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12606432425",
+   "osm": "n/12606432425",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    198.4,
+    -42.2
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12977345474",
+   "osm": "n/12977345474",
+   "category": "clothes",
+   "name": "NZA New Zealand Auckland",
+   "pos": [
+    31.7,
+    -13.3
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12977400925",
+   "osm": "n/12977400925",
+   "category": "clothes",
+   "name": "Lieblingsstück",
+   "pos": [
+    48.7,
+    -17.9
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12977403627",
+   "osm": "n/12977403627",
+   "category": "clothes",
+   "name": "Betty Barclay",
+   "pos": [
+    26.8,
+    -35.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n12977405451",
+   "osm": "n/12977405451",
+   "category": "clothes",
+   "name": "*ganesh",
+   "pos": [
+    39.0,
+    -15.7
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n13026806593",
+   "osm": "n/13026806593",
+   "category": "museum",
+   "name": "Cavazzen Museum",
+   "pos": [
+    163.4,
+    -101.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n13116267047",
+   "osm": "n/13116267047",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    56.9,
+    -34.8
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n13116275959",
+   "osm": "n/13116275959",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    50.2,
+    -34.5
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n13116296479",
+   "osm": "n/13116296479",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    56.1,
+    -34.5
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n13116310412",
+   "osm": "n/13116310412",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    55.6,
+    -34.1
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n13231526305",
+   "osm": "n/13231526305",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    24.6,
+    -28.2
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n13355455731",
+   "osm": "n/13355455731",
+   "category": "jewelry",
+   "name": "Hotz",
+   "pos": [
+    135.2,
+    -113.3
+   ],
+   "chunk": "c_0_-1"
+  },
+  {
+   "id": "poi_osm_n14206238602",
+   "osm": "n/14206238602",
+   "category": "books",
+   "name": "Die kleine Buchhandlung No. 1",
+   "pos": [
+    88.3,
+    -11.0
    ],
    "chunk": "c_0_-1"
   },
@@ -634,334 +3758,620 @@
    "chunk": "c_0_-1"
   },
   {
-   "id": "poi_osm_w381974235",
-   "osm": "w/381974235",
-   "category": "parking",
+   "id": "poi_osm_n8880340917",
+   "osm": "n/8880340917",
+   "category": "bicycle_parking",
    "name": "",
    "pos": [
-    20.8,
-    -2393.6
+    18.3,
+    -254.8
    ],
-   "chunk": "c_0_-10"
+   "chunk": "c_0_-2"
   },
   {
-   "id": "poi_osm_w1447936178",
-   "osm": "w/1447936178",
-   "category": "parking",
+   "id": "poi_osm_n271986681",
+   "osm": "n/271986681",
+   "category": "educational_institution",
+   "name": "Bodensee Yachtschule Lindau",
+   "pos": [
+    102.6,
+    157.0
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n659261830",
+   "osm": "n/659261830",
+   "category": "school",
+   "name": "Maria-Ward-Mädchenrealschule",
+   "pos": [
+    102.9,
+    59.7
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n683845138",
+   "osm": "n/683845138",
+   "category": "post_box",
    "name": "",
    "pos": [
-    163.0,
-    -748.4
+    8.2,
+    125.9
    ],
-   "chunk": "c_0_-3"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1447936179",
-   "osm": "w/1447936179",
-   "category": "parking",
+   "id": "poi_osm_n683852532",
+   "osm": "n/683852532",
+   "category": "restaurant",
+   "name": "Alte Werft",
+   "pos": [
+    102.0,
+    124.0
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n829903716",
+   "osm": "n/829903716",
+   "category": "cafe",
+   "name": "cream & glaze",
+   "pos": [
+    28.9,
+    20.0
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n1128128418",
+   "osm": "n/1128128418",
+   "category": "school",
+   "name": "Grundschule Lindau-Insel",
+   "pos": [
+    188.3,
+    89.0
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n1128128429",
+   "osm": "n/1128128429",
+   "category": "theatre",
+   "name": "Lindauer Marionettenoper",
+   "pos": [
+    200.7,
+    35.3
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n1129305460",
+   "osm": "n/1129305460",
+   "category": "estate_agent",
+   "name": "Die Vorteilsmakler",
+   "pos": [
+    91.8,
+    40.4
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n1379358480",
+   "osm": "n/1379358480",
+   "category": "fountain",
    "name": "",
    "pos": [
-    194.4,
-    -730.8
+    122.7,
+    119.1
    ],
-   "chunk": "c_0_-3"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1447936176",
-   "osm": "w/1447936176",
-   "category": "parking",
+   "id": "poi_osm_n1379358483",
+   "osm": "n/1379358483",
+   "category": "fountain",
    "name": "",
    "pos": [
-    89.3,
-    -773.2
+    35.0,
+    168.2
    ],
-   "chunk": "c_0_-4"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1447936177",
-   "osm": "w/1447936177",
-   "category": "parking",
+   "id": "poi_osm_n2421932136",
+   "osm": "n/2421932136",
+   "category": "hotel",
+   "name": "Noris",
+   "pos": [
+    135.7,
+    105.0
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n2421932138",
+   "osm": "n/2421932138",
+   "category": "hotel",
+   "name": "Ratsstuben",
+   "pos": [
+    53.4,
+    49.6
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n2659765448",
+   "osm": "n/2659765448",
+   "category": "toilets",
+   "name": "Brettermarkt",
+   "pos": [
+    58.4,
+    147.9
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n3684754759",
+   "osm": "n/3684754759",
+   "category": "bicycle_parking",
    "name": "",
    "pos": [
-    126.3,
-    -764.3
+    5.3,
+    126.8
    ],
-   "chunk": "c_0_-4"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w691066342",
-   "osm": "w/691066342",
-   "category": "parking",
+   "id": "poi_osm_n4116777238",
+   "osm": "n/4116777238",
+   "category": "hotel",
+   "name": "Hotel Anker",
+   "pos": [
+    97.6,
+    25.6
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n4155291093",
+   "osm": "n/4155291093",
+   "category": "police",
+   "name": "Bundespolizeirevier",
+   "pos": [
+    11.7,
+    148.7
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n5140999795",
+   "osm": "n/5140999795",
+   "category": "vending_machine",
    "name": "",
    "pos": [
-    106.6,
-    -1057.2
+    2.4,
+    92.5
    ],
-   "chunk": "c_0_-5"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1306204117",
-   "osm": "w/1306204117",
-   "category": "kindergarten",
-   "name": "Kath. Kindergarten St. Ludwig",
+   "id": "poi_osm_n5634174915",
+   "osm": "n/5634174915",
+   "category": "electronics_repair",
+   "name": "Smart Repair Insel",
    "pos": [
-    112.8,
-    -1005.4
+    16.5,
+    13.3
    ],
-   "chunk": "c_0_-5"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1306205309",
-   "osm": "w/1306205309",
-   "category": "kindergarten",
+   "id": "poi_osm_n6893749891",
+   "osm": "n/6893749891",
+   "category": "vending_machine",
    "name": "",
    "pos": [
-    58.7,
-    -1241.4
+    68.0,
+    140.8
    ],
-   "chunk": "c_0_-5"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1548442807",
-   "osm": "w/1548442807",
-   "category": "parking",
+   "id": "poi_osm_n8622050381",
+   "osm": "n/8622050381",
+   "category": "government",
+   "name": "Finanzamt Lindau",
+   "pos": [
+    67.3,
+    220.0
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n8880426117",
+   "osm": "n/8880426117",
+   "category": "bench",
    "name": "",
    "pos": [
-    173.2,
-    -1085.5
+    114.0,
+    107.0
    ],
-   "chunk": "c_0_-5"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1548442832",
-   "osm": "w/1548442832",
-   "category": "parking",
+   "id": "poi_osm_n8880426217",
+   "osm": "n/8880426217",
+   "category": "waste_basket",
    "name": "",
    "pos": [
-    209.7,
-    -1102.3
+    4.5,
+    89.4
    ],
-   "chunk": "c_0_-5"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1548791003",
-   "osm": "w/1548791003",
-   "category": "parking",
+   "id": "poi_osm_n9140563149",
+   "osm": "n/9140563149",
+   "category": "information",
+   "name": "Lindau Insel",
+   "pos": [
+    84.5,
+    164.4
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n9202420823",
+   "osm": "n/9202420823",
+   "category": "bicycle_rental",
+   "name": "sigo E-Lastenrad Standort",
+   "pos": [
+    163.1,
+    55.3
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n9754541168",
+   "osm": "n/9754541168",
+   "category": "dentist",
+   "name": "Dr. Manternach & Manternach",
+   "pos": [
+    133.1,
+    134.4
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n9785724979",
+   "osm": "n/9785724979",
+   "category": "gallery",
+   "name": "Atelier Mathes Seidl",
+   "pos": [
+    189.7,
+    22.1
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n9944239843",
+   "osm": "n/9944239843",
+   "category": "tattoo",
+   "name": "Tänzelndes Pony Tattooatelier",
+   "pos": [
+    136.0,
+    19.9
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n10028793318",
+   "osm": "n/10028793318",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    206.9,
+    135.5
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n10064715059",
+   "osm": "n/10064715059",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    9.7,
+    82.5
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n10064723119",
+   "osm": "n/10064723119",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    53.5,
+    224.7
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n10064723120",
+   "osm": "n/10064723120",
+   "category": "bicycle_parking",
+   "name": "",
+   "pos": [
+    21.5,
+    56.5
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n11071237723",
+   "osm": "n/11071237723",
+   "category": "apartment",
+   "name": "Hauptsache am Bodensee",
+   "pos": [
+    106.9,
+    48.9
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n11476568700",
+   "osm": "n/11476568700",
+   "category": "vending_machine",
+   "name": "",
+   "pos": [
+    124.4,
+    171.2
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n11476568701",
+   "osm": "n/11476568701",
+   "category": "waste_basket",
+   "name": "",
+   "pos": [
+    123.8,
+    171.0
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n12088818305",
+   "osm": "n/12088818305",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    136.4,
+    226.5
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n12088818306",
+   "osm": "n/12088818306",
+   "category": "bench",
+   "name": "",
+   "pos": [
+    142.8,
+    187.3
+   ],
+   "chunk": "c_0_0"
+  },
+  {
+   "id": "poi_osm_n12088818307",
+   "osm": "n/12088818307",
+   "category": "bench",
    "name": "",
    "pos": [
     144.7,
-    -1204.0
+    193.2
    ],
-   "chunk": "c_0_-5"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1548791010",
-   "osm": "w/1548791010",
-   "category": "parking",
+   "id": "poi_osm_n12088818308",
+   "osm": "n/12088818308",
+   "category": "bench",
    "name": "",
    "pos": [
-    197.9,
-    -1170.0
+    147.3,
+    199.7
    ],
-   "chunk": "c_0_-5"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1548795445",
-   "osm": "w/1548795445",
-   "category": "parking",
+   "id": "poi_osm_n12088818309",
+   "osm": "n/12088818309",
+   "category": "bench",
    "name": "",
    "pos": [
-    240.7,
-    -1175.2
+    116.6,
+    168.6
    ],
-   "chunk": "c_0_-5"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1548795459",
-   "osm": "w/1548795459",
-   "category": "parking",
+   "id": "poi_osm_n12088818310",
+   "osm": "n/12088818310",
+   "category": "bench",
    "name": "",
    "pos": [
-    207.3,
-    -1217.7
+    112.6,
+    170.2
    ],
-   "chunk": "c_0_-5"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w451909553",
-   "osm": "w/451909553",
-   "category": "shelter",
+   "id": "poi_osm_n12187069844",
+   "osm": "n/12187069844",
+   "category": "bench",
    "name": "",
    "pos": [
-    19.6,
-    -1442.4
+    130.5,
+    170.2
    ],
-   "chunk": "c_0_-6"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1548801892",
-   "osm": "w/1548801892",
-   "category": "parking",
+   "id": "poi_osm_n12187069845",
+   "osm": "n/12187069845",
+   "category": "bench",
    "name": "",
    "pos": [
-    171.9,
-    -1257.1
+    53.4,
+    195.0
    ],
-   "chunk": "c_0_-6"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1548801917",
-   "osm": "w/1548801917",
-   "category": "parking",
+   "id": "poi_osm_n12187069846",
+   "osm": "n/12187069846",
+   "category": "bench",
    "name": "",
    "pos": [
-    120.5,
-    -1468.4
+    50.9,
+    228.3
    ],
-   "chunk": "c_0_-6"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1592883268",
-   "osm": "w/1592883268",
-   "category": "parking",
+   "id": "poi_osm_n12284801515",
+   "osm": "n/12284801515",
+   "category": "waste_basket",
    "name": "",
    "pos": [
-    65.2,
-    -1340.1
+    59.5,
+    189.4
    ],
-   "chunk": "c_0_-6"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w51333541",
-   "osm": "w/51333541",
-   "category": "parking",
-   "name": "",
+   "id": "poi_osm_n12606432438",
+   "osm": "n/12606432438",
+   "category": "antiques",
+   "name": "Antiquitäten Uhsemann",
    "pos": [
-    62.9,
-    -1677.2
+    122.4,
+    53.0
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021784",
-   "osm": "w/1549021784",
-   "category": "parking",
-   "name": "",
+   "id": "poi_osm_n12606432442",
+   "osm": "n/12606432442",
+   "category": "apartment",
+   "name": "Ferienwohnung Dr. Hotz",
    "pos": [
-    153.6,
-    -1552.2
+    130.3,
+    26.4
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021785",
-   "osm": "w/1549021785",
-   "category": "parking",
-   "name": "",
+   "id": "poi_osm_n13029225658",
+   "osm": "n/13029225658",
+   "category": "information",
+   "name": "Segelhafen",
    "pos": [
-    157.1,
-    -1558.2
+    194.3,
+    140.7
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021786",
-   "osm": "w/1549021786",
-   "category": "parking",
+   "id": "poi_osm_n13029239788",
+   "osm": "n/13029239788",
+   "category": "waste_basket",
    "name": "",
    "pos": [
-    165.9,
-    -1550.5
+    139.2,
+    186.7
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021787",
-   "osm": "w/1549021787",
-   "category": "parking",
-   "name": "",
+   "id": "poi_osm_n13231435877",
+   "osm": "n/13231435877",
+   "category": "bar",
+   "name": "Seaside Bar",
    "pos": [
-    126.7,
-    -1581.6
+    25.5,
+    4.7
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021788",
-   "osm": "w/1549021788",
-   "category": "parking_space",
-   "name": "",
+   "id": "poi_osm_n13231476597",
+   "osm": "n/13231476597",
+   "category": "jewelry",
+   "name": "Goldschmiede in der Salzgasse",
    "pos": [
-    113.3,
-    -1595.0
+    26.7,
+    12.4
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021789",
-   "osm": "w/1549021789",
-   "category": "parking",
-   "name": "",
+   "id": "poi_osm_n13231526387",
+   "osm": "n/13231526387",
+   "category": "interior_decoration",
+   "name": "Viktor",
    "pos": [
-    99.7,
-    -1601.9
+    28.0,
+    37.2
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021790",
-   "osm": "w/1549021790",
-   "category": "parking",
+   "id": "poi_osm_n13357523009",
+   "osm": "n/13357523009",
+   "category": "information",
    "name": "",
    "pos": [
-    94.5,
-    -1610.3
+    124.1,
+    150.3
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021791",
-   "osm": "w/1549021791",
-   "category": "parking",
+   "id": "poi_osm_n13819505753",
+   "osm": "n/13819505753",
+   "category": "bench",
    "name": "",
    "pos": [
-    3.3,
-    -1700.7
+    20.4,
+    60.9
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021792",
-   "osm": "w/1549021792",
-   "category": "parking",
-   "name": "",
+   "id": "poi_osm_n13947502001",
+   "osm": "n/13947502001",
+   "category": "information",
+   "name": "Rüberplatz",
    "pos": [
-    16.5,
-    -1686.5
+    56.4,
+    185.3
    ],
-   "chunk": "c_0_-7"
+   "chunk": "c_0_0"
   },
   {
-   "id": "poi_osm_w1549021793",
-   "osm": "w/1549021793",
-   "category": "parking",
+   "id": "poi_osm_n13985755742",
+   "osm": "n/13985755742",
+   "category": "bicycle_parking",
    "name": "",
    "pos": [
-    22.4,
-    -1677.5
+    73.6,
+    130.2
    ],
-   "chunk": "c_0_-7"
-  },
-  {
-   "id": "poi_osm_w397806690",
-   "osm": "w/397806690",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    190.7,
-    -2210.9
-   ],
-   "chunk": "c_0_-9"
+   "chunk": "c_0_0"
   },
   {
    "id": "poi_osm_w51558158",
@@ -971,17 +4381,6 @@
    "pos": [
     79.3,
     149.0
-   ],
-   "chunk": "c_0_0"
-  },
-  {
-   "id": "poi_osm_w384534562",
-   "osm": "w/384534562",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    225.8,
-    93.6
    ],
    "chunk": "c_0_0"
   },
@@ -1004,17 +4403,6 @@
    "pos": [
     16.7,
     130.9
-   ],
-   "chunk": "c_0_0"
-  },
-  {
-   "id": "poi_osm_w1276136962",
-   "osm": "w/1276136962",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    236.9,
-    40.6
    ],
    "chunk": "c_0_0"
   },
@@ -1072,2375 +4460,10 @@
     43.8
    ],
    "chunk": "c_0_0"
-  },
-  {
-   "id": "poi_osm_w749818258",
-   "osm": "w/749818258",
-   "category": "fast_food",
-   "name": "Al Porto",
-   "pos": [
-    60.9,
-    307.3
-   ],
-   "chunk": "c_0_1"
-  },
-  {
-   "id": "poi_osm_w1327222414",
-   "osm": "w/1327222414",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    155.2,
-    254.4
-   ],
-   "chunk": "c_0_1"
-  },
-  {
-   "id": "poi_osm_w1327222415",
-   "osm": "w/1327222415",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    152.4,
-    261.1
-   ],
-   "chunk": "c_0_1"
-  },
-  {
-   "id": "poi_osm_w824680111",
-   "osm": "w/824680111",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2521.1,
-    -313.5
-   ],
-   "chunk": "c_10_-2"
-  },
-  {
-   "id": "poi_osm_w1016418246",
-   "osm": "w/1016418246",
-   "category": "caravan_site",
-   "name": "Wohnmobil-Stellplatz Therme Lindau",
-   "pos": [
-    2604.9,
-    -462.2
-   ],
-   "chunk": "c_10_-2"
-  },
-  {
-   "id": "poi_osm_w372562491",
-   "osm": "w/372562491",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2556.7,
-    -883.6
-   ],
-   "chunk": "c_10_-4"
-  },
-  {
-   "id": "poi_osm_w231203821",
-   "osm": "w/231203821",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    406.1,
-    -186.2
-   ],
-   "chunk": "c_1_-1"
-  },
-  {
-   "id": "poi_osm_w975652129",
-   "osm": "w/975652129",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    392.5,
-    -92.8
-   ],
-   "chunk": "c_1_-1"
-  },
-  {
-   "id": "poi_osm_w1192677779",
-   "osm": "w/1192677779",
-   "category": "parking",
-   "name": "Kirchplatz",
-   "pos": [
-    257.3,
-    -98.6
-   ],
-   "chunk": "c_1_-1"
-  },
-  {
-   "id": "poi_osm_w1192677780",
-   "osm": "w/1192677780",
-   "category": "parking",
-   "name": "Kirchplatz",
-   "pos": [
-    258.5,
-    -109.4
-   ],
-   "chunk": "c_1_-1"
-  },
-  {
-   "id": "poi_osm_w1198783293",
-   "osm": "w/1198783293",
-   "category": "parking",
-   "name": "Kirchplatz",
-   "pos": [
-    289.3,
-    -117.5
-   ],
-   "chunk": "c_1_-1"
-  },
-  {
-   "id": "poi_osm_w1361632757",
-   "osm": "w/1361632757",
-   "category": "fountain",
-   "name": "",
-   "pos": [
-    352.2,
-    -105.6
-   ],
-   "chunk": "c_1_-1"
-  },
-  {
-   "id": "poi_osm_w1370524057",
-   "osm": "w/1370524057",
-   "category": "motorcycle_parking",
-   "name": "",
-   "pos": [
-    383.1,
-    -161.6
-   ],
-   "chunk": "c_1_-1"
-  },
-  {
-   "id": "poi_osm_w391111044",
-   "osm": "w/391111044",
-   "category": "kneipp_water_cure",
-   "name": "Kneipp Anlage Aeschacher Ufer",
-   "pos": [
-    295.2,
-    -616.5
-   ],
-   "chunk": "c_1_-3"
-  },
-  {
-   "id": "poi_osm_w1117159573",
-   "osm": "w/1117159573",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    468.0,
-    -982.5
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119388",
-   "osm": "w/1480119388",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    337.8,
-    -963.7
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119389",
-   "osm": "w/1480119389",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    374.9,
-    -957.4
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119390",
-   "osm": "w/1480119390",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    397.7,
-    -948.1
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119391",
-   "osm": "w/1480119391",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    403.7,
-    -932.3
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119394",
-   "osm": "w/1480119394",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    380.9,
-    -920.1
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119403",
-   "osm": "w/1480119403",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    364.4,
-    -869.8
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119405",
-   "osm": "w/1480119405",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    374.2,
-    -893.4
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119410",
-   "osm": "w/1480119410",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    350.7,
-    -842.1
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119416",
-   "osm": "w/1480119416",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    306.0,
-    -816.9
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w1480119427",
-   "osm": "w/1480119427",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    332.0,
-    -805.6
-   ],
-   "chunk": "c_1_-4"
-  },
-  {
-   "id": "poi_osm_w332702334",
-   "osm": "w/332702334",
-   "category": "parking",
-   "name": "EDEKA",
-   "pos": [
-    478.0,
-    -1199.8
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w407444605",
-   "osm": "w/407444605",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    435.0,
-    -1176.2
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w407444606",
-   "osm": "w/407444606",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    446.9,
-    -1173.8
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w455892414",
-   "osm": "w/455892414",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    441.5,
-    -1106.8
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w528511170",
-   "osm": "w/528511170",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    327.8,
-    -1038.3
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w774871424",
-   "osm": "w/774871424",
-   "category": "school",
-   "name": "Grundschule Lindau Aeschach",
-   "pos": [
-    464.0,
-    -1080.0
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w1047474526",
-   "osm": "w/1047474526",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    436.7,
-    -1230.2
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w1456981525",
-   "osm": "w/1456981525",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    298.8,
-    -1106.3
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w1479321305",
-   "osm": "w/1479321305",
-   "category": "parking_space",
-   "name": "",
-   "pos": [
-    396.0,
-    -1117.0
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w1548436729",
-   "osm": "w/1548436729",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    287.7,
-    -1212.8
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w1548442790",
-   "osm": "w/1548442790",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    346.1,
-    -1105.5
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w1548795454",
-   "osm": "w/1548795454",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    250.1,
-    -1133.0
-   ],
-   "chunk": "c_1_-5"
-  },
-  {
-   "id": "poi_osm_w77209998",
-   "osm": "w/77209998",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    330.7,
-    -1252.6
-   ],
-   "chunk": "c_1_-6"
-  },
-  {
-   "id": "poi_osm_w1548042671",
-   "osm": "w/1548042671",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    451.3,
-    -1431.7
-   ],
-   "chunk": "c_1_-6"
-  },
-  {
-   "id": "poi_osm_w1549254048",
-   "osm": "w/1549254048",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    299.6,
-    -1380.6
-   ],
-   "chunk": "c_1_-6"
-  },
-  {
-   "id": "poi_osm_w1549254049",
-   "osm": "w/1549254049",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    291.9,
-    -1370.5
-   ],
-   "chunk": "c_1_-6"
-  },
-  {
-   "id": "poi_osm_w1549254051",
-   "osm": "w/1549254051",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    298.1,
-    -1327.6
-   ],
-   "chunk": "c_1_-6"
-  },
-  {
-   "id": "poi_osm_w1549254070",
-   "osm": "w/1549254070",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    270.3,
-    -1349.3
-   ],
-   "chunk": "c_1_-6"
-  },
-  {
-   "id": "poi_osm_w397806691",
-   "osm": "w/397806691",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    315.4,
-    -2212.8
-   ],
-   "chunk": "c_1_-9"
-  },
-  {
-   "id": "poi_osm_w766612136",
-   "osm": "w/766612136",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    275.6,
-    72.7
-   ],
-   "chunk": "c_1_0"
-  },
-  {
-   "id": "poi_osm_w116981172",
-   "osm": "w/116981172",
-   "category": "parking",
-   "name": "Parkplatz Stadverwaltung Lindau",
-   "pos": [
-    744.4,
-    -467.3
-   ],
-   "chunk": "c_2_-2"
-  },
-  {
-   "id": "poi_osm_w377129129",
-   "osm": "w/377129129",
-   "category": "fountain",
-   "name": "Toskana Brunnen",
-   "pos": [
-    712.9,
-    -424.6
-   ],
-   "chunk": "c_2_-2"
-  },
-  {
-   "id": "poi_osm_w689967851",
-   "osm": "w/689967851",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    512.1,
-    -494.4
-   ],
-   "chunk": "c_2_-2"
-  },
-  {
-   "id": "poi_osm_w609291386",
-   "osm": "w/609291386",
-   "category": "parking",
-   "name": "Busparkplatz (P3)",
-   "pos": [
-    564.8,
-    -616.4
-   ],
-   "chunk": "c_2_-3"
-  },
-  {
-   "id": "poi_osm_w620429631",
-   "osm": "w/620429631",
-   "category": "parking",
-   "name": "Karl-Bever-Platz (P3)",
-   "pos": [
-    519.0,
-    -564.2
-   ],
-   "chunk": "c_2_-3"
-  },
-  {
-   "id": "poi_osm_w620433674",
-   "osm": "w/620433674",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    612.2,
-    -503.6
-   ],
-   "chunk": "c_2_-3"
-  },
-  {
-   "id": "poi_osm_w689967858",
-   "osm": "w/689967858",
-   "category": "motorcycle_parking",
-   "name": "",
-   "pos": [
-    553.2,
-    -522.7
-   ],
-   "chunk": "c_2_-3"
-  },
-  {
-   "id": "poi_osm_w689967861",
-   "osm": "w/689967861",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    551.4,
-    -508.1
-   ],
-   "chunk": "c_2_-3"
-  },
-  {
-   "id": "poi_osm_w888588503",
-   "osm": "w/888588503",
-   "category": "school",
-   "name": "Berufsfachschule und Fachakademie",
-   "pos": [
-    676.5,
-    -556.6
-   ],
-   "chunk": "c_2_-3"
-  },
-  {
-   "id": "poi_osm_w1193072942",
-   "osm": "w/1193072942",
-   "category": "shelter",
-   "name": "",
-   "pos": [
-    582.5,
-    -553.6
-   ],
-   "chunk": "c_2_-3"
-  },
-  {
-   "id": "poi_osm_w206279942",
-   "osm": "w/206279942",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    648.2,
-    -767.4
-   ],
-   "chunk": "c_2_-4"
-  },
-  {
-   "id": "poi_osm_w769713023",
-   "osm": "w/769713023",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    547.4,
-    -798.2
-   ],
-   "chunk": "c_2_-4"
-  },
-  {
-   "id": "poi_osm_w1568920143",
-   "osm": "w/1568920143",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    610.3,
-    -924.2
-   ],
-   "chunk": "c_2_-4"
-  },
-  {
-   "id": "poi_osm_w1568920144",
-   "osm": "w/1568920144",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    591.5,
-    -976.5
-   ],
-   "chunk": "c_2_-4"
-  },
-  {
-   "id": "poi_osm_w1568920146",
-   "osm": "w/1568920146",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    628.6,
-    -977.5
-   ],
-   "chunk": "c_2_-4"
-  },
-  {
-   "id": "poi_osm_w773684000",
-   "osm": "w/773684000",
-   "category": "school",
-   "name": "Mittelschule Lindau (Bodensee)",
-   "pos": [
-    590.2,
-    -1111.8
-   ],
-   "chunk": "c_2_-5"
-  },
-  {
-   "id": "poi_osm_w1308632043",
-   "osm": "w/1308632043",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    588.5,
-    -1079.6
-   ],
-   "chunk": "c_2_-5"
-  },
-  {
-   "id": "poi_osm_w69209311",
-   "osm": "w/69209311",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    608.9,
-    -1257.5
-   ],
-   "chunk": "c_2_-6"
-  },
-  {
-   "id": "poi_osm_w889191844",
-   "osm": "w/889191844",
-   "category": "kindergarten",
-   "name": "Villa Engel",
-   "pos": [
-    657.1,
-    -1378.5
-   ],
-   "chunk": "c_2_-6"
-  },
-  {
-   "id": "poi_osm_w893300231",
-   "osm": "w/893300231",
-   "category": "school",
-   "name": "Realschule im Dreiländereck",
-   "pos": [
-    708.4,
-    -1329.1
-   ],
-   "chunk": "c_2_-6"
-  },
-  {
-   "id": "poi_osm_w1047704595",
-   "osm": "w/1047704595",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    545.2,
-    -1357.6
-   ],
-   "chunk": "c_2_-6"
-  },
-  {
-   "id": "poi_osm_w116981168",
-   "osm": "w/116981168",
-   "category": "parking",
-   "name": "Stadtverwaltung Lindau",
-   "pos": [
-    795.0,
-    -450.3
-   ],
-   "chunk": "c_3_-2"
-  },
-  {
-   "id": "poi_osm_w69209254",
-   "osm": "w/69209254",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    991.9,
-    -1134.3
-   ],
-   "chunk": "c_3_-5"
-  },
-  {
-   "id": "poi_osm_w467820351",
-   "osm": "w/467820351",
-   "category": "college",
-   "name": "Staatliche Berufsschule mit Berufsfachschule für gastgewerbliche Berufe",
-   "pos": [
-    921.4,
-    -1209.5
-   ],
-   "chunk": "c_3_-5"
-  },
-  {
-   "id": "poi_osm_w884050860",
-   "osm": "w/884050860",
-   "category": "parking",
-   "name": "Parkplatz Reutiner Straße 14",
-   "pos": [
-    787.7,
-    -1239.2
-   ],
-   "chunk": "c_3_-5"
-  },
-  {
-   "id": "poi_osm_w1546255936",
-   "osm": "w/1546255936",
-   "category": "parking_space",
-   "name": "",
-   "pos": [
-    976.8,
-    -1113.6
-   ],
-   "chunk": "c_3_-5"
-  },
-  {
-   "id": "poi_osm_w24288831",
-   "osm": "w/24288831",
-   "category": "parking",
-   "name": "Parkplatz Ludwig-Kick-Straße 19",
-   "pos": [
-    802.8,
-    -1395.4
-   ],
-   "chunk": "c_3_-6"
-  },
-  {
-   "id": "poi_osm_w69209381",
-   "osm": "w/69209381",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    894.2,
-    -1396.6
-   ],
-   "chunk": "c_3_-6"
-  },
-  {
-   "id": "poi_osm_w227908458",
-   "osm": "w/227908458",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    997.4,
-    -1391.3
-   ],
-   "chunk": "c_3_-6"
-  },
-  {
-   "id": "poi_osm_w327291416",
-   "osm": "w/327291416",
-   "category": "bicycle_parking",
-   "name": "",
-   "pos": [
-    936.9,
-    -1394.8
-   ],
-   "chunk": "c_3_-6"
-  },
-  {
-   "id": "poi_osm_w889191808",
-   "osm": "w/889191808",
-   "category": "school",
-   "name": "Bodensee-Gymnasium",
-   "pos": [
-    880.6,
-    -1345.9
-   ],
-   "chunk": "c_3_-6"
-  },
-  {
-   "id": "poi_osm_w69209240",
-   "osm": "w/69209240",
-   "category": "parking",
-   "name": "Valentin-Heider-Parkpkplatz",
-   "pos": [
-    832.5,
-    -1641.3
-   ],
-   "chunk": "c_3_-7"
-  },
-  {
-   "id": "poi_osm_w327291419",
-   "osm": "w/327291419",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    782.9,
-    -1514.0
-   ],
-   "chunk": "c_3_-7"
-  },
-  {
-   "id": "poi_osm_w331684025",
-   "osm": "w/331684025",
-   "category": "bicycle_parking",
-   "name": "",
-   "pos": [
-    828.5,
-    -1741.2
-   ],
-   "chunk": "c_3_-7"
-  },
-  {
-   "id": "poi_osm_w331684054",
-   "osm": "w/331684054",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    771.2,
-    -1503.2
-   ],
-   "chunk": "c_3_-7"
-  },
-  {
-   "id": "poi_osm_w467819926",
-   "osm": "w/467819926",
-   "category": "school",
-   "name": "Valentin-Heider-Gymnasium",
-   "pos": [
-    775.1,
-    -1702.2
-   ],
-   "chunk": "c_3_-7"
-  },
-  {
-   "id": "poi_osm_w889191823",
-   "osm": "w/889191823",
-   "category": "social_facility",
-   "name": "Behindertenwerkstätte Lindenberger Lebenshilfe",
-   "pos": [
-    962.3,
-    -1751.9
-   ],
-   "chunk": "c_3_-8"
-  },
-  {
-   "id": "poi_osm_w887824239",
-   "osm": "w/887824239",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    779.8,
-    -2079.3
-   ],
-   "chunk": "c_3_-9"
-  },
-  {
-   "id": "poi_osm_w331865336",
-   "osm": "w/331865336",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1039.2,
-    -2305.5
-   ],
-   "chunk": "c_4_-10"
-  },
-  {
-   "id": "poi_osm_w24288893",
-   "osm": "w/24288893",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1198.8,
-    -814.9
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w69211128",
-   "osm": "w/69211128",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1084.3,
-    -811.1
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w69211315",
-   "osm": "w/69211315",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1206.5,
-    -880.6
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w608442112",
-   "osm": "w/608442112",
-   "category": "hostel",
-   "name": "Jugendherberge Lindau",
-   "pos": [
-    1164.9,
-    -878.7
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w893300206",
-   "osm": "w/893300206",
-   "category": "parking",
-   "name": "Parkplatz P2 \"Ehemaliger Bauhof\"",
-   "pos": [
-    1056.6,
-    -879.3
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w1286344403",
-   "osm": "w/1286344403",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1075.8,
-    -796.8
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w1414381857",
-   "osm": "w/1414381857",
-   "category": "parking",
-   "name": "Privatweg",
-   "pos": [
-    1051.5,
-    -933.5
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w1480650612",
-   "osm": "w/1480650612",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1206.0,
-    -835.3
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w1480650631",
-   "osm": "w/1480650631",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1232.6,
-    -803.4
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w1495801382",
-   "osm": "w/1495801382",
-   "category": "charging_station",
-   "name": "",
-   "pos": [
-    1045.9,
-    -837.0
-   ],
-   "chunk": "c_4_-4"
-  },
-  {
-   "id": "poi_osm_w206235046",
-   "osm": "w/206235046",
-   "category": "gardener",
-   "name": "Sagawe",
-   "pos": [
-    1087.6,
-    -1091.0
-   ],
-   "chunk": "c_4_-5"
-  },
-  {
-   "id": "poi_osm_w1502570302",
-   "osm": "w/1502570302",
-   "category": "parking",
-   "name": "Sagawe",
-   "pos": [
-    1062.7,
-    -1006.7
-   ],
-   "chunk": "c_4_-5"
-  },
-  {
-   "id": "poi_osm_w23131575",
-   "osm": "w/23131575",
-   "category": "parking",
-   "name": "Parkplatz Blauwiese",
-   "pos": [
-    1204.3,
-    -1307.0
-   ],
-   "chunk": "c_4_-6"
-  },
-  {
-   "id": "poi_osm_w781276090",
-   "osm": "w/781276090",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1042.7,
-    -1411.2
-   ],
-   "chunk": "c_4_-6"
-  },
-  {
-   "id": "poi_osm_w781276100",
-   "osm": "w/781276100",
-   "category": "bicycle_parking",
-   "name": "",
-   "pos": [
-    1014.1,
-    -1409.5
-   ],
-   "chunk": "c_4_-6"
-  },
-  {
-   "id": "poi_osm_w1276144485",
-   "osm": "w/1276144485",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1100.4,
-    -1416.8
-   ],
-   "chunk": "c_4_-6"
-  },
-  {
-   "id": "poi_osm_w76821165",
-   "osm": "w/76821165",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1222.1,
-    -2030.4
-   ],
-   "chunk": "c_4_-9"
-  },
-  {
-   "id": "poi_osm_w1186482323",
-   "osm": "w/1186482323",
-   "category": "bicycle_parking",
-   "name": "",
-   "pos": [
-    1416.4,
-    -716.3
-   ],
-   "chunk": "c_5_-3"
-  },
-  {
-   "id": "poi_osm_w1186482324",
-   "osm": "w/1186482324",
-   "category": "bicycle_parking",
-   "name": "",
-   "pos": [
-    1404.0,
-    -716.1
-   ],
-   "chunk": "c_5_-3"
-  },
-  {
-   "id": "poi_osm_w1316340116",
-   "osm": "w/1316340116",
-   "category": "taxi",
-   "name": "",
-   "pos": [
-    1487.3,
-    -725.3
-   ],
-   "chunk": "c_5_-3"
-  },
-  {
-   "id": "poi_osm_w69211124",
-   "osm": "w/69211124",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1342.8,
-    -800.1
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480618702",
-   "osm": "w/1480618702",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1386.5,
-    -774.6
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480618703",
-   "osm": "w/1480618703",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1409.8,
-    -784.2
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480618704",
-   "osm": "w/1480618704",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1382.7,
-    -756.6
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480618706",
-   "osm": "w/1480618706",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1374.4,
-    -775.0
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480650601",
-   "osm": "w/1480650601",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1361.2,
-    -762.6
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480650602",
-   "osm": "w/1480650602",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1344.7,
-    -775.5
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480650603",
-   "osm": "w/1480650603",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1335.3,
-    -767.4
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480650607",
-   "osm": "w/1480650607",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1272.2,
-    -815.0
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480650610",
-   "osm": "w/1480650610",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1301.4,
-    -831.4
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480650611",
-   "osm": "w/1480650611",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1296.3,
-    -784.6
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480650634",
-   "osm": "w/1480650634",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1250.2,
-    -751.2
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480650636",
-   "osm": "w/1480650636",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1250.2,
-    -763.9
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1480650637",
-   "osm": "w/1480650637",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1255.2,
-    -767.4
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w1568586756",
-   "osm": "w/1568586756",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1334.8,
-    -966.5
-   ],
-   "chunk": "c_5_-4"
-  },
-  {
-   "id": "poi_osm_w889006239",
-   "osm": "w/889006239",
-   "category": "kindergarten",
-   "name": "Kindergarten Bethlehem",
-   "pos": [
-    1459.1,
-    -1210.0
-   ],
-   "chunk": "c_5_-5"
-  },
-  {
-   "id": "poi_osm_w900355799",
-   "osm": "w/900355799",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1454.4,
-    -1245.3
-   ],
-   "chunk": "c_5_-5"
-  },
-  {
-   "id": "poi_osm_w328356246",
-   "osm": "w/328356246",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1352.2,
-    -1474.1
-   ],
-   "chunk": "c_5_-6"
-  },
-  {
-   "id": "poi_osm_w1095709049",
-   "osm": "w/1095709049",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1441.8,
-    -1259.6
-   ],
-   "chunk": "c_5_-6"
-  },
-  {
-   "id": "poi_osm_w1546209917",
-   "osm": "w/1546209917",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1461.6,
-    -1491.4
-   ],
-   "chunk": "c_5_-6"
-  },
-  {
-   "id": "poi_osm_w1546209919",
-   "osm": "w/1546209919",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1465.0,
-    -1484.7
-   ],
-   "chunk": "c_5_-6"
-  },
-  {
-   "id": "poi_osm_w1546209920",
-   "osm": "w/1546209920",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1461.2,
-    -1474.6
-   ],
-   "chunk": "c_5_-6"
-  },
-  {
-   "id": "poi_osm_w1546209922",
-   "osm": "w/1546209922",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1473.4,
-    -1475.3
-   ],
-   "chunk": "c_5_-6"
-  },
-  {
-   "id": "poi_osm_w1546209923",
-   "osm": "w/1546209923",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1475.8,
-    -1471.1
-   ],
-   "chunk": "c_5_-6"
-  },
-  {
-   "id": "poi_osm_w1546209928",
-   "osm": "w/1546209928",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1412.4,
-    -1396.4
-   ],
-   "chunk": "c_5_-6"
-  },
-  {
-   "id": "poi_osm_w1546209933",
-   "osm": "w/1546209933",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1250.7,
-    -1438.9
-   ],
-   "chunk": "c_5_-6"
-  },
-  {
-   "id": "poi_osm_w328356266",
-   "osm": "w/328356266",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1441.7,
-    -1542.4
-   ],
-   "chunk": "c_5_-7"
-  },
-  {
-   "id": "poi_osm_w1546093580",
-   "osm": "w/1546093580",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1413.3,
-    -1619.3
-   ],
-   "chunk": "c_5_-7"
-  },
-  {
-   "id": "poi_osm_w1546209916",
-   "osm": "w/1546209916",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1457.2,
-    -1506.7
-   ],
-   "chunk": "c_5_-7"
-  },
-  {
-   "id": "poi_osm_w1547520598",
-   "osm": "w/1547520598",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1413.4,
-    -1700.4
-   ],
-   "chunk": "c_5_-7"
-  },
-  {
-   "id": "poi_osm_w328167390",
-   "osm": "w/328167390",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1302.5,
-    -1877.7
-   ],
-   "chunk": "c_5_-8"
-  },
-  {
-   "id": "poi_osm_w328167391",
-   "osm": "w/328167391",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1308.6,
-    -1870.7
-   ],
-   "chunk": "c_5_-8"
-  },
-  {
-   "id": "poi_osm_w858325281",
-   "osm": "w/858325281",
-   "category": "parking",
-   "name": "Parkplatz Reutiner Bahnhof",
-   "pos": [
-    1599.6,
-    -722.9
-   ],
-   "chunk": "c_6_-3"
-  },
-  {
-   "id": "poi_osm_w1499679049",
-   "osm": "w/1499679049",
-   "category": "charging_station",
-   "name": "",
-   "pos": [
-    1512.6,
-    -727.1
-   ],
-   "chunk": "c_6_-3"
-  },
-  {
-   "id": "poi_osm_w407517264",
-   "osm": "w/407517264",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1597.4,
-    -786.4
-   ],
-   "chunk": "c_6_-4"
-  },
-  {
-   "id": "poi_osm_w1480618682",
-   "osm": "w/1480618682",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1673.6,
-    -844.3
-   ],
-   "chunk": "c_6_-4"
-  },
-  {
-   "id": "poi_osm_w1480618685",
-   "osm": "w/1480618685",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1715.8,
-    -828.2
-   ],
-   "chunk": "c_6_-4"
-  },
-  {
-   "id": "poi_osm_w69211125",
-   "osm": "w/69211125",
-   "category": "parking",
-   "name": "Parkplatz Lidl",
-   "pos": [
-    1516.4,
-    -1085.6
-   ],
-   "chunk": "c_6_-5"
-  },
-  {
-   "id": "poi_osm_w1223296789",
-   "osm": "w/1223296789",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1609.8,
-    -1478.5
-   ],
-   "chunk": "c_6_-6"
-  },
-  {
-   "id": "poi_osm_w1547213291",
-   "osm": "w/1547213291",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1641.8,
-    -1537.3
-   ],
-   "chunk": "c_6_-7"
-  },
-  {
-   "id": "poi_osm_w1547233420",
-   "osm": "w/1547233420",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1547.3,
-    -1572.7
-   ],
-   "chunk": "c_6_-7"
-  },
-  {
-   "id": "poi_osm_w1569206972",
-   "osm": "w/1569206972",
-   "category": "kindergarten",
-   "name": "KiTa Oberes Rothenmoos",
-   "pos": [
-    1691.9,
-    -1843.7
-   ],
-   "chunk": "c_6_-8"
-  },
-  {
-   "id": "poi_osm_w334023245",
-   "osm": "w/334023245",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1557.8,
-    -2212.4
-   ],
-   "chunk": "c_6_-9"
-  },
-  {
-   "id": "poi_osm_w852001699",
-   "osm": "w/852001699",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1616.0,
-    -2212.0
-   ],
-   "chunk": "c_6_-9"
-  },
-  {
-   "id": "poi_osm_w427120088",
-   "osm": "w/427120088",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1955.8,
-    -560.5
-   ],
-   "chunk": "c_7_-3"
-  },
-  {
-   "id": "poi_osm_w600007466",
-   "osm": "w/600007466",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1968.3,
-    -724.9
-   ],
-   "chunk": "c_7_-3"
-  },
-  {
-   "id": "poi_osm_w600007468",
-   "osm": "w/600007468",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1940.8,
-    -755.3
-   ],
-   "chunk": "c_7_-4"
-  },
-  {
-   "id": "poi_osm_w1524340744",
-   "osm": "w/1524340744",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1802.6,
-    -957.2
-   ],
-   "chunk": "c_7_-4"
-  },
-  {
-   "id": "poi_osm_w1543954101",
-   "osm": "w/1543954101",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1883.7,
-    -1059.9
-   ],
-   "chunk": "c_7_-5"
-  },
-  {
-   "id": "poi_osm_w1543954103",
-   "osm": "w/1543954103",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1940.2,
-    -1092.4
-   ],
-   "chunk": "c_7_-5"
-  },
-  {
-   "id": "poi_osm_w1543954106",
-   "osm": "w/1543954106",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1971.2,
-    -1113.2
-   ],
-   "chunk": "c_7_-5"
-  },
-  {
-   "id": "poi_osm_w327291406",
-   "osm": "w/327291406",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1820.0,
-    -1393.1
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w327291414",
-   "osm": "w/327291414",
-   "category": "bicycle_parking",
-   "name": "",
-   "pos": [
-    1789.2,
-    -1453.4
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w369761605",
-   "osm": "w/369761605",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1802.3,
-    -1308.6
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w662891833",
-   "osm": "w/662891833",
-   "category": "school",
-   "name": "Grund- und Mittelschule Reutin",
-   "pos": [
-    1779.8,
-    -1390.0
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545007345",
-   "osm": "w/1545007345",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1986.9,
-    -1477.4
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545007348",
-   "osm": "w/1545007348",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1972.4,
-    -1463.1
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545007351",
-   "osm": "w/1545007351",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1968.1,
-    -1421.0
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545007352",
-   "osm": "w/1545007352",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1977.4,
-    -1411.1
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545007364",
-   "osm": "w/1545007364",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1877.1,
-    -1422.5
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545007365",
-   "osm": "w/1545007365",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1887.9,
-    -1433.7
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545007367",
-   "osm": "w/1545007367",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1879.9,
-    -1436.2
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545007371",
-   "osm": "w/1545007371",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1866.6,
-    -1419.4
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545007372",
-   "osm": "w/1545007372",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1865.4,
-    -1417.0
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545011556",
-   "osm": "w/1545011556",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1882.0,
-    -1310.6
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1545011561",
-   "osm": "w/1545011561",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1847.2,
-    -1320.0
-   ],
-   "chunk": "c_7_-6"
-  },
-  {
-   "id": "poi_osm_w1546050692",
-   "osm": "w/1546050692",
-   "category": "fountain",
-   "name": "",
-   "pos": [
-    1790.2,
-    -1526.5
-   ],
-   "chunk": "c_7_-7"
-  },
-  {
-   "id": "poi_osm_w1546050699",
-   "osm": "w/1546050699",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1757.7,
-    -1502.0
-   ],
-   "chunk": "c_7_-7"
-  },
-  {
-   "id": "poi_osm_w328167363",
-   "osm": "w/328167363",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    1858.5,
-    -1842.5
-   ],
-   "chunk": "c_7_-8"
-  },
-  {
-   "id": "poi_osm_w391112332",
-   "osm": "w/391112332",
-   "category": "parking",
-   "name": "Parkplatz Penny Markt & Fristo Getränkemarkt",
-   "pos": [
-    2193.4,
-    -767.5
-   ],
-   "chunk": "c_8_-4"
-  },
-  {
-   "id": "poi_osm_w420626783",
-   "osm": "w/420626783",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2245.6,
-    -941.4
-   ],
-   "chunk": "c_8_-4"
-  },
-  {
-   "id": "poi_osm_w1524309688",
-   "osm": "w/1524309688",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2081.7,
-    -764.3
-   ],
-   "chunk": "c_8_-4"
-  },
-  {
-   "id": "poi_osm_w889169808",
-   "osm": "w/889169808",
-   "category": "kindergarten",
-   "name": "Kindertagesstätte St. Verena",
-   "pos": [
-    2232.8,
-    -1342.3
-   ],
-   "chunk": "c_8_-6"
-  },
-  {
-   "id": "poi_osm_w1544837060",
-   "osm": "w/1544837060",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2153.9,
-    -1372.9
-   ],
-   "chunk": "c_8_-6"
-  },
-  {
-   "id": "poi_osm_w1544837061",
-   "osm": "w/1544837061",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2168.3,
-    -1366.3
-   ],
-   "chunk": "c_8_-6"
-  },
-  {
-   "id": "poi_osm_w1545007326",
-   "osm": "w/1545007326",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2079.2,
-    -1476.8
-   ],
-   "chunk": "c_8_-6"
-  },
-  {
-   "id": "poi_osm_w1545007327",
-   "osm": "w/1545007327",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2072.1,
-    -1470.3
-   ],
-   "chunk": "c_8_-6"
-  },
-  {
-   "id": "poi_osm_w1545007336",
-   "osm": "w/1545007336",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2058.1,
-    -1429.1
-   ],
-   "chunk": "c_8_-6"
-  },
-  {
-   "id": "poi_osm_w1545007337",
-   "osm": "w/1545007337",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2016.3,
-    -1474.1
-   ],
-   "chunk": "c_8_-6"
-  },
-  {
-   "id": "poi_osm_w1545381091",
-   "osm": "w/1545381091",
-   "category": "bench",
-   "name": "",
-   "pos": [
-    2222.8,
-    -1251.5
-   ],
-   "chunk": "c_8_-6"
-  },
-  {
-   "id": "poi_osm_w369444432",
-   "osm": "w/369444432",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2130.4,
-    -1529.9
-   ],
-   "chunk": "c_8_-7"
-  },
-  {
-   "id": "poi_osm_w659275714",
-   "osm": "w/659275714",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2162.1,
-    -1647.8
-   ],
-   "chunk": "c_8_-7"
-  },
-  {
-   "id": "poi_osm_w1545007341",
-   "osm": "w/1545007341",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2062.1,
-    -1517.1
-   ],
-   "chunk": "c_8_-7"
-  },
-  {
-   "id": "poi_osm_w299748122",
-   "osm": "w/299748122",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2060.6,
-    -1814.3
-   ],
-   "chunk": "c_8_-8"
-  },
-  {
-   "id": "poi_osm_w781277202",
-   "osm": "w/781277202",
-   "category": "parking",
-   "name": "Therme Lindau",
-   "pos": [
-    2434.7,
-    -323.9
-   ],
-   "chunk": "c_9_-2"
-  },
-  {
-   "id": "poi_osm_w781277203",
-   "osm": "w/781277203",
-   "category": "bicycle_parking",
-   "name": "",
-   "pos": [
-    2413.2,
-    -374.4
-   ],
-   "chunk": "c_9_-2"
-  },
-  {
-   "id": "poi_osm_w1011545337",
-   "osm": "w/1011545337",
-   "category": "bicycle_parking",
-   "name": "",
-   "pos": [
-    2470.9,
-    -315.9
-   ],
-   "chunk": "c_9_-2"
-  },
-  {
-   "id": "poi_osm_w787093671",
-   "osm": "w/787093671",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2466.9,
-    -731.6
-   ],
-   "chunk": "c_9_-3"
-  },
-  {
-   "id": "poi_osm_w391105335",
-   "osm": "w/391105335",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2335.2,
-    -1200.3
-   ],
-   "chunk": "c_9_-5"
-  },
-  {
-   "id": "poi_osm_w391111942",
-   "osm": "w/391111942",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2479.5,
-    -1235.9
-   ],
-   "chunk": "c_9_-5"
-  },
-  {
-   "id": "poi_osm_w391132799",
-   "osm": "w/391132799",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2342.7,
-    -1234.5
-   ],
-   "chunk": "c_9_-5"
-  },
-  {
-   "id": "poi_osm_w1544019340",
-   "osm": "w/1544019340",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2377.4,
-    -1214.7
-   ],
-   "chunk": "c_9_-5"
-  },
-  {
-   "id": "poi_osm_w1544019348",
-   "osm": "w/1544019348",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2395.0,
-    -1221.9
-   ],
-   "chunk": "c_9_-5"
-  },
-  {
-   "id": "poi_osm_w384770041",
-   "osm": "w/384770041",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    2319.3,
-    -1479.7
-   ],
-   "chunk": "c_9_-6"
-  },
-  {
-   "id": "poi_osm_w879691571",
-   "osm": "w/879691571",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -2295.9,
-    -1425.2
-   ],
-   "chunk": "c_-10_-6"
-  },
-  {
-   "id": "poi_osm_w1162894108",
-   "osm": "w/1162894108",
-   "category": "biergarten",
-   "name": "",
-   "pos": [
-    -2327.8,
-    -1346.7
-   ],
-   "chunk": "c_-10_-6"
-  },
-  {
-   "id": "poi_osm_w1163420241",
-   "osm": "w/1163420241",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -2362.2,
-    -1469.4
-   ],
-   "chunk": "c_-10_-6"
-  },
-  {
-   "id": "poi_osm_w237489111",
-   "osm": "w/237489111",
-   "category": "biergarten",
-   "name": "Schachener Hof",
-   "pos": [
-    -1104.2,
-    -1522.8
-   ],
-   "chunk": "c_-5_-7"
-  },
-  {
-   "id": "poi_osm_w51262688",
-   "osm": "w/51262688",
-   "category": "parking",
-   "name": "Privatparkplatz Hotel Bad Schachen",
-   "pos": [
-    -1442.7,
-    -1355.8
-   ],
-   "chunk": "c_-6_-6"
-  },
-  {
-   "id": "poi_osm_w50732192",
-   "osm": "w/50732192",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -1413.1,
-    -1932.9
-   ],
-   "chunk": "c_-6_-8"
-  },
-  {
-   "id": "poi_osm_w50732208",
-   "osm": "w/50732208",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -1417.5,
-    -1983.4
-   ],
-   "chunk": "c_-6_-8"
-  },
-  {
-   "id": "poi_osm_w460915793",
-   "osm": "w/460915793",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -1424.7,
-    -1997.4
-   ],
-   "chunk": "c_-6_-8"
-  },
-  {
-   "id": "poi_osm_w1022870977",
-   "osm": "w/1022870977",
-   "category": "shelter",
-   "name": "",
-   "pos": [
-    -1426.7,
-    -1972.2
-   ],
-   "chunk": "c_-6_-8"
-  },
-  {
-   "id": "poi_osm_w50732203",
-   "osm": "w/50732203",
-   "category": "parking",
-   "name": "Kundenparkplatz Rewe",
-   "pos": [
-    -1397.3,
-    -2011.0
-   ],
-   "chunk": "c_-6_-9"
-  },
-  {
-   "id": "poi_osm_w456840962",
-   "osm": "w/456840962",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -1384.7,
-    -2009.5
-   ],
-   "chunk": "c_-6_-9"
-  },
-  {
-   "id": "poi_osm_w973477669",
-   "osm": "w/973477669",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -1414.6,
-    -2106.2
-   ],
-   "chunk": "c_-6_-9"
-  },
-  {
-   "id": "poi_osm_w973479506",
-   "osm": "w/973479506",
-   "category": "parking",
-   "name": "",
-   "pos": [
-    -1424.2,
-    -2093.6
-   ],
-   "chunk": "c_-6_-9"
-  },
-  {
-   "id": "poi_osm_w51261409",
-   "osm": "w/51261409",
-   "category": "parking",
-   "name": "Parkplatz Minigolf",
-   "pos": [
-    -1659.7,
-    -1337.5
-   ],
-   "chunk": "c_-7_-6"
-  },
-  {
-   "id": "poi_osm_w51263360",
-   "osm": "w/51263360",
-   "category": "public_bath",
-   "name": "Lindenhofbad",
-   "pos": [
-    -1984.4,
-    -1149.7
-   ],
-   "chunk": "c_-8_-5"
-  },
-  {
-   "id": "poi_osm_w879691555",
-   "osm": "w/879691555",
-   "category": "bicycle_parking",
-   "name": "Fahrradparken",
-   "pos": [
-    -2033.8,
-    -1179.5
-   ],
-   "chunk": "c_-9_-5"
-  },
-  {
-   "id": "poi_osm_w51262675",
-   "osm": "w/51262675",
-   "category": "parking",
-   "name": "Parkplatz Lindenhofbad",
-   "pos": [
-    -2033.0,
-    -1282.8
-   ],
-   "chunk": "c_-9_-6"
   }
  ],
- "poi_count": 310,
- "poi_named": 61,
+ "poi_count": 403,
+ "poi_named": 228,
  "landmark_candidates": [
   {
    "osm": "node/184287869",
@@ -6269,5 +7292,6 @@
   "Österreich",
   "Über die Grenze"
  ],
- "districts_note": "The slice box (island old town + harbor) has no district polygon yet; slice chunk entries carry district ''. Use 'insel' (conventions doc example slug for the island) as the district value for slice content; the three districts below exist only outside the slice box."
+ "districts_note": "The slice box (island old town + harbor) has no district polygon yet; slice chunk entries carry district ''. Use 'insel' (conventions doc example slug for the island) as the district value for slice content; the three districts below exist only outside the slice box.",
+ "kit_note": "Re-exported after the clip_osm standalone-node fix: POIs now include shop/amenity/tourism nodes (cafes, restaurants, bakeries, hotels)."
 }

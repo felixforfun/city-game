@@ -1,12 +1,300 @@
 {
   "businesses": [
     {
-      "poi": "poi_osm_w51558158",
-      "name": "Uferkrug am Werftsteg",
-      "category": "biergarten",
+      "poi": "poi_osm_n5139073922",
+      "name": "Backhus Sunnegassa",
+      "category": "bakery",
       "sign_style": "painted_board",
       "fictional": true,
-      "notes": "Fictional beer garden sign decorating the sole in-slice food-service POI in the kit: Biergarten 'Zur Alten Werft'."
+      "notes": "Fictional sign on OSM n/5139073922 (bakery, real name 'Mayer') at frame [-231.8, -80.1]."
+    },
+    {
+      "poi": "poi_osm_n687476611",
+      "name": "Kornkammer am Marktplatz",
+      "category": "bakery",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/687476611 (bakery, real name 'Holderied') at frame [-65.8, -76.3]."
+    },
+    {
+      "poi": "poi_osm_n687476732",
+      "name": "Breznwinkl",
+      "category": "bakery",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/687476732 (bakery, real name 'Fidelis 1505') at frame [192.2, -131.4]."
+    },
+    {
+      "poi": "poi_osm_n9893703214",
+      "name": "Studenmühler Backstube",
+      "category": "bakery",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/9893703214 (bakery, real name 'Bäckerei & Konditorei Hamma') at frame [-4.4, -10.3]."
+    },
+    {
+      "poi": "poi_osm_n11465526139",
+      "name": "Café Rainleite",
+      "category": "cafe",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/11465526139 (cafe, real name 'Die Schokoladenflüsterin') at frame [-11.2, -104.6]."
+    },
+    {
+      "poi": "poi_osm_n12247858101",
+      "name": "Kaffeemühle am Schrannenplatz",
+      "category": "cafe",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/12247858101 (cafe, real name 'Kaffee Laden') at frame [65.7, -42.9]."
+    },
+    {
+      "poi": "poi_osm_n12977370991",
+      "name": "Espresso Bar Lindenhof",
+      "category": "cafe",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/12977370991 (cafe, real name 'Werkraum, Himmel&Erde / Keramikstudio Henn') at frame [-12.3, 12.9]."
+    },
+    {
+      "poi": "poi_osm_n13294629328",
+      "name": "Café Segelwind",
+      "category": "cafe",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/13294629328 (cafe, real name 'Hermannos') at frame [-37.7, -90.3]."
+    },
+    {
+      "poi": "poi_osm_n13355307375",
+      "name": "Mokkastüberle",
+      "category": "cafe",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/13355307375 (cafe, real name 'Khaledos') at frame [-76.8, 92.4]."
+    },
+    {
+      "poi": "poi_osm_n12308402559",
+      "name": "Wirtshaus Zum Fischersteig",
+      "category": "restaurant",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/12308402559 (restaurant, real name 'Engelstube') at frame [-96.3, -25.4]."
+    },
+    {
+      "poi": "poi_osm_n12320231383",
+      "name": "Gasthaus Rebleuten",
+      "category": "restaurant",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/12320231383 (restaurant, real name 'Boto Sushi') at frame [-139.0, 29.0]."
+    },
+    {
+      "poi": "poi_osm_n12996879872",
+      "name": "Stube am Hegeschow",
+      "category": "restaurant",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/12996879872 (restaurant, real name 'Biero') at frame [-69.2, -85.2]."
+    },
+    {
+      "poi": "poi_osm_n1379352637",
+      "name": "Wirtshaus Inselwirt",
+      "category": "restaurant",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/1379352637 (restaurant, real name 'Gambrinus Haus') at frame [-45.4, -100.8]."
+    },
+    {
+      "poi": "poi_osm_n1379352638",
+      "name": "Gasthof Zur Alten Zollhaus",
+      "category": "restaurant",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/1379352638 (restaurant, real name 'Khana Khazana') at frame [-3.2, -119.0]."
+    },
+    {
+      "poi": "poi_osm_n11465328782",
+      "name": "Trachtenmode Angermarre",
+      "category": "clothes",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/11465328782 (clothes, real name 'engbers') at frame [-0.9, -10.5]."
+    },
+    {
+      "poi": "poi_osm_n11465331254",
+      "name": "Stoff & Schnitt",
+      "category": "clothes",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/11465331254 (clothes, real name 'Street One') at frame [-118.7, 14.7]."
+    },
+    {
+      "poi": "poi_osm_n11465334296",
+      "name": "Lodenlädel",
+      "category": "clothes",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/11465334296 (clothes, real name 'BONITA') at frame [61.5, -20.3]."
+    },
+    {
+      "poi": "poi_osm_n11465341635",
+      "name": "Modehaus Schanzengasse",
+      "category": "clothes",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/11465341635 (clothes, real name 's.Oliver') at frame [-168.8, 60.5]."
+    },
+    {
+      "poi": "poi_osm_n1379340392",
+      "name": "Buchladen zur Alten Bank",
+      "category": "books",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/1379340392 (books, real name 'Osiander') at frame [-54.9, -16.9]."
+    },
+    {
+      "poi": "poi_osm_n14206238602",
+      "name": "Seitenwind Buchhandlung",
+      "category": "books",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/14206238602 (books, real name 'Die kleine Buchhandlung No. 1') at frame [88.3, -11.0]."
+    },
+    {
+      "poi": "poi_osm_n11465559037",
+      "name": "Schnick Schnack Ladenle",
+      "category": "gift",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/11465559037 (gift, real name 'Taschenzeit') at frame [65.1, -113.9]."
+    },
+    {
+      "poi": "poi_osm_n12977400257",
+      "name": "Andenkewinkl",
+      "category": "gift",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/12977400257 (gift, real name 'Geschenke & Souvenirs') at frame [-125.9, 18.9]."
+    },
+    {
+      "poi": "poi_osm_n11792879250",
+      "name": "Gelateria Lagune",
+      "category": "ice_cream",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/11792879250 (ice_cream, real name 'Jean & Jacques Lindau') at frame [-72.4, 175.5]."
+    },
+    {
+      "poi": "poi_osm_n13233366946",
+      "name": "Eisvogel am Hafen",
+      "category": "ice_cream",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/13233366946 (ice_cream, real name 'Dolce Vita') at frame [-104.4, 26.4]."
+    },
+    {
+      "poi": "poi_osm_n2442745771",
+      "name": "Wirtshaus Zum Durstigen Schwalbe",
+      "category": "pub",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/2442745771 (pub, real name 'Milchpilz Lindau') at frame [-134.6, -184.0]."
+    },
+    {
+      "poi": "poi_osm_n601669400",
+      "name": "Bräustüberl Unterm Turm",
+      "category": "pub",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/601669400 (pub, real name 'Galerie und Weinstube Zur Fischerin') at frame [-157.1, 167.1]."
+    },
+    {
+      "poi": "poi_osm_n11465466227",
+      "name": "Wurschtbaron",
+      "category": "fast_food",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/11465466227 (fast_food, real name 'TKS') at frame [-176.5, 31.6]."
+    },
+    {
+      "poi": "poi_osm_n11465517919",
+      "name": "Fischbrötchen-Stüble",
+      "category": "fast_food",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/11465517919 (fast_food, real name 'Helin Döner & Pizza') at frame [-98.8, -41.3]."
+    },
+    {
+      "poi": "poi_osm_n13355284084",
+      "name": "Schuhhaus Wandelbar",
+      "category": "shoes",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/13355284084 (shoes, real name 'Ober Orthopädie Schuh & Technik') at frame [-66.5, 54.4]."
+    },
+    {
+      "poi": "poi_osm_n4621313060",
+      "name": "Dorfladen Inselkorb",
+      "category": "supermarket",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/4621313060 (supermarket, real name 'REWE City') at frame [-239.8, -85.2]."
+    },
+    {
+      "poi": "poi_osm_n7931106168",
+      "name": "Teehaus Blütenstaub",
+      "category": "tea",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/7931106168 (tea, real name 'Tee-Shop') at frame [138.7, -99.9]."
+    },
+    {
+      "poi": "poi_osm_n4155291094",
+      "name": "Salon Scherenschnitt",
+      "category": "hairdresser",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/4155291094 (hairdresser, real name 'Seehaarfee') at frame [-18.6, 114.0]."
+    },
+    {
+      "poi": "poi_osm_n12606432438",
+      "name": "Antike & Kuriositätenkammer",
+      "category": "antiques",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/12606432438 (antiques, real name 'Antiquitäten Uhsemann') at frame [122.4, 53.0]."
+    },
+    {
+      "poi": "poi_osm_n13231476597",
+      "name": "Goldanker",
+      "category": "jewelry",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/13231476597 (jewelry, real name 'Goldschmiede in der Salzgasse') at frame [26.7, 12.4]."
+    },
+    {
+      "poi": "poi_osm_n13233356992",
+      "name": "Apothekenladen St. Georg",
+      "category": "chemist",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/13233356992 (chemist, real name 'Gradmann') at frame [-97.2, 5.4]."
+    },
+    {
+      "poi": "poi_osm_n5634184893",
+      "name": "Radlwerkstatt",
+      "category": "bicycle",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/5634184893 (bicycle, real name 'Radinsel Lindau') at frame [-228.8, 12.3]."
+    },
+    {
+      "poi": "poi_osm_n829903750",
+      "name": "Blende 8",
+      "category": "photo",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional sign on OSM n/829903750 (photo, real name 'Photo Video Schiffer') at frame [-44.0, -49.2]."
     }
   ]
 }
