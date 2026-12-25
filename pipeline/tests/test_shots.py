@@ -44,19 +44,37 @@ def test_generation_schema_count_and_determinism(tmp_path: Path) -> None:
     assert len(bench["path"]) == 8
 
 
-def test_negative_control_missing_config_fails(tmp_path: Path, capsys) -> None:
+def test_negative_control_missing_config_fails(tmp_path: Path) -> None:
     shots.ROOT = tmp_path
     with pytest.raises(SystemExit) as exc:
         shots.generate("missing", "box:slice")
     assert exc.value.code != 0
-    assert "A7.4" in capsys.readouterr().err
+    assert "A7.4" in str(exc.value.code)
 
 
-def test_invalid_set_name_fails_before_browser_import(tmp_path: Path, capsys) -> None:
+def test_invalid_set_name_fails_before_browser_import(tmp_path: Path) -> None:
     city, _ = city_pack(tmp_path)
     shots.ROOT = tmp_path
     shots.generate(city, "box:slice")
     with pytest.raises(SystemExit) as exc:
         shots.capture(city, "../escape")
     assert exc.value.code != 0
-    assert "A7.4" in capsys.readouterr().err
+    assert "A7.4" in str(exc.value.code)
+
+
+def test_generation_uses_terrain_and_road_graph_when_present(tmp_path: Path) -> None:
+    import numpy as np
+
+    city, base = city_pack(tmp_path)
+    shots.ROOT = tmp_path
+    terrain = base / "build" / "work" / "terrain_raw"
+    terrain.mkdir(parents=True)
+    grid = np.full((251, 251), 4.0, dtype=np.float32)
+    grid[125, 125] = 9.0
+    np.save(terrain / "c_0_0.npy", grid)
+    graph = {"edges": [{"points": [[0.0, 0.0], [10.0, 0.0]]}]}
+    (base / "build" / "roads.graph.json").write_text(json.dumps(graph), encoding="utf-8")
+    generated = shots.generate(city, "box:slice")
+    assert len(generated) == 8
+    for shot in generated:
+        assert shot["pos"][1] >= 4.0 + 1.7 - 0.01

@@ -53,6 +53,70 @@ def seeded(seed: int, shot_id: str) -> float:
     return int.from_bytes(digest[:8], "big") / (2**64 - 1)
 
 
+def _terrain_height(base: Path, x: float, z: float, chunk: float) -> float | None:
+    """Sample generated terrain (build/work/terrain_raw) when present."""
+    try:
+        import numpy as np
+    except ImportError:
+        return None
+    ix, iz = math.floor(x / chunk), math.floor(z / chunk)
+    path = base / "build" / "work" / "terrain_raw" / f"c_{ix}_{iz}.npy"
+    if not path.is_file():
+        return None
+    try:
+        grid = np.load(path)
+        n = grid.shape[0] - 1
+        if n <= 0 or grid.shape[1] != grid.shape[0]:
+            return None
+        u = min(n, max(0, int(round((x - ix * chunk) / chunk * n))))
+        v = min(n, max(0, int(round((z - iz * chunk) / chunk * n))))
+        value = float(grid[v, u])
+        return value if math.isfinite(value) else None
+    except Exception:
+        return None
+
+
+def _road_edges(base: Path, bounds: tuple[float, float, float, float]):
+    """Named/usable road segments inside the box for street-level framing."""
+    path = base / "build" / "roads.graph.json"
+    if not path.is_file():
+        return []
+    try:
+        graph = json.loads(path.read_text(encoding="utf-8"))
+        edges = graph.get("edges", []) if isinstance(graph, dict) else []
+    except Exception:
+        return []
+    x0, z0, x1, z1 = bounds
+    out = []
+    for edge in edges:
+        pts = edge.get("points") or []
+        if not isinstance(pts, list) or len(pts) < 2:
+            continue
+        if not all(isinstance(p, list) and len(p) >= 2 for p in pts):
+            continue
+        if not any(x0 <= p[0] <= x1 and z0 <= p[1] <= z1 for p in pts):
+            continue
+        out.append(pts)
+    return out
+
+
+def _nearest_on_edges(edges, x: float, z: float):
+    best = None
+    best_d = float("inf")
+    for pts in edges:
+        for a, b in zip(pts, pts[1:]):
+            ax, az, bx, bz = float(a[0]), float(a[1]), float(b[0]), float(b[1])
+            dx, dz = bx - ax, bz - az
+            l2 = dx * dx + dz * dz
+            t = 0.0 if l2 <= 0 else max(0.0, min(1.0, ((x - ax) * dx + (z - az) * dz) / l2))
+            px, pz = ax + t * dx, az + t * dz
+            d = (x - px) ** 2 + (z - pz) ** 2
+            if d < best_d:
+                best_d = d
+                best = (px, pz, dx, dz)
+    return best
+
+
 def generate(city: str, area: str) -> list[dict[str, Any]]:
     base, config, world, landmarks = load_inputs(city)
     if not area.startswith("box:") or not area[4:]:
@@ -71,6 +135,16 @@ def generate(city: str, area: str) -> list[dict[str, Any]]:
     if not isinstance(world.get("spawns", []), list) or not isinstance(landmarks.get("landmarks", []), list):
         fail("world.json spawns and landmarks.json landmarks must be arrays")
     seed = int(config.get("seed", 0))
+    frame = config.get("frame") or {}
+    chunk = frame.get("chunk_size_m", 250) if isinstance(frame, dict) else 250
+    try:
+        chunk = float(chunk)
+    except (TypeError, ValueError):
+        chunk = 250.0
+    if not math.isfinite(chunk) or chunk <= 0:
+        chunk = 250.0
+    bounds = (x0, z0, x1, z1)
+    edges = _road_edges(base, bounds)
     shots = []
     # Eight deterministic street-height viewpoints sampled strictly inside the configured box.
     for index in range(8):
@@ -79,11 +153,27 @@ def generate(city: str, area: str) -> list[dict[str, Any]]:
         v = 0.12 + seeded(seed, shot_id + ":z") * 0.76
         x, z = x0 + (x1 - x0) * u, z0 + (z1 - z0) * v
         angle = seeded(seed, shot_id + ":heading") * math.tau
+        tx, tz = x + math.sin(angle) * 18, z + math.cos(angle) * 18
+        if edges:
+            hit = _nearest_on_edges(edges, x, z)
+            if hit is not None:
+                px, pz, dx, dz = hit
+                length = math.hypot(dx, dz)
+                if length > 1e-3:
+                    dx, dz = dx / length, dz / length
+                    sign = -1.0 if seeded(seed, shot_id + ":dir") < 0.5 else 1.0
+                    x, z = px, pz
+                    tx, tz = x + sign * dx * 18, z + sign * dz * 18
+                    if not (x0 <= tx <= x1 and z0 <= tz <= z1):
+                        tx, tz = x - sign * dx * 18, z - sign * dz * 18
+        y = _terrain_height(base, x, z, chunk)
+        ty = _terrain_height(base, tx, tz, chunk)
+        pos_y = round((y if y is not None else 0.0) + 1.7, 3)
+        target_y = round((ty if ty is not None else (y if y is not None else 0.0)) + 1.5, 3)
         shots.append({
             "id": shot_id,
-            "pos": [round(x, 3), 1.7, round(z, 3)],
-            "target": [round(x + math.sin(angle) * 18, 3), 1.5,
-                       round(z + math.cos(angle) * 18, 3)],
+            "pos": [round(x, 3), pos_y, round(z, 3)],
+            "target": [round(tx, 3), target_y, round(tz, 3)],
             "fov": 68,
         })
     qa = base / "qa"
