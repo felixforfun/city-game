@@ -1,0 +1,225 @@
+{
+  "sets": [
+    {
+      "id": "cs_linden_island",
+      "title_key": "cs.cs_linden_island.title",
+      "desc_key": "cs.cs_linden_island.desc",
+      "reward": {
+        "coins": 50
+      },
+      "items": [
+        {
+          "id": "col_linden_name",
+          "place": {
+            "landmark": "lm_linggbrunnen",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_linden_name.hint",
+          "fact": "fact_name_linden_island"
+        },
+        {
+          "id": "col_linden_square",
+          "place": {
+            "landmark": "lm_neues_rathaus",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_linden_square.hint",
+          "fact": "fact_name_linden_island"
+        },
+        {
+          "id": "col_linden_cavazzen",
+          "place": {
+            "landmark": "lm_cavazzen",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_linden_cavazzen.hint",
+          "fact": "fact_name_linden_island"
+        },
+        {
+          "id": "col_linden_stephan",
+          "place": {
+            "landmark": "lm_st_stephan",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_linden_stephan.hint",
+          "fact": "fact_name_linden_island"
+        },
+        {
+          "id": "col_linden_diebsturm",
+          "place": {
+            "landmark": "lm_diebsturm",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_linden_diebsturm.hint",
+          "fact": "fact_name_linden_island"
+        }
+      ]
+    },
+    {
+      "id": "cs_harbour_walk",
+      "title_key": "cs.cs_harbour_walk.title",
+      "desc_key": "cs.cs_harbour_walk.desc",
+      "reward": {
+        "coins": 75
+      },
+      "items": [
+        {
+          "id": "col_harbour_mangturm",
+          "place": {
+            "landmark": "lm_mangturm",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_harbour_mangturm.hint",
+          "fact": "fact_harbour_opening"
+        },
+        {
+          "id": "col_harbour_lighthouse",
+          "place": {
+            "landmark": "lm_new_lighthouse",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_harbour_lighthouse.hint",
+          "fact": "fact_new_lighthouse"
+        },
+        {
+          "id": "col_harbour_lion",
+          "place": {
+            "landmark": "lm_bavarian_lion",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_harbour_lion.hint",
+          "fact": "fact_bavarian_lion"
+        },
+        {
+          "id": "col_harbour_stube",
+          "place": {
+            "poi": "poi_osm_w51558158"
+          },
+          "district": "insel",
+          "hint_key": "col.col_harbour_stube.hint",
+          "fact": "fact_radle_taverns"
+        },
+        {
+          "id": "col_harbour_rathaus",
+          "place": {
+            "landmark": "lm_neues_rathaus",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_harbour_rathaus.hint",
+          "fact": "fact_harbour_pairing"
+        }
+      ]
+    },
+    {
+      "id": "cs_old_towers",
+      "title_key": "cs.cs_old_towers.title",
+      "desc_key": "cs.cs_old_towers.desc",
+      "reward": {
+        "coins": 60
+      },
+      "items": [
+        {
+          "id": "col_tower_diebsturm",
+          "place": {
+            "landmark": "lm_diebsturm",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_tower_diebsturm.hint",
+          "fact": "fact_free_imperial_city"
+        },
+        {
+          "id": "col_tower_zeughaus",
+          "place": {
+            "landmark": "lm_zeughaus",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_tower_zeughaus.hint",
+          "fact": "fact_island_old_town"
+        },
+        {
+          "id": "col_tower_hauptwache",
+          "place": {
+            "landmark": "lm_alte_hauptwache",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_tower_hauptwache.hint",
+          "fact": "fact_island_old_town"
+        },
+        {
+          "id": "col_tower_storchen",
+          "place": {
+            "landmark": "lm_haus_zum_storchen",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_tower_storchen.hint",
+          "fact": "fact_island_old_town"
+        },
+        {
+          "id": "col_tower_mangturm",
+          "place": {
+            "landmark": "lm_mangturm",
+            "offset": [
+              0,
+              0
+            ]
+          },
+          "district": "insel",
+          "hint_key": "col.col_tower_mangturm.hint",
+          "fact": "fact_mangturm_medieval"
+        }
+      ]
+    }
+  ]
+}

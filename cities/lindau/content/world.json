@@ -1,0 +1,81 @@
+{
+  "spawns": [
+    {
+      "id": "sp_harbour_prom",
+      "district": "insel",
+      "place": {
+        "osm": "n/13031040740"
+      },
+      "heading_deg": 180,
+      "title_key": "world.spawn.harbour_prom",
+      "modes": [
+        "on_foot"
+      ],
+      "unlocked": true
+    },
+    {
+      "id": "sp_market_square",
+      "district": "insel",
+      "place": {
+        "osm": "n/10227748885"
+      },
+      "heading_deg": 270,
+      "title_key": "world.spawn.market_square",
+      "modes": [
+        "on_foot"
+      ],
+      "unlocked": true
+    },
+    {
+      "id": "sp_harbour_car",
+      "district": "insel",
+      "place": {
+        "poi": "poi_osm_w889174534"
+      },
+      "heading_deg": 90,
+      "title_key": "world.spawn.harbour_car",
+      "modes": [
+        "car"
+      ],
+      "unlocked": true
+    },
+    {
+      "id": "sp_harbour_bicycle",
+      "district": "insel",
+      "place": {
+        "poi": "poi_osm_w1370678754"
+      },
+      "heading_deg": 0,
+      "title_key": "world.spawn.harbour_bicycle",
+      "modes": [
+        "bicycle"
+      ],
+      "unlocked": true
+    }
+  ],
+  "vehicle_spots": [
+    {
+      "id": "vs_harbour_car",
+      "district": "insel",
+      "place": {
+        "poi": "poi_osm_w889174534"
+      },
+      "heading_deg": 90,
+      "vehicle": "car_compact"
+    },
+    {
+      "id": "vs_harbour_bicycle",
+      "district": "insel",
+      "place": {
+        "poi": "poi_osm_w1370678754"
+      },
+      "heading_deg": 0,
+      "vehicle": "bicycle_city"
+    }
+  ],
+  "plate": {
+    "code": "LI",
+    "format": "LI-AB 123",
+    "fact": "fact_li_registration_code"
+  }
+}

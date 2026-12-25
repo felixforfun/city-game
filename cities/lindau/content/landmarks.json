@@ -1,0 +1,276 @@
+{
+  "landmarks": [
+    {
+      "id": "lm_new_lighthouse",
+      "name": "Neuer Leuchtturm",
+      "name_en": "New Lighthouse",
+      "category": "lighthouse",
+      "district": "insel",
+      "tier": "A",
+      "importance": 100,
+      "ref": {
+        "osm": "w/1159465811",
+        "wikidata": "Q1980205"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 35,
+        "blurb_key": "lm.lm_new_lighthouse.blurb",
+        "facts": [
+          "fact_new_lighthouse",
+          "fact_harbour_pairing"
+        ]
+      },
+      "status": "candidate",
+      "notes": "OSM way/Wikidata identity verified externally; no dedicated landmark kit geometry. Published coordinates place it south of the supplied slice bbox; retained because the brief explicitly names it."
+    },
+    {
+      "id": "lm_bavarian_lion",
+      "name": "Bayerischer Löwe",
+      "name_en": "Bavarian Lion",
+      "category": "statue",
+      "district": "insel",
+      "tier": "A",
+      "importance": 100,
+      "ref": {
+        "osm": "w/969599437"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 35,
+        "blurb_key": "lm.lm_bavarian_lion.blurb",
+        "facts": [
+          "fact_bavarian_lion",
+          "fact_harbour_pairing"
+        ]
+      },
+      "status": "candidate",
+      "notes": "OSM ref explicitly supplied by the brief. No dedicated landmark kit geometry; status candidate. Content-kit POI position falls outside stated z slice bound; placement review required."
+    },
+    {
+      "id": "lm_mangturm",
+      "name": "Mangturm",
+      "name_en": "Mangturm Tower",
+      "category": "tower",
+      "district": "insel",
+      "tier": "A",
+      "importance": 96,
+      "ref": {
+        "osm": "n/13031040740"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 35,
+        "blurb_key": "lm.lm_mangturm.blurb",
+        "facts": [
+          "fact_mangturm_medieval",
+          "fact_mangturm_signals",
+          "fact_mangturm_roof"
+        ]
+      },
+      "status": "candidate",
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+    },
+    {
+      "id": "lm_neues_rathaus",
+      "name": "Neues Rathaus",
+      "name_en": "New Town Hall",
+      "category": "civic",
+      "district": "insel",
+      "tier": "A",
+      "importance": 91,
+      "ref": {
+        "osm": "n/184295043"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 30,
+        "blurb_key": "lm.lm_neues_rathaus.blurb",
+        "facts": [
+          "fact_free_imperial_city"
+        ]
+      },
+      "status": "candidate",
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+    },
+    {
+      "id": "lm_st_stephan",
+      "name": "St. Stephan",
+      "name_en": "St. Stephan Church",
+      "category": "church",
+      "district": "insel",
+      "tier": "A",
+      "importance": 86,
+      "ref": {
+        "osm": "w/54588494",
+        "wikidata": "Q41310796"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 30,
+        "blurb_key": "lm.lm_st_stephan.blurb"
+      },
+      "status": "candidate",
+      "notes": "OSM way and Wikidata ID verified via mapcarta/karte.bayern; not a named candidate in kit; no dedicated landmark kit geometry."
+    },
+    {
+      "id": "lm_diebsturm",
+      "name": "Diebsturm",
+      "name_en": "Thieves' Tower",
+      "category": "tower",
+      "district": "insel",
+      "tier": "B",
+      "importance": 82,
+      "ref": {
+        "osm": "n/184287869"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 25,
+        "blurb_key": "lm.lm_diebsturm.blurb"
+      },
+      "status": "candidate",
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+    },
+    {
+      "id": "lm_cavazzen",
+      "name": "Haus zum Cavazzen",
+      "name_en": "Cavazzen House",
+      "category": "museum",
+      "district": "insel",
+      "tier": "B",
+      "importance": 83,
+      "ref": {
+        "osm": "n/13026806593",
+        "wikidata": "Q15848825"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 30,
+        "blurb_key": "lm.lm_cavazzen.blurb"
+      },
+      "status": "candidate",
+      "notes": "Named museum candidate in the content kit; no dedicated landmark kit geometry."
+    },
+    {
+      "id": "lm_linggbrunnen",
+      "name": "Linggbrunnen",
+      "name_en": "Lingg Fountain",
+      "category": "fountain",
+      "district": "insel",
+      "tier": "B",
+      "importance": 68,
+      "ref": {
+        "osm": "n/687427524",
+        "wikidata": "Q41310709"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 18,
+        "blurb_key": "lm.lm_linggbrunnen.blurb"
+      },
+      "status": "candidate",
+      "notes": "Named landmark candidate and Wikidata ID supplied by the content kit; no dedicated landmark kit geometry."
+    },
+    {
+      "id": "lm_narrenbrunnen",
+      "name": "Narrenbrunnen",
+      "name_en": "Fools' Fountain",
+      "category": "fountain",
+      "district": "insel",
+      "tier": "C",
+      "importance": 58,
+      "ref": {
+        "osm": "n/3616202593"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 18,
+        "blurb_key": "lm.lm_narrenbrunnen.blurb"
+      },
+      "status": "candidate",
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+    },
+    {
+      "id": "lm_alte_hauptwache",
+      "name": "Alte Hauptwache",
+      "name_en": "Old Guardhouse",
+      "category": "civic",
+      "district": "insel",
+      "tier": "B",
+      "importance": 70,
+      "ref": {
+        "osm": "n/1379353272"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 20,
+        "blurb_key": "lm.lm_alte_hauptwache.blurb"
+      },
+      "status": "candidate",
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+    },
+    {
+      "id": "lm_zeughaus",
+      "name": "Zeughaus",
+      "name_en": "Armoury",
+      "category": "civic",
+      "district": "insel",
+      "tier": "C",
+      "importance": 63,
+      "ref": {
+        "osm": "n/482794462"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 22,
+        "blurb_key": "lm.lm_zeughaus.blurb"
+      },
+      "status": "candidate",
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+    },
+    {
+      "id": "lm_haus_zum_storchen",
+      "name": "Haus zum Storchen",
+      "name_en": "Stork House",
+      "category": "house",
+      "district": "insel",
+      "tier": "C",
+      "importance": 61,
+      "ref": {
+        "osm": "n/8621432119"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 18,
+        "blurb_key": "lm.lm_haus_zum_storchen.blurb"
+      },
+      "status": "candidate",
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+    }
+  ]
+}
