@@ -139,6 +139,19 @@ def test_water_and_large_in_manifest(built) -> None:
     assert m["large"] == []
 
 
+def test_large_filtered_to_area_with_bbox() -> None:
+    """Slice builds must list only multi-chunk buildings in the area and
+    keep their bbox (missing bbox collapsed every entry to (0, 0) in the
+    engine streamer, starving chunk loads)."""
+    from citycompiler.config import Area
+    small = Area("test", box(0, 0, 100, 100), 100, 100)
+    inside = {"bid": 1, "bbox": [10, 10, 40, 40]}
+    crossing = {"bid": 2, "bbox": [-20, 50, 30, 60]}
+    outside = {"bid": 3, "bbox": [500, 500, 520, 520]}
+    kept = chunks_mod.large_in_area([inside, crossing, outside], small)
+    assert [e["bid"] for e in kept] == [1, 2]   # negative control: 3 excluded
+
+
 def test_size_report_and_licence(built) -> None:
     _city, qa, m = built
     assert qa["chunks"] == 16

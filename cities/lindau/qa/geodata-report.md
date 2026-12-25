@@ -1,6 +1,6 @@
 # geodata QA report — lindau
 
-version `c1e07f7-2026-12-25`, generated 2026-12-25T18:24:27+00:00, area `box:slice`
+version `4bd4ed9-2026-12-25`, generated 2026-12-25T19:31:34+00:00, area `box:slice`
 
 ## Metrics
 

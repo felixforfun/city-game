@@ -195,6 +195,7 @@ def _buildings(npz, index: list[dict], chunk_size: float) -> tuple[dict, list]:
                           "style": base2_all["style2"][used2],
                           "bid": base2_all["bid2"][used2]})
             large.append({"bid": e["bid"], "id": e["id"],
+                          "bbox": [minx, minz, maxx, maxz],
                           "l0": part0, "l2": part2})
             continue
         chunk = e["chunk"]
@@ -246,6 +247,22 @@ def _tier(city, chunk_id: str) -> str:
             if wkt and shp_wkt.loads(wkt).covers(centre):
                 return d.get("tier", "hero")
     return "hero"
+
+
+def large_in_area(large: list[dict], area) -> list[dict]:
+    """Multi-chunk buildings whose footprint meets the built area.
+
+    The buildings index covers the whole city; a slice build must not
+    ship (or list in the manifest) large entries from chunks outside the
+    area. Each entry keeps its frame-space bbox [x0, z0, x1, z1] so the
+    engine can stream it by distance instead of collapsing it to (0, 0).
+    """
+    out = []
+    for e in large:
+        minx, minz, maxx, maxz = e["bbox"]
+        if area.hero.intersects(shp_box_safe(minx, minz, maxx, maxz)):
+            out.append(e)
+    return out
 
 
 def run_chunks(city, area, work_dir: Path) -> dict:
@@ -327,7 +344,7 @@ def run_chunks(city, area, work_dir: Path) -> dict:
 
     # ---- oversize features into build/large ------------------------------------
     large_entries: list[dict] = []
-    for e in large:
+    for e in large_in_area(large, area):
         out = build / "large"
         out.mkdir(parents=True, exist_ok=True)
         files = {}
@@ -337,7 +354,8 @@ def run_chunks(city, area, work_dir: Path) -> dict:
             rel = f"large/b_{e['bid']}_{lod}.glb"
             g.save(build / rel)
             files[lod] = rel
-        large_entries.append({"id": f"b_{e['bid']}", "files": files})
+        large_entries.append({"id": f"b_{e['bid']}", "bbox": e["bbox"],
+                              "files": files})
 
     # ---- water meshes (already written by the water stage) ----------------------
     water = []
