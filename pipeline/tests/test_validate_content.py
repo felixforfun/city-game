@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -117,6 +119,13 @@ def test_fact_verification_requires_a_quality_a_for_sensitive_and_rejects_verifi
                     "sensitivity": "tragedy",
                     "verified": False,
                     "sources": [{"quality": "A"}, {"quality": "C"}],
+                },
+                {
+                    "id": "fact_unused_sensitive",
+                    "sensitivity": "tragedy",
+                    "verified": True,
+                    "sources": [{"quality": "B"}],
+                    "used_in": [],
                 },
             ]
         },
@@ -257,3 +266,28 @@ def test_fixture_content_passes_a71_checks() -> None:
     fixture = ROOT / "cities" / "_fixture"
 
     assert validate_content(fixture, repo_root=ROOT, schema_root=ROOT / "schemas") == []
+
+
+
+@pytest.mark.skipif(
+    not (ROOT / "playbook" / "examples" / "_fixture" / "city.yaml").is_file(),
+    reason="example city pack is not present in this checkout",
+)
+def test_validate_cli_applies_a71_ledger_check(tmp_path: Path) -> None:
+    example = ROOT / "playbook" / "examples" / "_fixture"
+    city = tmp_path / "city"
+    shutil.copytree(example, city)
+    unledgered = city / "content" / "unledgered-reference.md"
+    unledgered.write_text("A synthetic reference file.\n", encoding="utf-8")
+
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "tools" / "validate.py"), str(city)],
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 1
+    assert "unledgered-reference.md" in result.stderr
+    assert "ledger" in result.stderr
