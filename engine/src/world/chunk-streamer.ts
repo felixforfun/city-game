@@ -182,12 +182,16 @@ export class ChunkStreamer {
     return new THREE.Vector2((chunk.ix + 0.5) * s, (chunk.iz + 0.5) * s);
   }
 
-  /** Large entries behave like chunks by bbox distance (A2.2 rule 1). */
+  /** Large entries behave like chunks by bbox distance (A2.2 rule 1).
+   * Missing bboxes used to collapse every entry to (0, 0), giving them
+   * priority 0 at the origin and starving chunk loads; those now sort
+   * last instead. */
   private largeCentres(manifest: Manifest): Array<{
     id: string;
     centre: THREE.Vector2;
     tier: ChunkEntry["tier"];
     file: Lod;
+    hasBbox: boolean;
   }> {
     return (manifest.large ?? []).map((e) => {
       const b = e.bbox ?? [0, 0, 0, 0];
@@ -196,6 +200,7 @@ export class ChunkStreamer {
         centre: new THREE.Vector2((b[0] + b[2]) / 2, (b[1] + b[3]) / 2),
         tier: "hero" as const,
         file: "l0" as Lod,
+        hasBbox: e.bbox !== undefined,
       };
     });
   }
@@ -222,7 +227,8 @@ export class ChunkStreamer {
       if (pos.distanceTo(big.centre) < this.opts.l1Distance) {
         wanted.set(big.id, {
           lod: big.file,
-          priority: priorityFor(big.centre, pos, vel),
+          priority: priorityFor(big.centre, pos, vel)
+            + (big.hasBbox ? 0 : 1e6),
         });
       }
     }

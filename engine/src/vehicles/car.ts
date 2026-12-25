@@ -65,6 +65,7 @@ export class Car implements VehicleController {
   private safeTimer = 0;
   private lastSafe: { p: Placement; headingDeg: number } | null = null;
   private groundQuery: GroundQuery | null = null;
+  private voidY = -25;
   private disposed = false;
 
   constructor(
@@ -78,6 +79,11 @@ export class Car implements VehicleController {
   }
 
   setGroundQuery(q: GroundQuery | null): void { this.groundQuery = q; }
+
+  /** Absolute floor (frame y) below the lowest terrain: falling past it
+   * means the car left the streamed colliders — rescue even when the
+   * ground query returns null (hole / unloaded chunk). */
+  setVoidY(y: number): void { this.voidY = y; }
 
   spawn(at: Placement, headingDeg: number): void {
     const d = this.def;
@@ -288,6 +294,7 @@ export class Car implements VehicleController {
   private updateSafety(dt: number): void {
     const t = this.body.translation();
     if (!Number.isFinite(t.x + t.y + t.z)) { this.respawnSafe(); return; }
+    if (t.y < this.voidY) { this.respawnSafe(); return; }
     if (this.groundQuery) {
       const gy = this.groundQuery(t.x, t.z);
       if (gy !== null && t.y < gy - 5) { this.respawnSafe(); return; }

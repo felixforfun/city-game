@@ -31,6 +31,9 @@ export const CAPSULE_HALF_HEIGHT = 0.55;
 /** Feet offset from the body origin (origin at capsule centre). */
 export const FEET_OFFSET = CAPSULE_RADIUS + CAPSULE_HALF_HEIGHT;
 
+/** Ground height query for the safety respawn (null = unknown/no ground). */
+export type FootGroundQuery = (x: number, z: number) => number | null;
+
 export class OnFootController {
   readonly body: RAPIER.RigidBody;
   readonly collider: RAPIER.Collider;
@@ -38,6 +41,12 @@ export class OnFootController {
   private vy = 0;
   private grounded = false;
   private jumpHeld = false;
+  private groundQuery: FootGroundQuery | null = null;
+  private voidY = -25;
+  private safeTimer = 0;
+  private lastSafe: { x: number; y: number; z: number } | null = null;
+  /** Number of times the safety net moved the capsule back. */
+  rescues = 0;
 
   constructor(
     private readonly world: RAPIER.World,
@@ -64,6 +73,16 @@ export class OnFootController {
   spawn(x: number, yFeet: number, z: number): void {
     this.body.setTranslation({ x, y: yFeet + FEET_OFFSET, z }, true);
     this.vy = 0;
+    this.lastSafe = { x, y: yFeet + FEET_OFFSET, z };
+    this.safeTimer = 0;
+  }
+
+  /** Card A3 step 6: record a safe spot every 2 s while grounded and
+   * teleport back when the capsule is NaN, more than 5 m below the
+   * terrain, or below the absolute void floor (no collider under it). */
+  setSafety(groundQuery: FootGroundQuery | null, voidY = -25): void {
+    this.groundQuery = groundQuery;
+    this.voidY = voidY;
   }
 
   /** Advance one fixed step. Returns the resulting state. */
@@ -96,8 +115,34 @@ export class OnFootController {
     });
     this.grounded = this.ctrl.computedGrounded();
     if (this.grounded && this.vy < 0) this.vy = 0;
-    const p = this.body.translation();
+    let p = this.body.translation();
+    const unsafe =
+      !Number.isFinite(p.x + p.y + p.z) ||
+      p.y < this.voidY ||
+      (this.groundQuery !== null &&
+        (() => {
+          const gy = this.groundQuery!(p.x, p.z);
+          return gy !== null && p.y < gy - 5;
+        })());
+    if (unsafe) {
+      this.respawnSafe();
+      p = this.body.translation();
+    } else {
+      this.safeTimer += dt;
+      if (this.safeTimer >= 2 && this.grounded) {
+        this.safeTimer = 0;
+        this.lastSafe = { x: p.x, y: p.y, z: p.z };
+      }
+    }
     return { x: p.x, y: p.y, z: p.z, grounded: this.grounded };
+  }
+
+  private respawnSafe(): void {
+    const s = this.lastSafe ?? { x: 0, y: FEET_OFFSET, z: 0 };
+    this.rescues += 1;
+    this.vy = 0;
+    this.grounded = false;
+    this.body.setTranslation({ x: s.x, y: s.y, z: s.z }, true);
   }
 
   get isGrounded(): boolean {

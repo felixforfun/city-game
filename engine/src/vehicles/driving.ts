@@ -74,6 +74,9 @@ export interface Driving {
   step(dt: number, controls: DriverControls): void;
   /** Per frame: sync meshes; when driving, move the camera. Returns true if it took the camera. */
   frame(dt: number): boolean;
+  /** Driven car position (frame coords), or null when on foot. Stream
+   * the world around this, not the parked player capsule. */
+  carPosition(): { x: number; y: number; z: number } | null;
 }
 
 export function installDriving(opts: {
@@ -82,6 +85,8 @@ export function installDriving(opts: {
   physics: PhysicsWorld;
   player: OnFootController;
   groundQuery?: GroundQuery;
+  /** Absolute floor (frame y) for the safety respawn. */
+  voidY?: number;
 }): Driving {
   const { scene, camera, physics, player } = opts;
   const worldQuery = interactionGroups(["vehicles"], ["world"]);
@@ -98,6 +103,7 @@ export function installDriving(opts: {
       const car = new Car(physics.world, physics.vehicleGroups, carDef as unknown as VehicleDef, worldQuery);
       car.spawn({ x, y: groundY + 0.9, z }, headingDeg);
       if (opts.groundQuery) car.setGroundQuery(opts.groundQuery);
+      if (opts.voidY !== undefined) car.setVoidY(opts.voidY);
       system.add(car);
       const v = new CarVisual(car);
       scene.add(v.root);
@@ -119,6 +125,9 @@ export function installDriving(opts: {
       if (!system.driven) return false;
       cam.update(dt, system.driven);
       return true;
+    },
+    carPosition() {
+      return system.driven ? system.driven.state().position : null;
     },
   };
 }

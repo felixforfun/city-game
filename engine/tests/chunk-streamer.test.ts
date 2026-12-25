@@ -180,6 +180,21 @@ describe("ChunkStreamer behaviour", () => {
     expect(loader).toHaveBeenCalledTimes(1);        // cached, not refetched
   });
 
+  it("prioritises located large entries by bbox and sorts bbox-less ones last", () => {
+    const pack = packWith([chunk("c_0_0", "hero", 0, 0)]);
+    pack.manifest.large = [
+      { id: "b_nobbox", files: { l0: "large/b_nobbox_l0.glb" } },
+      { id: "b_at_origin", bbox: [0, 0, 10, 10],
+        files: { l0: "large/b_at_origin_l0.glb" } },
+    ];
+    const streamer = new ChunkStreamer(pack, async () => fakeEntry(), opts);
+    streamer.update(new THREE.Vector2(0, 0));
+    const ids = streamer.lastQueueForTest.map((q) => q.id);
+    expect(ids[0]).toBe("b_at_origin");   // bbox near focus: priority ~0
+    expect(ids[1]).toBe("c_0_0");         // chunk next (~176 m)
+    expect(ids[2]).toBe("b_nobbox");      // missing bbox: penalised last
+  });
+
   it("disposes evicted cache entries", async () => {
     const chunks = Array.from({ length: 14 }, (_, i) =>
       chunk(`c_${i}_0`, "hero", i, 0));

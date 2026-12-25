@@ -19,7 +19,8 @@ function rig() {
   const world = new RAPIER.World(FLAT);
   const ground = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
   world.createCollider(
-    RAPIER.ColliderDesc.cuboid(50, 0.5, 50).setTranslation(0, -0.5, 0),
+    // 200 m wide: a 10 s run covers 74 m and must stay on the ground
+    RAPIER.ColliderDesc.cuboid(100, 0.5, 50).setTranslation(0, -0.5, 0),
     ground,
   );
   const c = new OnFootController(world, GROUPS);
@@ -126,5 +127,32 @@ describe("A3.2 on-foot controller (card numeric checks)", () => {
     expect(JUMP_VELOCITY).toBeCloseTo(Math.sqrt(2 * 9.81 * 1.1), 2);
     expect(WALK_SPEED).toBeCloseTo(4.15, 2);
     expect(RUN_SPEED).toBeCloseTo(7.4, 2);
+  });
+
+  it("safety net: rescues capsule from void / NaN to last safe spot", () => {
+    const { world, c } = rig();
+    c.setSafety(() => 0, -25);
+    // settle > 2 s so a safe spot is recorded, then move to another spot
+    for (let s = 0; s < 150; s++) { c.update(DT, { moveX: 1, moveZ: 0, run: false, jump: false }); world.step(); }
+    expect(c.rescues).toBe(0); // negative control: normal walking never rescues
+    c.body.setTranslation({ x: 10, y: -50, z: 0 }, true);
+    const st = c.update(DT, { moveX: 0, moveZ: 0, run: false, jump: false });
+    expect(c.rescues).toBe(1);
+    expect(st.y).toBeGreaterThan(-1);
+    expect(st.x).toBeLessThan(10);
+    c.body.setTranslation({ x: NaN, y: 1, z: 0 }, true);
+    const st2 = c.update(DT, { moveX: 0, moveZ: 0, run: false, jump: false });
+    expect(c.rescues).toBe(2);
+    expect(Number.isFinite(st2.x)).toBe(true);
+  });
+
+  it("safety net: rescues when falling 5 m below the queried terrain", () => {
+    const { world, c } = rig();
+    c.setSafety(() => 0, Number.NEGATIVE_INFINITY);
+    for (let s = 0; s < 30; s++) { c.update(DT, { moveX: 0, moveZ: 0, run: false, jump: false }); world.step(); }
+    c.body.setTranslation({ x: 0, y: -6, z: 0 }, true);
+    const st = c.update(DT, { moveX: 0, moveZ: 0, run: false, jump: false });
+    expect(c.rescues).toBe(1);
+    expect(st.y).toBeGreaterThan(0);
   });
 });

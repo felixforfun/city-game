@@ -44,6 +44,10 @@ const physics = await createPhysicsDemo(physicsWorld.world);
 let driving: Driving | null = null;
 shell.onStep(() => { if (!driving) physics.step(); });
 
+/** Absolute frame-y floor below any terrain (terrain sits around 0 in the
+ * city frame): falling below this means the colliders were escaped. */
+const VOID_Y = -25;
+
 // A3.2: the player. Spawned once the city loads (on the terrain).
 const player = new OnFootController(physicsWorld.world, physicsWorld.playerGroups);
 const playerMesh = new THREE.Mesh(
@@ -207,7 +211,10 @@ void (async () => {
     driving = installDriving({
       scene, camera, physics: physicsWorld, player,
       groundQuery: (x, z) => colliders.terrainHeight(x, z),
+      voidY: VOID_Y,
     });
+    // A3 step 6 safety net on foot: last safe spot + void floor.
+    player.setSafety((x, z) => colliders.terrainHeight(x, z), VOID_Y);
     followCam.yaw = 0.5;   // boom back toward +x/+z at spawn
     followCam.pitch = 0.25;
     controls.enabled = false;
@@ -268,7 +275,10 @@ void (async () => {
     };
     shell.onStep(() => {
       const fired = input.takeActions();
-      if (fired.includes("enter")) {
+      // Touch has no separate enter key: the ACT button fires "interact",
+      // which currently means entering/exiting a vehicle (A5 will make it
+      // context-sensitive once interactables exist).
+      if (fired.includes("enter") || fired.includes("interact")) {
         driving?.toggle();
         if (!driving?.isDriving) applyCameraMode();
       }
@@ -297,14 +307,32 @@ void (async () => {
       });
     });
 
+    // Stream around what is actually moving: the driven car, else the
+    // player capsule. A fixed focus left L0 chunks (and their colliders)
+    // behind once the player walked or drove past ~300 m from spawn —
+    // visible ground with no physics underneath, so vehicles fell
+    // through into an abyss.
     const focus = new THREE.Vector2(cx, cz);
+    const focusVel = new THREE.Vector2();
+    const lastFocus = new THREE.Vector2(cx, cz);
     let shotActive = false;
     shell.onFrame((dt: number) => {
-      streamer.update(focus);
+      const p = player.body.translation();
+      const carP = driving?.carPosition();
+      // Before the spawn handshake the capsule still sits at the origin;
+      // stream around the city centre until then.
+      const fx = carP ? carP.x : playerSpawned ? p.x : cx;
+      const fz = carP ? carP.z : playerSpawned ? p.z : cz;
+      if (dt > 1e-4) {
+        focusVel.set((fx - lastFocus.x) / dt, (fz - lastFocus.y) / dt);
+        if (focusVel.length() > 60) focusVel.setLength(60);
+      }
+      lastFocus.set(fx, fz);
+      focus.set(fx, fz);
+      streamer.update(focus, focusVel);
       sky.follow(camera);
       if (shotActive) return; // shot mode owns the camera
       // player mesh + camera follow the capsule
-      const p = player.body.translation();
       playerMesh.position.set(p.x, p.y, p.z);
       if (driving?.frame(dt)) {
         playerMesh.visible = false;

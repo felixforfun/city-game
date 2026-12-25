@@ -303,6 +303,18 @@ describe("A3.4 car — behaviours", () => {
     expect(Number.isFinite(rig.car.state().position.x)).toBe(true);
   });
 
+  it("safety: void floor rescues even when no terrain collider is known", async () => {
+    const rig = await makeRig();
+    rig.car.setGroundQuery(() => null); // unloaded chunk: no terrain answer
+    rig.car.setVoidY(-25);
+    settle(rig, 2.5);
+    rig.car.body.setTranslation({ x: 40, y: -60, z: 40 }, true);
+    rig.step(2);
+    const p = rig.car.state().position;
+    expect(p.y).toBeGreaterThan(-2);
+    expect(Math.hypot(p.x, p.z)).toBeLessThan(2);
+  });
+
   it("seat position follows the body", async () => {
     const rig = await makeRig({ headingDeg: 90 });
     settle(rig, 1);
