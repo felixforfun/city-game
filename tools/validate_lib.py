@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft202012Validator
+
+from validate_content import validate_content
 
 from validate_common import (
     FACT_REF_RE,
@@ -132,12 +132,6 @@ def validate_city(city_dir: Path) -> tuple[list[Error], int]:
         locale = path.stem
         if locale not in locales and path in docs and isinstance(docs[path], dict):
             locale_keys[locale] = set(docs[path].keys())
-    all_locale_keys = set().union(*locale_keys.values()) if locale_keys else set()
-    for path in sorted(locales_dir.glob("*.json")) if locales_dir.is_dir() else []:
-        locale = path.stem
-        if locale in locale_keys:
-            for key in sorted(all_locale_keys - locale_keys[locale]):
-                errors.append(Error(path, key, f"key missing in locale '{locale}'"))
 
     referenced_keys: list[tuple[Path, str, str]] = []
     fact_refs: list[tuple[Path, str, str]] = []
@@ -226,12 +220,6 @@ def validate_city(city_dir: Path) -> tuple[list[Error], int]:
                     ok = b > s > g if medals.get("better") == "lower" else b < s < g
                     if not ok:
                         errors.append(Error(path, "medals", "medals are not ordered bronze/silver/gold"))
-            archetype = data.get("archetype")
-            params_path = SCHEMAS / "archetypes" / f"{archetype}.json"
-            if isinstance(archetype, str) and params_path.exists():
-                schema = json.loads(params_path.read_text(encoding="utf-8"))
-                for err in Draft202012Validator(schema).iter_errors(data.get("params")):
-                    errors.append(Error(path, jp("params", *err.absolute_path) or "params", err.message))
             for idx, req in enumerate(data.get("requires", []) or []):
                 if isinstance(req, str):
                     kind = "mission" if req.startswith("ms_") else "activity"
@@ -291,13 +279,6 @@ def validate_city(city_dir: Path) -> tuple[list[Error], int]:
             for f_idx, fact in enumerate(data.get("facts", []) or []):
                 if not isinstance(fact, dict):
                     continue
-                if fact.get("verified") is True:
-                    sources = fact.get("sources", []) if isinstance(fact.get("sources"), list) else []
-                    qualities = [s.get("quality") for s in sources if isinstance(s, dict)]
-                    ab = sum(1 for q in qualities if q in ("A", "B"))
-                    c = sum(1 for q in qualities if q == "C")
-                    if ab < 1 and c < 2:
-                        errors.append(Error(path, f"facts.{f_idx}.sources", "verified fact needs a quality A/B source or at least two quality C sources"))
                 for u_idx, used in enumerate(fact.get("used_in", []) or []):
                     if isinstance(used, str):
                         used_in_refs.append((path, f"facts.{f_idx}.used_in.{u_idx}", used))
@@ -357,6 +338,7 @@ def validate_city(city_dir: Path) -> tuple[list[Error], int]:
                 line = text.count("\n", 0, match.start()) + 1
                 errors.append(Error(md, f"line {line}", f"unknown fact '{fact_id}'"))
 
+    errors.extend(validate_content(city_dir, city_doc))
     return errors, len(files)
 
 
