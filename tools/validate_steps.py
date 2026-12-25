@@ -207,36 +207,6 @@ def _validate_with_schema(
     return errors
 
 
-def validate_archetype_params(
-    city_dir: Path, *, schema_root: Path = SCHEMAS
-) -> list[Error]:
-    """Validate activity params whenever their archetype schema is available."""
-    errors: list[Error] = []
-    activity_dir = city_dir / "content" / "activities"
-    if not activity_dir.is_dir():
-        return errors
-
-    for path in sorted(activity_dir.glob("*.json")):
-        data = _read_json(path)
-        if not isinstance(data, dict):
-            continue
-        archetype = data.get("archetype")
-        if not isinstance(archetype, str) or "params" not in data:
-            continue
-        schema_path = schema_root / "archetypes" / f"{archetype}.json"
-        if not schema_path.is_file():
-            continue
-        try:
-            schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-            errors.append(
-                Error(schema_path, "$", f"cannot read archetype params schema: {exc}")
-            )
-            continue
-        errors.extend(_validate_with_schema(path, data["params"], schema, "params"))
-    return errors
-
-
 def validate_step_params(city_dir: Path) -> list[Error]:
     """Validate mission/activity step params against the A5.2 step vocabulary."""
     errors: list[Error] = []
