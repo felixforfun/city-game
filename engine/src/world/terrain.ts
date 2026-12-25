@@ -151,7 +151,13 @@ export function buildTerrainGeometry(
   // Border verts would average with skirt normals and shade seams;
   // overwrite grid-vertex normals with analytic heightfield normals so
   // neighbouring chunks shade continuously across their shared edge.
-  const normals = new Float32Array(grid * grid * 3);
+  // The array must cover ALL vertices including the skirt: a shorter
+  // normal buffer makes ANGLE reject the draw ("vertex buffer is not
+  // big enough for the draw call", live bug — terrain invisible on real
+  // GPUs while software renderers tolerated it).
+  const computed = geometry.getAttribute("normal").array as Float32Array;
+  const normals = new Float32Array(posList.length);
+  normals.set(computed.subarray(0, posList.length));
   for (let i = 0; i < grid; i++) {
     for (let j = 0; j < grid; j++) {
       const v = i * grid + j;

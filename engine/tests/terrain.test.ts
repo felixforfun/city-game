@@ -70,6 +70,23 @@ describe("buildTerrainGeometry (A2.3)", () => {
     expect(uv.getX(0)).toBe(0);
     expect(uv.getY(0)).toBe(0);
   });
+
+  it("all attributes cover every indexed vertex (ANGLE draw validity)", () => {
+    // Live bug: the normal buffer covered only the grid vertices, not the
+    // skirt verts, so ANGLE rejected every terrain draw with
+    // GL_INVALID_OPERATION "vertex buffer is not big enough" and the
+    // ground vanished on real GPUs (software renderers tolerated it).
+    const pos = geo.getAttribute("position");
+    const nor = geo.getAttribute("normal");
+    const uv = geo.getAttribute("uv");
+    expect(nor.count).toBe(pos.count);
+    expect(uv.count).toBe(pos.count);
+    const idx = geo.getIndex()!;
+    let max = 0;
+    for (let i = 0; i < idx.count; i++) max = Math.max(max, idx.getX(i));
+    expect(max).toBeLessThan(pos.count);
+    // negative control: the old code produced normal.count == 9 < 21 here.
+  });
 });
 
 describe("ground class table (A1.9 contract)", () => {
