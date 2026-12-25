@@ -1,14 +1,16 @@
 """Hermetic A7.4-thin shot generation tests."""
 
+import importlib.util
 import json
-import sys
 from pathlib import Path
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "tools"))
-import shots
+SPEC = importlib.util.spec_from_file_location("shots", ROOT / "tools" / "shots.py")
+assert SPEC is not None and SPEC.loader is not None
+shots = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(shots)
 
 
 def city_pack(tmp_path: Path) -> tuple[str, Path]:
@@ -51,7 +53,7 @@ def test_negative_control_missing_config_fails(tmp_path: Path, capsys) -> None:
 
 
 def test_invalid_set_name_fails_before_browser_import(tmp_path: Path, capsys) -> None:
-    city, base = city_pack(tmp_path)
+    city, _ = city_pack(tmp_path)
     shots.ROOT = tmp_path
     shots.generate(city, "box:slice")
     with pytest.raises(SystemExit) as exc:
