@@ -18,7 +18,9 @@ from ..frame import Frame
 from ..util import geotiff
 
 NODATA = float("nan")
-STAGE_VERSION = "a1.4-6"  # bump to invalidate work/terrain_raw/.done on code changes
+STAGE_VERSION = "a1.4-8"  # bump to invalidate work/terrain_raw/.done on code changes
+                          # a1.4-8: fix inverted grow_w (grid now covers the
+                          # full area; no per-chunk NaN fill at borders)
 
 
 def mosaic(paths: list[Path]):
@@ -232,8 +234,13 @@ def run_terrain_raw(city: City, area: Area, work_dir: Path,
     # neighbourhood), so neighbouring chunks would not agree at their seam
     # (A1.14 seam check). The pad covers every chunk of the area plus an
     # apron, so no sample ever falls outside the filled grid.
+    # Real DEM sentinels: Bavarian DGM1 stores nodata as -9999, not NaN —
+    # left as-is it becomes "terrain" at -10 km and poisons water levels,
+    # seams and the water carve (R-13, first real slice build). Anything
+    # below -1000 m cannot be land elevation here.
     pad = int(frame.chunk_size / grid.step) + 2
     vals = np.asarray(grid.values, dtype=float).reshape(grid.rows, grid.cols)
+    vals[vals < -1000.0] = NODATA
     padded = np.pad(vals, pad, "constant", constant_values=NODATA)
     filled = fill_nodata(padded)
     west = grid.west - pad * grid.step
@@ -246,7 +253,11 @@ def run_terrain_raw(city: City, area: Area, work_dir: Path,
     x_last = x_first + (filled.shape[1] - 1) * grid.step
     z_top = frame.origin_n - north               # min frame z (row 0)
     z_bottom = z_top + (filled.shape[0] - 1) * grid.step
-    grow_w = max(0, math.ceil(((minx - frame.chunk_size) - x_first) / grid.step))
+    # deficit = cells missing between the grid edge and the area bounds
+    # (+ 1 chunk apron); edge-replicate the filled grid to cover the rest.
+    # grow_w deficit is x_first − (minx − chunk): positive when the grid's
+    # west edge is not far enough west (sign was inverted once — R-13).
+    grow_w = max(0, math.ceil((x_first - (minx - frame.chunk_size)) / grid.step))
     grow_e = max(0, math.ceil(((maxx + frame.chunk_size) - x_last) / grid.step))
     grow_top = max(0, math.ceil((z_top - (minz - frame.chunk_size)) / grid.step))
     grow_bottom = max(0, math.ceil(((maxz + frame.chunk_size) - z_bottom) / grid.step))

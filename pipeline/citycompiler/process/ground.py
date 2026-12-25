@@ -82,7 +82,7 @@ def run_ground(city, area, work_dir: Path) -> dict:
     from .inputs import load_layers
 
     frame = Frame(city["frame"])
-    layers = load_layers(city, frame)
+    layers = load_layers(city, frame, clip=area.polygon)
     out_qa = work_dir / "ground"
     out_qa.mkdir(parents=True, exist_ok=True)
     chunk_root = work_dir.parent / "chunks"
@@ -102,7 +102,13 @@ def run_ground(city, area, work_dir: Path) -> dict:
         cid = classify(rec["tags"])
         if cid is None:
             continue
-        poly = Polygon(rec["points"]).buffer(0)
+        # real OSM has degenerate/malformed area ways (R-13: <3 points)
+        if len(rec["points"]) < 3:
+            continue
+        try:
+            poly = Polygon(rec["points"]).buffer(0)
+        except (ValueError, IndexError):
+            continue
         if not poly.is_empty:
             painted.append((cid, poly))
     painted.sort(key=lambda t: PAINT_ORDER.index(t[0]))

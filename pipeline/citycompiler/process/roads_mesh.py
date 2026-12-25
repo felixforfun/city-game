@@ -8,6 +8,7 @@ from pathlib import Path
 import mapbox_earcut as earcut
 import numpy as np
 from shapely.geometry import LineString, MultiLineString, MultiPolygon, Polygon
+from shapely import STRtree
 from shapely.ops import unary_union
 
 MAX_EDGE = 2.0            # densify edges to <= 2 m
@@ -62,21 +63,6 @@ def _triangulate(parts: list[Polygon]) -> tuple[np.ndarray, np.ndarray]:
     if not tris:
         return np.zeros((0, 2), np.float32), np.zeros((0, 3), np.uint32)
     return np.asarray(verts, dtype=np.float32), np.concatenate(tris)
-
-
-def _profiles_at(ways, x: float, z: float) -> float | None:
-    """Nearest way profile height within its drape radius, else None."""
-    best, best_d = None, 1e18
-    for way in ways:
-        line = LineString(way.xy)
-        d = line.distance(_pt(x, z))
-        if d < best_d and d <= way.width / 2 + max(way.sw) + 1.5:
-            best_d = d
-            f = line.project(_pt(x, z)) / max(line.length, 1e-6)
-            idx = min(int(round(f * (len(way.profile) - 1))),
-                      len(way.profile) - 1)
-            best = float(way.profile[idx])
-    return best
 
 
 def _pt(x, z):
@@ -196,18 +182,36 @@ def write_meshes(out_dir: Path, frame, ways, polygons: dict, sampler,
     return {"groups": saved}
 
 
-def _group_drape(members, terrain_at):
+def _group_drape(members, terrain_at=None, fallback: float = 0.0):
+    # prepared once per group: the old code rebuilt a LineString per way per
+    # VERTEX on real data (O(verts x members) — the roads stage took 30 min
+    # on the first real slice; STRtree + prepared lines fix the blowup)
+    lines = [LineString(way.xy) for way in members]
+    radii = [way.width / 2 + max(way.sw) + 1.5 for way in members]
+    tree = STRtree(lines)
+    max_radius = max(radii, default=0.0)
+
     def drape(x, z):
-        h = _profiles_at(members, x, z)
-        return terrain_at(x, z) if h is None else h
+        p = _pt(x, z)
+        best, best_d = None, 1e18
+        for i in sorted(tree.query(p, predicate="dwithin", distance=max_radius)):
+            d = lines[i].distance(p)
+            if d < best_d and d <= radii[i]:
+                way = members[i]
+                f = lines[i].project(p) / max(lines[i].length, 1e-6)
+                idx = min(int(round(f * (len(way.profile) - 1))),
+                          len(way.profile) - 1)
+                best = float(way.profile[idx])
+                best_d = d
+        if best is not None:
+            return best
+        return terrain_at(x, z) if terrain_at is not None else fallback
 
     return drape
 
 
 def _bridge_mesh(sink, key, members, deck_poly, walks, ids) -> None:
-    def drape(x, z):
-        h = _profiles_at(members, x, z)
-        return float(h) if h is not None else 0.0
+    drape = _group_drape(members)
 
     top, tris = _surface_tris(deck_poly, drape)
     bottom = top.copy()

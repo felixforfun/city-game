@@ -104,10 +104,17 @@ def _way_record(osm: OsmData, wid: int, tags: dict, frame) -> dict | None:
     pts = _xy(osm, osm.way_nodes.get(wid, []), frame)
     if len(pts) < 2:
         return None
-    area = len(pts) >= 4 and pts[0] == pts[-1]
-    if area:
-        pts = pts[:-1]
-        refs = refs[:-1] if len(refs) == len(pts) + 1 else refs
+    # closed ring: real OSM has self-touching ways (A,B,A + close) that leave
+    # < 3 distinct coords after the closing duplicate is dropped — those are
+    # lines, not areas, or Polygon() crashes downstream (R-13, slice build)
+    if pts[0] == pts[-1]:
+        cand, refs_c = pts[:-1], refs[:-1] if len(refs) == len(pts) else refs
+        if len({tuple(p) for p in cand}) >= 3:
+            pts, refs, area = cand, refs_c, True
+        else:
+            area = False
+    else:
+        area = False
     return {"id": f"w/{wid}", "tags": tags, "points": pts, "area": area,
             "nodes": refs}
 
@@ -118,12 +125,140 @@ def _relation_area(osm: OsmData, rid: int, tags: dict, frame) -> dict | None:
     for mtype, ref, role in osm.rel_members.get(rid, []):
         if mtype == "way" and ref in osm.way_nodes:
             pts = _xy(osm, osm.way_nodes[ref], frame)
-            if len(pts) >= 4 and pts[0] == pts[-1]:
+            if pts and pts[0] == pts[-1]:
                 pts = pts[:-1]
-            (outer if role != "inner" else inner).append(pts)
+            if len({tuple(p) for p in pts}) >= 3:  # degenerate rings poison Polygon()
+                (outer if role != "inner" else inner).append(pts)
     if not outer:
         return None
     return {"id": f"r/{rid}", "tags": tags, "rings": {"outer": outer, "inner": inner}}
+
+
+def clip_osm(osm: OsmData, polygon, frame) -> OsmData:
+    """Keep only OSM geometry inside the frame-coordinate polygon.
+
+    Overpass returns complete ways: one way that merely touches the extract
+    bbox carries nodes across the whole region (a route or boundary relation
+    member can add hundreds of km). Build stages assume local data, so clip
+    before to_layers:
+    - nodes outside `polygon` are dropped,
+    - line ways keep only their longest run of inside nodes,
+    - closed area ways (buildings, plazas) are dropped unless fully inside,
+    - multipolygon/boundary relations keep their tags; geometry is the part
+      of the clipped relation polygon with the largest area, re-emitted as
+      synthetic ways with negative ids (relation contract stays unchanged).
+
+    Returns a new OsmData; the input is not modified.
+    """
+    import numpy as np
+    from shapely import contains_xy
+    from shapely.geometry import MultiPolygon, Polygon as ShPoly
+    from shapely.ops import transform as shp_transform
+    from shapely.ops import unary_union
+
+    out = OsmData()
+    if not osm.nodes:
+        return out
+
+    # inside-test in lon/lat: transform the clip polygon out of frame coords
+    polygon = polygon.buffer(1.0)  # keep nodes sitting exactly on the edge
+
+    def _to_lonlat(x: float, y: float) -> tuple[float, float]:
+        lat, lon = frame.frame_to_ll(x, y)
+        return lon, lat
+
+    clip_ll = shp_transform(_to_lonlat, polygon)
+
+    ids = sorted(osm.nodes)
+    lons = np.fromiter((osm.nodes[i][1] for i in ids), float, len(ids))
+    lats = np.fromiter((osm.nodes[i][0] for i in ids), float, len(ids))
+    inside = contains_xy(clip_ll, lons, lats)
+    kept_nodes = {nid for nid, ok in zip(ids, inside) if ok}
+
+    def run_keep(refs: list[int]) -> list[int] | None:
+        """Longest maximal run of kept refs; None if fewer than 2 remain."""
+        best: list[int] = []
+        cur: list[int] = []
+        for r in refs:
+            if r in kept_nodes:
+                cur.append(r)
+                if len(cur) > len(best):
+                    best = cur
+            else:
+                cur = []
+        return best if len(best) >= 2 else None
+
+    for wid, refs in sorted(osm.way_nodes.items()):
+        closed = len(refs) >= 4 and refs[0] == refs[-1]
+        if closed:
+            if not all(r in kept_nodes for r in refs):
+                continue  # partial rings would turn areas into lines
+            out.way_nodes[wid] = refs
+        else:
+            run = run_keep(refs)
+            if run is not None:
+                out.way_nodes[wid] = run
+        if wid in out.way_nodes:
+            out.way_tags[wid] = osm.way_tags.get(wid, {})
+
+    out.nodes = {nid: osm.nodes[nid] for nid in kept_nodes}
+    out.node_tags = {nid: t for nid, t in osm.node_tags.items()
+                     if nid in kept_nodes}
+
+    # relations: keep multipolygon/boundary areas, clipped, as synthetic ways
+    syn_way = -1
+    syn_node = -1
+    for rid, tags in sorted(osm.rel_tags.items()):
+        if tags.get("type") not in ("multipolygon", "boundary"):
+            continue
+        rec = _relation_area(osm, rid, tags, frame)
+        if rec is None:
+            continue
+        try:
+            outers = rec["rings"]["outer"]
+            inners = rec["rings"]["inner"]
+            parts = []
+            for outer in outers:
+                own = [ring for ring in inners
+                       if ShPoly(outer).contains(ShPoly(ring).representative_point())]
+                parts.append(ShPoly(outer, own).buffer(0))
+            geom = unary_union(parts)
+        except Exception:
+            continue
+        geom = geom.intersection(polygon)
+        if geom.is_empty:
+            continue
+        if isinstance(geom, MultiPolygon):
+            geom = max(geom.geoms, key=lambda g: g.area)
+        if not isinstance(geom, ShPoly) or not geom.is_valid:
+            continue
+
+        members: list[tuple[str, int, str]] = [
+            m for m in osm.rel_members.get(rid, []) if m[0] != "way"]
+        for role, rings in (("outer", [geom.exterior]),
+                            ("inner", list(geom.interiors))):
+            for r in rings:
+                refs: list[int] = []
+                for x, z, *_ in r.coords:
+                    out.nodes[syn_node] = frame.frame_to_ll(x, z)
+                    refs.append(syn_node)
+                    syn_node -= 1
+                refs.append(refs[0])  # closed
+                out.way_nodes[syn_way] = refs
+                out.way_tags[syn_way] = {}
+                members.append(("way", syn_way, role))
+                syn_way -= 1
+        out.rel_tags[rid] = tags
+        out.rel_members[rid] = members
+
+    # nodes referenced only by dropped ways vanish; re-collect used nodes
+    used = {r for refs in out.way_nodes.values() for r in refs}
+    out.nodes = {nid: out.nodes[nid] for nid in out.nodes if nid in used}
+    # node members whose node fell outside the clip are labels — drop them
+    out.rel_members = {
+        rid: [m for m in mem if m[0] != "node" or m[1] in out.nodes]
+        for rid, mem in out.rel_members.items()}
+    return out
 
 
 def to_layers(osm: OsmData, frame) -> Layers:

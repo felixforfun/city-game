@@ -22,17 +22,24 @@ water_bodies:
   match:
     natural: water
     name: Bodensee
-  level_m: null
-  level_source: dem_median
+  level_m: 395.29
+  level_source: gauge:fact_lindau_water_mean
   bathymetry:
     shore_slope: 0.12
     max_depth_m: 12
+- id: bsb_hafen
+  match:
+    natural: water
+    name: BSB-Hafen Lindau (Bodensee)
+  level_m: 395.29
+  level_source: gauge:fact_lindau_water_mean
 sources:
   osm:
     method: overpass
   buildings:
     adapter: lod2_de_by
     params:
+      folder: cache/manual/lod2_de_by
       attribution: >-
         Geobasisdaten: Bayerische Vermessungsverwaltung –
         www.geodaten.bayern.de, Lizenz: CC BY 4.0

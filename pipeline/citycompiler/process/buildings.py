@@ -106,7 +106,14 @@ def _footprint_union(rings: list[tuple[np.ndarray, list]]) -> Polygon:
 
 
 def _orient(surface: Surface, footprint: Polygon) -> None:
-    """Flip polygon + triangles so the normal satisfies the kind's rule."""
+    """Flip polygons + triangles so the normal satisfies the kind's rule.
+
+    Planar sources (CityGML with semantic surfaces) have one winding per
+    surface; the whole-surface flip is enough. Real products also contain
+    non-planar polygons (e.g. a whole multi-plane roof in one ring), where
+    per-triangle normals disagree with the Newell normal — orient those
+    triangle by triangle so every triangle matches the rule the QA checks.
+    """
     if surface.kind == "roof":
         flip = surface.normal[1] < 0
     elif surface.kind == "ground":
@@ -118,6 +125,35 @@ def _orient(surface: Surface, footprint: Polygon) -> None:
     if flip:
         surface.normal = -surface.normal
         surface.tris = surface.tris[:, ::-1] if len(surface.tris) else surface.tris
+    _orient_triangles(surface, footprint)
+
+
+def _orient_triangles(surface: Surface, footprint: Polygon) -> None:
+    """Per-triangle winding fix for non-planar surfaces (real-data QA gate)."""
+    if not len(surface.tris):
+        return
+    tv = surface.verts[surface.tris].astype(np.float64)
+    n = np.cross(tv[:, 1] - tv[:, 0], tv[:, 2] - tv[:, 0])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    if surface.kind == "roof":
+        bad = n[:, 1] < -1e-9
+    elif surface.kind == "ground":
+        bad = n[:, 1] > 1e-9
+    else:
+        from shapely.prepared import prep
+        pp = prep(footprint)
+        cent = tv.mean(axis=1)
+        in_pos = np.array([pp.covers(Point(float(p[0]), float(p[2])))
+                           for p in cent + n * NUDGE])
+        in_neg = np.array([pp.covers(Point(float(p[0]), float(p[2])))
+                           for p in cent - n * NUDGE])
+        # flip only provably inward walls; both-sides-inside (dormer cheeks,
+        # bay walls) are unclassifiable by the nudge test — leave them
+        bad = in_pos & ~in_neg
+    if bad.any():
+        tris = surface.tris.copy()
+        tris[bad] = tris[bad][:, ::-1]
+        surface.tris = tris
 
 
 def _skirt(surface: Surface) -> None:
@@ -277,7 +313,7 @@ def run_buildings(city, area, work_dir: Path) -> dict:
     if not gml_files:
         raise RuntimeError(f"buildings: no LoD2 .gml files in {folder}")
 
-    layers = load_layers(city, frame)
+    layers = load_layers(city, frame, clip=area.polygon)
     osm_polys, osm_metas = [], []
     for rec in layers.buildings:
         poly = Polygon(rec["points"]).buffer(0)

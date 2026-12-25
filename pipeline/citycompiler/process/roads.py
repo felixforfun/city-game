@@ -335,7 +335,7 @@ def run_roads(city, area, work_dir: Path) -> dict:
     frame = city_frame(city)
     out_dir = work_dir / "roads"
     out_dir.mkdir(parents=True, exist_ok=True)
-    layers = load_layers(city, frame)
+    layers = load_layers(city, frame, clip=area.polygon)
     sampler = TerrainSampler(frame, work_dir)
     if not sampler:
         raise RuntimeError("roads: terrain_raw has no chunks; run that stage first")

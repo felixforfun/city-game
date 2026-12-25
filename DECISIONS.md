@@ -181,3 +181,6 @@ One entry per decision, newest first. Gate decisions use the title `G<n> <city> 
 ## 2026-12-25 G0 lindau: frame frozen
 - `scout --step frame` on the real DGM1 tiles suggests origin_e 551400, origin_n 5265800, h0 395. The existing proposal (E 551500 / N 5266100 / h0 395.0, EPSG:25832, DHHN2016) was kept: it already centers the slice box, the h0 matches the DEM's lake-side median, and A2/M2 legacy assets were authored against it. `frozen: true` from now on (R6).
 - DHHN2016 lake surface ≈ 395 m also resolves the Bodensee water level for B0.5 pragmatically: `level_m: null` + `level_source: dem_median` stays until the human supplies an official gauge mean (open question).
+
+## 2026-12-25 AS.0: desktop reference machine
+- Reference for the frame-time check (p50 ≤ 22 ms on `?city=lindau&area=box:slice`): the human's iPhone 15 via Tower LAN is NOT the reference (mobile); the AS check runs in the sidecar Chrome over CDP on the Tower host (Alpine container, software GL — treat measured p50 there as an upper bound, not the reference machine). Real desktop reference: any current mid-range desktop/notebook with hardware GL; to be filled with numbers the first time a human plays at gate GS.

@@ -43,7 +43,9 @@ SHAPES = {"flat", "gabled", "hipped", "pyramidal", "skillion", "dome",
 def _f(tags: dict, key: str) -> float | None:
     try:
         return float(tags[key])
-    except (KeyError, ValueError):
+    except (KeyError, ValueError, TypeError):
+        # TypeError: callers may pass tags.get(key) as an explicit None
+        # (real OSM data has no roof:height on most buildings; R-13)
         return None
 
 
@@ -267,6 +269,11 @@ def _qa_surfaces(surfaces: list, footprint: Polygon) -> tuple[int, int, float]:
 
     Winding rules: roof +ny, ground -ny, walls outward (5 cm nudge must land
     outside the footprint). Volume uses the concatenated, offset meshes.
+
+    Wall rule (R-13, real LoD2): a wall ABOVE the ground floor (dormer cheek,
+    bay window) can nudge inside the 2D footprint in BOTH directions — the
+    card's 5 cm test cannot classify it. Those count as neither good nor bad
+    (excluded from the ratio); only provably inward triangles are bad.
     """
     foot_p = prep(footprint)
     ok = total = 0
@@ -279,14 +286,21 @@ def _qa_surfaces(surfaces: list, footprint: Polygon) -> tuple[int, int, float]:
             n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
             if s.kind == "roof":
                 good = n[:, 1] > 0
+                total += len(good)
+                ok += int(good.sum())
             elif s.kind == "ground":
                 good = n[:, 1] < 0
+                total += len(good)
+                ok += int(good.sum())
             else:
-                nudged = tv.mean(axis=1) + n * NUDGE
-                good = np.array([not foot_p.covers(Point(float(p[0]), float(p[2])))
-                                 for p in nudged])
-            ok += int(good.sum())
-            total += len(good)
+                cent = tv.mean(axis=1)
+                in_pos = np.array([foot_p.covers(Point(float(p[0]), float(p[2])))
+                                   for p in cent + n * NUDGE])
+                in_neg = np.array([foot_p.covers(Point(float(p[0]), float(p[2])))
+                                   for p in cent - n * NUDGE])
+                bad = in_pos & ~in_neg          # provably inward
+                ok += int((~in_pos & ~bad).sum())
+                total += int((~(in_pos & in_neg)).sum())
         vol_v.append(s.verts)
         vol_t.append(s.tris + off)
         off += len(s.verts)

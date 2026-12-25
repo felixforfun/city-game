@@ -85,6 +85,13 @@ def _poisson(poly: Polygon, min_d: float, seed_id: str, avoid=None,
     return pts
 
 
+def _geoms(geom):
+    """Iterate the parts of any shapely result (empty/Point/Line/collection)."""
+    if geom.is_empty:
+        return []
+    return geom.geoms if hasattr(geom, "geoms") else [geom]
+
+
 def _along(line: LineString, spacing: float) -> list[tuple[float, float]]:
     n = max(int(line.length / spacing), 1)
     return [line.interpolate(i * spacing).coords[0][:2]
@@ -109,7 +116,7 @@ def run_props(city, area, work_dir: Path) -> dict:
     from .inputs import load_layers
 
     frame = Frame(city["frame"])
-    layers = load_layers(city, frame)
+    layers = load_layers(city, frame, clip=area.polygon)
     out_dir = work_dir / "props"
     out_dir.mkdir(parents=True, exist_ok=True)
     chunk_root = work_dir.parent / "chunks"
@@ -179,7 +186,13 @@ def run_props(city, area, work_dir: Path) -> dict:
     # 3-4: forests and parks -------------------------------------------------
     forests, parks = [], []
     for rec in layers.landuse:
-        poly = Polygon(rec["points"]).buffer(0)
+        # real OSM has degenerate/malformed area ways (R-13: <3 points)
+        if len(rec["points"]) < 3:
+            continue
+        try:
+            poly = Polygon(rec["points"]).buffer(0)
+        except (ValueError, IndexError):
+            continue
         if poly.is_empty:
             continue
         tags = rec["tags"]
@@ -257,7 +270,7 @@ def run_props(city, area, work_dir: Path) -> dict:
             line = LineString(foot["points"])
             if not line.intersects(poly.exterior):
                 continue
-            for g in line.intersection(poly.exterior).geoms:
+            for g in _geoms(line.intersection(poly.exterior)):
                 if g.geom_type != "Point":
                     continue
                 x, z = g.coords[0][:2]

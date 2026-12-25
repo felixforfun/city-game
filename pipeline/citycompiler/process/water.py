@@ -26,18 +26,48 @@ RIVER_SAMPLE_OFFSET = 1.0  # bank minima sampled this far outside the polygon
 
 
 def _poly(rec) -> Polygon | None:
-    if not rec.get("area") or len(rec["points"]) < 3:
-        return None
-    poly = Polygon(rec["points"])
-    return None if poly.is_empty else poly
+    if rec.get("area"):
+        if len(rec["points"]) < 3:
+            return None
+        poly = Polygon(rec["points"])
+        return None if poly.is_empty else poly
+    # relation recs (clipped multipolygon/boundary) carry rings, not points;
+    # use the largest outer ring — real example: Lake Constance (R-13)
+    rings = (rec.get("rings") or {}).get("outer") or []
+    best = None
+    for ring in rings:
+        if len(ring) < 3:
+            continue
+        poly = Polygon(ring)
+        if poly.is_empty or not poly.is_valid:
+            poly = poly.buffer(0)
+        if poly.is_empty:
+            continue
+        if best is None or poly.area > best.area:
+            best = poly
+    return best
 
 
-def _configured_level(city, rec) -> tuple[float, str] | None:
-    """Lake level from city.yaml water_bodies (match by name or id)."""
+def _configured_level(city, rec, frame) -> tuple[float, str] | None:
+    """Lake level from city.yaml water_bodies, matched by the schema's
+    `match` tags (e.g. {natural: water, name: Bodensee}).
+
+    Schema key is `level_m` = absolute metres in the frame vertical datum
+    (e.g. metres above NHN); stages work in frame y, so h0 comes off here.
+    `level_source: gauge:<fact_id>` points at the sourced fact; the value
+    itself stays hand-copied from content/facts.json (single source of truth
+    is the fact, the yaml records where it came from).
+    """
     for body in city.data.get("water_bodies", []) or []:
-        want = body.get("name") or body.get("id")
-        if want and want in (rec["tags"].get("name"), rec["id"]):
-            return float(body["level"]), "configured"
+        match = body.get("match") or {}
+        if not match or not all(rec["tags"].get(k) == v
+                                for k, v in match.items()):
+            continue
+        raw = body.get("level_m", body.get("level"))
+        if raw is None:
+            return None
+        return float(raw) - frame.h0, "configured:" + body.get(
+            "level_source", "manual")
     return None
 
 
@@ -149,7 +179,7 @@ def run_water(city, area, work_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     glb_dir = city.build_dir / "water"
     glb_dir.mkdir(parents=True, exist_ok=True)
-    layers = load_layers(city, frame)
+    layers = load_layers(city, frame, clip=area.polygon)
     sampler = TerrainSampler(frame, work_dir)
     if not sampler:
         raise RuntimeError("water: terrain_raw has no chunks; run that stage first")
@@ -163,7 +193,7 @@ def run_water(city, area, work_dir: Path) -> dict:
         river = _is_river(rec)
         body = {"id": rec["id"], "river": river, "tags": rec["tags"],
                 "poly": poly.wkt, "area_m2": round(poly.area, 1)}
-        configured = _configured_level(city, rec)
+        configured = _configured_level(city, rec, frame)
         if configured and not river:
             body["level"], body["level_src"] = configured
         elif river:

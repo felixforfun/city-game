@@ -107,7 +107,9 @@ def _prop(el, name: str) -> str | None:
 SEMANTIC = {"GroundSurface", "WallSurface", "RoofSurface", "ClosureSurface", "FloorSurface",
             "InteriorWallSurface", "WaterSurface", "TrafficArea"}
 WRAPPERS = {"surfaceMember", "CompositeSurface", "CompositeCurve", "Solid", "MultiSurface",
-            "lod0Solid", "lod1Solid", "lod2Solid", "lod3Solid", "lod4Solid", "exterior", "interior"}
+            "lod0Solid", "lod1Solid", "lod2Solid", "lod3Solid", "lod4Solid", "exterior",
+            "interior", "lod0MultiSurface", "lod1MultiSurface", "lod2MultiSurface",
+            "lod3MultiSurface", "lod4MultiSurface", "multiSurface", "multiPolygon"}
 
 
 def _semantic_kind(poly_el) -> str:
@@ -129,7 +131,41 @@ def _polygons(el) -> list[GmlPolygon]:
         if not outer:
             continue
         polys.append(GmlPolygon(_semantic_kind(poly), outer, inner))
-    return polys
+    return _classify_unsemantic(polys)
+
+
+def _classify_unsemantic(polys: list[GmlPolygon]) -> list[GmlPolygon]:
+    """Geometric fallback for sources without semantic surface wrappers.
+
+    Real example: the Bavarian ADV LoD2 product (lod2_de_by) references bare
+    gml:Polygon elements from bldg:lod2Solid, no Ground/Wall/RoofSurface.
+    Same rules as the fixture GML (A1.7): vertical -> wall, horizontal at the
+    building's lowest z -> ground, everything else -> roof.
+    """
+    if all(p.kind != "unclassified" for p in polys):
+        return polys
+    z_min = min(min(v[2] for v in p.outer) for p in polys if p.outer)
+    out: list[GmlPolygon] = []
+    for p in polys:
+        if p.kind != "unclassified":
+            out.append(p)
+            continue
+        zs = [v[2] for v in p.outer]
+        planar_span = max(zs) - min(zs)
+        area_xy = 0.0  # projected area via the shoelace formula
+        for i in range(len(p.outer) - 1):
+            x0, y0, _ = p.outer[i]
+            x1, y1, _ = p.outer[i + 1]
+            area_xy += x0 * y1 - x1 * y0
+        area_xy = abs(area_xy) / 2
+        if area_xy <= 1e-6:          # vertical -> zero footprint
+            p.kind = "WallSurface"
+        elif planar_span <= 1e-6 and min(zs) <= z_min + 1e-3:
+            p.kind = "GroundSurface"
+        else:
+            p.kind = "RoofSurface"
+        out.append(p)
+    return out
 
 
 def read_lod2(path: Path) -> list[CityGmlBuilding]:

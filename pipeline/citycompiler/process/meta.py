@@ -51,7 +51,7 @@ def run_pois(city, area, work_dir: Path) -> dict:
     from .inputs import load_layers
 
     frame = Frame(city["frame"])
-    layers = load_layers(city, frame)
+    layers = load_layers(city, frame, clip=area.polygon)
     out_dir = work_dir / "pois"
     out_dir.mkdir(parents=True, exist_ok=True)
     chunk_root = work_dir.parent / "chunks"
@@ -72,11 +72,18 @@ def run_pois(city, area, work_dir: Path) -> dict:
         if len(rec["points"]) == 1:
             x, z = rec["points"][0][:2]
         else:
-            poly = Polygon(rec["points"]).buffer(0)
+            # real OSM maps some POIs as open lines (fences, walls with
+            # shop tags) — use their midpoint, Polygon() would crash (R-13)
+            try:
+                poly = Polygon(rec["points"]).buffer(0)
+            except (ValueError, IndexError):
+                poly = Polygon()
             if poly.is_empty:
-                continue
-            c = poly.centroid
-            x, z = c.x, c.y
+                line = LineString(rec["points"])
+                x, z = line.interpolate(0.5, normalized=True).coords[0][:2]
+            else:
+                c = poly.centroid
+                x, z = c.x, c.y
         pois.append({
             "id": f"poi_osm_{osm}", "osm": rec["id"], "category": category,
             "name": rec["tags"].get("name", ""),
