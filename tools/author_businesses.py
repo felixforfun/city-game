@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
-"""Author the Lindau slice businesses: fictional shop names anchored to real
+"""Author slice businesses: fictional shop names anchored to real
 in-slice POIs. Names are invented (Bavarian-Swabian flavoured) and checked
 against the kit's osm_names_to_avoid + tools/data/brands.txt (R3)."""
 import json
 import re
 import sys
-
-KIT = 'cities/lindau/research/content-kit.json'
-OUT = 'cities/lindau/content/businesses.json'
 
 # (category, count, [candidate names]) — names invented, plausible for the region
 CATALOG = {
@@ -34,7 +31,13 @@ CATALOG = {
 }
 
 def main() -> int:
-    k = json.load(open(KIT))
+    if len(sys.argv) < 2:
+        print('usage: author_businesses.py <city>', file=sys.stderr)
+        return 2
+    city = sys.argv[1]
+    kit = f'cities/{city}/research/content-kit.json'
+    out = f'cities/{city}/content/businesses.json'
+    k = json.load(open(kit))
     osm_names = {n.casefold() for n in k['osm_names_to_avoid']}
     brands = {l.strip().casefold() for l in open('tools/data/brands.txt') if l.strip()}
     pois = {p['id']: p for p in k['pois'] if p['name']}
@@ -61,8 +64,8 @@ def main() -> int:
             })
             used_names.add(key)
 
-    json.dump({'businesses': entries}, open(OUT, 'w'), ensure_ascii=False, indent=2)
-    open(OUT, 'a').write('\n')
+    json.dump({'businesses': entries}, open(out, 'w'), ensure_ascii=False, indent=2)
+    open(out, 'a').write('\n')
     print(f'wrote {len(entries)} businesses')
     return 0
 
