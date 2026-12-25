@@ -8,6 +8,8 @@ multipolygon/boundary relations from their clipped geometry.
 
 from __future__ import annotations
 
+import pytest
+
 from citycompiler.frame import Frame
 from citycompiler.sources import osm_parse
 
@@ -47,13 +49,15 @@ def _osm() -> tuple[osm_parse.OsmData, Frame]:
     d.nodes[17] = ll(0, 100)
     d.way_nodes[21] = [14, 15, 16, 17, 14]
     d.way_tags[21] = {"building": "yes"}
-    # boundary relation: member way crossing the box
-    d.nodes[31] = far_sw
-    d.nodes[32] = sw
-    d.nodes[33] = ne
-    d.nodes[34] = far
-    d.way_nodes[30] = [31, 32, 33, 34]
-    d.rel_members[40] = [("way", 30, "outer")]
+    # boundary relation: one closed ring split across two open member ways
+    # (the OSM norm; each way's endpoints connect to the other way's)
+    d.nodes[60] = ll(-600, -600)
+    d.nodes[61] = ll(600, -600)
+    d.nodes[62] = ll(600, 600)
+    d.nodes[63] = ll(-600, 600)
+    d.way_nodes[35] = [60, 61, 62]
+    d.way_nodes[36] = [62, 63, 60]
+    d.rel_members[40] = [("way", 35, "outer"), ("way", 36, "outer")]
     d.rel_tags[40] = {"type": "boundary", "boundary": "administrative",
                       "admin_level": "8", "name": "Region"}
     # route relation must vanish (never an area)
@@ -216,3 +220,107 @@ def test_parse_duplicate_skeleton_way_keeps_tags() -> None:
     d = osm_parse.parse_osm(xml)
     assert d.way_tags[10].get("highway") == "residential"
     assert d.way_tags[10].get("bridge") == "yes"
+
+
+def test_relation_open_ways_join_into_single_outer_ring() -> None:
+    """Multipolygon member ways assemble by endpoint; orientation is free.
+
+    Real case: Bodensee r/1156846 outer ring is 42 open ways. Treating each
+    way as its own ring produced hundreds of bogus overlapping polygons
+    instead of the 536 km2 lake.
+    """
+    from shapely.geometry import Polygon
+
+    frame = Frame(FRAME_CFG)
+    d = osm_parse.OsmData()
+    corners = [(0, 0), (100, 0), (100, 100), (0, 100)]
+    for i, (x, z) in enumerate(corners):
+        d.nodes[100 + i] = frame.frame_to_ll(x, z)
+    d.nodes[110] = frame.frame_to_ll(50, 0)     # split point bottom edge
+    d.nodes[111] = frame.frame_to_ll(50, 100)   # split point top edge
+    # four open ways, deliberately with mixed orientation
+    d.way_nodes[201] = [100, 110, 101]          # bottom, eastward
+    d.way_nodes[202] = [102, 101]               # right, southward
+    d.way_nodes[203] = [102, 111, 103]          # top, westward
+    d.way_nodes[204] = [100, 103]               # left, northward
+    # an inner hole as a normal closed way
+    d.nodes[120] = frame.frame_to_ll(20, 20)
+    d.nodes[121] = frame.frame_to_ll(20, 30)
+    d.nodes[122] = frame.frame_to_ll(30, 30)
+    d.nodes[123] = frame.frame_to_ll(30, 20)
+    d.way_nodes[205] = [120, 121, 122, 123, 120]
+    d.rel_members[300] = [
+        ("way", 201, "outer"), ("way", 203, "outer"),
+        ("way", 202, "outer"), ("way", 204, "outer"),
+        ("way", 205, "inner"),
+    ]
+    d.rel_tags[300] = {"type": "multipolygon", "natural": "water",
+                       "name": "Testsee"}
+
+    rec = osm_parse._relation_area(d, 300, d.rel_tags[300], frame)
+    assert rec is not None
+    assert len(rec["rings"]["outer"]) == 1
+    assert len(rec["rings"]["inner"]) == 1
+    outer = Polygon(rec["rings"]["outer"][0])
+    assert outer.is_valid
+    assert outer.area == pytest.approx(100.0 * 100.0, abs=0.5)
+    inner = Polygon(rec["rings"]["inner"][0])
+    assert outer.contains(inner) and inner.area == pytest.approx(100.0)
+
+    # to_layers emits exactly one water relation record
+    layers = osm_parse.to_layers(d, frame)
+    water = [w for w in layers.water if w["id"] == "r/300"]
+    assert len(water) == 1
+    assert len(water[0]["rings"]["outer"]) == 1
+
+
+def test_relation_unclosed_chain_is_not_auto_closed() -> None:
+    """Negative control: open members with no closing way stay invalid.
+
+    Auto-closing every open way (first point to last point) invented giant
+    polygons from route and extract fragments.
+    """
+    frame = Frame(FRAME_CFG)
+    d = osm_parse.OsmData()
+    for nid, (x, z) in enumerate([(0, 0), (100, 0), (100, 100)], start=1):
+        d.nodes[nid] = frame.frame_to_ll(x, z)
+    d.way_nodes[1] = [1, 2]
+    d.way_nodes[2] = [2, 3]
+    d.rel_members[9] = [("way", 1, "outer"), ("way", 2, "outer")]
+    d.rel_tags[9] = {"type": "multipolygon", "natural": "water"}
+    assert osm_parse._relation_area(d, 9, d.rel_tags[9], frame) is None
+    layers = osm_parse.to_layers(d, frame)
+    assert not [w for w in layers.water if w["id"] == "r/9"]
+
+
+def test_clip_relation_rebuilds_clipped_lake_ring() -> None:
+    """A lake relation split into ways keeps one valid ring after clipping."""
+    from shapely.geometry import Polygon, box
+
+    d, frame = _osm()
+    # lake square +-600 split into four open ways, tagged as water
+    d.rel_members[42] = [
+        ("way", 35, "outer"), ("way", 36, "outer"),
+    ]
+    d.rel_tags[42] = {"type": "multipolygon", "natural": "water",
+                      "name": "Lake"}
+    x0, z0 = frame.ll_to_frame(*sw(frame))
+    x1, z1 = frame.ll_to_frame(*ne(frame))
+    clip = box(min(x0, x1), min(z0, z1), max(x0, x1), max(z0, z1))
+    out = osm_parse.clip_osm(d, clip, frame)
+
+    assert 42 in out.rel_tags
+    members = [ref for t, ref, role in out.rel_members[42]
+               if t == "way" and role == "outer"]
+    assert len(members) == 1 and members[0] < 0
+    ring_refs = out.way_nodes[members[0]]
+    assert ring_refs[0] == ring_refs[-1] and len(ring_refs) >= 4
+    ring_pts = [list(frame.ll_to_frame(*out.nodes[r])) for r in ring_refs]
+    clipped = Polygon(ring_pts)
+    assert clipped.is_valid
+    # clip_osm buffers the clip polygon by 1 m so boundary nodes survive
+    assert clipped.area == pytest.approx(402.0 * 402.0, rel=2e-3)
+
+    layers = osm_parse.to_layers(out, frame)
+    lake = next(w for w in layers.water if w["id"] == "r/42")
+    assert len(lake["rings"]["outer"]) == 1

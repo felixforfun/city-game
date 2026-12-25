@@ -131,16 +131,84 @@ def _way_record(osm: OsmData, wid: int, tags: dict, frame) -> dict | None:
             "nodes": refs}
 
 
+def _join_way_rings(ways: list[tuple[list[int], XY]]) -> list[XY]:
+    """Assemble OSM relation member ways into closed rings.
+
+    A multipolygon outer/inner ring is usually split across several open
+    ways whose endpoints share node ids; treating each way as an independent
+    ring (the old behavior) fabricated one bogus polygon per segment (Lake
+    Constance: 42 outer ways became 584..2711 overlapping rings). Closed
+    member ways stay rings as-is; open ways are chained by matching endpoints
+    in either orientation. Chains that never close (broken extract / clipped
+    member) are dropped rather than auto-closed into a huge fake polygon.
+    """
+    rings: list[XY] = []
+    chains: list[tuple[list[int], XY]] = []
+    for refs, pts in ways:
+        if len(refs) < 2 or len(pts) < 2:
+            continue
+        if refs[0] == refs[-1] or pts[0] == pts[-1]:
+            ring = pts[:-1] if pts[0] == pts[-1] else pts
+            if len({(round(p[0], 6), round(p[1], 6)) for p in ring}) >= 3:
+                rings.append(ring)
+            continue
+        chains.append((list(refs), list(pts)))
+
+    while True:
+        merged = False
+        for i in range(len(chains)):
+            ri, pi = chains[i]
+            for j in range(len(chains)):
+                if i == j:
+                    continue
+                rj, pj = chains[j]
+                if ri[-1] == rj[0]:
+                    nr, np_ = ri + rj[1:], pi + pj[1:]
+                elif ri[-1] == rj[-1]:
+                    nr, np_ = ri + rj[-2::-1], pi + pj[-2::-1]
+                elif ri[0] == rj[-1]:
+                    nr, np_ = rj + ri[1:], pj + pi[1:]
+                elif ri[0] == rj[0]:
+                    nr, np_ = rj[::-1] + ri[1:], pj[::-1] + pi[1:]
+                else:
+                    continue
+                if nr[0] == nr[-1]:
+                    ring = np_[:-1] if np_[0] == np_[-1] else np_
+                    if len({(round(p[0], 6), round(p[1], 6))
+                            for p in ring}) >= 3:
+                        rings.append(ring)
+                    # remove the two merged chains
+                    if j < i:
+                        chains.pop(j)
+                        chains.pop(i - 1)
+                    else:
+                        chains.pop(i)
+                        chains.pop(j - 1)
+                else:
+                    chains[i] = (nr, np_)
+                    chains.pop(j)
+                merged = True
+                break
+            if merged:
+                break
+        if not merged:
+            break
+    return rings
+
+
 def _relation_area(osm: OsmData, rid: int, tags: dict, frame) -> dict | None:
-    outer: list[XY] = []
-    inner: list[XY] = []
+    outer_ways: list[tuple[list[int], XY]] = []
+    inner_ways: list[tuple[list[int], XY]] = []
     for mtype, ref, role in osm.rel_members.get(rid, []):
-        if mtype == "way" and ref in osm.way_nodes:
-            pts = _xy(osm, osm.way_nodes[ref], frame)
-            if pts and pts[0] == pts[-1]:
-                pts = pts[:-1]
-            if len({tuple(p) for p in pts}) >= 3:  # degenerate rings poison Polygon()
-                (outer if role != "inner" else inner).append(pts)
+        if mtype != "way" or ref not in osm.way_nodes:
+            continue
+        refs = [r for r in osm.way_nodes[ref] if r in osm.nodes]
+        if len(refs) < 2:
+            continue
+        pts = [list(frame.ll_to_frame(*osm.nodes[r])) for r in refs]
+        (inner_ways if role == "inner" else outer_ways).append((refs, pts))
+    outer = _join_way_rings(outer_ways)
+    inner = _join_way_rings(inner_ways)
     if not outer:
         return None
     return {"id": f"r/{rid}", "tags": tags, "rings": {"outer": outer, "inner": inner}}
