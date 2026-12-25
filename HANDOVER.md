@@ -11,6 +11,8 @@ The Lindau slice now exists and is live: `http://10.88.88.10:5173/?city=lindau&d
 - Water relation fix: `osm_parse._join_way_rings` chains open multipolygon member ways by endpoint (either orientation), drops unclosed chains; Bodensee `r/1156846` now yields 1 valid outer ring (536,383,741 m², 14,555 pts) + 37 inner rings. Tests added in `pipeline/tests/test_osm_clip.py`; 23/23 pass across `test_osm_clip.py`, `test_osm_layers.py`, `test_water.py`. **No Lindau rebuild run with the water fix**, and the box was NOT expanded.
 - Groundtruth evaluation: `docs/groundtruth-evaluation.md`; recommendation is not to adopt wholesale (R3F/Rapier stack mismatch, CC BY-NC-SA cars and Mixamo people licence risk); use simulation ideas, keep procedural life.
 - A5.10-thin driving audio implemented in `engine/src/audio/driving-audio.ts`: synthesized engine oscillator pitch/filter track speed, engine gain 0 on foot; one CC0 ambience WAV (`engine/assets/audio/ambience-oldtown.wav`, hash `413eb215…`) reproducible with `tools/synth_ambience.py`, ledgered in `engine/assets/ledger.json`. Browser autoplay requires a trusted gesture; verified via CDP real mouse click → `contextState: running`, ambience resource 206, zero exceptions. 6 new hermetic tests (164 total engine tests pass).
+- A7.3-thin physics probe: `make probe CITY=lindau` / `tools/task.py probe --city lindau [--count N] [--seed S]` runs seeded downward rays over the city box through Vite SSR + the runtime `ChunkColliders`/Rapier builder, writes `cities/lindau/qa/probe-report.json`, exits 1 on fall-throughs or height mismatch > 0.2 m. Probe found and fixed three collider defects: terrain overlap/diagonal/decimation (now exact extent, full 1 m grid, rendered anti-diagonal split; decimating 2/4 gave 0.47/1.74 m max deviation), prop colliders not lifted by half height + invisible fountain collider removed, and low architecture classification independent of tolerance. Added `sampleTerrainSurface()` (rendered-triangle height). Lindau 200 drops: pass, 0.000 m max delta; 1000 drops seed 7: pass, 0.055 m (tree crown approximation). `engine/tests/probe.test.ts` covers determinism + 4 negative controls; 173 engine tests pass, typecheck/lint/build green, guard clean, validate lindau ok.
+- Background full pipeline pytest after M2 fix: 228 passed, 5 deprecation warnings (8m46s); timestamp-only `_fixture` artifacts reverted.
 
 **What is NOT verified / still blocked**
 - Real browser feel of car/physics on real GPU: only software WebGL CDP (~1–11 fps) checked; human play at gate GS still needed.
@@ -22,8 +24,8 @@ The Lindau slice now exists and is live: `http://10.88.88.10:5173/?city=lindau&d
 
 **Next move in order**
 1. Human decisions: slice box expansion for lake water; Groundtruth asset stance; then run a Lindau rebuild with the water relation fix and verify water mesh appears/levels are right (water stage/terrain_final/QA).
-2. AS.2 drive-by-hand/AS.3 one activity per playbook (before GS); AS.4/AS.5 calib; human GS gate; only after GS start A1.5 full road burial, A3.5, A4 boat, A5+, A8, A2.4 full.
-3. Commit/push current tree after review (engine realism/life, water relation fix, QA artifacts, docs, STATUS/HANDOVER/PLAYBOOK_FEEDBACK).
+2. Pre-GS AS.2/AS.3: A5.1-thin events/zones/timers, A5.4-thin activity host (`?activity=<id>`, countdown, medal result), A5.6-thin HUD (objective, distance, waypoint arrow, timer, speed), `delivery_run` archetype with schema/requirements, A7.2-thin spatial check + A7.5-thin flow test, one real Lindau activity (`cities/lindau/content/activities/`). Probe A7.3-thin is done.
+3. AS.4/AS.5 calibration; human GS gate; only after GS start A1.5 full road burial, A3.5, A4 boat, A5+, A8, A2.4 full.
 
 Read this after `AGENTS.md` and `STATUS.md`. It is the single place that says where the project stands, what is trustworthy, what is not, and what to do next. Findings and evidence: `REVIEW.md`. Lessons per area: `PLAYBOOK_FEEDBACK.md` (entries R-01…R-12 are new; read the ones for the area you touch).
 
@@ -36,7 +38,7 @@ python3 tools/task.py setup          # venv in pipeline/.venv, pip install -e pi
 pipeline/.venv/bin/python tools/task.py check     # must be green from a CLEAN state; ~70 s; builds the fixture itself
 ```
 Expected: 191 pytest, 115 vitest, typecheck, lint, guard, validator. If the clean-state check is not green, fix that before anything else (R16).
-Other commands: `task.py city --city <id> --area <area>` (fetch → build → qa; exit 3 = manual download), `task.py dev --city _fixture` (Vite at :5173, `?city=_fixture&debug=1`), `python -m citycompiler <city> <init|scout|box|research|fetch|build|qa> …` (run from `pipeline/` or with the venv python from the repo root). `bench/probe/shots/scorecard/release` are still stubs (exit 2, card named).
+Other commands: `task.py city --city <id> --area <area>` (fetch → build → qa; exit 3 = manual download), `task.py dev --city _fixture` (Vite at :5173, `?city=_fixture&debug=1`), `python -m citycompiler <city> <init|scout|box|research|fetch|build|qa> …` (run from `pipeline/` or with the venv python from the repo root). `bench/shots/scorecard/release` are still stubs (exit 2, card named); `probe` is implemented via `tools/probe.py` (A7.3-thin).
 
 ## 3. Environment facts (these cost the first agent hours)
 - The previous container was **Alpine/musl**: no wheels for `rasterio` and `pyosmium`, no Playwright Chromium. The code works around it (numpy/pyproj terrain, XML OSM parser). On Debian/Ubuntu you may `pip install -e "pipeline[geo]"`; do not rewrite working code for that without a reason.
