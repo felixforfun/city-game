@@ -4,7 +4,7 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**AS.1 thin-row table done and pushed (`ec2bc7e`), gate all green. Remaining AS.1: A7.4-thin + M3 shot sheets (blocked on glibc browser), gate GS (human fun check at `http://10.88.88.10:5173/?city=lindau`). ChatGPT is authoring Lindau content files from `research/content-kit.json` (pushed); I validate its output with `tools/validate.py lindau` when it delivers.** A3.5 (tuning track) parked: needs a browser and the human's hands.
+**Unblocking Lindau content: found+fixed real pipeline bug — `clip_osm` dropped standalone tagged nodes (all 89 in-slice shop POIs, real entrances, landmark nodes); fixed in `osm_parse.py`, regression test added to `test_osm_clip.py`. Rebuilding `build --area box:slice --stage pois` now; next: re-export content-kit POIs, author ~25 businesses anchored to real shop POIs (ChatGPT delivered 1 of 20-40), validate, merge, push.**
 
 ## Waiting
 - WAITING FOR GATE Gx: none. Next gate after AS is GS (fun check) — per playbook order AS comes first.

@@ -1,7 +1,7 @@
 {
  "city": "lindau",
- "version": "51342dc-2026-12-25",
- "generated": "2026-12-25T14:26:04+00:00",
+ "version": "c1e07f7-2026-12-25",
+ "generated": "2026-12-25T18:24:27+00:00",
  "area": "box:slice",
  "metrics": {
   "building_coverage": 4.4458,
@@ -35,10 +35,10 @@
    "volume_ok": 2488
   },
   "chunk_sizes": {
-   "total_bytes": 18089785,
+   "total_bytes": 18154942,
    "largest": {
     "id": "c_0_-1",
-    "bytes": 4738450
+    "bytes": 4751999
    },
    "chunks": 9
   },
