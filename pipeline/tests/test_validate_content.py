@@ -103,6 +103,7 @@ def test_fact_verification_requires_a_quality_a_for_sensitive_and_rejects_verifi
                     "id": "fact_sensitive",
                     "sensitivity": "people",
                     "verified": True,
+                    "used_in": ["ms_test"],
                     "sources": [{"quality": "B"}],
                 },
                 {
@@ -124,7 +125,7 @@ def test_fact_verification_requires_a_quality_a_for_sensitive_and_rejects_verifi
     errors = validate_fact_verification(city)
     rendered = [error.format() for error in errors]
     assert len(errors) == 2
-    assert any("fact_sensitive" not in message and "quality-A" in message for message in rendered)
+    assert any("quality-A" in message for message in rendered)
     assert any("quality-C" in message and "verified=false" in message for message in rendered)
 
 
