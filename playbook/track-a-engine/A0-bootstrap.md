@@ -9,7 +9,7 @@ Do:
 1. Create the directory tree from `01-architecture.md` §Repository layout (empty dirs get a `.gitkeep`).
 2. `.gitignore`: `cities/*/build/`, `cities/*/cache/`, `research/cache/`, `node_modules/`, `.venv/`, `.env`, `dist/`, `__pycache__/`, `*.pyc`, `.DS_Store`, `playwright-report/`, `test-results/`.
 3. `.editorconfig` (utf-8, lf, 2 spaces; 4 for `*.py`).
-4. `tools/task.py`: cross-platform task runner with subcommands `setup check dev city shots bench probe scorecard release` (each just prints "not implemented" for now). `Makefile` forwards: `make check` → `python tools/task.py check`, `make city CITY=x AREA=y` → `python tools/task.py city --city x --area y`, etc.
+4. `tools/task.py`: cross-platform task runner with subcommands `setup check dev city shots bench probe scorecard release` (each exits 2 with "not implemented yet (card X)" until its card exists, AGENTS.md R17). `Makefile` forwards: `make check` → `python tools/task.py check`, `make city CITY=x AREA=y` → `python tools/task.py city --city x --area y`, etc.
 5. Ask the human for the code licence (suggest MIT) and record it in DECISIONS.md; add `LICENSE`.
 Check: `make help` (or `python tools/task.py --help`) lists all targets.
 
@@ -56,7 +56,7 @@ Do:
 Check: `python tools/validate.py _fixture` green.
 
 ### A0.8 `make check`  🟢
-Runs in order: `guard_engine.py`, `validate.py --self-test`, `validate.py` for all cities, `pytest pipeline`, `npm run typecheck`, `npm test`, `eslint`. Later phases append `spatial_check.py` and ledger completeness.
+Pytest is hermetic: `pipeline/tests/conftest.py` rebuilds `cities/_fixture/build/` when it is missing or when the hash of the compiler code and fixture inputs changed (`CITYGAME_REBUILD=1` forces it), so a clean clone passes without a manual build (first execution: 17 failures + 18 errors on a clean checkout). Runs in order: `guard_engine.py`, `validate.py --self-test`, `validate.py` for all cities, `pytest pipeline`, `npm run typecheck`, `npm test`, `eslint`. Later phases append `spatial_check.py` and ledger completeness.
 Check: green on a clean clone (also in CI if the human wants GitHub Actions; ask once, record in DECISIONS.md).
 
 ### A0.9 Task driver for local models (recommended with open-weight models)  🟡

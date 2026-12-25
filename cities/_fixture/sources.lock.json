@@ -1,0 +1,26 @@
+{
+  "lod2_manual": [
+    {
+      "file": "cache/manual/lod2/fixture_lod2.gml",
+      "url": "",
+      "retrieved": "2026-12-24",
+      "sha256": "867b0c2595fcaf008d3cd5e9bd7bf37b5ca3017cc7051c6bf0a90a18eab399b2",
+      "crs": "",
+      "licence": "CC0-1.0",
+      "attribution": "synthetic fixture LoD2 (own work)",
+      "modified": true
+    }
+  ],
+  "dem_manual": [
+    {
+      "file": "cache/manual/dem/fixture_dem.tif",
+      "url": "",
+      "retrieved": "2026-12-24",
+      "sha256": "4d4594f4c61f17f53e8cd5cd8f9d8b37371cb624433cb4d8fca4d3f9463f1fe3",
+      "crs": "",
+      "licence": "CC0-1.0",
+      "attribution": "synthetic fixture DEM (own work)",
+      "modified": true
+    }
+  ]
+}

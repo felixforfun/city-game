@@ -115,3 +115,26 @@ def test_init_writes_valid_yaml_without_region() -> None:
     data = new_city_yaml(args)
     assert data["region"] == ""
     assert data["sources"]["osm"] == {"method": "overpass"}
+
+
+def test_init_defaults_use_only_registered_adapters_and_region_sources(tmp_path, monkeypatch) -> None:
+    """Review finding: init used to write the unregistered adapter `osm_extrude`."""
+    import argparse
+
+    from citycompiler.__main__ import new_city_yaml
+    from citycompiler.sources import ADAPTERS
+
+    for country, region, bld, ter, locales in [
+        ("DE", "BY", "lod2_de_by", "dgm1_de_by", ["de", "en"]),
+        ("DE", "NW", "lod2_de_nw", "dgm1_de_nw", ["de", "en"]),
+        ("DE", "HE", "lod2_de_he", "dgm1_de_he", ["de", "en"]),
+        ("DE", "SN", "lod2_manual", "copernicus_glo30", ["de", "en"]),
+        ("GB", "", "lod2_manual", "copernicus_glo30", ["en"]),
+    ]:
+        data = new_city_yaml(argparse.Namespace(city="x", name="X", country=country, region=region,
+                                                crs="EPSG:25832"))
+        assert data["sources"]["buildings"]["adapter"] == bld
+        assert data["sources"]["terrain"]["adapter"] == ter
+        assert data["locales"] == locales
+        for kind in ("buildings", "terrain"):
+            assert data["sources"][kind]["adapter"] in ADAPTERS

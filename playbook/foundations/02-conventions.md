@@ -16,6 +16,7 @@ Metres, seconds, kilograms, m/s (UI shows km/h), degrees in data, radians in cod
 ## Chunk grid
 - `S = frame.chunk_size_m` (default 250).
 - `ix = floor(x / S)`, `iz = floor(z / S)`; id `c_{ix}_{iz}`, e.g. `c_-2_3`.
+- **Vertex layout, literally**: every `POSITION` triple in every GLB (buildings, roads, water, props) is `[x, height, z]` in game axes (x east, **y up**, z south). A first build wrote roads and water as `[x, z, height]` and buildings as `[x, height, z]`; both rendered fine in their own tests and only the engine exposed it. A regression test on every producer is required (`test_game_axis_vertex_order`).
 - Every feature belongs to exactly one chunk: buildings by footprint centroid; lines and areas are clipped at chunk edges; props by position. Terrain samples include the shared border row and column, so neighbours match.
 - Oversize features (a building or landmark whose bounding box reaches more than 60 m beyond its owning chunk: halls, stadiums, big castles) go to `build/large/` instead: one file per LOD, listed in `manifest.large` with its bounding box. The streamer treats each one as a small chunk of its own, by distance to its bounding box.
 

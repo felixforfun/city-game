@@ -1,0 +1,159 @@
+{
+  "id": "bus",
+  "class": "car",
+  "model": null,
+  "mass": 9000,
+  "chassis": {
+    "halfExtents": [
+      1.3,
+      1.35,
+      5.5
+    ],
+    "offset": [
+      0,
+      1.2,
+      0
+    ],
+    "centerOfMass": [
+      0,
+      -0.35,
+      0
+    ]
+  },
+  "wheels": {
+    "positions": [
+      [
+        -1.05,
+        0,
+        -3.3
+      ],
+      [
+        1.05,
+        0,
+        -3.3
+      ],
+      [
+        -1.05,
+        0,
+        2.4
+      ],
+      [
+        1.05,
+        0,
+        2.4
+      ]
+    ],
+    "front": [
+      0,
+      1
+    ],
+    "driven": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "radius": 0.5,
+    "suspensionRestLength": 0.5,
+    "maxSuspensionTravel": 0.4,
+    "suspensionStiffness": 24,
+    "compressionDamping": 3.2,
+    "relaxationDamping": 4.4,
+    "maxSuspensionForce": 450000,
+    "frictionSlipFront": 1.2,
+    "frictionSlipRear": 1.2,
+    "sideFrictionStiffness": 1.0
+  },
+  "steering": {
+    "maxAngleRad": 0.5,
+    "rateRadPerS": 1.6,
+    "speedSensitivity": 0.55,
+    "fullSensitivitySpeed": 30
+  },
+  "engine": {
+    "forceCurve": [
+      [
+        0,
+        24000
+      ],
+      [
+        5,
+        22500
+      ],
+      [
+        10,
+        17500
+      ],
+      [
+        15,
+        12500
+      ],
+      [
+        20,
+        7500
+      ],
+      [
+        24,
+        2500
+      ],
+      [
+        26,
+        0
+      ]
+    ],
+    "reverseForce": 10800,
+    "reverseMaxSpeed": 8,
+    "handbrakeRearGrip": 0.35,
+    "topSpeedCap": 26,
+    "brakeDecelG": 0.45,
+    "handbrakeDecelG": 0.4
+  },
+  "aero": {
+    "dragK": 3.0,
+    "rollingResistance": 700,
+    "downforceK": 0.5
+  },
+  "assists": {
+    "yawDamping": 15000,
+    "antiRoll": 40000,
+    "autoRightSeconds": 2.0
+  },
+  "damage": {
+    "thresholdN": 243000,
+    "impulsePerHealth": 800,
+    "lightSmokeAt": 70,
+    "heavySmokeAt": 30,
+    "heavyPowerScale": 0.5
+  },
+  "seat": [
+    -0.6,
+    1.35,
+    -4.2
+  ],
+  "chaseCamera": {
+    "distanceMin": 5.5,
+    "distanceMax": 8,
+    "fovMin": 70,
+    "fovMax": 82
+  },
+  "tests": {
+    "accelKmh": 50,
+    "accelS": [
+      7,
+      14
+    ],
+    "topSpeedKmh": [
+      75,
+      95
+    ],
+    "brakeFromKmh": 50,
+    "brakeMaxM": 24,
+    "turnAtKmh": 15,
+    "turnCircleM": [
+      16,
+      26
+    ],
+    "rollMaxDeg": 12,
+    "settleS": 2.2
+  }
+}

@@ -40,6 +40,9 @@ A0 bootstrap → first city's intake and pilot choice (B0, G0) → **vertical sl
 
 Order: A0 → A1.1–A1.3 + A1.15 → B0 and G0 for the first city → AS (MA0.5 → MA0.7 → MA0.8) → GS → the rest of MA0 and the first city's B1 research → remaining A1 ∥ A2 → A3 → A5 → A6 → A8 → A4.1 → MA1. A7 grows alongside from A0 on.
 
+## Order is a rule, not a suggestion
+The path above is enforced by AGENTS.md R18. First execution lesson: an agent built A1 and A2 in full on the fixture before the vertical slice, so the first real city and the fun check (GS) were still missing after ~25 cards. Don't start a card from a later milestone while an earlier milestone is open; if you think the order is wrong, write it in PLAYBOOK_FEEDBACK.md and ask.
+
 ## City order
 1. **Lindau, the reference city.** The legacy prototype is a known reference: migration tasks M2 and M3 compare the new pipeline with the old Maximilianstraße build (inside the slice when the slice box contains it). Pilot area: the island, chosen with the B1 known-city shortcut.
 2. **Wiesbaden, the portability test.** Tag `pre-wiesbaden` before its B0. Its pilot must reach G3 without changes to `engine/`, `pipeline/`, `tools/` or `schemas/`: at G3, `git diff --stat pre-wiesbaden -- engine pipeline tools schemas` may show only planned work (such as the Hesse adapters listed in A1.3) or Engine Requests that are generic, pass the fixture-city tests and are logged as portability defects in `cities/wiesbaden/RETRO.md`. Target: zero defects. Passing = milestone **MP**.

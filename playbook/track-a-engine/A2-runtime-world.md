@@ -25,9 +25,11 @@ Do: `CityPack.load(city)` fetches `build/manifest.json`, `content/**` index, i18
 2. Priority = distance − 0.5 × (velocity · direction-to-chunk) × 2 s lookahead.
 3. At most 4 concurrent fetches; GLB via `GLTFLoader` + `MeshoptDecoder`; terrain decoded in a worker.
 4. Swap LODs without popping holes: keep the old LOD until the new one is in the scene.
-5. LRU cache of recently unloaded chunks (default 12); dispose geometry, materials and textures; assert with `renderer.info.memory` in debug.
+5. LRU cache of recently unloaded chunks (cache key = chunk id **and** lod, otherwise a cached L0 is returned for an L1 request) (default 12); dispose geometry, materials and textures; assert with `renderer.info.memory` in debug.
 6. Emit events `chunk:loaded`, `chunk:unloaded` (physics colliders subscribe, A3.1).
 Check: e2e: fly a 3 km straight line on the fixture at 30 m/s; no frame > 50 ms caused by loading (bench overlay), memory returns to within 10 % after flying back.
+
+Version note (first execution): three r188 has no `PCFSoftShadowMap`, and the default shadow-camera far plane (500 m) clips a city-scale sun; use near 50 / far 2000 and `normalBias` 0.5. Verify removed APIs against the installed version (R8).
 
 ### A2.3 Terrain  🟡
 Do: grid geometry from `terrain.bin` (+ 2 m skirts on all edges), normals from the heightfield; ground material samples `ground.png` (nearest) with blending at class borders; one CC0 texture set per class (Poly Haven/ambientCG, ledgered in `engine/assets/ledger.json`); world-scale UVs; slope-based rock blend above 35°.

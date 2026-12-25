@@ -1,0 +1,155 @@
+{
+  "id": "tractor",
+  "class": "car",
+  "model": null,
+  "mass": 3500,
+  "chassis": {
+    "halfExtents": [
+      1.1,
+      0.55,
+      1.7
+    ],
+    "offset": [
+      0,
+      0.6,
+      0
+    ],
+    "centerOfMass": [
+      0,
+      -0.25,
+      0
+    ]
+  },
+  "wheels": {
+    "positions": [
+      [
+        -0.95,
+        0,
+        -1.1
+      ],
+      [
+        0.95,
+        0,
+        -1.1
+      ],
+      [
+        -0.95,
+        0,
+        1.0
+      ],
+      [
+        0.95,
+        0,
+        1.0
+      ]
+    ],
+    "front": [
+      0,
+      1
+    ],
+    "driven": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "radius": 0.55,
+    "suspensionRestLength": 0.4,
+    "maxSuspensionTravel": 0.3,
+    "suspensionStiffness": 34,
+    "compressionDamping": 3.2,
+    "relaxationDamping": 4.4,
+    "maxSuspensionForce": 160000,
+    "frictionSlipFront": 1.4,
+    "frictionSlipRear": 1.6,
+    "sideFrictionStiffness": 1.0
+  },
+  "steering": {
+    "maxAngleRad": 0.62,
+    "rateRadPerS": 1.8,
+    "speedSensitivity": 0.55,
+    "fullSensitivitySpeed": 30
+  },
+  "engine": {
+    "forceCurve": [
+      [
+        0,
+        9000
+      ],
+      [
+        3,
+        8500
+      ],
+      [
+        6,
+        6500
+      ],
+      [
+        9,
+        3500
+      ],
+      [
+        11,
+        800
+      ],
+      [
+        12,
+        0
+      ]
+    ],
+    "reverseForce": 4050,
+    "reverseMaxSpeed": 8,
+    "handbrakeRearGrip": 0.35,
+    "topSpeedCap": 12,
+    "brakeDecelG": 0.5,
+    "handbrakeDecelG": 0.5
+  },
+  "aero": {
+    "dragK": 2.0,
+    "rollingResistance": 600,
+    "downforceK": 0.3
+  },
+  "assists": {
+    "yawDamping": 4000,
+    "antiRoll": 14000,
+    "autoRightSeconds": 2.0
+  },
+  "damage": {
+    "thresholdN": 94500,
+    "impulsePerHealth": 800,
+    "lightSmokeAt": 70,
+    "heavySmokeAt": 30,
+    "heavyPowerScale": 0.5
+  },
+  "seat": [
+    -0.35,
+    1.55,
+    0.3
+  ],
+  "chaseCamera": {
+    "distanceMin": 5.5,
+    "distanceMax": 8,
+    "fovMin": 70,
+    "fovMax": 82
+  },
+  "tests": {
+    "accelKmh": 30,
+    "accelS": [
+      3.5,
+      9
+    ],
+    "topSpeedKmh": [
+      35,
+      48
+    ],
+    "brakeFromKmh": 30,
+    "brakeMaxM": 9,
+    "turnAtKmh": 8,
+    "turnCircleM": [
+      7,
+      12
+    ],
+    "rollMaxDeg": 18,
+    "settleS": 1.8
+  }
+}

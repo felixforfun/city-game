@@ -79,5 +79,14 @@ The playbook assumes your strongest local model follows precise instructions wel
 - **Escalating without a frontier model.** For 🔴 cards or BLOCKED tasks: (1) run the card with your largest local model, slower is fine; (2) split it into sub-cards (`A2.4a`, `A2.4b`, …) in STATUS.md, each with its own check, sharing the parent's "Done when"; (3) pair with the human for 30 minutes on the failing check; (4) only if you choose to, one hosted-model call for that single card. Nothing in the playbook requires it.
 - **Calibrate early.** The vertical slice (AS) records in `MODEL_CALIBRATION.md` how your models did on the first 🔴 cards (attempts, escalations, human minutes). Route the rest of Track A by that evidence, not by guesses.
 
+## Lessons from the first execution (v1.2)
+A local model executed A0–A3.3 (≈25 cards) and a review followed. What to expect and what changed:
+- **It follows cards well and checks poorly.** Everything it built passed its own tests, yet a clean clone failed 35 tests, `fetch` was a stub behind a "done" card, and a car test compared 1.5° with 1.6° of roll. Hence R16–R17 and the rule that review re-runs checks from a clean state.
+- **It reorders silently.** It built A1/A2 completely before the vertical slice. Hence R18 and the order section in PLAYBOOK.md.
+- **STATUS.md rots.** 37 KB, duplicated headings, entries out of order. Hence R19.
+- **Honest deviations are gold.** Its PLAYBOOK_FEEDBACK entries (axis order, earcut ring semantics, seam bug, Rapier heightfield defect) were accurate and several became card changes. Keep R20.
+- **Environment.** Chromium (Playwright) does not run on Alpine/musl containers; use a Debian/Ubuntu container or the host for anything visual. Without a browser, visual cards cannot be verified: park them, don't mark them done.
+- **Review pattern that worked:** clean-state `make check`, rebuild-and-diff the generated data, then print measured values for every numeric test.
+
 ## Recording what you learn
 Each city gets `cities/<c>/RETRO.md`: actual agent hours per phase, human minutes per gate, what broke, what the playbook should change. Proposed playbook edits go to `PLAYBOOK_FEEDBACK.md`; the human merges them into `playbook/` between cities. `tools/effort.py` uses RETRO numbers to recalibrate estimates.

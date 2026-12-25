@@ -60,20 +60,50 @@ def build_parser() -> argparse.ArgumentParser:
                           help="merge into content/landmarks.json (landmarks)")
     research.add_argument("--n", type=int, default=20)
 
-    for name in ("fetch", "qa"):
-        stub = sub.add_parser(name, help=f"{name} (not implemented yet)")
-        stub.add_argument("city", nargs="?", default="")
+    qa = sub.add_parser("qa", help="geodata QA report (= build --stage qa)")
+    qa.add_argument("city")
+    qa.add_argument("--area", default="all", help="pilot|district:<id>|all|box:<name>")
+
+    fetch = sub.add_parser("fetch", help="download source data into cities/<c>/cache/")
+    fetch.add_argument("city")
+    fetch.add_argument("--area", default="pilot", help="pilot|district:<id>|all|box:<name>")
+    fetch.add_argument("--only", default="", choices=["", "osm", "buildings", "terrain"],
+                       help="restrict to one source kind")
     return parser
 
 
 # -- init ----------------------------------------------------------------------
+# B0.3: default source adapters by country/region. Only registered adapters may appear
+# here (a first version wrote the unregistered `osm_extrude`, which broke `fetch`).
+DE_STATE_ADAPTERS = {"BY": ("lod2_de_by", "dgm1_de_by"), "NW": ("lod2_de_nw", "dgm1_de_nw"),
+                     "HE": ("lod2_de_he", "dgm1_de_he")}
+DEFAULT_LOCALE = {"DE": "de", "AT": "de", "CH": "de", "FR": "fr", "IT": "it", "ES": "es", "NL": "nl"}
+
+
+def default_sources(country: str, region: str) -> dict:
+    sources: dict = {"osm": {"method": "overpass"}}
+    pair = DE_STATE_ADAPTERS.get(region.upper()) if country.upper() == "DE" else None
+    if pair:
+        sources["buildings"] = {"adapter": pair[0]}
+        sources["terrain"] = {"adapter": pair[1]}
+        sources["terrain_background"] = {"adapter": "copernicus_glo30"}
+    else:
+        # no automated 3D source known: manual folders until an adapter exists (Engine Request)
+        sources["buildings"] = {"adapter": "lod2_manual", "params": {
+            "folder": "cache/manual/lod2_manual", "fallback_osm": True,
+            "licence": "TODO", "attribution": "TODO", "url": "TODO"}}
+        sources["terrain"] = {"adapter": "copernicus_glo30"}
+    return sources
+
+
 def new_city_yaml(args: argparse.Namespace) -> dict:
+    local = DEFAULT_LOCALE.get(args.country.upper(), "en")
     return {
         "id": args.city,
         "name": args.name,
         "country": args.country.upper(),
         "region": args.region,
-        "locales": ["en"],
+        "locales": [local] if local == "en" else [local, "en"],
         "profile": "desktop",
         "seed": 1,
         "frame": {
@@ -85,11 +115,7 @@ def new_city_yaml(args: argparse.Namespace) -> dict:
             "chunk_size_m": 250,
             "frozen": False,
         },
-        "sources": {
-            "osm": {"method": "overpass"},
-            "buildings": {"adapter": "osm_extrude"},
-            "terrain": {"adapter": "copernicus_glo30"},
-        },
+        "sources": default_sources(args.country, args.region),
         "districts": {"method": "osm_admin", "admin_levels": [10]},
         "pilot": {"selection": None, "ring_l1_m": 250, "ring_l2_m": 2500},
         "art": {"style": "stylized_real"},
@@ -112,7 +138,8 @@ def cmd_init(args: argparse.Namespace) -> int:
     for sub in CONTENT_DIRS:
         (pack / "content" / sub).mkdir()
     (pack / "content" / "facts.json").write_text(json.dumps({"facts": []}, indent=2) + "\n")
-    (pack / "content" / "i18n" / "en.json").write_text(json.dumps({}, indent=2) + "\n")
+    for loc in data["locales"]:
+        (pack / "content" / "i18n" / f"{loc}.json").write_text(json.dumps({}, indent=2) + "\n")
     (pack / "districts.json").write_text(json.dumps({"districts": []}, indent=2) + "\n")
     (pack / "ledger.json").write_text(json.dumps({"assets": []}, indent=2) + "\n")
     (pack / "city.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
@@ -337,6 +364,13 @@ READY_STAGES = {"terrain_raw", "roads", "water", "terrain_final", "buildings",
 
 def cmd_build(args: argparse.Namespace) -> int:
     city = config.load(args.city)
+    if not args.area.startswith("box:") and not config.district_polygons(city):
+        # hidden prerequisite found in review: districts must exist before any non-box build
+        print("build: no district geometry yet - running `scout --step districts` first")
+        rc = cmd_scout(argparse.Namespace(city=args.city, step="districts"))
+        if rc != 0:
+            return rc
+        city = config.load(args.city)
     area = config.resolve_area(city, args.area)
     if args.stage and args.stage not in STAGES:
         print(f"build: stage {args.stage!r} not implemented yet")
@@ -422,6 +456,16 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_qa(args: argparse.Namespace) -> int:
+    return cmd_build(argparse.Namespace(city=args.city, area=args.area, stage="qa"))
+
+
+def cmd_fetch(args: argparse.Namespace) -> int:
+    from .process import fetch
+
+    return fetch.run_fetch(args.city, args.area, args.only)
+
+
 def cmd_stub(args: argparse.Namespace) -> int:
     print(f"{args.command}: not implemented")
     return 2
@@ -443,7 +487,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.print_help(sys.stderr)
         return 2
     handlers = {"init": cmd_init, "scout": cmd_scout, "box": cmd_box,
-                "build": cmd_build, "research": cmd_research}
+                "build": cmd_build, "research": cmd_research,
+                "qa": cmd_qa, "fetch": cmd_fetch}
     try:
         return handlers.get(args.command, cmd_stub)(args)
     except config.ConfigError as exc:

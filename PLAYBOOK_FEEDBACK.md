@@ -2,6 +2,67 @@
 
 Concerns or suggested improvements to `playbook/` go here (one entry per concern).
 
+## Review entries 2026-12-24 (written by the review session; format: symptom / cause / fix / how to detect it next time)
+
+### R-01 A clean clone failed 17 tests and errored 18 more
+- symptom: `task.py check` red on a fresh checkout; `FileNotFoundError: cities/_fixture/build/work/roads/meshes.npz` and similar.
+- cause: tests read the gitignored generated `build/` of the fixture and nothing built it. The build-data zip that travelled with the repo was also stale (16 chunks; current code writes 14).
+- fix: `pipeline/tests/conftest.py` rebuilds on a missing/stale input hash. Playbook A0.8 and AGENTS.md R16 now require hermetic tests.
+- detect: `rm -rf cities/_fixture/build && python tools/task.py check` must be green. Do it before declaring any phase done.
+
+### R-02 `fetch` and `qa` were stubs behind "done" cards; stubs exited 0
+- symptom: AGENTS.md says `make city` = fetch + build + qa, but `fetch` printed "not implemented", `qa` too, and `task.py city/dev/shots/bench/probe` printed the same and returned 0.
+- cause: the stubs came from A0.1/A0.3, and A1 was "done" on the fixture, whose inputs are local files, so fetching was never needed.
+- fix: `fetch` implemented, `qa` aliased, `task.py city/dev` wired, remaining stubs exit 2 and name their card (R17).
+- detect: `grep -rn "not implemented" tools pipeline/citycompiler` after every phase; any hit must be a card that is still open.
+- caveat: `fetch` against live servers is **unverified** (tests mock the network). The Geofabrik PBF + osmium-clip path has never run.
+
+### R-03 Hidden prerequisite: `build` needed `scout --step districts` first
+- symptom: `build --area all` on a clean city: "no district geometry ... run scout --step districts first".
+- fix: `build` runs the districts step itself when geometry is missing (box areas never need it).
+- detect: run the documented command sequence on a clean city pack, not on a pack that has already been built.
+
+### R-04 `init` wrote an adapter that does not exist
+- symptom: every new city got `sources.buildings.adapter: osm_extrude`, which is not registered, so `fetch` would fail.
+- fix: region-based defaults using registered adapters only; locales [local language, en]; test added.
+- detect: a test that instantiates every adapter named by `init` output (now in test_config.py).
+
+### R-05 The agent skipped the vertical slice and built A1/A2 in full first
+- symptom: after ~25 cards there was no Lindau city pack, no G0, no real-data run and no fun check.
+- cause: STATUS.md "next" followed card order (A-numbers), not the playbook order (AS before A1.x beyond A1.3).
+- fix: AGENTS.md R18 and PLAYBOOK.md §Order is a rule. HANDOVER.md now states the order explicitly.
+- detect: compare STATUS.md "Current task" with PLAYBOOK.md §Order at each session start.
+
+### R-06 STATUS.md rotted (37 KB, duplicated headings, out of order)
+- fix: archived to docs/archive/, replaced by a 3 KB version; R19 caps entries at ~600 characters and forbids duplicate headings.
+
+### R-07 A "stop when speed < 0.2" loop never ended: holding brake reverses (car tests)
+- symptom: brake-distance measurements of 170–260 m for some vehicles and 3.7 m for others, non-monotonic in brake force.
+- cause: at standstill the brake input is mapped to reverse (arcade mapping), so the car drives backwards and `speedMs` never stays below 0.2; the earlier car test only passed because it happened to cross zero between two steps.
+- fix: stop conditions use `forwardSpeed`; lower and upper bounds on the distance so a teleport-stop cannot pass either.
+- detect: print the measured value next to the window for every numeric test (R16).
+
+### R-08 Two vacuous tests passed whatever the code did
+- anti-roll sign test compared 1.5° with 1.6°; slope test put the car 5 m from the slab's lower edge so it fell off. Both were green.
+- fix: rewrote them (in-air roll test with reversed-sign control; negative control "slides without the handbrake").
+- detect: R16: run each test against a deliberately wrong parameter once.
+
+### R-09 Rapier 0.21 behaviours (all measured; details in the A3 card and engine/assets/vehicles/README.md)
+- positive wheel steering turns left; axle +x drives toward −z; `frictionSlip` is not a coefficient (default flips the car); wheel brake is mass-dependent, not friction-limited, saturating at ~1.4 g; brake leaves 0.04 m/s creep on slopes; the query pipeline only sees colliders added before the last `world.step()`; `ColliderDesc.heightfield` is broken for non-flat fields; `setIndexForwardAxis` is a *setter named like a method* in the typings.
+
+### R-10 Build output directory is not cleaned; apron chunks are not in the manifest
+- symptom: 35 chunk folders on disk, 14 in `manifest.json`; switching `--area` leaves old files (e.g. an old `l0.glb` of a chunk that is no longer listed).
+- cause: `terrain_final`/`ground` write all apron chunks (background ring), `build` never deletes.
+- fix: documented: **the manifest is the source of truth**; the release step (B10.6) must copy files by manifest. Optionally add `build --clean` later.
+- detect: compare `ls build/chunks | wc -l` with `jq '.chunks|length' build/manifest.json` before packaging.
+
+### R-11 Environment: rasterio and pyosmium are not installable on Alpine/musl
+- the agent implemented numpy/pyproj/XML replacements (accepted). On a Debian/Ubuntu container the intended libraries install from wheels (`pip install -e "pipeline[geo]"`). The XML OSM parser is fine for boxes; for a Geofabrik-sized PBF, `osmium extract` (the CLI) clips to XML first, which `fetch` does.
+- browser: Playwright's Chromium does not run on musl; the first agent used a sidecar Chrome over CDP (~4 fps). Prefer a glibc container.
+
+### R-12 What the first agent did well (keep doing it)
+- honest deviation notes with evidence (axis order, earcut ring semantics, DEM seam bug, heightfield defect); regression tests for every bug it found; deterministic test rigs (driving player.update + world.step directly instead of real time); reading installed type definitions (R8).
+
 ## 2026-12-24 A1.7: fixture LoD2 GML had no semantic surface classification
 - The card assumes CityGML surfaces arrive as `bldg:GroundSurface/WallSurface/RoofSurface`, but the fixture GML shipped bare `gml:Polygon` elements inside `gml:surfaceMember`, so `read_lod2` returned kind `unclassified` for all 24 polygons and the buildings stage had nothing to classify. Since the fixture is our own synthetic source, the file now wraps every polygon in its semantic element, classified by geometry (zero horizontal projected area → WallSurface; horizontal at global min height → GroundSurface; else RoofSurface). Real CityGML (e.g. LoD2 city models) always carries these elements; a production source without them would need a geometric fallback classifier in the reader.
 

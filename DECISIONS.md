@@ -2,6 +2,42 @@
 
 One entry per decision, newest first. Gate decisions use the title `G<n> <city> <date>`.
 
+## 2026-12-24 G0 lindau (partial): pilot, profile, art, vehicles, locales
+- decided (human, in chat): pilot = the island (Lindau Insel, 0.68 km²); profile `desktop`; art `stylized_real`; pilot vehicles on foot + car + boat; locales de + en. Memory interview postponed. Vertical slice order accepted (Lindau intake + slice before A3.5/A4).
+- why: playbook B1 known-city shortcut; the island has little car road (mostly footways/pedestrian streets), so the slice box must include the road bridge and a mainland stretch (README step 3).
+- NOT decided yet: frame freeze (needs real data), official Bodensee gauge level, district id of the island.
+- by: human; recorded by review session
+- affects: cities/lindau/city.yaml, cities/lindau/README.md
+
+## 2026-12-24 Brake strength is specified as deceleration in g (A3.4)
+- decided: vehicle definitions use `engine.brakeDecelG` / `handbrakeDecelG`; `Car` converts with `BRAKE_UNITS_PER_G = 6.6`. The raw `brakeForce`/`handbrakeForce` fields are gone.
+- why: measured on rapier3d-compat 0.21.0 (1100–9000 kg): the wheel brake is not friction-limited (3 g from 100 km/h) and its units scale with mass; decel in g ≈ 6.6 × brake / mass up to ~1.4 g, then it saturates. A physical unit makes definitions comparable and tests meaningful.
+- by: agent (review session, A3.4/A3.6)
+- affects: engine/assets/vehicles/*.json, src/vehicles/{car,vehicle-def}.ts
+
+## 2026-12-24 Tyre friction 1.5/1.3 and a parking lock (A3.4)
+- decided: `frictionSlipFront/Rear` = 1.5/1.3 for car_compact (1.2–1.6 for heavier ones); the handbrake also damps horizontal chassis velocity (×0.2/step) below 1 m/s on ≥3 grounded wheels.
+- why: Rapier's default friction gives 3–6 g lateral and flips the car at 110 km/h with full lock; the wheel brake leaves a 0.04 m/s creep on a 20 % slope, the card wants < 0.1 m in 5 s.
+- by: agent (review session)
+- affects: car_compact.json, car.ts (PARK_SPEED, PARK_DAMP)
+
+## 2026-12-24 Tests are hermetic: conftest rebuilds the fixture build when stale
+- decided: `pipeline/tests/conftest.py` hashes the compiler code + fixture inputs and runs `build --area all` when `cities/_fixture/build/` is missing or the hash differs (`CITYGAME_REBUILD=1` forces it).
+- why: a clean checkout failed 17 tests + 18 errors because tests read gitignored build output (the build-data zip handed over with the repo was also stale: 16 chunks vs 14 now).
+- by: agent (review session)
+- affects: pipeline/tests/conftest.py, A0.8 card (playbook v1.2)
+
+## 2026-12-24 Unimplemented commands exit 2; `qa`, `fetch`, auto-districts (AGENTS R17)
+- decided: stub `task.py` targets exit 2 and name their card; `citycompiler qa` = `build --stage qa`; `build` runs `scout --step districts` when no district geometry exists; `fetch` implemented (osm via Overpass or Geofabrik PBF + osmium clip, state/DEM adapters report manual downloads with exit 3, sha256 + licence into sources.lock.json).
+- why: stubs that print "not implemented" and exit 0 look like success to a driver script; `fetch` was a stub behind "done" cards, so the real-data path had never run.
+- by: agent (review session)
+- affects: tools/task.py, pipeline/citycompiler/{__main__.py,process/fetch.py}; **fetch against live servers is untested** (mocked in tests/test_fetch.py)
+
+## 2026-12-24 `init` writes only registered adapters, region-based (B0.3)
+- decided: `init` picks `lod2_de_by/dgm1_de_by` (BY), `_nw`, `_he` for DE states, else `lod2_manual` + `copernicus_glo30`; locales = [local language, en].
+- why: it wrote the unregistered adapter `osm_extrude`, so `fetch` failed on every new city.
+- by: agent (review session)
+
 ## 2026-12-24 CI runs `check` on GitHub Actions (A0.8)
 - decided: yes — `.github/workflows/check.yml` runs `python tools/task.py check` on every push to `main` and on PRs (ubuntu-latest, Python 3.12, Node 26; deps via `pip install -e pipeline[dev]` + `npm ci`; no Playwright browser download since `check` runs no e2e).
 - why: the A0.8 card asks the human once; answered in session.

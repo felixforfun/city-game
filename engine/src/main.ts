@@ -21,6 +21,7 @@ import {
 import { OnFootController } from "./world/character-controller";
 import { FollowCamera } from "./world/spring-arm";
 import { createInputBindings } from "./input/bindings";
+import { installDriving, type Driving } from "./vehicles/driving";
 
 const params = parseParams(window.location.search);
 const profile = resolveProfile(params.profile || "desktop");
@@ -32,7 +33,10 @@ const shell = createShell(profile);
 const { scene, camera, sun } = shell;
 const physicsWorld = await createPhysicsWorld();
 const physics = await createPhysicsDemo(physicsWorld.world);
-shell.onStep(() => physics.step());
+// A3.4: once driving is installed the vehicle system owns world.step (it needs
+// the contact-force queue for damage); until then the A0 demo step runs.
+let driving: Driving | null = null;
+shell.onStep(() => { if (!driving) physics.step(); });
 
 // A3.2: the player. Spawned once the city loads (on the terrain).
 const player = new OnFootController(physicsWorld.world, physicsWorld.playerGroups);
@@ -97,6 +101,7 @@ void (async () => {
             const spawnH = colliders.terrainHeight(cx, cz);
             if (spawnH !== null) {
               player.spawn(cx, spawnH, cz);
+              driving?.spawnCar(cx + 6, spawnH, cz, 0);
               playerMesh.visible = true;
               controls.target.set(cx, spawnH + 1.2, cz);
               camera.position.set(cx + 14, spawnH + 9, cz + 26);
@@ -174,6 +179,10 @@ void (async () => {
     const followCam = new FollowCamera(camera, physicsWorld.world, player.collider, {
       distance: 4.5,
     });
+    driving = installDriving({
+      scene, camera, physics: physicsWorld, player,
+      groundQuery: (x, z) => colliders.terrainHeight(x, z),
+    });
     followCam.yaw = 0.5;   // boom back toward +x/+z at spawn
     followCam.pitch = 0.25;
     controls.enabled = false;
@@ -234,7 +243,14 @@ void (async () => {
     };
     shell.onStep(() => {
       const fired = input.takeActions();
-      if (fired.includes("camera")) applyCameraMode();
+      if (fired.includes("enter")) {
+        driving?.toggle();
+        if (!driving?.isDriving) applyCameraMode();
+      }
+      if (fired.includes("camera")) {
+        if (driving?.isDriving) driving.cam.cycleMode();
+        else applyCameraMode();
+      }
     });
 
     // fixed-step controller update; camera-relative wish direction
@@ -246,6 +262,8 @@ void (async () => {
       wish.y = 0;
       wish.normalize();
       right.set(-wish.z, 0, wish.x);
+      if (driving) driving.step(1 / FIXED_STEP_HZ, st); // drives the car and steps the world
+      if (driving?.isDriving) return; // the on-foot body is disabled while driving
       player.update(1 / FIXED_STEP_HZ, {
         moveX: wish.x * st.moveY + right.x * st.moveX,
         moveZ: wish.z * st.moveY + right.z * st.moveX,
@@ -260,7 +278,10 @@ void (async () => {
       // player mesh + camera follow the capsule
       const p = player.body.translation();
       playerMesh.position.set(p.x, p.y, p.z);
-      if (followCam.mode === "orbit") {
+      if (driving?.frame(dt)) {
+        playerMesh.visible = false;
+        controls.enabled = false;
+      } else if (followCam.mode === "orbit") {
         controls.target.set(p.x, p.y + 0.4, p.z);
         controls.update();
       } else {
@@ -284,6 +305,7 @@ void (async () => {
       window.__world = physicsWorld.world;
       window.__rapier = RAPIER;
       window.__followCam = followCam;
+      window.__driving = driving ?? undefined;
       window.__v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
     }
     const total = pack.manifest.chunks.length;

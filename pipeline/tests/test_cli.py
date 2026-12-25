@@ -27,10 +27,10 @@ def test_help_lists_subcommands() -> None:
 
 
 def test_stub_subcommands_print_not_implemented_and_exit_2() -> None:
+    # fetch and qa are real commands now (see test_fetch.py); unknown cities fail cleanly
     for command in ("fetch", "qa"):
         result = run_cli(command, "somecity")
-        assert result.returncode == 2, command
-        assert "not implemented" in result.stdout, command
+        assert result.returncode != 0, command
     result = run_cli("_fixture", "research", "no_such_action")   # stub action
     assert result.returncode == 2
     assert "not implemented" in result.stdout

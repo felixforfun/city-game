@@ -66,9 +66,40 @@ TARGETS = [
 ]
 
 
+NOT_IMPLEMENTED_CARD = {
+    "shots": "A7.4", "bench": "A7.6", "probe": "A7.3", "scorecard": "A7.7", "release": "B10.6",
+}
+
+
 def not_implemented(target: str) -> int:
-    print(f"{target}: not implemented")
+    """Exit 2 (not 0): a stub must never look like a passing step to a driver script."""
+    card = NOT_IMPLEMENTED_CARD.get(target, "?")
+    print(f"{target}: not implemented yet (card {card})", file=sys.stderr)
+    return 2
+
+
+def city(city_id: str, area: str) -> int:
+    """`make city CITY=x AREA=y`: fetch -> build -> qa. Exit 3 = manual download needed."""
+    if not city_id or not area:
+        print("city: need --city <id> and --area <pilot|district:<id>|all|box:<name>>", file=sys.stderr)
+        return 2
+    py = venv_python()
+    base = [py, "-m", "citycompiler", city_id]
+    for step in (["fetch", "--area", area], ["build", "--area", area], ["qa", "--area", area]):
+        print("+", " ".join(step), flush=True)
+        rc = subprocess.run([*base, *step], cwd=ROOT / "pipeline").returncode
+        if rc != 0:
+            print(f"city: `{step[0]}` exited {rc}"
+                  + (" (manual download needed: see the list above)" if rc == 3 else ""), file=sys.stderr)
+            return rc
     return 0
+
+
+def dev(city_id: str) -> int:
+    """`make dev CITY=x`: Vite dev server; open the printed URL."""
+    cid = city_id or "_fixture"
+    print(f"dev: http://localhost:5173/?city={cid}&debug=1", flush=True)
+    return subprocess.run([*npm_cmd(), "--prefix", "engine", "run", "dev"], cwd=ROOT).returncode
 
 
 def setup() -> int:
@@ -105,12 +136,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     dev = sub.add_parser("dev")
     dev.add_argument("--city", default="", help="city id")
-    dev.set_defaults(func=lambda _args: not_implemented("dev"))
+    dev.set_defaults(func=lambda args: dev(args.city))
 
-    city = sub.add_parser("city")
-    city.add_argument("--city", default="", help="city id")
-    city.add_argument("--area", default="", help="area/box selector")
-    city.set_defaults(func=lambda _args: not_implemented("city"))
+    city_cmd = sub.add_parser("city")
+    city_cmd.add_argument("--city", default="", help="city id")
+    city_cmd.add_argument("--area", default="", help="area/box selector")
+    city_cmd.set_defaults(func=lambda args: city(args.city, args.area))
 
     shots = sub.add_parser("shots")
     shots.add_argument("--city", default="", help="city id")

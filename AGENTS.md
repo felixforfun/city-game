@@ -5,7 +5,7 @@ Read this every session. It is short on purpose.
 You execute `playbook/`. The design decisions are already made there. Your job: take the next task, do exactly that, prove it is done, record it. If the playbook and your instinct disagree, follow the playbook and write your concern to `PLAYBOOK_FEEDBACK.md`.
 
 ## Session start
-1. Read `STATUS.md` (repo root). It names the track, the phase file and the next task.
+1. Read `STATUS.md` (repo root), then `HANDOVER.md` if it exists (current position, environment quirks). STATUS names the track, the phase file and the next task.
 2. Open that phase file. Read the task card. Read only the files the card lists under **Inputs**.
 3. Write the task id and a one-sentence goal under "Current task" in `STATUS.md`.
 
@@ -13,7 +13,7 @@ You execute `playbook/`. The design decisions are already made there. Your job: 
 1. Plan in at most 5 bullets inside STATUS.md (files to touch, checks to run).
 2. Do the steps. Prefer running existing tools over writing new code. In Track B prefer editing content over anything else.
 3. Run the task's **Check** commands, then `make check`.
-4. Green: commit `<task-id>: <summary>`, mark DONE in STATUS.md with evidence (paths, numbers).
+4. Green: commit `<task-id>: <summary>`, mark DONE in STATUS.md with evidence (paths, numbers). Before a card in an area you haven't touched this session, skim the matching entries in PLAYBOOK_FEEDBACK.md.
 5. Red: fix and retry, at most 3 attempts on the same failure, then BLOCKED (R10).
 6. Continue with the next task. Stop at gates.
 
@@ -32,13 +32,12 @@ You execute `playbook/`. The design decisions are already made there. Your job: 
 - **R12 Determinism.** Generation and placement code uses the seeded helpers (`seeded(seed, id)`); never `Math.random()` or `random.random()` there.
 - **R13 Never hand-edit generated files** under `cities/*/build/` or `cities/*/cache/`. Change inputs or config and rebuild.
 - **R14 Secrets** (API tokens) live in `.env` only. Never print, commit or paste them.
-- **R15 One task per session.** Finish or block one task card, update STATUS.md, commit, then end the session; the next session starts again at "Session start". When you write a content JSON file and your setup supports schema-constrained output, use the matching schema from `schemas/`.
-
-## Documentation conventions (handoffs)
-- `STATUS.md` DONE lines: evidence only (paths, numbers, check results).
-- `DECISIONS.md`: one dated entry per non-obvious design choice you make (why X over Y, sizes you guessed, alternatives rejected).
-- `PLAYBOOK_FEEDBACK.md`: every deviation from a card, every library defect or environment gotcha with a repro, and anything that cost you a debug session — the next agent reads this before its first task.
-- If you break or change a convention another agent relies on, note it in PLAYBOOK_FEEDBACK.md, not just in code.
+- **R15 One task at a time.** Finish or block one card, record it, then take the next card of the same phase in the same session. Stop at a gate, a needed decision or a blocker. End the session (STATUS.md up to date, work committed) when your context is nearly full or you notice yourself repeating a mistake. (`tools/drive.py` starts a fresh session per card on purpose.) When you write a content JSON file and your setup supports schema-constrained output, use the matching schema from `schemas/`.
+- **R16 Hermetic, honest checks.** Tests must pass on a clean clone: generated inputs (e.g. the fixture `build/`) are produced by the test setup, never assumed to exist. A numeric or behavioural test is not done until you have seen it fail for the right reason: run it once against a deliberately wrong parameter (negative control), or print the measured value next to its window. Review found two vacuous tests that passed whatever the code did.
+- **R17 Stubs fail loudly.** An unimplemented command or `make` target exits non-zero (2) and names the card that implements it. Never print "not implemented" and exit 0: scripts and drivers read that as success.
+- **R18 Order is enforced.** Before starting a card, check `playbook/PLAYBOOK.md` §Order and the current milestone. Do not start cards that belong to a later milestone, even if they look easy. If STATUS.md's next task disagrees with the playbook order, stop and write the question under `Waiting`.
+- **R19 STATUS.md stays small.** One section per heading, `Done` newest first, each entry at most ~600 characters (what, evidence, deviations by reference). Details go to DECISIONS.md or PLAYBOOK_FEEDBACK.md, never into STATUS.md. Never duplicate a heading.
+- **R20 Document every quirk.** When an environment quirk, library defect or card error costs you more than a few minutes, add a PLAYBOOK_FEEDBACK.md entry: *symptom, cause, fix, how to detect it next time*. The next agent reads that file before it starts a card in the same area.
 
 ## Done means
 Task checks green, `make check` green, evidence written, STATUS updated, committed. "Should work" is not done.

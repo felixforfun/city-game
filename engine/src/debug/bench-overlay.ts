@@ -1,4 +1,4 @@
-/* Frame-cadence overlay ported from legacy/lindau-mvp/bench-stats.js. */
+/* Frame-cadence overlay ported from the legacy prototype (bench-stats.js). */
 
 declare global {
   interface Window {
@@ -9,6 +9,7 @@ declare global {
     __player?: import("../world/character-controller").OnFootController;
     __input?: { moveX: number; moveY: number; run: boolean; jump: boolean };
     __followCam?: import("../world/spring-arm").FollowCamera;
+    __driving?: import("../vehicles/driving").Driving;
     __v3?: (x: number, y: number, z: number) => import("three").Vector3;
     __world?: import("@dimforge/rapier3d-compat").World;
     __rapier?: unknown;

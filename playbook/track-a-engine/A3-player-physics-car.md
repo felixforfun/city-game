@@ -4,6 +4,7 @@ Goal: walking and driving that feel good, verified by headless tests with numeri
 Inputs: Rapier docs for the installed version (R8: check `node_modules/@dimforge/rapier3d-compat/package.json` and its `.d.ts`), `cities/_fixture`.
 
 ### A3.1 Physics world and colliders  🟡
+Known defect (0.21.0): `ColliderDesc.heightfield` makes dynamic bodies fall through any non-flat field (repro in PLAYBOOK_FEEDBACK); terrain colliders are therefore a decimated trimesh until the library is fixed.
 Do: one Rapier world, gravity −9.81. Per chunk within 300 m of the player: terrain heightfield collider from `terrain.bin`; buildings as static trimesh colliders from the L1 mesh (walls + roofs); bridges and piers as trimesh; props by catalog collider shape (cylinder for lamps and trees, cuboid for benches). Remove colliders on `chunk:unloaded`. Collision groups: world, player, vehicles, cargo, triggers.
 Check: headless test in Node builds colliders for a fixture chunk; a dropped sphere comes to rest on the terrain at the expected height ± 0.05 m.
 
@@ -26,21 +27,35 @@ Do:
 6. Safety: if the player or a vehicle is NaN or more than 5 m below terrain, teleport to the last safe position (recorded every 2 s while grounded).
 7. Vehicle spots: vehicles appear at `content/world.json vehicle_spots` and spawns, not by taking parked cars (keeps it family-friendly).
 
-Headless tests (vitest, flat test world) for the default `car_compact`:
+Quirks found in the first execution (Rapier rapier3d-compat 0.21.0, all measured):
+- Axle `+x` makes positive engine force drive toward local −z (three.js forward). A positive wheel steering angle turns **left**; negate player input.
+- `frictionSlip` is not a friction coefficient: the Rapier default (~10) gives 3–6 g lateral, a car on rails that flips at 110 km/h with full lock. Arcade-plausible lateral grip (1.2–1.6 g, no flip at 150 km/h) is **front 1.5 / rear 1.3**.
+- The wheel brake is **not friction-limited**: it stops a car from 100 km/h in 13 m (3 g), and above ~1.4 g it saturates. Decelerations are linear below that: g ≈ 6.6 × total brake / mass. Definitions therefore specify `brakeDecelG` / `handbrakeDecelG` and the controller converts (`BRAKE_UNITS_PER_G`).
+- Holding brake at standstill reverses (arcade mapping). A test that waits for `speedMs < 0.2` never ends; measure stops on `forwardSpeed`.
+- The brake leaves a slow creep (0.04 m/s) on slopes whatever its force; the handbrake therefore also damps horizontal chassis velocity below 1 m/s (parking lock).
+- Rapier's query pipeline only sees colliders added **before the last `world.step()`**: step once after adding blockers in tests, or exit/camera/ground rays miss them.
+- Exit-spot ground probing must start just above the chassis floor, not 2.5 m up, or the ray lands on a wall top and the player "exits" onto it.
+
+Headless tests (vitest, flat test world) for the default `car_compact`; targets live in the definition's `tests` block (A3.6):
 
 | Test | Target |
 |---|---|
 | full throttle 0 → 100 km/h | 6–9 s |
 | top speed after 30 s | 140–170 km/h |
-| full brake 100 → 0 | ≤ 40 m |
+| full brake 100 → 0 | ≤ 40 m, and not harder than 1.6 g |
 | turning circle at 15 km/h, full lock | 9–13 m diameter |
 | 50 km/h full lock for 3 s | max roll < 20°, no wheel lifted > 0.5 s |
+| 60 / 150 km/h full lock | never upside down at 150 km/h (grip limit works) |
+| lateral grip at 60 km/h full lock | 0.9–2.0 g (anchor against regressions) |
+| anti-roll sign | in the air, a rolled body returns upright; reversed sign amplifies |
 | drop from 1.5 m | settles < 1.5 s, ≤ 2 bounces |
 | 60 km/h off a 10 m ramp | lands on wheels, yaw change < 15° |
-| handbrake on 20 % slope | creep < 0.1 m in 5 s |
+| handbrake on 20 % slope | creep < 0.1 m in 5 s **and** > 5 m without the handbrake (negative control) |
 | idle 10 s on flat | drift < 0.05 m |
 
-Check: all tests green; then human feel form at the tuning track (A3.5).
+Enter/exit, driver input mapping and the cameras: `vehicles/vehicle-system.ts` (nearest chassis within 3 m; exit to the driver side, then passenger, behind, in front, each needing ground within 0.8 m of the car's and a free capsule; roof as last resort) and `vehicles/vehicle-camera.ts` (chase 5.5→8 m, FOV 70→82 with speed, collision ray; seat camera). Wiring lives in `vehicles/driving.ts`, not in `main.ts`.
+
+Check: all tests green (`npm --prefix engine test`); then the human feel form at the tuning track (A3.5).
 
 ### A3.5 Tuning track and telemetry  🟡
 Do: `?scene=testtrack` builds a generated scene (flat pad, 5/10/20 % slopes, curbs, a ramp, a slalom, cobble patch, water edge). Telemetry overlay (speed, steer, slip per wheel, suspension, roll). lil-gui sliders bound to the vehicle definition, with "copy JSON" to paste back into the definition file.
@@ -60,7 +75,7 @@ Symptom → parameter table (change one group per iteration, re-run headless tes
 | drift too hard / too easy | handbrake rear-grip factor + / − |
 
 ### A3.6 Vehicle variants  🟢
-Do: derive `taxi`, `van`, `classic_car`, `bus` (low top speed, wide turning) and `tractor` from `car_compact` by changing definitions only. Each passes the headless test table with its own target column (document targets in the JSON file's `tests` block).
+Do (`tests/vehicle-variants.test.ts` runs the table for every file in `engine/assets/vehicles/` against that file's own `tests` block; windows are design intent, set before measuring; `accelKmh`/`accelS`, `brakeFromKmh`/`brakeMaxM`, `turnAtKmh`/`turnCircleM`, `topSpeedKmh`, `rollMaxDeg`, `settleS` generalise the car's keys): derive `taxi`, `van`, `classic_car`, `bus` (low top speed, wide turning) and `tractor` from `car_compact` by changing definitions only. Each passes the headless test table with its own target column (document targets in the JSON file's `tests` block).
 Check: all variant tests green.
 
 Done when (A3): fixture city walkable and drivable; headless tests green; the human has filled one feel form for on-foot and car with average ≥ 3.5/5 (record in DECISIONS.md).

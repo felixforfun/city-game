@@ -28,8 +28,9 @@ python -m citycompiler <city> research culture-seed
 python -m citycompiler <city> research find "<name>"
 python -m citycompiler <city> fetch --area <area> [--only osm|buildings|terrain]
 python -m citycompiler <city> build --area <area> [--stage <stage>[,<stage>]]
-python -m citycompiler <city> qa    --area <area>
+python -m citycompiler <city> qa    --area <area>      # = build --stage qa
 ```
+`build` runs `scout --step districts` itself when no district geometry exists (hidden prerequisite found in review). `fetch` exits 0 (ok), 1 (error, including network failures, reported not raised) or 3 (manual download needed; the list is printed). `make city CITY=<c> AREA=<a>` = fetch → build → qa. A `build` never deletes old output and `terrain_final` also writes apron chunks that are not in the manifest: **`manifest.json` is the source of truth**; the release step must copy files by manifest, not by directory.
 `<area>` = `pilot` | `district:<id>` | `all` | `preview:<option>` (B1.8) | `box:<name>` (a named box in city.yaml, used by the vertical slice and M3).
 
 Stage order (fixed): `terrain_raw → roads → water → terrain_final → buildings → ground → props → pois → chunks → minimap → qa`. Each stage writes `build/work/<stage>/`, records an input hash in `.done`, and is skipped when inputs are unchanged. `--stage` forces a re-run of the named stages and everything after them that depends on them.
@@ -78,7 +79,7 @@ Check: fixture: all ways emitted, bridge deck above river by ≥ 3 m, the footwa
 
 ### A1.6 Water and terrain (final)  🟡
 Do: water polygons from `natural=water`, `waterway=riverbank`, `water=*` (coastline for sea cities). Lake level from `city.yaml water_bodies` (match by name or tags), else DEM median inside the polygon (QA warning). River level per segment from smoothed bank minima, monotonic downstream. Synthetic bathymetry inside water: `level − min(max_depth, shore_slope × distance_to_shore)` (defaults: lakes 0.12 and 12 m, rivers 0.2 and 3 m) because DEMs store flat water surfaces. If an open bathymetry dataset exists for a lake, a `bathymetry_dataset` adapter can replace the synthetic profile (Engine Request). Apply road flatten masks. Under LoD2 ground surfaces set terrain = min(terrain, ground height). Encode Uint16 per 02-conventions and write `terrain.bin` + `meta.terrain`. Emit one water mesh per water body (`build/water/<id>.glb`).
-Check: fixture pond depth > 1.5 m 10 m from shore; no road vertex below terrain − 0.02 m.
+Check: fixture pond depth ≥ 1.1 m 10 m from shore (the lake defaults give 0.12 × 10 = 1.2 m; an earlier wording said 1.5 m, which contradicted the constants); no road vertex below terrain − 0.02 m.
 
 ### A1.7 Buildings from CityGML  🔴
 Do:

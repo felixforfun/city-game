@@ -1,0 +1,52 @@
+# Lindau (Bodensee): the reference city (PLAYBOOK §City order).
+# Written offline in B0 (see cities/lindau/README.md). Values marked VERIFY need the data/network steps listed there.
+id: lindau
+name: Lindau (Bodensee)
+country: DE
+region: BY
+locales: [de, en]
+profile: desktop            # G0 answer 2026-12-24 (human)
+seed: 20261224
+guard_terms: [Maximilianstraße]   # extra words that must never appear in engine code (A0.6)
+
+frame:
+  crs: "EPSG:25832"         # UTM 32N: the CRS of the Bavarian LoD2/DGM1 data
+  origin_e: 551500          # legacy prototype origin was E 551462.5 / N 5266103.6 (Maximilianstraße midpoint), rounded to 100 m
+  origin_n: 5266100
+  h0: 395.0                 # VERIFY: Bodensee mean level is ~395.2 m (DHHN2016); legacy street level was 401.21 m
+  vertical_datum: DHHN2016  # VERIFY against the product page of the LoD2/DGM1 tiles
+  chunk_size_m: 250
+  frozen: false             # freeze (true) once `scout --step frame` has been checked against the real DEM
+
+water_bodies:
+  - id: bodensee
+    match: {natural: water, name: Bodensee}
+    level_m: null           # VERIFY: replace by an official gauge mean + a fact in content/facts.json (B0.5)
+    level_source: dem_median
+    bathymetry: {shore_slope: 0.12, max_depth_m: 12}
+
+sources:
+  osm: {method: pbf}        # pilot + 2.5 km ring is > 4 km² (B0.3); needs osmium-tool on the machine that runs fetch
+  buildings: {adapter: lod2_de_by}   # manual download into cache/manual/lod2_de_by/ (see README)
+  terrain: {adapter: dgm1_de_by}     # manual download into cache/manual/dgm1_de_by/
+  terrain_background: {adapter: copernicus_glo30}   # Austrian/Swiss shore and the Alps on the horizon
+
+districts:
+  method: osm_admin
+  admin_levels: [10, 9]     # VERIFY with `scout --step districts`: the island must come out as a district; else osm_place
+
+pilot:
+  selection: null           # G0 decision: the island. Set to {district: <id>} after `scout --step districts` (validator rejects unknown ids)
+  ring_l1_m: 250
+  ring_l2_m: 2500
+
+scout:
+  start_point: {query: "Maximilianstraße, Lindau"}
+
+art: {style: stylized_real}      # G0
+gameplay:
+  vehicles: [on_foot, car, boat] # G0
+  arcade_unlocked: true
+defaults:
+  roof: {shape: gabled, angle_deg: 45}
+targets: null
