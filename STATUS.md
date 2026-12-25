@@ -4,7 +4,7 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**AS.1 thin-row table done (engine-side) + M2 legacy regression test written; gate + commit in progress. AS.1 remaining: A7.4-thin shot sheet (`tools/shots.py` needs Playwright — blocked on glibc browser) and M3 old-vs-new sheet (same blocker). After that: gate GS prep or next card per playbook order.**
+**AS.1 thin-row table done and pushed (`ec2bc7e`), gate all green. Remaining AS.1: A7.4-thin + M3 shot sheets (blocked on glibc browser), gate GS (human fun check at `http://10.88.88.10:5173/?city=lindau`). ChatGPT is authoring Lindau content files from `research/content-kit.json` (pushed); I validate its output with `tools/validate.py lindau` when it delivers.** A3.5 (tuning track) parked: needs a browser and the human's hands.
 
 ## Waiting
 - WAITING FOR GATE Gx: none. Next gate after AS is GS (fun check) — per playbook order AS comes first.
