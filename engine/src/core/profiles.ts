@@ -51,7 +51,10 @@ const PROFILES: Record<Profile["id"], Profile> = {
 
 /** Resolve a profile id, defaulting to desktop (with UA hint for tablet). */
 export function resolveProfile(id: string): Profile {
+  // "mobile" is accepted as an alias for the lighter tablet profile
+  // (phones have no profile of their own in the A2 table).
   if (id === "tablet" || id === "desktop") return PROFILES[id];
+  if (id === "mobile") return TABLET;
   if (id === "auto") {
     return isTabletLike() ? TABLET : DESKTOP;
   }

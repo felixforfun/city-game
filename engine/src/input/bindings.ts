@@ -141,6 +141,8 @@ export function createInputBindings(): InputBindings {
     knob.style.top = `${41 + dy}px`;
     state.moveX = dx / stickR;
     state.moveY = -dy / stickR; // up on screen = forward
+    // pushing the stick to the rim runs, like holding Shift on desktop
+    state.run = state.run || len > stickR * 0.85;
   };
   const stickDown = (e: PointerEvent) => {
     if (stickId !== null) return;
@@ -153,6 +155,7 @@ export function createInputBindings(): InputBindings {
     stickId = null;
     state.moveX = 0;
     state.moveY = 0;
+    state.run = false;
     knob.style.left = "41px";
     knob.style.top = "41px";
   };

@@ -71,6 +71,8 @@ describe("profiles (A2.1)", () => {
     expect(resolveProfile("desktop").id).toBe("desktop");
     expect(resolveProfile("nonsense").id).toBe("desktop");
     expect(resolveProfile("").id).toBe("desktop");
+    // "mobile" URL param maps to the lighter tablet profile
+    expect(resolveProfile("mobile").id).toBe("tablet");
   });
 
   it("debug overlay line differs between profiles", () => {
