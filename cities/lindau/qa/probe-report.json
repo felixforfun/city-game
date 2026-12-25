@@ -1,0 +1,19 @@
+{
+  "seed": 20261225,
+  "count": 200,
+  "toleranceM": 0.2,
+  "bounds": {
+    "minX": -289.995663,
+    "minZ": -256.935224,
+    "maxX": 210.004337,
+    "maxZ": 243.064776
+  },
+  "pass": true,
+  "failures": 0,
+  "fallThroughs": 0,
+  "terrainHits": 128,
+  "meshHits": 72,
+  "maxAbsDeltaM": 1.449517080231999e-05,
+  "failuresSample": [],
+  "city": "lindau"
+}

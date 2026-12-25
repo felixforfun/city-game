@@ -1,5 +1,5 @@
-/** A3.1: per-chunk static colliders. Terrain uses a decimated trimesh
- * (the compat build's heightfield narrow phase drops contacts — see
+/** A3.1: per-chunk static colliders. Terrain uses a trimesh (the compat
+ * build's heightfield narrow phase drops contacts — see
  * PLAYBOOK_FEEDBACK), buildings/bridges/piers use trimeshes from the
  * loaded chunk GLB meshes. Colliders live within the streamer's L0
  * radius (~300 m) and are removed on chunk:unloaded. */
@@ -10,8 +10,10 @@ import RAPIER from "@dimforge/rapier3d-compat";
 import type { CityPack } from "./city-pack";
 import { decodeTerrain, sampleHeight, type TerrainMeta } from "./terrain";
 
-/** Take every k-th heightfield point for the collider (251² → 63²). */
-export const COLLIDER_DECIMATE = 4;
+/** Take every k-th heightfield point for the collider. Full resolution is
+ * required: decimating to 125² or 63² deviates up to 0.47 m / 1.74 m from
+ * the rendered terrain on steep cells (caught by A7.3 probes). */
+export const COLLIDER_DECIMATE = 1;
 
 export interface TerrainColliderData {
   heights: Float32Array;
@@ -59,10 +61,9 @@ export async function chunkColliderData(
 /** Prop collider shapes (card A3.1: cylinder for lamps/trees, cuboid
  * for benches; approximations until A2.7 places real prop meshes). */
 const PROP_SHAPES: Record<string, { kind: "cylinder" | "cuboid"; a: number; b: number; h: number }> = {
-  tree: { kind: "cylinder", a: 0.3, b: 0.3, h: 4 },
-  lamp_street: { kind: "cylinder", a: 0.25, b: 0.25, h: 5 },
-  bench: { kind: "cuboid", a: 0.9, b: 0.3, h: 0.45 },
-  fountain: { kind: "cylinder", a: 3, b: 3, h: 0.8 },
+  tree: { kind: "cylinder", a: 0.3, b: 0.3, h: 4.3 },
+  lamp_street: { kind: "cylinder", a: 0.25, b: 0.25, h: 4.7 },
+  bench: { kind: "cuboid", a: 0.9, b: 0.3, h: 0.52 },
 };
 
 /** Wall/roof/bridge/pier meshes from a loaded chunk GLB scene. */
@@ -105,13 +106,17 @@ export class ChunkColliders {
     const entry: ChunkColliderEntry = { bodies };
     if (terrain) {
       const body = this.terrainBody(terrain);
-      if (body) bodies.push(body);
+      if (body) {
+        body.userData = { kind: "terrain", chunk: id };
+        bodies.push(body);
+      }
       entry.terrain = terrain;
     }
     for (const mesh of meshes ?? []) {
       const tri = trimeshFromMesh(mesh);
       if (!tri) continue;
       const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+      body.userData = { kind: "mesh", chunk: id, name: mesh.name };
       this.world.createCollider(
         RAPIER.ColliderDesc.trimesh(tri.verts, tri.idx, RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES)
           .setCollisionGroups(this.groups),
@@ -124,9 +129,12 @@ export class ChunkColliders {
       if (!shape) continue;
       for (const inst of instances) {
         const [px = 0, py = 0, pz = 0] = inst;
+        // props.json stores the visual ground point at py; the collider
+        // shapes are centred, so lift them by half their height.
         const body = this.world.createRigidBody(
-          RAPIER.RigidBodyDesc.fixed().setTranslation(px, py, pz),
+          RAPIER.RigidBodyDesc.fixed().setTranslation(px, py + shape.h / 2, pz),
         );
+        body.userData = { kind: "prop", chunk: id, name };
         const desc = shape.kind === "cylinder"
           ? RAPIER.ColliderDesc.cylinder(shape.h / 2, shape.a)
           : RAPIER.ColliderDesc.cuboid(shape.a, shape.h / 2, shape.b);
@@ -162,35 +170,39 @@ export class ChunkColliders {
   }
 
   private terrainBody(t: TerrainColliderData): RAPIER.RigidBody | null {
-    const n = Math.floor(t.meta.n / this.decimate); // decimated point count
+    const n = Math.floor(t.meta.n / this.decimate); // cells per axis
     if (n < 2) return null;
-    // spacing covers the full chunk so the far edge lands exactly on the
-    // chunk border, plus one cell of overlap on each side: adjacent chunk
-    // trimeshes then share a patch of ground instead of meeting at a
-    // vertical seam plane (ghost walls block the character controller)
+    // Exact chunk extent, same vertex spacing and anti-diagonal split as
+    // the visual heightfield. An earlier ±1-cell overlap clamped heights
+    // beyond the tile edge (flat extension up to 4 m into the neighbour),
+    // which made the collider deviate from the rendered terrain along
+    // every chunk border. Shared border vertices stay bit-identical.
     const step = t.size / n;
-    const m = n + 3; // points per axis incl. the ±1 overlap cells
+    const m = n + 1; // points per axis
     const verts = new Float32Array(m * m * 3);
-    for (let i = -1; i <= n + 1; i++) {
-      for (let j = -1; j <= n + 1; j++) {
-        const v = ((i + 1) * m + (j + 1)) * 3;
+    for (let i = 0; i < m; i++) {
+      for (let j = 0; j < m; j++) {
+        const v = (i * m + j) * 3;
         verts[v] = t.x0 + j * step;
         verts[v + 1] = sampleHeight(t.heights, t.meta, t.x0, t.z0,
           t.x0 + j * step, t.z0 + i * step);
         verts[v + 2] = t.z0 + i * step;
       }
     }
-    const idx = new Uint32Array((m - 1) * (m - 1) * 6);
+    const idx = new Uint32Array(n * n * 6);
     let w = 0;
-    for (let i = 0; i < m - 1; i++) {
-      for (let j = 0; j < m - 1; j++) {
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
         const a = i * m + j;
         const b = a + 1;
         const c = a + m + 1;
         const d = a + m;
-        // CCW seen from +y so triangle normals point up
-        idx[w++] = a; idx[w++] = d; idx[w++] = c;
-        idx[w++] = a; idx[w++] = c; idx[w++] = b;
+        // Same anti-diagonal split (b–d) and upward winding as the visual
+        // terrain mesh in buildTerrainGeometry; using the opposite diagonal
+        // makes the collider surface differ from the rendered heightfield
+        // on non-planar cells (caught by A7.3 probes).
+        idx[w++] = a; idx[w++] = d; idx[w++] = b;
+        idx[w++] = b; idx[w++] = d; idx[w++] = c;
       }
     }
     const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());

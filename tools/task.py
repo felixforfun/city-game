@@ -67,7 +67,7 @@ TARGETS = [
 
 
 NOT_IMPLEMENTED_CARD = {
-    "shots": "A7.4", "bench": "A7.6", "probe": "A7.3", "scorecard": "A7.7", "release": "B10.6",
+    "shots": "A7.4", "bench": "A7.6", "scorecard": "A7.7", "release": "B10.6",
 }
 
 
@@ -152,7 +152,18 @@ def build_parser() -> argparse.ArgumentParser:
     ).returncode if args.city and args.shot_set else
         (print("shots: need --city <id> and --set <name>", file=sys.stderr) or 2))
 
-    for name in ("bench", "probe", "scorecard"):
+    probe = sub.add_parser("probe")
+    probe.add_argument("--city", default="", help="city id")
+    probe.add_argument("--count", type=int, default=200, help="probe point count")
+    probe.add_argument("--seed", type=int, default=20261225, help="PRNG seed")
+    probe.set_defaults(func=lambda args: subprocess.run(
+        [venv_python(), "tools/probe.py", args.city,
+         "--count", str(args.count), "--seed", str(args.seed)],
+        cwd=ROOT,
+    ).returncode if args.city else
+        (print("probe: need --city <id>", file=sys.stderr) or 2))
+
+    for name in ("bench", "scorecard"):
         p = sub.add_parser(name)
         p.add_argument("--city", default="", help="city id")
         if name == "scorecard":

@@ -56,6 +56,35 @@ export function sampleHeight(
   return (1 - ti) * ((1 - tj) * h00 + tj * h10) + ti * ((1 - tj) * h01 + tj * h11);
 }
 
+/** Piecewise-linear height on the rendered terrain triangulation. Uses the
+ * same vertex positions and anti-diagonal split (b–d) as
+ * buildTerrainGeometry, so probes can compare colliders against the visible
+ * surface rather than the smoother bilinear height. */
+export function sampleTerrainSurface(
+  heights: Float32Array,
+  meta: TerrainMeta,
+  x0: number,
+  z0: number,
+  x: number,
+  z: number,
+): number {
+  const fx = (x - x0) / meta.step;
+  const fz = (z - z0) / meta.step;
+  const j = Math.min(Math.max(fx, 0), meta.n);
+  const i = Math.min(Math.max(fz, 0), meta.n);
+  const grid = meta.n + 1;
+  const j0 = Math.min(Math.floor(j), meta.n - 1);
+  const i0 = Math.min(Math.floor(i), meta.n - 1);
+  const u = j - j0;
+  const v = i - i0;
+  const hA = heights[i0 * grid + j0] ?? 0;
+  const hB = heights[i0 * grid + j0 + 1] ?? 0;
+  const hC = heights[(i0 + 1) * grid + j0 + 1] ?? 0;
+  const hD = heights[(i0 + 1) * grid + j0] ?? 0;
+  if (u + v <= 1) return hA + u * (hB - hA) + v * (hD - hA);
+  return hC + (1 - u) * (hD - hC) + (1 - v) * (hB - hC);
+}
+
 export interface TerrainGeometryOpts {
   /** Skirt drop below the edge vertices, metres (card: 2 m). */
   skirt?: number;
