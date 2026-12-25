@@ -1,11 +1,11 @@
 {
  "city": "lindau",
- "version": "4bd4ed9-2026-12-25",
- "generated": "2026-12-25T19:31:34+00:00",
+ "version": "fd37853-2026-12-25",
+ "generated": "2026-12-25T22:12:37+00:00",
  "area": "box:slice",
  "metrics": {
-  "building_coverage": 4.4458,
-  "footprint_area_m2": 1111438.9,
+  "building_coverage": 4.4385,
+  "footprint_area_m2": 1109618.6,
   "hero_area_m2": 250000.0,
   "road_emitted": 0.99,
   "graph_lcc": 0.038,
@@ -21,31 +21,37 @@
    "max_jump_m": 17.76
   },
   "water_depth_ok": 1.0,
-  "props": 14326,
+  "props": 17608,
   "prop_counts": {
-   "bollard": 84,
-   "car_parked": 5363,
-   "lamp_street": 1107,
-   "tree": 7772
+   "bench": 254,
+   "bicycle_parking": 53,
+   "bollard": 90,
+   "car_parked": 6195,
+   "fountain": 17,
+   "lamp_street": 2455,
+   "post_box": 17,
+   "tree": 8136,
+   "vending_machine": 57,
+   "waste_basket": 334
   },
   "buildings": {
-   "lod2": 2707,
-   "osm": 4675,
+   "lod2": 2704,
+   "osm": 4679,
    "outward_ratio": 0.9998,
-   "volume_ok": 2488
+   "volume_ok": 2485
   },
   "chunk_sizes": {
-   "total_bytes": 18154942,
+   "total_bytes": 18274307,
    "largest": {
     "id": "c_0_-1",
-    "bytes": 4751999
+    "bytes": 4762201
    },
    "chunks": 9
   },
   "minimap_tiles": 102,
   "ground_classes": {
-   "0": 942499,
-   "1": 57447,
+   "0": 942206,
+   "1": 57456,
    "2": 8087,
    "3": 3093,
    "4": 720,
@@ -53,9 +59,9 @@
    "6": 81,
    "7": 9010,
    "9": 31076,
-   "10": 1237,
+   "10": 1443,
    "11": 1099,
-   "12": 1920
+   "12": 1998
   }
  },
  "seams": {

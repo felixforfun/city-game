@@ -1,5 +1,29 @@
 # HANDOVER (2026-12-24, from the review session to the next agent)
 
+## 0. Update 2026-12-25 night (authoritative where it differs from older sections)
+
+The Lindau slice now exists and is live: `http://10.88.88.10:5173/?city=lindau&debug=1&profile=tablet` (relay `city-dev-relay` → opencode:5173). The 2026-12-24 sections below are the historical baseline; read them for environment facts but trust this section for current state.
+
+**Verified 2026-12-25 night**
+- Lindau slice full rebuild after bridge fixes exited 0: 2704 buildings (1338 OSM-matched), `skipped_bridge=3`, QA errors 0 / warnings 21, 9 chunks 18.3 MB. QA report/metrics/plots updated in tree.
+- Engine realism/life changes: identity roof material with palette (`engine/src/world/roof-material.ts`), facade→roof assignment, improved procedural asphalt/cobble (`roads-material.ts`), deterministic ambient traffic + pedestrians (`engine/src/life/*`, instanced procedural meshes, no external assets), `__game.stats().life`, street HUD. `npm test` 158/158, typecheck/lint/build green, `tools/guard_engine.py` clean, `tools/validate.py lindau` ok.
+- Live CDP check (sidecar at `http://172.19.0.8:9222`, tablet/debug URL): ground loaded, 14 cars / 34 pedestrians (10 / 25 visible), HUD "Paradiesplatz", materials `roofs:roof`, `roads:road-asphalt`, `sidewalks:road-cobble`, `bridges:road-asphalt`; zero JS exceptions and zero console errors after fixing a GLSL reserved-word bug (`patch` → `wearPatch`). Screenshot in `/tmp/opencode/live-realism2.png` (not in repo).
+- Water relation fix: `osm_parse._join_way_rings` chains open multipolygon member ways by endpoint (either orientation), drops unclosed chains; Bodensee `r/1156846` now yields 1 valid outer ring (536,383,741 m², 14,555 pts) + 37 inner rings. Tests added in `pipeline/tests/test_osm_clip.py`; 23/23 pass across `test_osm_clip.py`, `test_osm_layers.py`, `test_water.py`. **No Lindau rebuild run with the water fix**, and the box was NOT expanded.
+- Groundtruth evaluation: `docs/groundtruth-evaluation.md`; recommendation is not to adopt wholesale (R3F/Rapier stack mismatch, CC BY-NC-SA cars and Mixamo people licence risk); use simulation ideas, keep procedural life.
+
+**What is NOT verified / still blocked**
+- Real browser feel of car/physics on real GPU: only software WebGL CDP (~1–11 fps) checked; human play at gate GS still needed.
+- A7.4-thin shot sheet and M3 old-vs-new sheet: no Playwright/glibc Chromium here.
+- Whole-city OSM fetch (B1/B2): needs osmium in glibc container or per-box Overpass.
+- Water visibility in the slice: current box intersects only ~4,657 m² water (corners) because origin is 203.7 m inland. Candidate expansions measured: 9-chunk north box `(-290,-480,240,243)` → ~103,396 m² water; 12-chunk north+east `(-290,-480,490,243)` → ~202,985 m². Awaiting human decision (long rebuild, slice-box change).
+- Road ribbon burial/cracks between drape vertices remains the A1.5-full fix (do not fake it with a z-offset).
+- Content files (`world/collectibles/landmarks/businesses.json`) still not authored for Lindau (4 benign 404s); data-source 404s are non-fatal.
+
+**Next move in order**
+1. Human decisions: slice box expansion for lake water; Groundtruth asset stance; then run a Lindau rebuild with the water relation fix and verify water mesh appears/levels are right (water stage/terrain_final/QA).
+2. AS.2 drive-by-hand/AS.3 one activity per playbook (before GS); AS.4/AS.5 calib; human GS gate; only after GS start A1.5 full road burial, A3.5, A4 boat, A5+, A8, A2.4 full.
+3. Commit/push current tree after review (engine realism/life, water relation fix, QA artifacts, docs, STATUS/HANDOVER/PLAYBOOK_FEEDBACK).
+
 Read this after `AGENTS.md` and `STATUS.md`. It is the single place that says where the project stands, what is trustworthy, what is not, and what to do next. Findings and evidence: `REVIEW.md`. Lessons per area: `PLAYBOOK_FEEDBACK.md` (entries R-01…R-12 are new; read the ones for the area you touch).
 
 ## 1. Position in one paragraph
