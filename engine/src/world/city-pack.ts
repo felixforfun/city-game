@@ -85,6 +85,7 @@ export async function loadCityPack(
     "landmarks.json",
     "collectibles.json",
     "businesses.json",
+    "identity.json",
   ];
   const content: Record<string, unknown> = {};
   await Promise.all(

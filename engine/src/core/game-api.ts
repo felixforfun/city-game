@@ -12,6 +12,13 @@ export interface Place {
   src: string;
 }
 
+export interface LifeStats {
+  cars: number;
+  pedestrians: number;
+  visibleCars: number;
+  visiblePedestrians: number;
+}
+
 export interface GameStats {
   pos: { x: number; y: number; z: number };
   grounded: boolean;
@@ -20,6 +27,7 @@ export interface GameStats {
   roads: number;
   props: number;
   fps: number;
+  life: LifeStats | null;
 }
 
 export interface GameApi {
@@ -42,6 +50,7 @@ export interface GameApiContext {
   roadCount: () => number;
   propCount: () => number;
   fps: () => number;
+  lifeStats?: () => LifeStats | null;
   /** Ground meshes for the picker ray. */
   groundMeshes: () => THREE.Object3D[];
 }
@@ -74,6 +83,7 @@ export function installGameApi(
         roads: ctx.roadCount(),
         props: ctx.propCount(),
         fps: ctx.fps(),
+        life: ctx.lifeStats?.() ?? null,
       };
     },
   };

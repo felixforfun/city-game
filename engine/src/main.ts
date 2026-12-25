@@ -19,6 +19,7 @@ import { WaterLayer } from "./world/water-layer";
 import { SkyDome, parseTimeParam, type TimeOfDay } from "./world/sky";
 import { installStreetHud } from "./world/street-hud";
 import { assignFacadeMaterials, createFacadeMaterial } from "./world/facade-material";
+import { createRoofMaterial } from "./world/roof-material";
 import { createPhysicsWorld } from "./world/physics-world";
 import {
   ChunkColliders,
@@ -29,6 +30,8 @@ import { OnFootController } from "./world/character-controller";
 import { FollowCamera } from "./world/spring-arm";
 import { createInputBindings } from "./input/bindings";
 import { installDriving, type Driving } from "./vehicles/driving";
+import { AmbientLife } from "./life/ambient-life";
+import type { RoadGraph } from "./life/road-network";
 
 const params = parseParams(window.location.search);
 const profile = resolveProfile(params.profile || "desktop");
@@ -83,6 +86,12 @@ const cityId = params.city === "fixture" ? "_fixture" : params.city;
 void (async () => {
   try {
     const pack = await loadCityPack(cityId);
+    // Optional road graph, shared by the street-name HUD and ambient life.
+    const graphPromise: Promise<RoadGraph | null> = pack.manifest.roadGraph
+      ? fetch(pack.file(pack.manifest.roadGraph))
+          .then((r) => (r.ok ? r.json() : null))
+          .catch(() => null)
+      : Promise.resolve(null);
     const streamer = new ChunkStreamer(pack, undefined, {
       l0Distance: profile.l0Distance,
       l1Distance: profile.l1Distance,
@@ -147,26 +156,40 @@ void (async () => {
     void offCollUn;
     window.__colliders = () => colliders.size;
 
-    // Street-name HUD (optional): fetch the road graph once and show the
-    // nearest named street at the top centre. Failures are silent.
-    if (pack.manifest.roadGraph) {
-      void fetch(pack.file(pack.manifest.roadGraph))
-        .then((r) => (r.ok ? r.json() : null))
-        .then((graph) => {
-          if (!graph?.edges) return;
-          const hud = installStreetHud(graph, {
-            active: () => playerSpawned,
-            position: () => {
-              const c = driving?.carPosition();
-              if (c) return { x: c.x, z: c.z };
-              const p = player.body.translation();
-              return { x: p.x, z: p.z };
-            },
-          });
-          shell.onFrame((dt) => hud.update(dt));
-        })
-        .catch(() => { /* street names are non-essential */ });
-    }
+    // Street-name HUD (optional) and ambient city life (optional): both
+    // derive from the road graph; failures are silent.
+    let ambientLife: AmbientLife | null = null;
+    void graphPromise.then((graph) => {
+      if (!graph?.edges) return;
+      const hud = installStreetHud(graph, {
+        active: () => playerSpawned,
+        position: () => {
+          const c = driving?.carPosition();
+          if (c) return { x: c.x, z: c.z };
+          const p = player.body.translation();
+          return { x: p.x, z: p.z };
+        },
+      });
+      shell.onFrame((dt) => hud.update(dt));
+
+      const cs = pack.manifest.chunkSize;
+      let bMinX = Infinity, bMaxX = -Infinity, bMinZ = Infinity, bMaxZ = -Infinity;
+      for (const c of pack.manifest.chunks) {
+        bMinX = Math.min(bMinX, c.ix * cs);
+        bMaxX = Math.max(bMaxX, (c.ix + 1) * cs);
+        bMinZ = Math.min(bMinZ, c.iz * cs);
+        bMaxZ = Math.max(bMaxZ, (c.iz + 1) * cs);
+      }
+      if (Number.isFinite(bMinX)) {
+        ambientLife = new AmbientLife({
+          scene,
+          graph,
+          bounds: { minX: bMinX, maxX: bMaxX, minZ: bMinZ, maxZ: bMaxZ },
+          focus: [(bMinX + bMaxX) / 2, (bMinZ + bMaxZ) / 2],
+          heightAt: (x, z) => colliders.terrainHeight(x, z),
+        });
+      }
+    });
 
     // A2.4: facade + roof material on the streamed wall/roof meshes.
     // A2.8-thin: fixed time of day — sky dome, fog colour, light levels
@@ -187,6 +210,12 @@ void (async () => {
     // night lit windows: `?time=night` (values: day default, dusk, night)
     const litRatio = night ? 0.38 : params.time === "dusk" ? 0.12 : 0;
     const facadeMat = createFacadeMaterial({ atlas: facadeAtlas, litRatio });
+    const identity = pack.content.identity as
+      | { palettes?: { roofs?: { colors?: string[] } } }
+      | undefined;
+    const roofMat = createRoofMaterial({
+      palette: identity?.palettes?.roofs?.colors,
+    });
 
     // Frame the shadow frustum over the built chunk bounds.
     const s = pack.manifest.chunkSize;
@@ -352,6 +381,10 @@ void (async () => {
       lastFocus.set(fx, fz);
       focus.set(fx, fz);
       streamer.update(focus, focusVel);
+      if (ambientLife) {
+        ambientLife.update(dt);
+        ambientLife.sync();
+      }
       sky.follow(camera);
       if (shotActive) return; // shot mode owns the camera
       // player mesh + camera follow the capsule
@@ -370,7 +403,7 @@ void (async () => {
 
     let facadeMeshes = 0;
     const offFacadeCount = streamer.on("chunk:loaded", (e) => {
-      facadeMeshes += assignFacadeMaterials(e.object, facadeMat);
+      facadeMeshes += assignFacadeMaterials(e.object, facadeMat, roofMat);
     });
     void offFacadeCount;
 
@@ -426,6 +459,7 @@ void (async () => {
         streamerStats: () => streamer.stats(),
         facadeCount: () => facadeMeshes,
         roadCount,
+        lifeStats: () => ambientLife?.stats() ?? null,
         propCount: () => propsLayer.meshCount,
         fps: () => fpsValue,
         groundMeshes: () => groundLayer.objects(),

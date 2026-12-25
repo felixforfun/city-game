@@ -6,9 +6,6 @@ import * as THREE from "three";
 
 export type RoadSurface = "asphalt" | "cobble";
 
-/** Sett size in metres (legacy build: ~15 cm setts read right). */
-const SETT_M = 0.15;
-
 const NOISE = /* glsl */ `
 float rHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float rNoise(vec2 p) {
@@ -24,22 +21,38 @@ float rNoise(vec2 p) {
 const SURF = /* glsl */ `
 vec3 gSurf = vec3(1.0);
 if (uKind < 0.5) {
-  // asphalt: dark grey with grain and patchy wear
-  float grain = rNoise(vWorldPos.xz * 9.0) * 0.10;
-  float wear  = rNoise(vWorldPos.xz * 0.55) * 0.08;
-  gSurf = vec3(0.30, 0.30, 0.315) * (1.0 - grain - wear);
+  // Asphalt: dark charcoal aggregate, tar patch variation, fine grain.
+  vec2 p = vWorldPos.xz;
+  float wearPatch = rNoise(p * 0.13) * 0.55 + rNoise(p * 0.41) * 0.45;
+  float grain = rNoise(p * 48.0) * 0.55 + rNoise(p * 20.0) * 0.45;
+  float fine = rNoise(p * 130.0);
+  vec3 base = vec3(0.235, 0.24, 0.255) * (0.86 + 0.26 * wearPatch);
+  base += vec3(0.065, 0.065, 0.07) * (grain - 0.5);
+  base *= 0.94 + 0.12 * fine;
+  // faint lighter wheel wear along the road surface
+  float wear = rNoise(p * vec2(0.35, 0.8)) * 0.10;
+  gSurf = base * (1.0 + wear);
 } else {
-  // cobble: ~15 cm setts, per-stone brightness, dark mortar joints
-  vec2 cell = vWorldPos.xz / ${SETT_M.toFixed(3)};
-  vec2 id = floor(cell);
-  vec2 f = fract(cell);
+  // Cobble / sett paving: staggered 20 x 14 cm setts, per-stone tint,
+  // rounded bevels and dark mortar joints.
+  vec2 p = vWorldPos.xz;
+  float rowH = 0.14;
+  float colW = 0.20;
+  float ry = p.y / rowH;
+  float row = floor(ry);
+  float cx = p.x / colW + mod(row, 2.0) * 0.5;
+  vec2 id = vec2(floor(cx), row);
+  vec2 f = vec2(fract(cx), fract(ry));
   float stone = rHash(id);
-  float joint = step(0.14, f.x) * step(0.14, 1.0 - f.x) *
-                step(0.14, f.y) * step(0.14, 1.0 - f.y);
-  float edge = smoothstep(0.10, 0.18, f.x) * smoothstep(0.10, 0.18, 1.0 - f.x) *
-               smoothstep(0.10, 0.18, f.y) * smoothstep(0.10, 0.18, 1.0 - f.y);
-  vec3 stoneCol = mix(vec3(0.52, 0.48, 0.44), vec3(0.66, 0.62, 0.57), stone);
-  gSurf = mix(vec3(0.22, 0.20, 0.18), stoneCol, max(joint, edge * 0.7));
+  float joint = smoothstep(0.0, 0.09, f.x) * smoothstep(0.0, 0.09, 1.0 - f.x) *
+                smoothstep(0.0, 0.11, f.y) * smoothstep(0.0, 0.11, 1.0 - f.y);
+  float bevel = smoothstep(0.04, 0.22, f.x) * smoothstep(0.04, 0.22, 1.0 - f.x) *
+                smoothstep(0.05, 0.24, f.y) * smoothstep(0.05, 0.24, 1.0 - f.y);
+  float mottle = rNoise(p * 11.0);
+  vec3 stoneCol = mix(vec3(0.43, 0.40, 0.37), vec3(0.68, 0.64, 0.59), stone);
+  stoneCol *= 0.86 + 0.24 * mottle;
+  gSurf = mix(vec3(0.115, 0.105, 0.095), stoneCol * mix(0.76, 1.0, bevel),
+              joint);
 }
 `;
 

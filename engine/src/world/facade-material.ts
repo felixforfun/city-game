@@ -18,15 +18,22 @@ export interface FacadeMaterialParams {
 
 /** A2.4: swap the default GLB material for the facade material on
  * wall/roof meshes. GLTFLoader renames duplicate mesh names
- * (`walls_1`, `roofs_2`, …), so match by prefix. */
+ * (`walls_1`, `roofs_2`, …), so match by prefix. When a separate roof
+ * material is supplied, roof meshes use it instead of the wall shader
+ * (roofs carry planar uv1 extents, not wall (length, height)). */
 export function assignFacadeMaterials(
   root: THREE.Object3D,
   mat: THREE.Material,
+  roofMat?: THREE.Material,
 ): number {
   let n = 0;
   root.traverse((child) => {
     const mesh = child as THREE.Mesh;
-    if (mesh.isMesh && /^(walls|roofs)/.test(mesh.name)) {
+    if (!mesh.isMesh) return;
+    if (/^roofs/.test(mesh.name)) {
+      mesh.material = roofMat ?? mat;
+      n++;
+    } else if (/^walls/.test(mesh.name)) {
       mesh.material = mat;
       n++;
     }
