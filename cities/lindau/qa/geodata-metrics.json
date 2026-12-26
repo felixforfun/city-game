@@ -1,7 +1,7 @@
 {
  "city": "lindau",
- "version": "fd37853-2026-12-25",
- "generated": "2026-12-25T22:12:37+00:00",
+ "version": "9ebed56-2026-12-26",
+ "generated": "2026-12-26T08:43:08+00:00",
  "area": "box:slice",
  "metrics": {
   "building_coverage": 4.4385,
@@ -13,17 +13,17 @@
   "ramp_steps": 0,
   "terrain": {
    "min": -11.71,
-   "max": 17.06,
-   "spikes_gt_2m": 259,
-   "spikes_land": 163,
-   "spikes_water_carve": 5236,
-   "spikes_gt_2m_all_chunks": 65874,
-   "max_jump_m": 17.76
+   "max": 17.03,
+   "spikes_gt_2m": 365,
+   "spikes_land": 122,
+   "spikes_water_carve": 16347,
+   "spikes_gt_2m_all_chunks": 52052,
+   "max_jump_m": 21.44
   },
   "water_depth_ok": 1.0,
-  "props": 17608,
+  "props": 17600,
   "prop_counts": {
-   "bench": 254,
+   "bench": 251,
    "bicycle_parking": 53,
    "bollard": 90,
    "car_parked": 6195,
@@ -32,7 +32,7 @@
    "post_box": 17,
    "tree": 8136,
    "vending_machine": 57,
-   "waste_basket": 334
+   "waste_basket": 329
   },
   "buildings": {
    "lod2": 2704,
@@ -41,7 +41,7 @@
    "volume_ok": 2485
   },
   "chunk_sizes": {
-   "total_bytes": 18274307,
+   "total_bytes": 18275870,
    "largest": {
     "id": "c_0_-1",
     "bytes": 4762201
@@ -50,15 +50,15 @@
   },
   "minimap_tiles": 102,
   "ground_classes": {
-   "0": 942206,
-   "1": 57456,
+   "0": 460793,
+   "1": 57454,
    "2": 8087,
    "3": 3093,
    "4": 720,
-   "5": 606,
+   "5": 94,
    "6": 81,
    "7": 9010,
-   "9": 31076,
+   "9": 513003,
    "10": 1443,
    "11": 1099,
    "12": 1998
@@ -77,13 +77,19 @@
   "w/36894981: lake level from DEM median 7.31 m (QA warning per card)",
   "w/40115141: lake level from DEM median -0.07 m (QA warning per card)",
   "w/51260943: lake level from DEM median 16.84 m (QA warning per card)",
+  "w/115831483: lake level from DEM median 16.92 m (QA warning per card)",
   "w/205611648: lake level from DEM median 16.92 m (QA warning per card)",
   "w/206384211: lake level from DEM median 6.56 m (QA warning per card)",
   "w/206635624: lake level from DEM median 16.92 m (QA warning per card)",
+  "w/208417827: lake level from DEM median -0.11 m (QA warning per card)",
   "w/377129129: lake level from DEM median 3.16 m (QA warning per card)",
+  "w/385873417: lake level from DEM median 16.92 m (QA warning per card)",
   "w/486873217: lake level from DEM median 16.92 m (QA warning per card)",
   "w/749612571: lake level from DEM median 16.92 m (QA warning per card)",
   "w/1124606303: lake level from DEM median 16.92 m (QA warning per card)",
+  "w/1147727980: lake level from DEM median 0.67 m (QA warning per card)",
+  "w/1147727981: lake level from DEM median 3.16 m (QA warning per card)",
+  "w/1147727982: lake level from DEM median 3.11 m (QA warning per card)",
   "w/1147728014: lake level from DEM median 0.04 m (QA warning per card)",
   "w/1147733311: lake level from DEM median 11.54 m (QA warning per card)",
   "w/1193401633: lake level from DEM median 4.00 m (QA warning per card)",
@@ -91,7 +97,7 @@
   "w/1237833342: lake level from DEM median 16.92 m (QA warning per card)",
   "w/1237833343: lake level from DEM median 16.92 m (QA warning per card)",
   "road graph largest component only 0.038",
-  "163 terrain spikes > 2 m on land (5236 more at water-carve shorelines)"
+  "122 terrain spikes > 2 m on land (16347 more at water-carve shorelines)"
  ],
  "errors": []
 }

@@ -248,6 +248,49 @@
         },
         "notes": {
           "type": "string"
+        },
+        "visual": {
+          "type": "object",
+          "properties": {
+            "style": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            },
+            "wall": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "pattern": {
+              "enum": [
+                "none",
+                "fresco",
+                "ashlar",
+                "timber"
+              ]
+            },
+            "plinth": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "plinth_height_m": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 8
+            },
+            "cornice": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "trim": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": [
+            "wall"
+          ],
+          "additionalProperties": false
         }
       },
       "additionalProperties": false,

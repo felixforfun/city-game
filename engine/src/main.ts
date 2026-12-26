@@ -26,11 +26,16 @@ import {
   chunkColliderData,
   collectColliderMeshes,
 } from "./world/chunk-colliders";
-import { OnFootController } from "./world/character-controller";
+import { FEET_OFFSET, OnFootController } from "./world/character-controller";
 import { FollowCamera } from "./world/spring-arm";
 import { createInputBindings } from "./input/bindings";
 import { installDriving, type Driving } from "./vehicles/driving";
 import { AmbientLife } from "./life/ambient-life";
+import type { LifeHazard } from "./life/avoidance";
+import { loadLifeModels } from "./life/models";
+import { PlayerAvatar } from "./player/avatar";
+import { loadLandmarkOverrides } from "./landmarks/visuals";
+import { loadSurfaceTextures } from "./world/surface-textures";
 import type { RoadGraph } from "./life/road-network";
 import { createDrivingAudio } from "./audio/driving-audio";
 import { GameEventBus } from "./gameplay/events";
@@ -70,13 +75,13 @@ const VOID_Y = -25;
 
 // A3.2: the player. Spawned once the city loads (on the terrain).
 const player = new OnFootController(physicsWorld.world, physicsWorld.playerGroups);
-const playerMesh = new THREE.Mesh(
-  new THREE.CapsuleGeometry(0.35, 1.1, 4, 12),
-  new THREE.MeshStandardMaterial({ color: 0xd06030, roughness: 0.6 }),
-);
-playerMesh.castShadow = true;
-playerMesh.visible = false;
-scene.add(playerMesh);
+const playerAvatar = new PlayerAvatar();
+void playerAvatar.load();
+scene.add(playerAvatar.root);
+playerAvatar.setVisible(false);
+let playerMoveX = 0;
+let playerMoveZ = 0;
+let playerRunning = false;
 const input = createInputBindings();
 
 // Small physics demo markers (A0 scaffold sanity: loop + Rapier still run
@@ -119,8 +124,12 @@ void (async () => {
     });
     scene.add(streamer.object);
 
+    const surfacePromise = loadSurfaceTextures();
+    const modelsPromise = loadLifeModels();
+    const overridesPromise = loadLandmarkOverrides(pack);
+
     // A2.3: terrain ground under the streamed chunks.
-    const groundLayer = new GroundLayer(pack, scene);
+    const groundLayer = new GroundLayer(pack, scene, await surfacePromise);
     const offLoaded = streamer.on("chunk:loaded", (e) => void groundLayer.add(e.id));
     const offUn = streamer.on("chunk:unloaded", (e) => groundLayer.remove(e.id));
     void offLoaded;
@@ -176,7 +185,7 @@ void (async () => {
             if (spawnH !== null) {
               player.spawn(cx, spawnH, cz);
               driving?.spawnCar(cx + 6, spawnH, cz, 0);
-              playerMesh.visible = true;
+              playerAvatar.setVisible(true);
               controls.target.set(cx, spawnH + 1.2, cz);
               camera.position.set(cx + 14, spawnH + 9, cz + 26);
               playerSpawned = true;
@@ -194,8 +203,9 @@ void (async () => {
     // Street-name HUD (optional) and ambient city life (optional): both
     // derive from the road graph; failures are silent.
     let ambientLife: AmbientLife | null = null;
-    void graphPromise.then((graph) => {
+    void graphPromise.then(async (graph) => {
       if (!graph?.edges) return;
+      const models = await modelsPromise;
       const hud = installStreetHud(graph, {
         active: () => playerSpawned,
         position: () => {
@@ -222,6 +232,7 @@ void (async () => {
           bounds: { minX: bMinX, maxX: bMaxX, minZ: bMinZ, maxZ: bMaxZ },
           focus: [(bMinX + bMaxX) / 2, (bMinZ + bMaxZ) / 2],
           heightAt: (x, z) => colliders.terrainHeight(x, z),
+          models,
         });
       }
     });
@@ -244,7 +255,11 @@ void (async () => {
     facadeAtlas.generateMipmaps = false;
     // night lit windows: `?time=night` (values: day default, dusk, night)
     const litRatio = night ? 0.38 : params.time === "dusk" ? 0.12 : 0;
-    const facadeMat = createFacadeMaterial({ atlas: facadeAtlas, litRatio });
+    const facadeMat = createFacadeMaterial({
+      atlas: facadeAtlas,
+      litRatio,
+      overrides: await overridesPromise,
+    });
     const identity = pack.content.identity as
       | { palettes?: { roofs?: { colors?: string[] } } }
       | undefined;
@@ -495,9 +510,12 @@ void (async () => {
       right.set(-wish.z, 0, wish.x);
       if (driving) driving.step(1 / FIXED_STEP_HZ, st); // drives the car and steps the world
       if (driving?.isDriving) return; // the on-foot body is disabled while driving
+      playerMoveX = wish.x * st.moveY + right.x * st.moveX;
+      playerMoveZ = wish.z * st.moveY + right.z * st.moveX;
+      playerRunning = st.run;
       player.update(1 / FIXED_STEP_HZ, {
-        moveX: wish.x * st.moveY + right.x * st.moveX,
-        moveZ: wish.z * st.moveY + right.z * st.moveX,
+        moveX: playerMoveX,
+        moveZ: playerMoveZ,
         run: st.run,
         jump: st.jump,
       });
@@ -512,6 +530,8 @@ void (async () => {
     const focusVel = new THREE.Vector2();
     const lastFocus = new THREE.Vector2(cx, cz);
     let shotActive = false;
+    let avatarFaced = false;
+    const avatarFacing = new THREE.Vector3();
     // Activity host/HUD update after movement in the fixed-step loop.
     const activityForward = new THREE.Vector3();
     let lastPlayerX = 0;
@@ -560,23 +580,59 @@ void (async () => {
       focus.set(fx, fz);
       streamer.update(focus, focusVel);
       if (ambientLife) {
-        ambientLife.update(dt);
+        const hazards: LifeHazard[] = [];
+        if (playerSpawned) {
+          hazards.push({ x: p.x, z: p.z, radius: 0.55 });
+        }
+        const hzCar = driving?.isDriving ? driving.system.driven : null;
+        if (hzCar) {
+          const hs = hzCar.state();
+          hazards.push({ x: hs.position.x, z: hs.position.z, radius: 1.6 });
+        }
+        ambientLife.update(dt, hazards);
         ambientLife.sync();
       }
       const drivenCar = driving?.isDriving ? driving.system.driven : null;
       drivingAudio.update(dt, !!drivenCar, drivenCar?.state().speedMs ?? 0);
       sky.follow(camera);
       if (shotActive) return; // shot mode owns the camera
-      // player mesh + camera follow the capsule
-      playerMesh.position.set(p.x, p.y, p.z);
+      // player avatar + camera follow the capsule
+      if (!haveLastPlayer) {
+        lastPlayerX = p.x;
+        lastPlayerZ = p.z;
+      }
+      let speed = 0;
+      if (dt > 1e-4 && haveLastPlayer) {
+        const dist = Math.hypot(p.x - lastPlayerX, p.z - lastPlayerZ);
+        speed = dist < 5 ? dist / dt : 0;
+      }
+      lastPlayerX = p.x;
+      lastPlayerZ = p.z;
+      haveLastPlayer = true;
+      const showAvatar =
+        playerSpawned && !shotActive && !driving?.isDriving && followCam.mode !== "first";
+      if (playerSpawned && !avatarFaced) {
+        followCam.forward(avatarFacing);
+        playerAvatar.face(avatarFacing.x, avatarFacing.z);
+        avatarFaced = true;
+      }
+      playerAvatar.update(dt, {
+        x: p.x,
+        yFeet: p.y - FEET_OFFSET,
+        z: p.z,
+        speed,
+        moveX: playerMoveX,
+        moveZ: playerMoveZ,
+        grounded: player.isGrounded,
+        running: playerRunning,
+        visible: showAvatar,
+      });
       if (driving?.frame(dt)) {
-        playerMesh.visible = false;
         controls.enabled = false;
       } else if (followCam.mode === "orbit") {
         controls.target.set(p.x, p.y + 0.4, p.z);
         controls.update();
       } else {
-        playerMesh.visible = followCam.mode !== "first";
         followCam.update(dt, new THREE.Vector3(p.x, p.y, p.z));
       }
     });
@@ -589,7 +645,7 @@ void (async () => {
 
     // A2.5-thin: asphalt + cobble on the streamed road meshes.
     let roadMeshes = 0;
-    const roadMats = createRoadMaterials();
+    const roadMats = createRoadMaterials(await surfacePromise);
     const offRoadCount = streamer.on("chunk:loaded", (e) => {
       roadMeshes += assignRoadMaterials(e.object, roadMats);
     });
@@ -602,7 +658,7 @@ void (async () => {
       onRendered: (fn) => shell.onFrame(() => fn()),
     }).then((active) => {
       shotActive = active;
-      if (active) playerMesh.visible = false;
+      if (active) playerAvatar.setVisible(false);
     });
 
     installBenchOverlay();

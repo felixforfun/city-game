@@ -1,12 +1,12 @@
 {
  "city": "_fixture",
- "version": "4bd4ed9-2026-12-25",
- "generated": "2026-12-25T19:19:31+00:00",
- "area": "all",
+ "version": "9ebed56-2026-12-26",
+ "generated": "2026-12-26T09:05:29+00:00",
+ "area": "box:test",
  "metrics": {
   "building_coverage": 0.0105,
   "footprint_area_m2": 3763.4,
-  "hero_area_m2": 359998.9,
+  "hero_area_m2": 360000.0,
   "road_emitted": 1.0,
   "graph_lcc": 1.0,
   "layer_merges": 0,
@@ -37,12 +37,12 @@
    "volume_ok": 2
   },
   "chunk_sizes": {
-   "total_bytes": 2514305,
+   "total_bytes": 2579079,
    "largest": {
     "id": "c_0_-1",
     "bytes": 352668
    },
-   "chunks": 14
+   "chunks": 16
   },
   "minimap_tiles": 78,
   "ground_classes": {

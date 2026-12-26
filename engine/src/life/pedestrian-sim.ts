@@ -14,6 +14,7 @@ import {
   type Rng,
   type WorldBounds,
 } from "./road-network";
+import type { LifeHazard } from "./avoidance";
 
 export const PED_SHIRT_COUNT = 9;
 export const PED_PANTS_COUNT = 6;
@@ -86,6 +87,7 @@ interface PedAgent {
   pace: number;
   phase: number;
   pause: number;
+  sideShift: number;
   scale: number;
   look: { shirt: number; pants: number; skin: number; hair: number };
 }
@@ -153,6 +155,7 @@ export class PedestrianSim {
           pace: paceFor(path.class, this.rng) * (0.9 + this.rng() * 0.2),
           phase: this.rng() * Math.PI * 2,
           pause: this.rng() < 0.15 ? this.rng() * 3 : 0,
+          sideShift: 0,
           scale: 0.92 + this.rng() * 0.16,
           look: {
             shirt: pickIndex(this.rng, PED_SHIRT_COUNT),
@@ -171,12 +174,12 @@ export class PedestrianSim {
     // right = (-tz, tx)
     return {
       ...s,
-      x: s.x - s.tz * agent.lane,
-      z: s.z + s.tx * agent.lane,
+      x: s.x - s.tz * (agent.lane + agent.sideShift),
+      z: s.z + s.tx * (agent.lane + agent.sideShift),
     };
   }
 
-  update(dt: number): void {
+  update(dt: number, hazards: readonly LifeHazard[] = []): void {
     if (!(dt > 0)) return;
     const step = Math.min(dt, 0.1);
     for (const a of this.agents) {
@@ -185,9 +188,25 @@ export class PedestrianSim {
       } else if (this.rng() < step * 0.02) {
         a.pause = 1.2 + this.rng() * 3.5;
       }
-      const target = a.pause > 0 ? 0 : a.pace;
+      const here = this.worldPos(a);
+      let stopForHazard = false;
+      let sideTarget = 0;
+      for (const h of hazards) {
+        const dx = h.x - here.x;
+        const dz = h.z - here.z;
+        const dist = Math.hypot(dx, dz);
+        const radius = Math.max(0.2, h.radius);
+        if (dist > radius + 3.6) continue;
+        // right vector of travel = (-tz, tx); shift to the opposite side.
+        const lateralRight = dx * -here.tz + dz * here.tx;
+        if (dist < radius + 1.45) stopForHazard = true;
+        if (dist < radius + 3.2) sideTarget = lateralRight >= 0 ? -0.78 : 0.78;
+      }
+      const maxShift = 1.55 * step;
+      a.sideShift += Math.max(-maxShift, Math.min(maxShift, sideTarget - a.sideShift));
+      const target = a.pause > 0 || stopForHazard ? 0 : a.pace;
       if (a.speed < target) a.speed = Math.min(target, a.speed + 3.0 * step);
-      else a.speed = Math.max(target, a.speed - 6.0 * step);
+      else a.speed = Math.max(target, a.speed - (stopForHazard ? 9.0 : 6.0) * step);
 
       if (a.speed > 0.02) {
         a.phase += a.speed * step * 4.6;

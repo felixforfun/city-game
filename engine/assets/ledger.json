@@ -16,6 +16,254 @@
       ],
       "retrieved": "2026-12-25",
       "notes": "Looping soft urban-air/water bed synthesized from seeded noise; deterministic output."
+    },
+    {
+      "id": "asset_cars_quaternius_cc0",
+      "kind": "model",
+      "title": "Cars Pack - seven ambient car models",
+      "author": "Quaternius",
+      "url": "https://quaternius.com/packs/cars.html",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Models by Quaternius (CC0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/cars/cop.glb",
+        "models/cars/normalcar1.glb",
+        "models/cars/normalcar2.glb",
+        "models/cars/suv.glb",
+        "models/cars/sportscar.glb",
+        "models/cars/sportscar2.glb",
+        "models/cars/taxi.glb"
+      ],
+      "retrieved": "2026-12-26",
+      "notes": "Merged single-mesh vertex-coloured GLBs, front rotated to +X; 0.24-0.27 MB each."
+    },
+    {
+      "id": "asset_texture_asphalt_02",
+      "kind": "texture",
+      "title": "Asphalt 02 (512px)",
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/asphalt_02",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "Rob Tuytel / Poly Haven (CC0)",
+      "modified": true,
+      "usage": "texture",
+      "files": [
+        "textures/asphalt.jpg"
+      ],
+      "retrieved": "2026-12-26",
+      "notes": "1k diffuse cropped to square, resized to 512px JPEG q80."
+    },
+    {
+      "id": "asset_texture_cobble_02",
+      "kind": "texture",
+      "title": "Cobblestone 02 (512px)",
+      "author": "Amal Kumar",
+      "url": "https://polyhaven.com/a/cobblestone_02",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "Amal Kumar / Poly Haven (CC0)",
+      "modified": true,
+      "usage": "texture",
+      "files": [
+        "textures/cobble.jpg"
+      ],
+      "retrieved": "2026-12-26",
+      "notes": "1k diffuse cropped to square, resized to 512px JPEG q80."
+    },
+    {
+      "id": "asset_texture_ground_atlas",
+      "kind": "texture",
+      "title": "Ground material atlas (4x4, 1024px)",
+      "author": "Charlotte Baglioni, eye-candy.xyz, Amal Kumar, Dario Barresi, Dimitrios Savva, Rico Cilliers",
+      "url": "https://polyhaven.com/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "Poly Haven textures by their respective authors (CC0)",
+      "modified": true,
+      "usage": "texture",
+      "files": [
+        "textures/ground-atlas.jpg"
+      ],
+      "retrieved": "2026-12-26",
+      "notes": "Composed from grass_ground, forest_floor, farm_soil, gravelly_sand, rock_boulder_dry and cobblestone_02; 16x256px tiles resized/tinted, JPEG q78."
+    },
+    {
+      "id": "asset_character_man_tshirt",
+      "kind": "model",
+      "title": "Man in T-Shirt and Jeans (rigged, optimised)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/characters/man-in-t-shirt/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/characters/man_tshirt.glb"
+      ],
+      "retrieved": "2026-12-26",
+      "notes": "AI-assisted source mesh disclosed by Grab3D; simplified with meshoptimizer, textures resized (base 512, normal 256, ORM 128), Walk/Run clips kept, one-frame Idle pose synthesised from Walk frame 0. 12,000 triangles; 0.68 MB."
+    },
+    {
+      "id": "asset_character_woman_sweater",
+      "kind": "model",
+      "title": "Woman in Knit Sweater and Jeans (rigged, optimised)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/characters/woman-in-sweater/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/characters/woman_sweater.glb"
+      ],
+      "retrieved": "2026-12-26",
+      "notes": "AI-assisted source mesh disclosed by Grab3D; simplified with meshoptimizer, textures resized (base 512, normal 256, ORM 128), Walk/Run clips kept, one-frame Idle pose synthesised from Walk frame 0. 24,000 triangles; 1.76 MB."
+    },
+    {
+      "id": "asset_character_teacher",
+      "kind": "model",
+      "title": "Teacher (rigged, optimised)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/characters/teacher/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/characters/teacher.glb"
+      ],
+      "retrieved": "2026-12-26",
+      "notes": "AI-assisted source mesh disclosed by Grab3D; simplified with meshoptimizer, textures resized (base 512, normal 256, ORM 128), Walk/Run clips kept, one-frame Idle pose synthesised from Walk frame 0. 12,000 triangles; 0.76 MB."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src_quaternius_cars",
+      "title": "Cars Pack",
+      "url": "https://quaternius.com/packs/cars.html",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Quaternius (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "CC0 stated on pack page; OBJ/MTL merged into single-mesh vertex-coloured GLB rotated to +X front."
+    },
+    {
+      "id": "src_polyhaven_asphalt_02",
+      "title": "Poly Haven Asphalt 02",
+      "url": "https://polyhaven.com/a/asphalt_02",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "Rob Tuytel / Poly Haven (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "1k diffuse JPG downloaded and resized/tinted into engine texture assets."
+    },
+    {
+      "id": "src_polyhaven_cobblestone_02",
+      "title": "Poly Haven Cobblestone 02",
+      "url": "https://polyhaven.com/a/cobblestone_02",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "Amal Kumar / Poly Haven (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "1k diffuse JPG downloaded and resized/tinted into engine texture assets."
+    },
+    {
+      "id": "src_polyhaven_grass_ground",
+      "title": "Poly Haven Grass Ground",
+      "url": "https://polyhaven.com/a/grass_ground",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "Charlotte Baglioni / Poly Haven (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "1k diffuse JPG downloaded and resized/tinted into engine texture assets."
+    },
+    {
+      "id": "src_polyhaven_forest_floor",
+      "title": "Poly Haven Forest Floor",
+      "url": "https://polyhaven.com/a/forest_floor",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "eye-candy.xyz / Poly Haven (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "1k diffuse JPG downloaded and resized/tinted into engine texture assets."
+    },
+    {
+      "id": "src_polyhaven_farm_soil",
+      "title": "Poly Haven Farm Soil",
+      "url": "https://polyhaven.com/a/farm_soil",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "Amal Kumar / Poly Haven (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "1k diffuse JPG downloaded and resized/tinted into engine texture assets."
+    },
+    {
+      "id": "src_polyhaven_gravelly_sand",
+      "title": "Poly Haven Gravelly Sand",
+      "url": "https://polyhaven.com/a/gravelly_sand",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "Dario Barresi / Poly Haven (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "1k diffuse JPG downloaded and resized/tinted into engine texture assets."
+    },
+    {
+      "id": "src_polyhaven_rock_boulder_dry",
+      "title": "Poly Haven Rock Boulder Dry",
+      "url": "https://polyhaven.com/a/rock_boulder_dry",
+      "licence": "CC0-1.0",
+      "licence_url": "https://polyhaven.com/license",
+      "attribution": "Dimitrios Savva, Rico Cilliers / Poly Haven (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "1k diffuse JPG downloaded and resized/tinted into engine texture assets."
+    },
+    {
+      "id": "src_grab3d_man_tshirt",
+      "title": "Grab3D Man in T-Shirt and Jeans",
+      "url": "https://grab3d.com/models/characters/man-in-t-shirt/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "Rigged source GLB includes Walk and Run clips; package LICENSE.txt declares CC0 1.0 and AI-assisted origin."
+    },
+    {
+      "id": "src_grab3d_woman_sweater",
+      "title": "Grab3D Woman in Knit Sweater and Jeans",
+      "url": "https://grab3d.com/models/characters/woman-in-sweater/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "Rigged source GLB includes Walk and Run clips; package LICENSE.txt declares CC0 1.0 and AI-assisted origin."
+    },
+    {
+      "id": "src_grab3d_teacher",
+      "title": "Grab3D Teacher",
+      "url": "https://grab3d.com/models/characters/teacher/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0)",
+      "modified": true,
+      "retrieved": "2026-12-26",
+      "notes": "Rigged source GLB includes Walk and Run clips; package LICENSE.txt declares CC0 1.0 and AI-assisted origin."
     }
   ]
 }

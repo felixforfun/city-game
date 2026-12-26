@@ -5,8 +5,14 @@
 
 import * as THREE from "three";
 
+import {
+  createCarModelRenderer,
+  createPedCharacterRenderer,
+  type CarModelRenderer,
+  type PedCharacterRenderer,
+} from "./life-model-renderer";
+import type { LifeModels } from "./models";
 import type { TrafficSim } from "./traffic-sim";
-import { TRAFFIC_MODEL_COUNT } from "./traffic-sim";
 import type { PedestrianSim } from "./pedestrian-sim";
 import {
   PED_HAIR_COUNT,
@@ -104,6 +110,8 @@ export class AmbientLifeLayer {
     legs: THREE.InstancedMesh;
     arms: THREE.InstancedMesh;
   } | null = null;
+  private carModelRenderer: CarModelRenderer | null = null;
+  private pedCharacterRenderer: PedCharacterRenderer | null = null;
   visibleCars = 0;
   visiblePedestrians = 0;
 
@@ -112,6 +120,7 @@ export class AmbientLifeLayer {
     private readonly traffic: TrafficSim,
     private readonly pedestrians: PedestrianSim,
     private readonly heightAt: (x: number, z: number) => number | null,
+    models?: LifeModels,
   ) {
     this.group.name = "ambient-life";
     this.material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78, metalness: 0.05 });
@@ -130,7 +139,12 @@ export class AmbientLifeLayer {
     this.hairGeo.scale(1.04, 0.72, 1.04);
 
     const carCount = traffic.cars.length;
-    if (carCount > 0) {
+    if ((models?.carGeometries.length ?? 0) > 0) {
+      this.carModelRenderer = createCarModelRenderer(
+        traffic.cars, models!.carGeometries,
+      );
+      this.addModelGroup(this.carModelRenderer.group);
+    } else if (carCount > 0) {
       const body = new THREE.InstancedMesh(this.unitBox, this.material, carCount);
       const cabin = new THREE.InstancedMesh(this.unitBox, this.glass, carCount);
       const wheels = new THREE.InstancedMesh(this.wheelGeo, this.wheelMat, carCount * 4);
@@ -157,7 +171,12 @@ export class AmbientLifeLayer {
     }
 
     const pedCount = pedestrians.pedestrians.length;
-    if (pedCount > 0) {
+    if ((models?.characters.length ?? 0) > 0) {
+      this.pedCharacterRenderer = createPedCharacterRenderer(
+        pedestrians.pedestrians, models!.characters,
+      );
+      this.addModelGroup(this.pedCharacterRenderer.group);
+    } else if (pedCount > 0) {
       const torso = new THREE.InstancedMesh(this.torsoGeo, this.material, pedCount);
       const head = new THREE.InstancedMesh(this.headGeo, this.material, pedCount);
       const hair = new THREE.InstancedMesh(this.hairGeo, this.material, pedCount);
@@ -193,19 +212,36 @@ export class AmbientLifeLayer {
     this.sync();
   }
 
+  /** Model groups stay separate from fallback meshes so tests can count
+   * draw children by feature and dispose each renderer independently. */
+  private addModelGroup(group: THREE.Group): void {
+    this.group.add(group);
+  }
+
+  /** Advance skinned character clips (fallback instanced meshes need none). */
+  advance(dt: number): void {
+    this.pedCharacterRenderer?.advance(dt);
+  }
+
   sync(): void {
     this.syncCars();
     this.syncPedestrians();
   }
 
   private syncCars(): void {
+    if (this.carModelRenderer) {
+      this.visibleCars = this.carModelRenderer.update(
+        this.traffic.cars, this.heightAt,
+      );
+      return;
+    }
     if (!this.carMeshes) return;
     const cars = this.traffic.cars;
     const { body, cabin, wheels, lights } = this.carMeshes;
     let visible = 0;
     for (let i = 0; i < cars.length; i++) {
       const car = cars[i]!;
-      const d = CAR_DIMS[car.model % TRAFFIC_MODEL_COUNT] ?? CAR_DIMS[0]!;
+      const d = CAR_DIMS[car.model % CAR_DIMS.length] ?? CAR_DIMS[0]!;
       const gy = this.heightAt(car.x, car.z);
       const y = gy ?? 0;
       const show = gy !== null;
@@ -258,6 +294,12 @@ export class AmbientLifeLayer {
   }
 
   private syncPedestrians(): void {
+    if (this.pedCharacterRenderer) {
+      this.visiblePedestrians = this.pedCharacterRenderer.update(
+        this.pedestrians.pedestrians, this.heightAt,
+      );
+      return;
+    }
     if (!this.pedMeshes) return;
     const peds = this.pedestrians.pedestrians;
     const { torso, head, hair, legs, arms } = this.pedMeshes;
@@ -313,5 +355,7 @@ export class AmbientLifeLayer {
     for (const m of [this.pedMeshes?.torso, this.pedMeshes?.head, this.pedMeshes?.hair, this.pedMeshes?.legs, this.pedMeshes?.arms]) {
       m?.dispose();
     }
+    this.carModelRenderer?.dispose();
+    this.pedCharacterRenderer?.dispose();
   }
 }

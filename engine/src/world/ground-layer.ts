@@ -6,6 +6,7 @@ import * as THREE from "three";
 import type { CityPack } from "./city-pack";
 import { paintAtlas } from "./ground-atlas";
 import { createGroundMaterial } from "./ground-material";
+import type { SurfaceTextures } from "./surface-textures";
 import { buildTerrainGeometry, decodeTerrain } from "./terrain";
 
 export class GroundLayer {
@@ -25,18 +26,23 @@ export class GroundLayer {
   constructor(
     private readonly pack: CityPack,
     private readonly scene: THREE.Scene,
+    surface?: SurfaceTextures,
   ) {
-    const canvas = document.createElement("canvas");
-    canvas.width = canvas.height = 4 * 256;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) throw new Error("2d context unavailable for ground atlas");
-    paintAtlas(ctx as unknown as Parameters<typeof paintAtlas>[0]);
-    this.atlas = new THREE.CanvasTexture(canvas);
-    this.atlas.flipY = false;
-    this.atlas.colorSpace = THREE.SRGBColorSpace;
-    // fract() tile UVs break mip derivatives -> banding; use no mips
-    this.atlas.minFilter = THREE.LinearFilter;
-    this.atlas.generateMipmaps = false;
+    if (surface?.groundAtlas) {
+      this.atlas = surface.groundAtlas;
+    } else {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 4 * 256;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("2d context unavailable for ground atlas");
+      paintAtlas(ctx as unknown as Parameters<typeof paintAtlas>[0]);
+      this.atlas = new THREE.CanvasTexture(canvas);
+      this.atlas.flipY = false;
+      this.atlas.colorSpace = THREE.SRGBColorSpace;
+      // fract() tile UVs break mip derivatives -> banding; use no mips
+      this.atlas.minFilter = THREE.LinearFilter;
+      this.atlas.generateMipmaps = false;
+    }
   }
 
   async add(id: string): Promise<void> {

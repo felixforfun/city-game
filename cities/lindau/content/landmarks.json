@@ -75,7 +75,16 @@
         ]
       },
       "status": "candidate",
-      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry. Landmark-specific facade tuning is data-driven via visual hints (public OSM/description reference, no unlicensed photo textures).",
+      "visual": {
+        "style": 2,
+        "wall": "#a9a39a",
+        "pattern": "ashlar",
+        "plinth": "#6e6a64",
+        "plinth_height_m": 1.2,
+        "cornice": "#857f76",
+        "trim": "#4c443b"
+      }
     },
     {
       "id": "lm_neues_rathaus",
@@ -96,7 +105,16 @@
         "blurb_key": "lm.lm_neues_rathaus.blurb"
       },
       "status": "candidate",
-      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry. Landmark-specific facade tuning is data-driven via visual hints (public OSM/description reference, no unlicensed photo textures).",
+      "visual": {
+        "style": 1,
+        "wall": "#d9cbb1",
+        "pattern": "ashlar",
+        "plinth": "#8e8373",
+        "plinth_height_m": 1.4,
+        "cornice": "#c2b39a",
+        "trim": "#5f5344"
+      }
     },
     {
       "id": "lm_st_stephan",
@@ -139,7 +157,16 @@
         "blurb_key": "lm.lm_diebsturm.blurb"
       },
       "status": "candidate",
-      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry. Landmark-specific facade tuning is data-driven via visual hints (public OSM/description reference, no unlicensed photo textures).",
+      "visual": {
+        "style": 1,
+        "wall": "#9d9a92",
+        "pattern": "ashlar",
+        "plinth": "#66625c",
+        "plinth_height_m": 1.5,
+        "cornice": "#7b766e",
+        "trim": "#443f39"
+      }
     },
     {
       "id": "lm_cavazzen",
@@ -161,7 +188,16 @@
         "blurb_key": "lm.lm_cavazzen.blurb"
       },
       "status": "candidate",
-      "notes": "Named museum candidate in the content kit; no dedicated landmark kit geometry."
+      "notes": "Named museum candidate in the content kit; no dedicated landmark kit geometry. Landmark-specific facade tuning is data-driven via visual hints (public OSM/description reference, no unlicensed photo textures).",
+      "visual": {
+        "style": 0,
+        "wall": "#d8ad72",
+        "pattern": "fresco",
+        "plinth": "#8b7862",
+        "plinth_height_m": 1.1,
+        "cornice": "#e4d3b5",
+        "trim": "#7a4d2c"
+      }
     },
     {
       "id": "lm_linggbrunnen",
@@ -225,7 +261,16 @@
         "blurb_key": "lm.lm_alte_hauptwache.blurb"
       },
       "status": "candidate",
-      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry. Landmark-specific facade tuning is data-driven via visual hints (public OSM/description reference, no unlicensed photo textures).",
+      "visual": {
+        "style": 2,
+        "wall": "#dfcba8",
+        "pattern": "timber",
+        "plinth": "#84735d",
+        "plinth_height_m": 1.0,
+        "cornice": "#c7b393",
+        "trim": "#4a3424"
+      }
     },
     {
       "id": "lm_zeughaus",
@@ -246,7 +291,16 @@
         "blurb_key": "lm.lm_zeughaus.blurb"
       },
       "status": "candidate",
-      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry. Landmark-specific facade tuning is data-driven via visual hints (public OSM/description reference, no unlicensed photo textures).",
+      "visual": {
+        "style": 1,
+        "wall": "#c6b497",
+        "pattern": "ashlar",
+        "plinth": "#7b6e5c",
+        "plinth_height_m": 1.2,
+        "cornice": "#b3a182",
+        "trim": "#514534"
+      }
     },
     {
       "id": "lm_haus_zum_storchen",
@@ -267,7 +321,16 @@
         "blurb_key": "lm.lm_haus_zum_storchen.blurb"
       },
       "status": "candidate",
-      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry."
+      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry. Landmark-specific facade tuning is data-driven via visual hints (public OSM/description reference, no unlicensed photo textures).",
+      "visual": {
+        "style": 2,
+        "wall": "#e2c7a1",
+        "pattern": "timber",
+        "plinth": "#8a755e",
+        "plinth_height_m": 0.9,
+        "cornice": "#d2bc98",
+        "trim": "#4c3624"
+      }
     }
   ]
 }

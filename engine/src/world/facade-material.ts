@@ -10,10 +10,40 @@ import * as THREE from "three";
 
 import { FACADE_STYLES } from "./facade-styles";
 
+export interface FacadeOverride {
+  /** Building id carried by the wall mesh `_bid` attribute. */
+  bid: number;
+  /** Landmark-specific wall colour (hex). */
+  wall?: string;
+  /** Facade style index override (0..7). */
+  style?: number;
+  /** Extra wall pattern: fresco frieze, ashlar stone courses, timber frame. */
+  pattern?: "none" | "fresco" | "ashlar" | "timber";
+  /** Base course / plinth and cornice colours. */
+  plinth?: string;
+  plinthHeight?: number;
+  cornice?: string;
+  /** Joinery / ornament accent used by the patterns. */
+  trim?: string;
+}
+
 export interface FacadeMaterialParams {
   atlas: THREE.Texture;
   /** 0 = day, ~0.35 = night. */
   litRatio: number;
+  /** Data-driven landmark facade overrides (keyed by building id). */
+  overrides?: FacadeOverride[];
+}
+
+export const MAX_FACADE_OVERRIDES = 12;
+
+function colorVec(hex: string | undefined, fallback: string): THREE.Vector3 {
+  const c = new THREE.Color(hex && /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : fallback);
+  return new THREE.Vector3(c.r, c.g, c.b);
+}
+
+function patternId(pattern: FacadeOverride["pattern"]): number {
+  return pattern === "fresco" ? 1 : pattern === "ashlar" ? 2 : pattern === "timber" ? 3 : 0;
 }
 
 /** A2.4: swap the default GLB material for the facade material on
@@ -46,6 +76,15 @@ uniform sampler2D uFacadeAtlas;
 uniform float uLitRatio;
 uniform vec4 uStyleParams[8]; // floorH, bayW, winW, winH
 uniform float uShopfront[8];  // 1.0 = ground floor shopfront
+uniform int uOverrideCount;
+uniform float uOverrideBid[${MAX_FACADE_OVERRIDES}];
+uniform vec3 uOverrideWall[${MAX_FACADE_OVERRIDES}];
+uniform vec3 uOverridePlinth[${MAX_FACADE_OVERRIDES}];
+uniform vec3 uOverrideCornice[${MAX_FACADE_OVERRIDES}];
+uniform vec3 uOverrideTrim[${MAX_FACADE_OVERRIDES}];
+uniform float uOverrideStyle[${MAX_FACADE_OVERRIDES}];
+uniform float uOverridePlinthH[${MAX_FACADE_OVERRIDES}];
+uniform float uOverridePattern[${MAX_FACADE_OVERRIDES}];
 varying vec2 vUvM;   // metres along/up the wall
 varying vec2 vWall;  // (wall length, wall height); roof when y == 0
 varying float vStyle;
@@ -55,15 +94,28 @@ float gFacadeMask = 0.0;
 vec3 gFacadeColor = vec3(0.0);
 float gRoofShade = 1.0;
 float gEmiss = 0.0;
+int gOverride = -1;
 
 float hash13(float p, float q, float r) {
   return fract(sin(dot(vec3(p, q, r), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
 }
+
+int findOverride(float bid) {
+  for (int i = 0; i < ${MAX_FACADE_OVERRIDES}; i++) {
+    if (i >= uOverrideCount) break;
+    if (abs(uOverrideBid[i] - bid) < 0.5) return i;
+  }
+  return -1;
+}
 `;
 
 const FACADE = /* glsl */ `
+gOverride = vWall.y > 0.01 ? findOverride(vBid) : -1;
 if (vWall.y > 0.01) {
   float style = clamp(floor(vStyle + 0.5), 0.0, 7.0);
+  if (gOverride >= 0 && uOverrideStyle[gOverride] >= -0.5) {
+    style = clamp(uOverrideStyle[gOverride], 0.0, 7.0);
+  }
   int si = int(style);
   vec4 sp = uStyleParams[si];
   float bays = max(floor((vWall.x - 0.5) / sp.y), 1.0);
@@ -117,6 +169,36 @@ export function createFacadeMaterial(
     shader.uniforms.uShopfront = {
       value: FACADE_STYLES.map((s) => (s.shopfront ? 1 : 0)),
     };
+    const ov = (params.overrides ?? [])
+      .filter((o) => Number.isFinite(o.bid))
+      .slice(0, MAX_FACADE_OVERRIDES);
+    const pad = <T>(arr: T[], fill: T): T[] =>
+      Array.from({ length: MAX_FACADE_OVERRIDES }, (_, i) => arr[i] ?? fill);
+    shader.uniforms.uOverrideCount = { value: ov.length };
+    shader.uniforms.uOverrideBid = {
+      value: pad(ov.map((o) => o.bid), 0),
+    };
+    shader.uniforms.uOverrideWall = {
+      value: pad(ov.map((o) => colorVec(o.wall, "#d8d0c0")), new THREE.Vector3(0.8, 0.78, 0.72)),
+    };
+    shader.uniforms.uOverridePlinth = {
+      value: pad(ov.map((o) => colorVec(o.plinth, "#77716a")), new THREE.Vector3(0.4, 0.38, 0.35)),
+    };
+    shader.uniforms.uOverrideCornice = {
+      value: pad(ov.map((o) => colorVec(o.cornice, "#c9bea8")), new THREE.Vector3(0.75, 0.72, 0.65)),
+    };
+    shader.uniforms.uOverrideTrim = {
+      value: pad(ov.map((o) => colorVec(o.trim, "#4a3826")), new THREE.Vector3(0.25, 0.2, 0.15)),
+    };
+    shader.uniforms.uOverrideStyle = {
+      value: pad(ov.map((o) => (typeof o.style === "number" ? o.style : -1)), -1),
+    };
+    shader.uniforms.uOverridePlinthH = {
+      value: pad(ov.map((o) => (Number.isFinite(o.plinthHeight) ? Math.max(0.2, Math.min(8, o.plinthHeight!)) : 0.9)), 0.9),
+    };
+    shader.uniforms.uOverridePattern = {
+      value: pad(ov.map((o) => patternId(o.pattern)), 0),
+    };
 
     shader.vertexShader =
       "attribute vec2 uv1;\n" +
@@ -144,7 +226,47 @@ export function createFacadeMaterial(
         .replace(
           "#include <color_fragment>",
           "#include <color_fragment>\n" +
-            "diffuseColor.rgb = mix(diffuseColor.rgb, gFacadeColor, gFacadeMask);\n",
+            // Per-building landmark wall tint, pattern, plinth and cornice.
+            "if (gOverride >= 0 && vWall.y > 0.01) {\n" +
+            "  vec3 wall = mix(diffuseColor.rgb, uOverrideWall[gOverride], 0.72);\n" +
+            "  float pat = uOverridePattern[gOverride];\n" +
+            "  if (pat > 0.5 && pat < 1.5) {\n" +
+            "    // fresco: painted frieze bands between floors\n" +
+            "    float floorH = max(uStyleParams[int(clamp(floor(uOverrideStyle[gOverride] > -0.5 ? uOverrideStyle[gOverride] : vStyle + 0.5), 0.0, 7.0))].x, 0.1);\n" +
+            "    float fy = fract(vUvM.y / floorH);\n" +
+            "    float band = smoothstep(0.80, 0.84, fy) * (1.0 - smoothstep(0.95, 0.98, fy));\n" +
+            "    float ornament = 0.5 + 0.5 * sin(vUvM.x * 7.0 + floor(vUvM.y / floorH) * 2.1);\n" +
+            "    vec3 frieze = mix(uOverrideTrim[gOverride], uOverrideCornice[gOverride], 0.45 + 0.35 * ornament);\n" +
+            "    wall = mix(wall, frieze, band * 0.55);\n" +
+            "  } else if (pat > 1.5 && pat < 2.5) {\n" +
+            "    // ashlar: staggered stone courses with recessed joints\n" +
+            "    float ch = vUvM.y / 0.55; float row = floor(ch);\n" +
+            "    float fx = vUvM.x / 1.15 + mod(row, 2.0) * 0.5;\n" +
+            "    float jy = smoothstep(0.0, 0.07, fract(ch)) * smoothstep(0.0, 0.07, 1.0 - fract(ch));\n" +
+            "    float jx = smoothstep(0.0, 0.05, fract(fx)) * smoothstep(0.0, 0.05, 1.0 - fract(fx));\n" +
+            "    float block = hash13(floor(fx), row, vBid);\n" +
+            "    wall *= (0.90 + 0.16 * block) * mix(0.72, 1.0, min(jx, jy));\n" +
+            "  } else if (pat > 2.5) {\n" +
+            "    // timber frame: posts and floor beams over plaster\n" +
+            "    float floorH = max(uStyleParams[int(clamp(floor(uOverrideStyle[gOverride] > -0.5 ? uOverrideStyle[gOverride] : vStyle + 0.5), 0.0, 7.0))].x, 0.1);\n" +
+            "    float fy = fract(vUvM.y / floorH);\n" +
+            "    float hbeam = 1.0 - smoothstep(0.0, 0.055, min(fy, 1.0 - fy));\n" +
+            "    float vx = fract(vUvM.x / 2.2);\n" +
+            "    float vpost = 1.0 - smoothstep(0.0, 0.03, min(vx, 1.0 - vx));\n" +
+            "    wall = mix(wall, uOverrideTrim[gOverride], max(hbeam, vpost) * 0.85);\n" +
+            "  }\n" +
+            "  float plinthH = uOverridePlinthH[gOverride];\n" +
+            "  if (vUvM.y < plinthH) {\n" +
+            "    float course = 0.88 + 0.12 * step(0.5, fract(vUvM.y / 0.30));\n" +
+            "    wall = uOverridePlinth[gOverride] * course;\n" +
+            "  }\n" +
+            "  if (vUvM.y > vWall.y - 0.55) {\n" +
+            "    wall = uOverrideCornice[gOverride];\n" +
+            "  }\n" +
+            "  diffuseColor.rgb = mix(wall, gFacadeColor, gFacadeMask);\n" +
+            "} else {\n" +
+            "  diffuseColor.rgb = mix(diffuseColor.rgb, gFacadeColor, gFacadeMask);\n" +
+            "}\n",
         )
         .replace(
           "#include <emissivemap_fragment>",

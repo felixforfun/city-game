@@ -4,6 +4,8 @@ import type * as THREE from "three";
 
 import { AmbientLifeLayer } from "./ambient-life-layer";
 import { PedestrianSim } from "./pedestrian-sim";
+import type { LifeHazard } from "./avoidance";
+import type { LifeModels } from "./models";
 import type { RoadGraph, WorldBounds } from "./road-network";
 import { TrafficSim } from "./traffic-sim";
 
@@ -16,6 +18,8 @@ export interface AmbientLifeOptions {
   carCount?: number;
   pedCount?: number;
   seed?: number;
+  /** Optional CC0 GLB models; missing sets keep procedural meshes. */
+  models?: LifeModels;
 }
 
 export interface AmbientLifeStats {
@@ -44,14 +48,16 @@ export class AmbientLife {
       focus: opts.focus,
     });
     this.layer = new AmbientLifeLayer(
-      opts.scene, this.traffic, this.pedestrians, opts.heightAt,
+      opts.scene, this.traffic, this.pedestrians, opts.heightAt, opts.models,
     );
   }
 
-  update(dt: number): void {
-    this.traffic.update(dt);
-    this.pedestrians.update(dt);
+  update(dt: number, hazards: readonly LifeHazard[] = []): void {
+    this.traffic.update(dt, hazards);
+    this.pedestrians.update(dt, hazards);
+    this.layer.advance(dt);
   }
+
 
   sync(): void {
     this.layer.sync();

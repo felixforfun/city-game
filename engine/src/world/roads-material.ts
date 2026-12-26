@@ -1,10 +1,15 @@
-/** A2.5-thin road materials: asphalt and cobble, procedural (world-space
- * XZ tiling, no UV dependency). Full card adds paving/gravel variants,
- * curbs and rail ballast; the mesh-name contract stays the same. */
+/** A2.5-thin road materials: asphalt and cobble with CC0 photo textures
+ * sampled in world space XZ (no UV dependency), falling back to the original
+ * procedural shaders when a texture is missing. */
 
 import * as THREE from "three";
 
+import type { SurfaceTextures } from "./surface-textures";
+
 export type RoadSurface = "asphalt" | "cobble";
+
+const FALLBACK_TEX = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+FALLBACK_TEX.needsUpdate = true;
 
 const NOISE = /* glsl */ `
 float rHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -20,9 +25,15 @@ float rNoise(vec2 p) {
 /** GLSL body producing an albedo multiplier `gSurf` from world XZ. */
 const SURF = /* glsl */ `
 vec3 gSurf = vec3(1.0);
+vec2 p = vWorldPos.xz;
 if (uKind < 0.5) {
+  if (uHasMap > 0.5) {
+    // CC0 asphalt photo tiled in world metres, slightly cooled/darkened.
+    vec3 photo = texture2D(uAlbedoMap, p / uMapTile).rgb;
+    float wearPatch = rNoise(p * 0.13) * 0.55 + rNoise(p * 0.41) * 0.45;
+    gSurf = photo * vec3(0.86, 0.88, 0.92) * (0.9 + 0.2 * wearPatch);
+  } else {
   // Asphalt: dark charcoal aggregate, tar patch variation, fine grain.
-  vec2 p = vWorldPos.xz;
   float wearPatch = rNoise(p * 0.13) * 0.55 + rNoise(p * 0.41) * 0.45;
   float grain = rNoise(p * 48.0) * 0.55 + rNoise(p * 20.0) * 0.45;
   float fine = rNoise(p * 130.0);
@@ -32,10 +43,16 @@ if (uKind < 0.5) {
   // faint lighter wheel wear along the road surface
   float wear = rNoise(p * vec2(0.35, 0.8)) * 0.10;
   gSurf = base * (1.0 + wear);
+  }
 } else {
+  if (uHasMap > 0.5) {
+    // CC0 cobble/sett photo; keep the procedural bevel shade for depth.
+    vec3 photo = texture2D(uAlbedoMap, p / uMapTile).rgb;
+    float mottle = rNoise(p * 2.3);
+    gSurf = photo * (0.88 + 0.22 * mottle);
+  } else {
   // Cobble / sett paving: staggered 20 x 14 cm setts, per-stone tint,
   // rounded bevels and dark mortar joints.
-  vec2 p = vWorldPos.xz;
   float rowH = 0.14;
   float colW = 0.20;
   float ry = p.y / rowH;
@@ -53,10 +70,14 @@ if (uKind < 0.5) {
   stoneCol *= 0.86 + 0.24 * mottle;
   gSurf = mix(vec3(0.115, 0.105, 0.095), stoneCol * mix(0.76, 1.0, bevel),
               joint);
+  }
 }
 `;
 
-export function createRoadMaterial(kind: RoadSurface): THREE.MeshStandardMaterial {
+export function createRoadMaterial(
+  kind: RoadSurface,
+  texture?: THREE.Texture,
+): THREE.MeshStandardMaterial {
   const mat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
     roughness: kind === "asphalt" ? 0.95 : 0.85,
@@ -64,8 +85,12 @@ export function createRoadMaterial(kind: RoadSurface): THREE.MeshStandardMateria
   });
   mat.name = `road-${kind}`;
   mat.defines = { USE_UV: "" };
+  mat.userData.hasSurfaceTexture = !!texture;
   mat.onBeforeCompile = (shader) => {
     shader.uniforms.uKind = { value: kind === "asphalt" ? 0.0 : 1.0 };
+    shader.uniforms.uAlbedoMap = { value: texture ?? FALLBACK_TEX };
+    shader.uniforms.uHasMap = { value: texture ? 1.0 : 0.0 };
+    shader.uniforms.uMapTile = { value: kind === "asphalt" ? 4.0 : 2.4 };
     shader.vertexShader = shader.vertexShader
       .replace(
         "#include <common>",
@@ -78,7 +103,7 @@ export function createRoadMaterial(kind: RoadSurface): THREE.MeshStandardMateria
     shader.fragmentShader = shader.fragmentShader
       .replace(
         "#include <common>",
-        `#include <common>\nuniform float uKind;\nvarying vec3 vWorldPos;\n${NOISE}`,
+        `#include <common>\nuniform float uKind;\nuniform sampler2D uAlbedoMap;\nuniform float uHasMap;\nuniform float uMapTile;\nvarying vec3 vWorldPos;\n${NOISE}`,
       )
       .replace(
         "#include <color_fragment>",
@@ -93,8 +118,11 @@ export interface RoadMaterialSet {
   cobble: THREE.MeshStandardMaterial;
 }
 
-export function createRoadMaterials(): RoadMaterialSet {
-  return { asphalt: createRoadMaterial("asphalt"), cobble: createRoadMaterial("cobble") };
+export function createRoadMaterials(textures?: SurfaceTextures): RoadMaterialSet {
+  return {
+    asphalt: createRoadMaterial("asphalt", textures?.asphalt),
+    cobble: createRoadMaterial("cobble", textures?.cobble),
+  };
 }
 
 /** GLTFLoader renames duplicate mesh names (`roads_1`, …): match by prefix.

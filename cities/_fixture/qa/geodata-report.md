@@ -1,6 +1,6 @@
 # geodata QA report — _fixture
 
-version `4bd4ed9-2026-12-25`, generated 2026-12-25T19:19:31+00:00, area `all`
+version `9ebed56-2026-12-26`, generated 2026-12-26T09:05:29+00:00, area `box:test`
 
 ## Metrics
 
@@ -15,7 +15,7 @@ version `4bd4ed9-2026-12-25`, generated 2026-12-25T19:19:31+00:00, area `all`
 | terrain spikes > 2 m (land / water-carve) | 0 / 1110 |
 | water_depth_ok | 1.0 |
 | props | 200 |
-| chunks total (MB) | 2.5 |
+| chunks total (MB) | 2.6 |
 | largest chunk | c_0_-1 (353 kB) |
 | terrain seam step (m) | 0.01 |
 | duplicate buildings | 0 |

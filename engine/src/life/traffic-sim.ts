@@ -17,9 +17,10 @@ import {
   type Rng,
   type WorldBounds,
 } from "./road-network";
+import type { LifeHazard } from "./avoidance";
 
 export const TRAFFIC_COLOR_COUNT = 8;
-export const TRAFFIC_MODEL_COUNT = 4;
+export const TRAFFIC_MODEL_COUNT = 7;
 
 export interface TrafficCarState {
   x: number;
@@ -141,8 +142,10 @@ export class TrafficSim {
     return { ...s, x, z };
   }
 
-  /** Advance every car by dt seconds. */
-  update(dt: number): void {
+  /** Advance every car by dt seconds. Hazards (player / driven car) make
+   * cars brake and stop when the hazard is ahead in their lane; hazards
+   * outside the lane or behind the car have no effect. */
+  update(dt: number, hazards: readonly LifeHazard[] = []): void {
     if (!(dt > 0)) return;
     const step = Math.min(dt, 0.1);
     const positions = this.agents.map((a) => this.lanePosition(a));
@@ -151,6 +154,7 @@ export class TrafficSim {
       const a = this.agents[i]!;
       const pos = positions[i]!;
       let target = edgeSpeed(a.path.edge) * a.cruise;
+      let hardBrake = false;
 
       // Keep distance from the car ahead (in the same heading).
       for (let j = 0; j < this.agents.length; j++) {
@@ -166,8 +170,24 @@ export class TrafficSim {
         }
       }
 
+      // Yield to player / driven vehicle in the lane ahead.
+      for (const h of hazards) {
+        const dx = h.x - pos.x;
+        const dz = h.z - pos.z;
+        const ahead = dx * pos.tx + dz * pos.tz;
+        const lateral = Math.abs(-dx * pos.tz + dz * pos.tx);
+        const reach = Math.max(0.2, h.radius) + 1.5;
+        if (ahead < -0.6 || ahead > 13 || lateral > reach) continue;
+        const clearance = Math.max(0, ahead - (Math.max(0.2, h.radius) + 2.0));
+        const hazardTarget = clearance * 1.15;
+        if (hazardTarget < target) {
+          target = hazardTarget;
+          if (ahead < Math.max(0.2, h.radius) + 2.6) hardBrake = true;
+        }
+      }
+
       if (a.speed < target) a.speed = Math.min(target, a.speed + 2.8 * step);
-      else a.speed = Math.max(target, a.speed - 5.5 * step);
+      else a.speed = Math.max(target, a.speed - (hardBrake ? 9.0 : 5.5) * step);
 
       const travel = a.speed * step;
       if (!(travel > 0)) continue;
