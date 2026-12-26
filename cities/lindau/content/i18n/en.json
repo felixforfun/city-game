@@ -35,5 +35,21 @@
   "col.col_tower_zeughaus.hint": "Find the historic armoury in the west.",
   "col.col_tower_hauptwache.hint": "A former guard post near the old town.",
   "col.col_tower_storchen.hint": "A historic house bears the name of a bird.",
-  "col.col_tower_mangturm.hint": "The tower with the distinctive glazed roof."
+  "col.col_tower_mangturm.hint": "The tower with the distinctive glazed roof.",
+  "act.act_island_market_run.title": "Island Market Courier",
+  "act.act_island_market_run.desc": "In 1079 the market moved from the mainland to the island for safety. Carry the market basket to the Cavazzen and the market banner from the Alte Hauptwache to the Narrenbrunnen.",
+  "act.act_island_market_run.objective.pickup": "Pick up the parcel",
+  "act.act_island_market_run.objective.dropoff": "Deliver the parcel",
+  "hud.activity.countdown": "Get ready",
+  "hud.activity.result.success": "Completed",
+  "hud.activity.result.fail": "Failed",
+  "hud.activity.medal.gold": "Gold medal",
+  "hud.activity.medal.silver": "Silver medal",
+  "hud.activity.medal.bronze": "Bronze medal",
+  "hud.activity.medal.none": "No medal",
+  "hud.activity.result.best": "Best result",
+  "hud.activity.restart": "Restart",
+  "hud.activity.quit": "Quit",
+  "hud.activity.kmh": "km/h",
+  "hud.activity.deliver": "Deliver"
 }

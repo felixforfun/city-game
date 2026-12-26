@@ -1,0 +1,63 @@
+{
+  "tool": "flowtest",
+  "version": 1,
+  "pass": true,
+  "activities": [
+    {
+      "id": "act_island_market_run",
+      "archetype": "delivery_run",
+      "pass": true,
+      "missing_locale_keys": [],
+      "cases": [
+        {
+          "name": "success",
+          "pass": true,
+          "detail": {
+            "phase": "result",
+            "status": "success",
+            "metric": 4,
+            "medal": "gold",
+            "running_seconds": 4,
+            "events": [
+              "itemPicked",
+              "itemDropped",
+              "itemPicked",
+              "itemDropped",
+              "activityEnded"
+            ]
+          },
+          "failures": []
+        },
+        {
+          "name": "fail",
+          "pass": true,
+          "detail": {
+            "mode": "timer_expiry",
+            "phase": "result",
+            "status": "fail",
+            "metric": 299,
+            "events": [
+              "itemPicked",
+              "timerExpired",
+              "activityEnded"
+            ]
+          },
+          "failures": []
+        },
+        {
+          "name": "wrong_order",
+          "pass": true,
+          "detail": {
+            "stops": 2,
+            "events": []
+          },
+          "failures": []
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "failures": [],
+  "skipped": [],
+  "city": "lindau"
+}

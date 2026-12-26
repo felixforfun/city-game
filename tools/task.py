@@ -31,6 +31,17 @@ def run(cmd: list[str]) -> None:
     subprocess.run(cmd, cwd=ROOT, check=True)
 
 
+def built_cities() -> list[str]:
+    """City ids that currently have a generated build pack."""
+    root = ROOT / "cities"
+    if not root.is_dir():
+        return []
+    return sorted(
+        p.name for p in root.iterdir()
+        if (p / "build" / "manifest.json").is_file()
+    )
+
+
 def check() -> int:
     """A0.8: run the ordered repo checks, stopping at the first failure."""
     py = venv_python()
@@ -39,10 +50,17 @@ def check() -> int:
         [py, "tools/validate.py", "--self-test"],
         [py, "tools/validate.py"],  # no city id -> validate every city
         [py, "-m", "pytest", "pipeline", "-q"],
-        *([*npm_cmd(), "--prefix", "engine", "run", "typecheck"],
-          [*npm_cmd(), "--prefix", "engine", "test"],
-          [*npm_cmd(), "--prefix", "engine", "run", "lint"]),
     ]
+    # Spatial and flow checks need a generated build; `pytest` produces the
+    # fixture build, and a real city build exists only after `make city`.
+    for city_id in built_cities():
+        steps.append([py, "tools/spatial_check.py", city_id])
+        steps.append([py, "tools/flowtest.py", city_id])
+    steps.extend([
+        [*npm_cmd(), "--prefix", "engine", "run", "typecheck"],
+        [*npm_cmd(), "--prefix", "engine", "test"],
+        [*npm_cmd(), "--prefix", "engine", "run", "lint"],
+    ])
     for cmd in steps:
         try:
             run(cmd)
@@ -61,6 +79,8 @@ TARGETS = [
     "shots",
     "bench",
     "probe",
+    "spatial",
+    "flowtest",
     "scorecard",
     "release",
 ]
@@ -162,6 +182,22 @@ def build_parser() -> argparse.ArgumentParser:
         cwd=ROOT,
     ).returncode if args.city else
         (print("probe: need --city <id>", file=sys.stderr) or 2))
+
+    spatial = sub.add_parser("spatial")
+    spatial.add_argument("--city", default="", help="city id")
+    spatial.set_defaults(func=lambda args: subprocess.run(
+        [venv_python(), "tools/spatial_check.py", args.city],
+        cwd=ROOT,
+    ).returncode if args.city else
+        (print("spatial: need --city <id>", file=sys.stderr) or 2))
+
+    flowtest = sub.add_parser("flowtest")
+    flowtest.add_argument("--city", default="", help="city id")
+    flowtest.set_defaults(func=lambda args: subprocess.run(
+        [venv_python(), "tools/flowtest.py", args.city],
+        cwd=ROOT,
+    ).returncode if args.city else
+        (print("flowtest: need --city <id>", file=sys.stderr) or 2))
 
     for name in ("bench", "scorecard"):
         p = sub.add_parser(name)

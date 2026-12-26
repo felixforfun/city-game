@@ -1,0 +1,60 @@
+{
+  "id": "act_island_market_run",
+  "archetype": "delivery_run",
+  "title_key": "act.act_island_market_run.title",
+  "desc_key": "act.act_island_market_run.desc",
+  "district": "insel",
+  "start": {
+    "poi": "poi_osm_n10227748885"
+  },
+  "heading_deg": 270,
+  "params": {
+    "vehicle": "on_foot",
+    "stops": [
+      {
+        "pickup": {
+          "poi": "poi_osm_n10227748885"
+        },
+        "dropoff": {
+          "entrance": "ent_osm_n687322729"
+        },
+        "item": "market_basket"
+      },
+      {
+        "pickup": {
+          "poi": "poi_osm_n1379353272"
+        },
+        "dropoff": {
+          "poi": "poi_osm_n3616202593"
+        },
+        "item": "market_banner"
+      }
+    ],
+    "fragile": false,
+    "time_limit_s": 300
+  },
+  "medals": {
+    "metric": "time_s",
+    "better": "lower",
+    "bronze": 205,
+    "silver": 165,
+    "gold": 140
+  },
+  "tags": [
+    "on_foot",
+    "delivery",
+    "old_town"
+  ],
+  "facts": [
+    "fact_market_moves_island"
+  ],
+  "est_minutes": 3,
+  "daily": {
+    "eligible": true,
+    "exclude_modifiers": [
+      "vehicle_swap",
+      "fragile"
+    ]
+  },
+  "notes": "On-foot courier tour linking the market square, the Cavazzen entrance, the Alte Hauptwache and the Narrenbrunnen. Local flavour from verified fact_market_moves_island (market moved to the island in 1079). Spatial chain length approx 503 m; v_ref 4 m/s -> t_ref approx 126 s; gold 1.10x approx 139 s (rounded 140), silver 1.30x approx 164 s (rounded 165), bronze 1.60x approx 202 s (rounded 205)."
+}

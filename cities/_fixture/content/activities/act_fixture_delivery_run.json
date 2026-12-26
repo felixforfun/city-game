@@ -1,0 +1,57 @@
+{
+  "id": "act_fixture_delivery_run",
+  "archetype": "delivery_run",
+  "title_key": "act.act_fixture_delivery_run.title",
+  "desc_key": "act.act_fixture_delivery_run.desc",
+  "district": "oldtown",
+  "start": {
+    "pos": [
+      105,
+      -310
+    ],
+    "src": "tool:fixture-layout",
+    "y": 0
+  },
+  "heading_deg": 90,
+  "params": {
+    "vehicle": "on_foot",
+    "stops": [
+      {
+        "pickup": {
+          "pos": [
+            105,
+            -310
+          ],
+          "src": "tool:fixture-layout",
+          "y": 0
+        },
+        "dropoff": {
+          "pos": [
+            120,
+            -318
+          ],
+          "src": "tool:fixture-layout",
+          "y": 0
+        },
+        "item": "pretzel_crate"
+      }
+    ],
+    "fragile": true,
+    "damage_limit": 20,
+    "time_limit_s": 60
+  },
+  "medals": {
+    "metric": "time_s",
+    "better": "lower",
+    "bronze": 30,
+    "silver": 20,
+    "gold": 12
+  },
+  "tags": [
+    "on_foot",
+    "delivery"
+  ],
+  "facts": [],
+  "est_minutes": 1,
+  "notes": "Fixture activity for the delivery_run archetype flow test. Positions follow the fixture road at the old-town car spot; explicit y keeps the headless runner independent of task order."
+}

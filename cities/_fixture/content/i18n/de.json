@@ -22,5 +22,21 @@
   "world.chatter.oldtown.1": "Man sagt, die Turmuhr geht zweimal am Tag richtig. Wie jede Uhr.",
   "world.chatter.harbour.1": "Seit zwanzig Jahren angle ich hier. Die Enten gewinnen.",
   "world.doorbell.oldtown.1": "Wenn Sie was verkaufen: Ich hab schon zwei davon.",
-  "world.egg.egg_fixture_duck_king": "Der Entenkönig. Möge er ewig schwimmen."
+  "world.egg.egg_fixture_duck_king": "Der Entenkönig. Möge er ewig schwimmen.",
+  "act.act_fixture_delivery_run.title": "Brezel-Lauf",
+  "act.act_fixture_delivery_run.desc": "Bring die Brezelkiste über den Platz, ohne sie fallen zu lassen.",
+  "act.act_fixture_delivery_run.objective.pickup": "Ware abholen",
+  "act.act_fixture_delivery_run.objective.dropoff": "Ware abliefern",
+  "hud.activity.countdown": "Gleich geht's los",
+  "hud.activity.result.success": "Geschafft",
+  "hud.activity.result.fail": "Fehlgeschlagen",
+  "hud.activity.medal.gold": "Goldmedaille",
+  "hud.activity.medal.silver": "Silbermedaille",
+  "hud.activity.medal.bronze": "Bronzemedaille",
+  "hud.activity.medal.none": "Keine Medaille",
+  "hud.activity.result.best": "Bestes Ergebnis",
+  "hud.activity.restart": "Nochmal",
+  "hud.activity.quit": "Beenden",
+  "hud.activity.kmh": "km/h",
+  "hud.activity.deliver": "Abliefern"
 }

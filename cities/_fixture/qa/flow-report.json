@@ -1,0 +1,72 @@
+{
+  "tool": "flowtest",
+  "version": 1,
+  "pass": true,
+  "activities": [
+    {
+      "id": "act_fixture_boat_race",
+      "archetype": "checkpoint_race",
+      "pass": true,
+      "skipped": "archetype 'checkpoint_race' has no engine module in AS.3 thin scope",
+      "missing_locale_keys": [],
+      "cases": [],
+      "failures": []
+    },
+    {
+      "id": "act_fixture_delivery_run",
+      "archetype": "delivery_run",
+      "pass": true,
+      "missing_locale_keys": [],
+      "cases": [
+        {
+          "name": "success",
+          "pass": true,
+          "detail": {
+            "phase": "result",
+            "status": "success",
+            "metric": 2,
+            "medal": "gold",
+            "running_seconds": 2,
+            "events": [
+              "itemPicked",
+              "itemDropped",
+              "activityEnded"
+            ]
+          },
+          "failures": []
+        },
+        {
+          "name": "fail",
+          "pass": true,
+          "detail": {
+            "mode": "timer_expiry",
+            "phase": "result",
+            "status": "fail",
+            "metric": 59,
+            "events": [
+              "itemPicked",
+              "timerExpired",
+              "activityEnded"
+            ]
+          },
+          "failures": []
+        },
+        {
+          "name": "wrong_order",
+          "pass": true,
+          "detail": {
+            "stops": 1,
+            "events": []
+          },
+          "failures": []
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "failures": [],
+  "skipped": [
+    "act_fixture_boat_race: archetype 'checkpoint_race' has no engine module in AS.3 thin scope"
+  ],
+  "city": "_fixture"
+}

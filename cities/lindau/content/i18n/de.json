@@ -35,5 +35,21 @@
   "col.col_tower_zeughaus.hint": "Suche das historische Zeughaus im Westen.",
   "col.col_tower_hauptwache.hint": "Ein ehemaliger Wachposten nahe der Altstadt.",
   "col.col_tower_storchen.hint": "Ein historisches Haus trägt den Namen eines Vogels.",
-  "col.col_tower_mangturm.hint": "Der Turm mit dem auffälligen glasierten Dach."
+  "col.col_tower_mangturm.hint": "Der Turm mit dem auffälligen glasierten Dach.",
+  "act.act_island_market_run.title": "Marktbote auf der Insel",
+  "act.act_island_market_run.desc": "1079 wurde der Markt aus Sicherheitsgründen auf die Insel verlegt. Bringe den Marktkorb zum Cavazzen und das Marktbanner von der Alten Hauptwache zum Narrenbrunnen.",
+  "act.act_island_market_run.objective.pickup": "Ware abholen",
+  "act.act_island_market_run.objective.dropoff": "Ware abliefern",
+  "hud.activity.countdown": "Gleich geht's los",
+  "hud.activity.result.success": "Geschafft",
+  "hud.activity.result.fail": "Fehlgeschlagen",
+  "hud.activity.medal.gold": "Goldmedaille",
+  "hud.activity.medal.silver": "Silbermedaille",
+  "hud.activity.medal.bronze": "Bronzemedaille",
+  "hud.activity.medal.none": "Keine Medaille",
+  "hud.activity.result.best": "Bestes Ergebnis",
+  "hud.activity.restart": "Nochmal",
+  "hud.activity.quit": "Beenden",
+  "hud.activity.kmh": "km/h",
+  "hud.activity.deliver": "Abliefern"
 }

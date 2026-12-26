@@ -33,6 +33,21 @@ import { installDriving, type Driving } from "./vehicles/driving";
 import { AmbientLife } from "./life/ambient-life";
 import type { RoadGraph } from "./life/road-network";
 import { createDrivingAudio } from "./audio/driving-audio";
+import { GameEventBus } from "./gameplay/events";
+import { TimerSystem } from "./gameplay/timers";
+import {
+  createPlaceIndex,
+  PlaceResolver,
+  type LandmarkContent,
+  type PlaceChunkMeta,
+} from "./gameplay/places";
+import {
+  createActivityRuntime,
+  fetchActivity,
+  type ActivityApi,
+  type ActivityRuntime,
+} from "./gameplay/activity-runtime";
+import type { StorageLike } from "./gameplay/activity-host";
 
 const params = parseParams(window.location.search);
 const profile = resolveProfile(params.profile || "desktop");
@@ -86,7 +101,12 @@ if (demoMarkers) scene.add(physicsCube);
 const cityId = params.city === "fixture" ? "_fixture" : params.city;
 void (async () => {
   try {
-    const pack = await loadCityPack(cityId);
+    const lang = params.lang || "de";
+    const pack = await loadCityPack(cityId, {
+      langs: Array.from(new Set(["de", "en", lang])),
+    });
+    const events = new GameEventBus();
+    const timers = new TimerSystem(events);
     // Optional road graph, shared by the street-name HUD and ambient life.
     const graphPromise: Promise<RoadGraph | null> = pack.manifest.roadGraph
       ? fetch(pack.file(pack.manifest.roadGraph))
@@ -126,11 +146,25 @@ void (async () => {
     // A3.1: static colliders for chunks at L0 (~300 m around the focus).
     const colliders = new ChunkColliders(physicsWorld.world, physicsWorld.worldGroups);
     let playerSpawned = false;
+    // `?activity=<id>` may start outside the initial city-centre chunks;
+    // keep the streamer focused on that place until its collider exists so
+    // the player never spawns over missing terrain.
+    let activityFocus: { x: number; z: number } | null = null;
+    const pendingGround: Array<{ x: number; z: number; run: () => void }> = [];
+    const flushPendingGround = () => {
+      for (let i = pendingGround.length - 1; i >= 0; i--) {
+        const item = pendingGround[i]!;
+        if (colliders.terrainHeight(item.x, item.z) === null) continue;
+        pendingGround.splice(i, 1);
+        item.run();
+      }
+    };
     const offColl = streamer.on("chunk:loaded", (e) => {
       if (e.lod !== "l0") return;
       void (async () => {
         const data = await chunkColliderData(pack, e.id);
         colliders.add(e.id, data, collectColliderMeshes(e.object));
+        flushPendingGround();
         // A3.2: spawn the player on the terrain at the city focus once
         // the chunk holding that point has colliders ready.
         if (!playerSpawned && data) {
@@ -265,6 +299,103 @@ void (async () => {
       groundQuery: (x, z) => colliders.terrainHeight(x, z),
       voidY: VOID_Y,
     });
+
+    // A5.1/A5.4/A5.6-thin: resolve content places from chunk metadata and
+    // start `?activity=<id>` once the player has spawned.
+    let activityRuntime: ActivityRuntime | null = null;
+    let activityApi: ActivityApi | null = null;
+    if (params.activity) {
+      try {
+        const metaPromises = pack.manifest.chunks
+          .filter((c) => !!c.files.meta)
+          .map(async (c) => {
+            const resp = await fetch(pack.file(c.files.meta!));
+            if (!resp.ok) throw new Error(`chunk meta ${c.id}: ${resp.status}`);
+            return (await resp.json()) as PlaceChunkMeta;
+          });
+        const chunkMetas = await Promise.all(metaPromises);
+        const landmarks = (pack.content.landmarks as { landmarks?: LandmarkContent[] } | undefined)
+          ?.landmarks ?? [];
+        const index = createPlaceIndex({
+          chunkMetas,
+          landmarks,
+          heightAt: (x, z) => colliders.terrainHeight(x, z),
+        });
+        const places = new PlaceResolver(index);
+        const activity = await fetchActivity(pack, params.activity);
+        const dict = pack.i18n[lang] ?? pack.i18n.en ?? {};
+        const fallbackDict = pack.i18n.en ?? {};
+        const translate = (key: string, fallback?: string) =>
+          dict[key] ?? fallbackDict[key] ?? fallback ?? key;
+        let storage: StorageLike | undefined;
+        try {
+          if (window.localStorage) storage = window.localStorage;
+        } catch {
+          /* private mode / storage disabled: session-only bests */
+        }
+        const runtime = createActivityRuntime(activity, {
+          cityId,
+          pack,
+          activityId: activity.id,
+          places,
+          events,
+          timers,
+          getPlayerPosition: () => {
+            const p = player.body.translation();
+            return { x: p.x, y: p.y, z: p.z };
+          },
+          getVehicle: () => {
+            if (!driving?.isDriving || !driving.system.driven) return null;
+            const st = driving.system.driven.state();
+            return {
+              position: st.position,
+              speedMs: st.speedMs,
+              damage: Math.max(0, 100 - st.health),
+            };
+          },
+          isInVehicle: () => !!driving?.isDriving,
+          teleport: (pos) => {
+            if (driving?.isDriving) driving.toggle();
+            const h = colliders.terrainHeight(pos.x, pos.z);
+            player.spawn(pos.x, h ?? pos.y, pos.z);
+          },
+          translate,
+          storage,
+        });
+        activityRuntime = runtime;
+        activityApi = runtime.api;
+        if (params.debug) {
+          window.__activity = runtime;
+          window.__events = events;
+        }
+        void spawnPromise.then(() => {
+          if (!activityRuntime || activityRuntime.host.hasStarted) return;
+          const start = activityRuntime.host.resolve(activity.start);
+          const begin = () => {
+            if (!activityRuntime || activityRuntime.host.hasStarted) return;
+            activityFocus = null;
+            activityRuntime.api.start();
+          };
+          if (colliders.terrainHeight(start.x, start.z) !== null) {
+            begin();
+            return;
+          }
+          activityFocus = { x: start.x, z: start.z };
+          pendingGround.push({ x: start.x, z: start.z, run: begin });
+        });
+      } catch (err) {
+        console.error("activity:", err);
+        const msg = document.createElement("div");
+        msg.textContent =
+          `Activity "${params.activity}" could not start: ` +
+          (err instanceof Error ? err.message : String(err));
+        msg.style.cssText =
+          "position:fixed;left:50%;top:56px;transform:translateX(-50%);" +
+          "padding:8px 12px;border-radius:8px;background:rgba(120,24,24,0.85);" +
+          "color:#fff;font:600 13px system-ui,sans-serif;z-index:70;";
+        document.body.appendChild(msg);
+      }
+    }
     // A5.10-thin: synthesized engine pitch + one CC0 ambience bed.
     const drivingAudio = createDrivingAudio({
       ambienceUrl: new URL("../assets/audio/ambience-oldtown.wav", import.meta.url).href,
@@ -335,8 +466,17 @@ void (async () => {
       // which currently means entering/exiting a vehicle (A5 will make it
       // context-sensitive once interactables exist).
       if (fired.includes("enter") || fired.includes("interact")) {
+        const wasDriving = !!driving?.isDriving;
         driving?.toggle();
+        if (!wasDriving && driving?.isDriving) {
+          events.emit("vehicleEnter", { vehicleId: "car_compact" });
+        } else if (wasDriving && !driving?.isDriving) {
+          events.emit("vehicleExit", { vehicleId: "car_compact" });
+        }
         if (!driving?.isDriving) applyCameraMode();
+      }
+      if (fired.includes("interact")) {
+        events.emit("interact", { targetId: driving?.isDriving ? "car_compact" : "world" });
       }
       if (fired.includes("camera")) {
         if (driving?.isDriving) driving.cam.cycleMode();
@@ -372,13 +512,46 @@ void (async () => {
     const focusVel = new THREE.Vector2();
     const lastFocus = new THREE.Vector2(cx, cz);
     let shotActive = false;
+    // Activity host/HUD update after movement in the fixed-step loop.
+    const activityForward = new THREE.Vector3();
+    let lastPlayerX = 0;
+    let lastPlayerZ = 0;
+    let haveLastPlayer = false;
+    shell.onStep((dt) => {
+      if (!activityRuntime) return;
+      const car = driving?.isDriving ? driving.system.driven : null;
+      const carState = car?.state();
+      const p = player.body.translation();
+      const activePos = carState ? carState.position : { x: p.x, y: p.y, z: p.z };
+      camera.getWorldDirection(activityForward);
+      activityForward.y = 0;
+      if (activityForward.lengthSq() < 1e-8) activityForward.set(0, 0, -1);
+      activityForward.normalize();
+      let speedKmh = carState?.speedKmh ?? 0;
+      if (!carState) {
+        if (haveLastPlayer) {
+          const dist = Math.hypot(p.x - lastPlayerX, p.z - lastPlayerZ);
+          speedKmh = dist < 5 ? (dist / dt) * 3.6 : 0;
+        }
+        lastPlayerX = p.x;
+        lastPlayerZ = p.z;
+        haveLastPlayer = true;
+      }
+      activityRuntime.update(
+        dt,
+        activePos,
+        { x: activityForward.x, z: activityForward.z },
+        speedKmh,
+      );
+    });
     shell.onFrame((dt: number) => {
       const p = player.body.translation();
       const carP = driving?.carPosition();
       // Before the spawn handshake the capsule still sits at the origin;
-      // stream around the city centre until then.
-      const fx = carP ? carP.x : playerSpawned ? p.x : cx;
-      const fz = carP ? carP.z : playerSpawned ? p.z : cz;
+      // stream around the city centre until then. An activity waiting for
+      // its start collider overrides the focus.
+      const fx = activityFocus ? activityFocus.x : carP ? carP.x : playerSpawned ? p.x : cx;
+      const fz = activityFocus ? activityFocus.z : carP ? carP.z : playerSpawned ? p.z : cz;
       if (dt > 1e-4) {
         focusVel.set((fx - lastFocus.x) / dt, (fz - lastFocus.y) / dt);
         if (focusVel.length() > 60) focusVel.setLength(60);
@@ -471,6 +644,7 @@ void (async () => {
         propCount: () => propsLayer.meshCount,
         fps: () => fpsValue,
         groundMeshes: () => groundLayer.objects(),
+        activity: () => activityApi,
       });
       installPositionPicker(
         shell.renderer.domElement,

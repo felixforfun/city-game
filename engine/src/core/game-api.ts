@@ -37,6 +37,8 @@ export interface GameApi {
   teleport(place: Place | { pos: [number, number] }): GameStats;
   /** Current stats snapshot. */
   stats(): GameStats;
+  /** Activity host controls (null when no ?activity= is loaded). */
+  activity: import("../gameplay/activity-runtime").ActivityApi | null;
 }
 
 export interface GameApiContext {
@@ -53,6 +55,8 @@ export interface GameApiContext {
   lifeStats?: () => LifeStats | null;
   /** Ground meshes for the picker ray. */
   groundMeshes: () => THREE.Object3D[];
+  /** Activity API when an activity is loaded. */
+  activity?: () => import("../gameplay/activity-runtime").ActivityApi | null;
 }
 
 import * as THREE from "three";
@@ -85,6 +89,9 @@ export function installGameApi(
         fps: ctx.fps(),
         life: ctx.lifeStats?.() ?? null,
       };
+    },
+    get activity() {
+      return ctx.activity?.() ?? null;
     },
   };
   target.__game = api;

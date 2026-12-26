@@ -22,5 +22,21 @@
   "world.chatter.oldtown.1": "They say the tower clock is right twice a day. Like every clock.",
   "world.chatter.harbour.1": "Twenty years I've been fishing here. The ducks are winning.",
   "world.doorbell.oldtown.1": "If you're selling something, I already have two.",
-  "world.egg.egg_fixture_duck_king": "The Duck King. Long may he float."
+  "world.egg.egg_fixture_duck_king": "The Duck King. Long may he float.",
+  "act.act_fixture_delivery_run.title": "Pretzel Run",
+  "act.act_fixture_delivery_run.desc": "Take the pretzel crate across the square without dropping it.",
+  "act.act_fixture_delivery_run.objective.pickup": "Pick up the parcel",
+  "act.act_fixture_delivery_run.objective.dropoff": "Deliver the parcel",
+  "hud.activity.countdown": "Get ready",
+  "hud.activity.result.success": "Completed",
+  "hud.activity.result.fail": "Failed",
+  "hud.activity.medal.gold": "Gold medal",
+  "hud.activity.medal.silver": "Silver medal",
+  "hud.activity.medal.bronze": "Bronze medal",
+  "hud.activity.medal.none": "No medal",
+  "hud.activity.result.best": "Best result",
+  "hud.activity.restart": "Restart",
+  "hud.activity.quit": "Quit",
+  "hud.activity.kmh": "km/h",
+  "hud.activity.deliver": "Deliver"
 }

@@ -1,0 +1,505 @@
+{
+  "tool": "spatial_check",
+  "version": 1,
+  "scope": "thin (AS.3 activity checks; world/collectible checks advisory)",
+  "city": "lindau",
+  "pass": true,
+  "bounds": [
+    -289.996,
+    -256.935,
+    210.004,
+    243.065
+  ],
+  "snap_tolerance_m": 60.0,
+  "summary": {
+    "activities": 1,
+    "requirements": 6,
+    "failures": 0,
+    "warnings": 10,
+    "buildings": 770,
+    "road_edges": 282,
+    "water_triangles": 7673
+  },
+  "activities": [
+    {
+      "id": "act_island_market_run",
+      "file": "content/activities/act_island_market_run.json",
+      "archetype": "delivery_run",
+      "pass": true,
+      "places": [
+        {
+          "label": "start",
+          "ref": "poi_osm_n10227748885",
+          "source": "poi",
+          "x": 208.53,
+          "y": 4.93,
+          "z": -115.72,
+          "inside_water": false,
+          "problems": []
+        },
+        {
+          "label": "stop0.pickup",
+          "ref": "poi_osm_n10227748885",
+          "source": "poi",
+          "x": 208.53,
+          "y": 4.93,
+          "z": -115.72,
+          "inside_water": false,
+          "problems": []
+        },
+        {
+          "label": "stop0.dropoff",
+          "ref": "ent_osm_n687322729",
+          "source": "entrance",
+          "x": 167.94,
+          "y": 6.15,
+          "z": -103.28,
+          "inside_water": false,
+          "problems": []
+        },
+        {
+          "label": "stop1.pickup",
+          "ref": "poi_osm_n1379353272",
+          "source": "poi",
+          "x": 181.19,
+          "y": 5.9,
+          "z": -90.52,
+          "inside_water": false,
+          "problems": []
+        },
+        {
+          "label": "stop1.dropoff",
+          "ref": "poi_osm_n3616202593",
+          "source": "poi",
+          "x": -176.24,
+          "y": 3.52,
+          "z": -99.79,
+          "inside_water": false,
+          "problems": []
+        }
+      ],
+      "checks": [
+        {
+          "check": "requirement:route",
+          "stop": 0,
+          "mode": "on_foot",
+          "from": "poi_osm_n10227748885",
+          "to": "ent_osm_n687322729",
+          "ok": true,
+          "length": 53.84,
+          "snap": [
+            39.78,
+            14.06
+          ],
+          "graph": 0.0
+        },
+        {
+          "check": "requirement:route",
+          "stop": 1,
+          "mode": "on_foot",
+          "from": "poi_osm_n1379353272",
+          "to": "poi_osm_n3616202593",
+          "ok": true,
+          "length": 429.93,
+          "snap": [
+            4.96,
+            11.19
+          ],
+          "graph": 413.77
+        },
+        {
+          "check": "chain_route",
+          "mode": "on_foot",
+          "from": "start",
+          "to": "stop0.pickup",
+          "from_ref": "poi_osm_n10227748885",
+          "to_ref": "poi_osm_n10227748885",
+          "ok": true,
+          "length": 0.0,
+          "snap": [
+            0.0,
+            0.0
+          ],
+          "graph": 0.0
+        },
+        {
+          "check": "chain_route",
+          "mode": "on_foot",
+          "from": "stop0.pickup",
+          "to": "stop0.dropoff",
+          "from_ref": "poi_osm_n10227748885",
+          "to_ref": "ent_osm_n687322729",
+          "ok": true,
+          "length": 53.84,
+          "snap": [
+            39.78,
+            14.06
+          ],
+          "graph": 0.0
+        },
+        {
+          "check": "chain_route",
+          "mode": "on_foot",
+          "from": "stop0.dropoff",
+          "to": "stop1.pickup",
+          "from_ref": "ent_osm_n687322729",
+          "to_ref": "poi_osm_n1379353272",
+          "ok": true,
+          "length": 19.02,
+          "snap": [
+            14.06,
+            4.96
+          ],
+          "graph": 0.0
+        },
+        {
+          "check": "chain_route",
+          "mode": "on_foot",
+          "from": "stop1.pickup",
+          "to": "stop1.dropoff",
+          "from_ref": "poi_osm_n1379353272",
+          "to_ref": "poi_osm_n3616202593",
+          "ok": true,
+          "length": 429.93,
+          "snap": [
+            4.96,
+            11.19
+          ],
+          "graph": 413.77
+        }
+      ],
+      "failures": [],
+      "warnings": [],
+      "chain_length_m": 502.8,
+      "required_route_length_m": 483.8
+    }
+  ],
+  "advisory": {
+    "status": "advisory",
+    "spawns": [
+      {
+        "id": "sp_harbour_prom",
+        "problems": [],
+        "resolved": {
+          "x": -70.49,
+          "z": 205.68,
+          "source": "poi"
+        },
+        "ok": true
+      },
+      {
+        "id": "sp_market_square",
+        "problems": [],
+        "resolved": {
+          "x": 208.53,
+          "z": -115.72,
+          "source": "poi"
+        },
+        "ok": true
+      },
+      {
+        "id": "sp_harbour_car",
+        "problems": [],
+        "resolved": {
+          "x": -143.0,
+          "z": -196.38,
+          "source": "poi"
+        },
+        "ok": true
+      },
+      {
+        "id": "sp_harbour_bicycle",
+        "problems": [],
+        "resolved": {
+          "x": -130.68,
+          "z": -222.6,
+          "source": "poi"
+        },
+        "ok": true
+      }
+    ],
+    "vehicle_spots": [
+      {
+        "id": "vs_harbour_car",
+        "vehicle": "car_compact",
+        "problems": [],
+        "resolved": {
+          "x": -143.0,
+          "z": -196.38,
+          "source": "poi"
+        },
+        "ok": true
+      },
+      {
+        "id": "vs_harbour_bicycle",
+        "vehicle": "bicycle_city",
+        "problems": [],
+        "resolved": {
+          "x": -130.68,
+          "z": -222.6,
+          "source": "poi"
+        },
+        "ok": true
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "col_linden_name",
+        "set": "cs_linden_island",
+        "problems": [],
+        "resolved": {
+          "x": 153.48,
+          "z": -20.68,
+          "source": "landmark"
+        },
+        "ok": true
+      },
+      {
+        "id": "col_linden_square",
+        "set": "cs_linden_island",
+        "problems": [
+          "inside building 706"
+        ],
+        "resolved": {
+          "x": -43.71,
+          "z": 12.8,
+          "source": "landmark"
+        },
+        "ok": false
+      },
+      {
+        "id": "col_linden_cavazzen",
+        "set": "cs_linden_island",
+        "problems": [
+          "inside building 433"
+        ],
+        "resolved": {
+          "x": 163.39,
+          "z": -101.79,
+          "source": "landmark"
+        },
+        "ok": false
+      },
+      {
+        "id": "col_linden_stephan",
+        "set": "cs_linden_island",
+        "problems": [
+          "landmark 'lm_st_stephan' reference 'w/54588494' is not in the build"
+        ],
+        "ok": false
+      },
+      {
+        "id": "col_linden_diebsturm",
+        "set": "cs_linden_island",
+        "problems": [
+          "inside building 668"
+        ],
+        "resolved": {
+          "x": -208.61,
+          "z": -36.74,
+          "source": "landmark"
+        },
+        "ok": false
+      },
+      {
+        "id": "col_harbour_mangturm",
+        "set": "cs_harbour_walk",
+        "problems": [],
+        "resolved": {
+          "x": -70.49,
+          "z": 205.68,
+          "source": "landmark"
+        },
+        "ok": true
+      },
+      {
+        "id": "col_harbour_lighthouse",
+        "set": "cs_harbour_walk",
+        "problems": [
+          "landmark 'lm_new_lighthouse' reference 'w/1159465811' is not in the build"
+        ],
+        "ok": false
+      },
+      {
+        "id": "col_harbour_lion",
+        "set": "cs_harbour_walk",
+        "problems": [
+          "landmark 'lm_bavarian_lion' reference 'w/969599437' is not in the build"
+        ],
+        "ok": false
+      },
+      {
+        "id": "col_harbour_stube",
+        "set": "cs_harbour_walk",
+        "problems": [],
+        "resolved": {
+          "x": 79.29,
+          "z": 148.96,
+          "source": "poi"
+        },
+        "ok": true
+      },
+      {
+        "id": "col_harbour_rathaus",
+        "set": "cs_harbour_walk",
+        "problems": [
+          "inside building 706"
+        ],
+        "resolved": {
+          "x": -43.71,
+          "z": 12.8,
+          "source": "landmark"
+        },
+        "ok": false
+      },
+      {
+        "id": "col_tower_diebsturm",
+        "set": "cs_old_towers",
+        "problems": [
+          "inside building 668"
+        ],
+        "resolved": {
+          "x": -208.61,
+          "z": -36.74,
+          "source": "landmark"
+        },
+        "ok": false
+      },
+      {
+        "id": "col_tower_zeughaus",
+        "set": "cs_old_towers",
+        "problems": [
+          "inside building 635"
+        ],
+        "resolved": {
+          "x": -177.13,
+          "z": -107.7,
+          "source": "landmark"
+        },
+        "ok": false
+      },
+      {
+        "id": "col_tower_hauptwache",
+        "set": "cs_old_towers",
+        "problems": [],
+        "resolved": {
+          "x": 181.19,
+          "z": -90.52,
+          "source": "landmark"
+        },
+        "ok": true
+      },
+      {
+        "id": "col_tower_storchen",
+        "set": "cs_old_towers",
+        "problems": [
+          "inside building 623"
+        ],
+        "resolved": {
+          "x": -75.39,
+          "z": -89.85,
+          "source": "landmark"
+        },
+        "ok": false
+      },
+      {
+        "id": "col_tower_mangturm",
+        "set": "cs_old_towers",
+        "problems": [],
+        "resolved": {
+          "x": -70.49,
+          "z": 205.68,
+          "source": "landmark"
+        },
+        "ok": true
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "lm_alte_hauptwache",
+        "osm": "n/1379353272",
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_bavarian_lion",
+        "osm": "w/969599437",
+        "ok": false,
+        "note": "reference not present in slice build metadata"
+      },
+      {
+        "id": "lm_cavazzen",
+        "osm": "n/13026806593",
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_diebsturm",
+        "osm": "n/184287869",
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_haus_zum_storchen",
+        "osm": "n/8621432119",
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_linggbrunnen",
+        "osm": "n/687427524",
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_mangturm",
+        "osm": "n/13031040740",
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_narrenbrunnen",
+        "osm": "n/3616202593",
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_neues_rathaus",
+        "osm": "n/184295043",
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_new_lighthouse",
+        "osm": "w/1159465811",
+        "ok": false,
+        "note": "reference not present in slice build metadata"
+      },
+      {
+        "id": "lm_st_stephan",
+        "osm": "w/54588494",
+        "ok": false,
+        "note": "reference not present in slice build metadata"
+      },
+      {
+        "id": "lm_zeughaus",
+        "osm": "n/482794462",
+        "ok": true,
+        "note": ""
+      }
+    ]
+  },
+  "failures": [],
+  "warnings": [
+    "advisory collectibles col_linden_square: inside building 706",
+    "advisory collectibles col_linden_cavazzen: inside building 433",
+    "advisory collectibles col_linden_stephan: landmark 'lm_st_stephan' reference 'w/54588494' is not in the build",
+    "advisory collectibles col_linden_diebsturm: inside building 668",
+    "advisory collectibles col_harbour_lighthouse: landmark 'lm_new_lighthouse' reference 'w/1159465811' is not in the build",
+    "advisory collectibles col_harbour_lion: landmark 'lm_bavarian_lion' reference 'w/969599437' is not in the build",
+    "advisory collectibles col_harbour_rathaus: inside building 706",
+    "advisory collectibles col_tower_diebsturm: inside building 668",
+    "advisory collectibles col_tower_zeughaus: inside building 635",
+    "advisory collectibles col_tower_storchen: inside building 623"
+  ]
+}

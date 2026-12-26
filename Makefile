@@ -3,10 +3,10 @@ CITY ?=
 AREA ?=
 SET ?=
 
-.PHONY: help setup check dev city shots bench probe scorecard release
+.PHONY: help setup check dev city shots bench probe spatial flowtest scorecard release
 
 help:
-	@echo "Targets: setup check dev city shots bench probe scorecard release"
+	@echo "Targets: setup check dev city shots bench probe spatial flowtest scorecard release"
 
 setup:
 	$(PYTHON) tools/task.py setup
@@ -28,6 +28,12 @@ bench:
 
 probe:
 	$(PYTHON) tools/task.py probe --city "$(CITY)"
+
+spatial:
+	$(PYTHON) tools/task.py spatial --city "$(CITY)"
+
+flowtest:
+	$(PYTHON) tools/task.py flowtest --city "$(CITY)"
 
 scorecard:
 	$(PYTHON) tools/task.py scorecard --city "$(CITY)" --area "$(AREA)"

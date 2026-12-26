@@ -1,0 +1,215 @@
+{
+  "tool": "spatial_check",
+  "version": 1,
+  "scope": "thin (AS.3 activity checks; world/collectible checks advisory)",
+  "city": "_fixture",
+  "pass": true,
+  "bounds": [
+    -250.0,
+    -750.0,
+    750.0,
+    250.0
+  ],
+  "snap_tolerance_m": 60.0,
+  "summary": {
+    "activities": 2,
+    "requirements": 3,
+    "failures": 0,
+    "warnings": 6,
+    "buildings": 11,
+    "road_edges": 19,
+    "water_triangles": 435
+  },
+  "activities": [
+    {
+      "id": "act_fixture_boat_race",
+      "file": "content/activities/act_fixture_boat_race.json",
+      "archetype": "checkpoint_race",
+      "pass": true,
+      "places": [],
+      "checks": [],
+      "failures": [],
+      "warnings": [],
+      "skipped": "archetype 'checkpoint_race' not implemented in thin spatial check"
+    },
+    {
+      "id": "act_fixture_delivery_run",
+      "file": "content/activities/act_fixture_delivery_run.json",
+      "archetype": "delivery_run",
+      "pass": true,
+      "places": [
+        {
+          "label": "start",
+          "ref": "pos",
+          "source": "pos",
+          "x": 105.0,
+          "y": 0.0,
+          "z": -310.0,
+          "inside_water": false,
+          "problems": []
+        },
+        {
+          "label": "stop0.pickup",
+          "ref": "pos",
+          "source": "pos",
+          "x": 105.0,
+          "y": 0.0,
+          "z": -310.0,
+          "inside_water": false,
+          "problems": []
+        },
+        {
+          "label": "stop0.dropoff",
+          "ref": "pos",
+          "source": "pos",
+          "x": 120.0,
+          "y": 0.0,
+          "z": -318.0,
+          "inside_water": false,
+          "problems": []
+        }
+      ],
+      "checks": [
+        {
+          "check": "requirement:route",
+          "stop": 0,
+          "mode": "on_foot",
+          "from": "pos",
+          "to": "pos",
+          "ok": true,
+          "length": 26.54,
+          "snap": [
+            5.0,
+            21.54
+          ],
+          "graph": 0.0
+        },
+        {
+          "check": "chain_route",
+          "mode": "on_foot",
+          "from": "start",
+          "to": "stop0.pickup",
+          "from_ref": "pos",
+          "to_ref": "pos",
+          "ok": true,
+          "length": 0.0,
+          "snap": [
+            0.0,
+            0.0
+          ],
+          "graph": 0.0
+        },
+        {
+          "check": "chain_route",
+          "mode": "on_foot",
+          "from": "stop0.pickup",
+          "to": "stop0.dropoff",
+          "from_ref": "pos",
+          "to_ref": "pos",
+          "ok": true,
+          "length": 26.54,
+          "snap": [
+            5.0,
+            21.54
+          ],
+          "graph": 0.0
+        }
+      ],
+      "failures": [],
+      "warnings": [],
+      "chain_length_m": 26.5,
+      "required_route_length_m": 26.5
+    }
+  ],
+  "advisory": {
+    "status": "advisory",
+    "spawns": [
+      {
+        "id": "sp_fixture_square",
+        "problems": [
+          "unknown OSM place 'w/200020'"
+        ],
+        "ok": false
+      },
+      {
+        "id": "sp_fixture_harbour",
+        "problems": [
+          "unknown OSM place 'w/200010'"
+        ],
+        "ok": false
+      }
+    ],
+    "vehicle_spots": [
+      {
+        "id": "vs_fixture_boat",
+        "vehicle": "boat_hire",
+        "problems": [],
+        "resolved": {
+          "x": 366.0,
+          "z": -380.0,
+          "source": "pos"
+        },
+        "ok": true
+      },
+      {
+        "id": "vs_fixture_car",
+        "vehicle": "car_compact",
+        "problems": [],
+        "resolved": {
+          "x": 120.0,
+          "z": -302.0,
+          "source": "pos"
+        },
+        "ok": true
+      }
+    ],
+    "collectibles": [
+      {
+        "id": "col_fixture_duck_1",
+        "set": "cs_fixture_ducks",
+        "problems": [
+          "unknown OSM place 'w/200010'"
+        ],
+        "ok": false
+      },
+      {
+        "id": "col_fixture_duck_2",
+        "set": "cs_fixture_ducks",
+        "problems": [
+          "far from on-foot graph"
+        ],
+        "resolved": {
+          "x": 260.0,
+          "z": -240.0,
+          "source": "poi"
+        },
+        "ok": false
+      },
+      {
+        "id": "col_fixture_duck_3",
+        "set": "cs_fixture_ducks",
+        "problems": [
+          "landmark 'lm_fixture_tower' reference 'w/200030' is not in the build"
+        ],
+        "ok": false
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "lm_fixture_tower",
+        "osm": "w/200030",
+        "ok": false,
+        "note": "reference not present in slice build metadata"
+      }
+    ]
+  },
+  "failures": [],
+  "warnings": [
+    "act_fixture_boat_race: archetype 'checkpoint_race' not implemented in thin spatial check",
+    "advisory spawns sp_fixture_square: unknown OSM place 'w/200020'",
+    "advisory spawns sp_fixture_harbour: unknown OSM place 'w/200010'",
+    "advisory collectibles col_fixture_duck_1: unknown OSM place 'w/200010'",
+    "advisory collectibles col_fixture_duck_2: far from on-foot graph",
+    "advisory collectibles col_fixture_duck_3: landmark 'lm_fixture_tower' reference 'w/200030' is not in the build"
+  ]
+}
