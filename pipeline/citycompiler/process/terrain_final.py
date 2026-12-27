@@ -252,11 +252,14 @@ def run_terrain_final(city, area, work_dir: Path) -> dict:
         arrays = {k: npz[k] for k in ("xs", "zs", "ys")}
 
     written = 0
+    keep: set[str] = set()
     for (ix, iz), raw in sampler.chunks.items():
         x0, z0, x1, z1 = frame.chunk_bounds(ix, iz)
         # A slice build only ships chunks in the hero area; skip stale raw
-        # chunks from earlier larger builds instead of rewriting them.
-        if not area.hero.intersects(
+        # chunks from earlier larger builds instead of rewriting them. The
+        # tiny buffer includes chunks touching the hero edge (fixture Voronoi
+        # district edges carry millimetre noise below z=0).
+        if not area.hero.buffer(0.01).intersects(
                 Polygon([(x0, z0), (x1, z0), (x1, z1), (x0, z1)])):
             continue
         step = sampler.steps.get((ix, iz), frame.chunk_size)
@@ -276,7 +279,10 @@ def run_terrain_final(city, area, work_dir: Path) -> dict:
         merged = json.loads(meta_p.read_text()) if meta_p.is_file() else {}
         merged["terrain"] = meta            # stages own their key, merge the rest
         meta_p.write_text(json.dumps(merged))
+        keep.add(out_dir.name)
         written += 1
+    from .chunks import _prune_stale_chunks
+    _prune_stale_chunks(out_root, keep)
     qa = {"chunks": written, "water_bodies": len(bodies), "flatten_specs": len(specs)}
     qa_dir = work_dir / "terrain_final"
     qa_dir.mkdir(parents=True, exist_ok=True)

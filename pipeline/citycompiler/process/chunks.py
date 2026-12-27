@@ -352,8 +352,8 @@ def run_chunks(city, area, work_dir: Path) -> dict:
             continue
         ix, iz = (int(v) for v in cid[2:].split("_"))
         x0, z0, _x1, _z1 = frame.chunk_bounds(ix, iz)
-        if not area.hero.intersects(shp_box_safe(x0, z0, x0 + chunk_size,
-                                                 z0 + chunk_size)):
+        if not area.hero.buffer(0.01).intersects(shp_box_safe(
+                x0, z0, x0 + chunk_size, z0 + chunk_size)):
             continue
         slot = bld_parts.get(cid, {})
         l0 = _Glb()
@@ -384,6 +384,8 @@ def run_chunks(city, area, work_dir: Path) -> dict:
         chunks_meta.append({"id": cid, "ix": ix, "iz": iz,
                             "tier": _tier(city, cid), "district": "",
                             "files": files, "bytes": total})
+
+    _prune_stale_chunks(chunk_root, set(sizes))
 
     # ---- oversize features into build/large ------------------------------------
     large_entries: list[dict] = []
@@ -458,6 +460,20 @@ def run_chunks(city, area, work_dir: Path) -> dict:
     out_qa.mkdir(parents=True, exist_ok=True)
     (out_qa / "size.json").write_text(json.dumps(qa, indent=1))
     return qa
+
+
+def _prune_stale_chunks(chunk_root: Path, keep: set[str]) -> None:
+    """Drop chunk directories left behind by earlier builds/areas.
+
+    Stale terrain.bin files outside the current area made QA report false
+    seam steps at edges where only one chunk was rebuilt (the old chunk
+    carried a different flatten profile).
+    """
+    if not chunk_root.is_dir():
+        return
+    for p in chunk_root.glob("c_*"):
+        if p.is_dir() and p.name not in keep:
+            shutil.rmtree(p)
 
 
 def _prune_stale_large(build: Path, keep: set[str]) -> None:

@@ -1,7 +1,7 @@
 {
  "city": "_fixture",
- "version": "fcbb7b8-2026-12-27",
- "generated": "2026-12-27T08:41:57+00:00",
+ "version": "3050235-2026-12-27",
+ "generated": "2026-12-27T13:05:36+00:00",
  "area": "all",
  "metrics": {
   "building_coverage": 0.0105,
@@ -17,8 +17,8 @@
    "spikes_gt_2m": 106,
    "spikes_land": 0,
    "spikes_water_carve": 106,
-   "spikes_gt_2m_all_chunks": 2106,
-   "max_jump_m": 4.82
+   "spikes_gt_2m_all_chunks": 106,
+   "max_jump_m": 3.04
   },
   "water_depth_ok": 1.0,
   "props": 166,
@@ -37,16 +37,16 @@
    "volume_ok": 2
   },
   "chunk_sizes": {
-   "total_bytes": 3442281,
+   "total_bytes": 3506775,
    "largest": {
     "id": "c_0_-1",
     "bytes": 514463
    },
-   "chunks": 14
+   "chunks": 16
   },
   "minimap_tiles": 78,
   "ground_classes": {
-   "0": 983079,
+   "0": 877454,
    "1": 10000,
    "7": 4900,
    "9": 13896

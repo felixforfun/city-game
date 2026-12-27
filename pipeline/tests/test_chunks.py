@@ -171,6 +171,20 @@ def test_stale_large_glbs_pruned(tmp_path) -> None:
     assert sorted(p.name for p in root.iterdir()) == ["b_1_l0.glb", "b_1_l2.glb"]
 
 
+def test_stale_chunk_dirs_pruned(tmp_path) -> None:
+    """Old chunk dirs outside the current area must not survive a rebuild.
+
+    Their stale terrain.bin made QA report a false 0.05 m seam step against
+    the rebuilt neighbour (Lindau c_0_-5 vs c_-1_-5).
+    """
+    root = tmp_path / "chunks"
+    for cid in ("c_0_-5", "c_-1_-5", "c_0_0"):
+        (root / cid).mkdir(parents=True)
+        (root / cid / "terrain.bin").write_bytes(b"stale")
+    chunks_mod._prune_stale_chunks(root, {"c_-1_-5", "c_0_0"})
+    assert sorted(p.name for p in root.iterdir()) == ["c_-1_-5", "c_0_0"]
+
+
 def test_size_report_and_licence(built) -> None:
     _city, qa, m = built
     assert qa["chunks"] == 16
