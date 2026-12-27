@@ -6,6 +6,7 @@ import * as THREE from "three";
 import {
   ZEPPELIN_LIVERIES,
   buildZeppelinModel,
+  createLiveryTexture,
 } from "../src/world/zeppelin-meshes";
 import {
   parseZeppelins,
@@ -195,6 +196,51 @@ describe("zeppelin livery and motion", () => {
     expect(layer.group.children).toHaveLength(0);
     layer.update(1);
     layer.dispose();
+  });
+
+  it("paints sponsor lettering on the lower flanks for ground readability", () => {
+    const g = globalThis as unknown as Record<string, unknown>;
+    const savedDoc = g.document;
+    const calls: Array<{ text: string; x: number; y: number }> = [];
+    let tx = 0, ty = 0, sx = 1, sy = 1;
+    const stack: Array<[number, number, number, number]> = [];
+    const ctx = {
+      fillStyle: "", strokeStyle: "", lineWidth: 1, font: "",
+      textAlign: "", textBaseline: "",
+      save() { stack.push([tx, ty, sx, sy]); },
+      restore() { [tx, ty, sx, sy] = stack.pop() ?? [0, 0, 1, 1]; },
+      translate(x: number, y: number) { tx += sx * x; ty += sy * y; },
+      scale(x: number, y: number) { sx *= x; sy *= y; },
+      fillRect() {}, beginPath() {}, closePath() {}, fill() {}, stroke() {},
+      moveTo() {}, lineTo() {}, quadraticCurveTo() {}, arc() {}, ellipse() {},
+      fillText(text: string, x: number, y: number) {
+        calls.push({ text, x: tx + sx * x, y: ty + sy * y });
+      },
+    };
+    const canvas = { width: 0, height: 0, getContext: () => ctx };
+    g.document = { createElement: () => canvas };
+    try {
+      createLiveryTexture("zf", "D-LZNT");
+      createLiveryTexture("goodyear", "D-LZFN");
+    } finally {
+      g.document = savedDoc;
+    }
+    const atLower = (text: string, y: number) =>
+      calls.some((c) => c.text === text && Math.abs(c.y - y) <= 3);
+    for (const y of [448, 64]) {
+      for (const text of ["Next Generation Mobility", "NOW.", "D-LZNT"]) {
+        expect(atLower(text, y), `zf ${text} @${y}`).toBe(true);
+      }
+      for (const text of ["GOOD", "YEAR", "D-LZFN"]) {
+        expect(atLower(text, y), `goodyear ${text} @${y}`).toBe(true);
+      }
+    }
+    // Lower ZF roundels sit clear of the upper pair (no double-circle overlap).
+    expect(atLower("ZF", 462)).toBe(true);
+    expect(atLower("ZF", 50)).toBe(true);
+    expect(calls.some((c) => c.text === "ZF" && Math.abs(c.y - 448) <= 3)).toBe(false);
+    // negative control: upper-hull lettering is still painted too
+    expect(calls.some((c) => c.text === "GOOD" && c.y < 320)).toBe(true);
   });
 
   it("headless model builder falls back to flat livery colours without a canvas", () => {
