@@ -197,7 +197,8 @@ describe("harbor layer external models", () => {
       geo.addEventListener("dispose", () => disposed.push(`geo:${name}`));
       mat.addEventListener("dispose", () => disposed.push(`mat:${name}`));
       const mesh = new THREE.Mesh(geo, mat);
-      mesh.name = name;
+      // GLTFLoader runs names through PropertyBinding.sanitizeNodeName().
+      mesh.name = THREE.PropertyBinding.sanitizeNodeName(name);
       wheels.push(mesh);
       root.add(mesh);
     }
@@ -227,8 +228,11 @@ describe("harbor layer external models", () => {
     await layer.ready;
     expect(requested).toEqual([HARBOR_MODEL_URLS["models/vessels/paddle_steamer.glb"]]);
     const vessel = layer.group.getObjectByName("vessel_model")!;
-    expect(vessel.getObjectByName("paddle-wheel:port")).toBe(wheels[0]);
-    expect(vessel.getObjectByName("paddle-wheel:starboard")).toBe(wheels[1]);
+    expect(wheels.map((w) => w.name)).toEqual([
+      "paddle-wheelport", "paddle-wheelstarboard",
+    ]);
+    expect(vessel.getObjectByName("paddle-wheelport")).toBe(wheels[0]);
+    expect(vessel.getObjectByName("paddle-wheelstarboard")).toBe(wheels[1]);
     expect(wheels[0]!.castShadow).toBe(true);
     expect(vessel.position.y).toBeCloseTo(0.29, 6);
     layer.update(1);
