@@ -4,11 +4,25 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**Direct user-request slice polish (2026-12-26): realistic animated player/pedestrian characters (Grab3D CC0), varied Quaternius cars, Poly Haven ground/road textures, car/pedestrian avoidance, player avatar, Lindau rebuild with correct water, landmark facade overrides (7 matched), authored Inselhalle/lighthouse/lion external GLBs, handbrake skid marks + real CC0 tyre-squeal audio, bumpy-driving fix (shared road/sidewalk surface ownership), and answers on vehicle damage (exists; no visible smoke/wreck yet) and gore mode (feasible reference only, not implemented). Hermetic pipeline tests pass (roads+water 34/34, buildings 27/27, chunks 13/13, validate 35/35); engine tests/typecheck pass (npm lint retains pre-existing errors); slice rebuilt (49 chunks, 49.0 MB) with fresh QA (1 known seam error 0.05 m / 40 warnings) and live CDP fixed-step drive/audio/landmark checks; only favicon.ico 404 in console.**
+**Backlog audit + fixes (2026-12-27): Phase 0 audit of 11 backlog items against main @ fe68f1f; implement only genuinely missing/broken parts, verify tests + live, commit locally (no push).**
 
-**Pre-GS AS.3-thin and A7.3-thin are done (2026-12-25): activity `act_island_market_run`, spatial/flow checks, physics probe 200/200; Lindau slice rebuilt with 2704 buildings, 0 QA errors, 9 chunks. Next gate is GS; details in Done and DECISIONS.**
+Phase 0 audit (2026-12-27, main @ fe68f1f; evidence under /tmp/opencode/audit_before* + build inspection):
 
-**Inselbahnhof external landmark replacement (2026-12-27): done — placement at yaw 102.0°/scale 0.72/origin -239.73,197.88/y 4.0; Lindau buildings+chunks rebuilt (old LoD2 343984 and 17 ways suppressed, 18th relation noted, stale large GLBs pruned), live CDP verified model 9 meshes/7,508 tris at exact transform; committed locally (no push).**
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| 1 | Two Zeppelin airships + ZF/sponsor livery | OPEN | scene `zeppelins: 0`; no content/assets/code; facts only `fact_pfaender_panorama` |
+| 2 | Pfänder + Alpine panorama | OPEN | `world.json` 4 generic ridges (215/148/126/170°, heights 6.4/5/5.6/2.5°); real bearings 100–220°; sky/schema max 4 |
+| 3 | Pedestrians walking into water | DONE | `pedestrian-sim.ts` dry-edge/hotspot/isWater filters; live 30 samples 3120/3120 dry; tests in `features-life.test.ts` |
+| 4 | Rüberplatz wall/fountain/orientation | DONE | wall rows `c_0_0/props.json` z 167.3, fountain `[35,2.65,168.18]` rot -2.6°; wall behind, +Z basin faces plaza z 185; colliders in `chunk-colliders.ts` (wall cuboid, fountain cylinder); live shot `audit_before_rueber.png`; OSM node unnamed -> no invented name |
+| 5 | Plaza-over-road subtraction/drape | OPEN | `roads_mesh.write_meshes` plazas raw `terrain_at` drape, no road subtraction; `flatten_specs` roads only; no plaza flatten |
+| 6 | See-through buildings | OPEN | wall winding scan 58,060/819,067 m² (7.1%) inward; 8 L2 buildings >50%; facade/roof `MeshStandardMaterial` default FrontSide; DoubleSide diff 261,607 px |
+| 7 | 0.05 m terrain seam QA | OPEN | `c_0_-5` stale: edge (0,-1080) built 11.23 vs 11.18; current `terrain_final` gives 11.1774 on both; rebuild terrain_final + QA |
+| 8 | Bumpy/back-and-forth driving | PARTIAL | prior fix dropped >0.08 m 346->44; residual 54,938 samples: 723 >0.04, 158 >0.08, 43 >0.15, worst +0.511 m at (403,-121.6) service road |
+| 9 | Crashed ambient cars remain solid | OPEN | `TrafficSim` visual-only; `ChunkColliders` no ambient bodies; `physics-world.ts` comment claims kinematic colliders that do not exist |
+| 10 | Thierschbrücke geometry/clearance/colliders | OPEN | built deck 1/23 top y 4.51–4.99, terrain 3.57–5.08 (terrain pokes above deck -0.17 m), rail 3.6–3.9 (~0.6–1.1 m clearance); sidewalk/railing `collider: False`; mesh index entries 1/23 |
+| 11 | Cybertruck + VW Golf GTI traffic/parked | OPEN | player defs/GLBs exist; `CAR_MODEL_URLS` 7 entries (no cyber/golf); `TRAFFIC_MODEL_COUNT=7`; `PARKED_CAR_MIX` 5 types excludes both; tests assert 7 |
+
+Plan: fix in independent small commits: (a) terrain seam rebuild, (b) see-through material/winding, (c) plaza subtraction/drape, (d) Thiersch clearance/colliders, (e) ambient car colliders, (f) Cybertruck/Golf ambient+parked, (g) zeppelins + facts, (h) panorama, (i) residual bumps; verify each, final full check + live.
 
 ## Waiting
 - WAITING FOR HUMAN DECISION: (1) lake expansion beyond the slice box — user directed keeping the slice box unchanged (2026-12-26); water rebuilt in place (27 bodies, QA 0 errors). (2) Groundtruth asset/licence choice (`docs/groundtruth-evaluation.md`). (3) road-ribbon burial fix belongs to A1.5 full (do not compensate with z-offset).
