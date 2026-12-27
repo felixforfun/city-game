@@ -1,12 +1,12 @@
 {
  "city": "_fixture",
- "version": "9ebed56-2026-12-26",
- "generated": "2026-12-26T09:05:29+00:00",
- "area": "box:test",
+ "version": "fcbb7b8-2026-12-27",
+ "generated": "2026-12-27T08:41:57+00:00",
+ "area": "all",
  "metrics": {
   "building_coverage": 0.0105,
   "footprint_area_m2": 3763.4,
-  "hero_area_m2": 360000.0,
+  "hero_area_m2": 359998.9,
   "road_emitted": 1.0,
   "graph_lcc": 1.0,
   "layer_merges": 0,
@@ -14,17 +14,17 @@
   "terrain": {
    "min": -7.96,
    "max": 12.0,
-   "spikes_gt_2m": 1078,
+   "spikes_gt_2m": 106,
    "spikes_land": 0,
-   "spikes_water_carve": 1110,
-   "spikes_gt_2m_all_chunks": 3104,
-   "max_jump_m": 7.85
+   "spikes_water_carve": 106,
+   "spikes_gt_2m_all_chunks": 2106,
+   "max_jump_m": 4.82
   },
   "water_depth_ok": 1.0,
-  "props": 200,
+  "props": 166,
   "prop_counts": {
    "bench": 2,
-   "car_parked": 93,
+   "car_parked": 59,
    "fountain": 1,
    "lamp_street": 40,
    "tree": 62,
@@ -37,16 +37,16 @@
    "volume_ok": 2
   },
   "chunk_sizes": {
-   "total_bytes": 2579079,
+   "total_bytes": 3442281,
    "largest": {
     "id": "c_0_-1",
-    "bytes": 352668
+    "bytes": 514463
    },
-   "chunks": 16
+   "chunks": 14
   },
   "minimap_tiles": 78,
   "ground_classes": {
-   "0": 889329,
+   "0": 983079,
    "1": 10000,
    "7": 4900,
    "9": 13896

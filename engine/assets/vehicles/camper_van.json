@@ -1,0 +1,188 @@
+{
+  "id": "camper_van",
+  "class": "car",
+  "model": "models/cars/player_vw_bus.glb",
+  "mass": 2500,
+  "chassis": {
+    "halfExtents": [
+      0.9,
+      0.88,
+      2.11
+    ],
+    "offset": [
+      0,
+      0.46,
+      0.06
+    ],
+    "centerOfMass": [
+      0,
+      -0.28,
+      0
+    ]
+  },
+  "wheels": {
+    "positions": [
+      [
+        -0.7025,
+        0,
+        -1.19
+      ],
+      [
+        0.7025,
+        0,
+        -1.19
+      ],
+      [
+        -0.7025,
+        0,
+        1.19
+      ],
+      [
+        0.7025,
+        0,
+        1.19
+      ]
+    ],
+    "front": [
+      0,
+      1
+    ],
+    "driven": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "radius": 0.3168,
+    "suspensionRestLength": 0.38,
+    "maxSuspensionTravel": 0.32,
+    "suspensionStiffness": 24,
+    "compressionDamping": 3.2,
+    "relaxationDamping": 4.4,
+    "maxSuspensionForce": 180000,
+    "frictionSlipFront": 1.25,
+    "frictionSlipRear": 1.1,
+    "sideFrictionStiffness": 1.0,
+    "staticSagM": 0.094
+  },
+  "steering": {
+    "maxAngleRad": 0.42,
+    "rateRadPerS": 2.6,
+    "speedSensitivity": 0.62,
+    "fullSensitivitySpeed": 30
+  },
+  "engine": {
+    "coastDecelG": 0.1,
+    "forceCurve": [
+      [
+        0,
+        6800
+      ],
+      [
+        8,
+        6000
+      ],
+      [
+        16,
+        4800
+      ],
+      [
+        24,
+        3300
+      ],
+      [
+        30,
+        2000
+      ],
+      [
+        33,
+        1300
+      ],
+      [
+        36,
+        600
+      ],
+      [
+        38,
+        0
+      ]
+    ],
+    "reverseForce": 2000,
+    "reverseMaxSpeed": 6,
+    "handbrakeRearGrip": 0.4,
+    "topSpeedCap": 38,
+    "brakeDecelG": 0.8,
+    "handbrakeDecelG": 0.85
+  },
+  "aero": {
+    "dragK": 0.68,
+    "rollingResistance": 240,
+    "downforceK": 1.0
+  },
+  "assists": {
+    "yawDamping": 1100,
+    "antiRoll": 5200,
+    "autoRightSeconds": 2.6
+  },
+  "damage": {
+    "thresholdN": 40000,
+    "impulsePerHealth": 1000,
+    "joulesPerHealth": 20000,
+    "minImpactEnergyJ": 2500,
+    "lightSmokeAt": 70,
+    "heavySmokeAt": 30,
+    "heavyPowerScale": 0.5
+  },
+  "seat": [
+    -0.38,
+    0.85,
+    -0.35
+  ],
+  "chaseCamera": {
+    "distanceMin": 5.8,
+    "distanceMax": 8.4,
+    "fovMin": 68,
+    "fovMax": 80
+  },
+  "audio": {
+    "idleHz": 32,
+    "pitchPerMs": 1.45,
+    "maxHz": 145,
+    "gainBase": 0.034,
+    "gainPerMs": 0.0018,
+    "gainMax": 0.075,
+    "mainWave": "square",
+    "subWave": "triangle",
+    "mainGain": 0.9,
+    "subGain": 1.4,
+    "harmGain": 0.1,
+    "fifthGain": 0.04,
+    "filterBase": 220,
+    "filterPerMs": 12,
+    "filterMax": 800,
+    "sample": "heavy",
+    "samplePitchHz": 15.8,
+    "sampleMix": 0.85,
+    "ev": false
+  },
+  "tests": {
+    "accelKmh": 100,
+    "accelS": [
+      17,
+      30
+    ],
+    "topSpeedKmh": [
+      94,
+      120
+    ],
+    "brakeFromKmh": 80,
+    "brakeMaxM": 46,
+    "turnAtKmh": 15,
+    "turnCircleM": [
+      11,
+      18
+    ],
+    "rollMaxDeg": 14,
+    "settleS": 2.2
+  }
+}

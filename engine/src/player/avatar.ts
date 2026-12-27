@@ -10,6 +10,24 @@ import { CHARACTER_SCALE, PLAYER_CHARACTER_URL, loadCharacterTemplate } from "..
 
 export type AvatarClip = "idle" | "walk" | "run" | "jump";
 
+/** Ground speed at which the source Walk/Run clips plant their feet without
+ * sliding (measured from foot stance velocity in the Grab3D character GLBs:
+ * walk ~1.4 m/s, run ~4.4 m/s). */
+export const NATURAL_WALK_SPEED = 1.42;
+export const NATURAL_RUN_SPEED = 4.4;
+
+/** Playback rate that keeps stride cadence matched to ground speed. */
+export function avatarClipTimeScale(clip: AvatarClip, speedMs: number): number {
+  const s = Number.isFinite(speedMs) ? Math.max(0, speedMs) : 0;
+  if (clip === "walk") {
+    return THREE.MathUtils.clamp(s / NATURAL_WALK_SPEED, 0.55, 1.9);
+  }
+  if (clip === "run") {
+    return THREE.MathUtils.clamp(s / NATURAL_RUN_SPEED, 0.55, 1.9);
+  }
+  return 1;
+}
+
 export interface AvatarState {
   x: number;
   yFeet: number;
@@ -188,12 +206,8 @@ export class PlayerAvatar {
     }
     const walk = this.actions.get("walk");
     const run = this.actions.get("run");
-    if (walk) {
-      walk.timeScale = THREE.MathUtils.clamp(state.speed / 3.2, 0.65, 1.5);
-    }
-    if (run) {
-      run.timeScale = THREE.MathUtils.clamp(state.speed / 6.0, 0.7, 1.4);
-    }
+    if (walk) walk.timeScale = avatarClipTimeScale("walk", state.speed);
+    if (run) run.timeScale = avatarClipTimeScale("run", state.speed);
     if (dt > 0) this.mixer.update(dt);
   }
 

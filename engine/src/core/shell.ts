@@ -98,6 +98,21 @@ export function createShell(
   let running = false;
   let lastTime = 0;
   let accumulator = 0;
+  let lastErrorAt = 0;
+
+  function invoke(fn: (dt: number) => void, dt: number): void {
+    try {
+      fn(dt);
+    } catch (err) {
+      // One throwing callback must not kill the whole animation loop (the
+      // old tick skipped requestAnimationFrame and froze the last frame).
+      const now = performance.now();
+      if (now - lastErrorAt > 1000) {
+        lastErrorAt = now;
+        console.error("frame callback failed:", err);
+      }
+    }
+  }
 
   function tick(now: number): void {
     if (!running) return;
@@ -107,14 +122,22 @@ export function createShell(
     accumulator += dt;
     let steps = 0;
     while (accumulator >= 1 / FIXED_STEP_HZ && steps < MAX_STEPS_PER_FRAME) {
-      for (const fn of stepFns) fn(1 / FIXED_STEP_HZ);
+      for (const fn of stepFns) invoke(fn, 1 / FIXED_STEP_HZ);
       accumulator -= 1 / FIXED_STEP_HZ;
       steps++;
     }
     if (steps === MAX_STEPS_PER_FRAME) accumulator = 0; // shed backlog
 
-    for (const fn of frameFns) fn(dt);
-    renderer.render(scene, camera);
+    for (const fn of frameFns) invoke(fn, dt);
+    try {
+      renderer.render(scene, camera);
+    } catch (err) {
+      const nowMs = performance.now();
+      if (nowMs - lastErrorAt > 1000) {
+        lastErrorAt = nowMs;
+        console.error("render failed:", err);
+      }
+    }
     requestAnimationFrame(tick);
   }
 

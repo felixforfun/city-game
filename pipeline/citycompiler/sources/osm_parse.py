@@ -98,6 +98,7 @@ class Layers:
     trees: list[dict] = field(default_factory=list)
     tree_rows: list[dict] = field(default_factory=list)
     man_made: list[dict] = field(default_factory=list)
+    barriers: list[dict] = field(default_factory=list)
     aeroways: list[dict] = field(default_factory=list)
     admin: list[dict] = field(default_factory=list)
 
@@ -440,6 +441,8 @@ def to_layers(osm: OsmData, frame) -> Layers:
             layers.add("tree_rows", rec)
         elif tags.get("man_made") in MAN_MADE:
             layers.add("man_made", rec)
+        elif tags.get("barrier") in ("wall", "retaining_wall", "city_wall"):
+            layers.add("barriers", rec)
         elif any(k in tags for k in ("landuse", "leisure")) or (
                 "natural" in tags and tags["natural"] not in ("tree", "tree_row", "coastline", "water")):
             layers.add("landuse", rec)

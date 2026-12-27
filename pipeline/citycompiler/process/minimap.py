@@ -82,6 +82,23 @@ def run_minimap(city, area, work_dir: Path) -> dict:
     draw_layers = _collect_layers(city, frame, style)
     fill_hex = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
+    # Precompute bounding boxes once: the old per-tile loop walked every
+    # building/road for every tile (O(tiles x geometries)); with thousands of
+    # buildings and hundreds of tiles that hung the real-city minimap build.
+    indexed: list[tuple[str, list[tuple[tuple[float, float, float, float], object]]]] = []
+    for name, geoms in draw_layers:
+        ents = []
+        for g in geoms:
+            coords = g if name in ("water", "parks", "buildings") else g[0]
+            if not coords:
+                continue
+            xs = [p[0] for p in coords]
+            zs = [p[1] for p in coords]
+            pad = 0.0 if name in ("water", "parks", "buildings") else g[1] * 0.5
+            ents.append(((min(xs) - pad, min(zs) - pad,
+                          max(xs) + pad, max(zs) + pad), g))
+        indexed.append((name, ents))
+
     # coverage: hero + surrounding ring bounds
     bounds = area.surrounding.bounds          # (min_x, min_z, max_x, max_z)
     build = city.build_dir
@@ -98,23 +115,24 @@ def run_minimap(city, area, work_dir: Path) -> dict:
         for tx in range(tx0, tx1 + 1):
             for ty in range(ty0, ty1 + 1):
                 x0, z0 = tx * tw, ty * tw
+                x1, z1 = x0 + tw, z0 + tw
                 img = Image.new("RGB", (TILE_PX, TILE_PX),
                                 fill_hex(style["background"]))
                 d = ImageDraw.Draw(img)
-                for name, geoms in draw_layers:
+                for name, ents in indexed:
                     spec = style[name]
-                    for g in geoms:
+                    for bbox, g in ents:
+                        if bbox[2] < x0 or bbox[0] > x1 \
+                                or bbox[3] < z0 or bbox[1] > z1:
+                            continue
                         if name in ("water", "parks", "buildings"):
                             pts = [(round((px - x0) / mpp),
                                     round((pz - z0) / mpp))
                                    for px, pz in g]
-                            if any(-TILE_PX <= px <= 2 * TILE_PX
-                                   and -TILE_PX <= pz <= 2 * TILE_PX
-                                   for px, pz in pts):
-                                d.polygon(pts, fill=fill_hex(spec["fill"]),
-                                          outline=(fill_hex(spec["stroke"])
-                                                   if name == "buildings"
-                                                   else None))
+                            d.polygon(pts, fill=fill_hex(spec["fill"]),
+                                      outline=(fill_hex(spec["stroke"])
+                                               if name == "buildings"
+                                               else None))
                         else:
                             line, width_m, stroke = g
                             _draw_line(d, line,

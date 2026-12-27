@@ -19,6 +19,7 @@ SURFACES = ("asphalt", "sett", "cobblestone", "paving_stones", "gravel")
 DEFAULT_SURFACE = {"footway": "gravel", "path": "gravel", "steps": "gravel",
                    "track": "gravel", "pedestrian": "paving_stones",
                    "cycleway": "asphalt"}
+CYCLE_LANE_WIDTH = 1.5    # advisory/exclusive cycle lane on the carriageway
 
 
 def road_class(tags: dict[str, str]) -> str:
@@ -35,15 +36,35 @@ def surface_class(tags: dict[str, str]) -> str:
     return DEFAULT_SURFACE.get(road_class(tags), "asphalt")
 
 
+def _cycle_lanes(tags: dict[str, str]) -> int:
+    """Count mapped cycle lanes that widen the carriageway.
+
+    A one-way street tagged `lanes=1` plus `cycleway:right=lane` is wider
+    than 3.25 m: the cycle lane is part of the same paved carriageway.
+    """
+    both = tags.get("cycleway:both")
+    count = 0
+    for side in ("left", "right"):
+        v = tags.get(f"cycleway:{side}")
+        if v is None:
+            v = both
+        if v == "lane":
+            count += 1
+    if count == 0 and tags.get("cycleway") == "lane":
+        count = 1
+    return count
+
+
 def car_width(tags: dict[str, str]) -> float:
-    """`width` tag > lanes x 3.25 > class default."""
+    """`width` tag > lanes x 3.25 (+ cycle lanes) > class default."""
     width = (tags.get("width") or "").strip().replace("m", "")
     try:
         return float(width)
     except ValueError:
         pass
     try:
-        return float(tags["lanes"]) * 3.25
+        base = float(tags["lanes"]) * 3.25
+        return base + _cycle_lanes(tags) * CYCLE_LANE_WIDTH
     except (KeyError, ValueError):
         return CLASS_DEFAULT_WIDTH.get(road_class(tags), 5.5)
 
@@ -51,15 +72,25 @@ def car_width(tags: dict[str, str]) -> float:
 def sidewalk_widths(tags: dict[str, str], built_up: bool) -> tuple[float, float]:
     """(left, right) sidewalk widths: 2 m per side when tagged or defaulted.
 
-    `sidewalk=separate` means the sidewalk is its own mapped way -> 0 here.
+    `separate` / `no` / `none` on either side means no generated sidewalk
+    band there (a separate mapped footway supplies the pavement). Explicit
+    side tags override the class default; `sidewalk=left|right` applies only
+    to that side.
     """
     both = tags.get("sidewalk", "")
     if both == "separate" or tags.get("sidewalk:both") == "separate":
         return 0.0, 0.0
     sides: list[float] = []
     for side in ("left", "right"):
-        explicit = tags.get(f"sidewalk:{side}", both)
-        if explicit in ("yes", "both", "left", "right", "side"):
+        explicit = tags.get(f"sidewalk:{side}")
+        if explicit is None:
+            if both in ("left", "right"):
+                explicit = "yes" if side == both else "no"
+            else:
+                explicit = both
+        if explicit in ("separate", "no", "none"):
+            sides.append(0.0)
+        elif explicit in ("yes", "both", "left", "right", "side"):
             sides.append(2.0)
         elif road_class(tags) in SIDEWALK_AUTO and built_up:
             sides.append(2.0)

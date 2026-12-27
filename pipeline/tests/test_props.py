@@ -43,7 +43,7 @@ def test_counts(props) -> None:
     assert counts["waste_basket"] == 2      # bins beside benches
     assert counts["fountain"] == 1
     assert counts["tree"] >= 40             # 20 OSM + rows + park poisson
-    assert 60 <= counts["car_parked"] <= 110    # ~60% of 160 slots
+    assert 50 <= counts["car_parked"] <= 110    # ~35% of 160 slots, full-footprint fit
 
 
 def test_deterministic(props) -> None:
@@ -167,8 +167,24 @@ def test_parked_cars_inside_lot(props) -> None:
     for p in cars:
         way = p["id"][len("pr_car_"):].rsplit("_", 1)[0]
         poly = lots.get(way) or _car_lane_poly(city, p)
-        assert poly is not None and poly.covers(
-            Point(p["pos"][0], p["pos"][2])), p["id"]
+        fp = props_mod._car_footprint(
+            p["pos"][0], p["pos"][2], p["rot"])
+        # props stores rot rounded to 3 decimals; allow a 1 cm tolerance.
+        assert poly is not None and poly.buffer(0.01).covers(fp), p["id"]
+    # Negative control: the unrotated footprint helper still makes a 2.5 x 5 m box.
+    box = props_mod._car_footprint(0.0, 0.0, 0.0)
+    assert box.area == pytest.approx(props_mod.CAR_W * props_mod.CAR_L)
+
+
+def test_parked_cars_clear_buildings_and_water(props) -> None:
+    city, _qa, list_ = props
+    built, _car, water = _exclusion(city)
+    for p in list_:
+        if p["catalog"] != "car_parked":
+            continue
+        fp = props_mod._car_footprint(p["pos"][0], p["pos"][2], p["rot"])
+        assert not built.intersects(fp), p["id"]
+        assert not water.intersects(fp), p["id"]
 
 
 def _car_lane_poly(city, p):
@@ -180,8 +196,35 @@ def _car_lane_poly(city, p):
     way = p["id"][len("pr_carlane_"):].rsplit("_", 2)[0]
     for r in layers.highways:
         if r["id"] == way:
-            return LineString(r["points"]).buffer(props_mod.CAR_W)
+            return LineString(r["points"]).buffer(
+                car_width(r["tags"]) / 2 + 0.01)
     return None
+
+
+def test_wall_fountain_faces_square() -> None:
+    """R16: a wall fountain turns its +Z face away from the nearest wall."""
+    # Wall along local X (rot 0) -> +Z normal points toward +Z.
+    wall = [(0.0, 0.0, 0.0)]
+    north = {"catalog": "fountain", "pos": [0.0, 0.0, 2.0], "rot": 9.0}
+    south = {"catalog": "fountain", "pos": [0.0, 0.0, -2.0], "rot": 9.0}
+    far = {"catalog": "fountain", "pos": [30.0, 0.0, 0.0], "rot": 1.25}
+    bench = {"catalog": "bench", "pos": [0.0, 0.0, 1.0], "rot": 9.0}
+    props_mod.orient_wall_fountains([north, south, far, bench], wall)
+    assert north["rot"] == pytest.approx(0.0, abs=1e-3)
+    assert abs(abs(south["rot"]) - math.pi) < 1e-3
+    assert far["rot"] == 1.25          # no wall nearby -> unchanged
+    assert bench["rot"] == 9.0         # only fountains are oriented
+    # Negative control: an empty wall list leaves every rotation untouched.
+    other = {"catalog": "fountain", "pos": [0.0, 0.0, 2.0], "rot": 4.0}
+    props_mod.orient_wall_fountains([other], [])
+    assert other["rot"] == 4.0
+    # Rotated wall runs along local Z -> +Z normal points toward +X.
+    rotated = [(0.0, 0.0, math.pi / 2)]
+    east = {"catalog": "fountain", "pos": [2.0, 0.0, 0.0], "rot": 9.0}
+    west = {"catalog": "fountain", "pos": [-2.0, 0.0, 0.0], "rot": 9.0}
+    props_mod.orient_wall_fountains([east, west], rotated)
+    assert east["rot"] == pytest.approx(math.pi / 2, abs=1e-3)
+    assert west["rot"] == pytest.approx(-math.pi / 2, abs=1e-3)
 
 
 def test_positions_on_terrain(props) -> None:

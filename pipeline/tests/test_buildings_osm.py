@@ -8,7 +8,10 @@ import pytest
 from shapely import wkt
 
 from citycompiler import config
+from citycompiler.frame import Frame
 from citycompiler.process import buildings
+from citycompiler.process.buildings_osm import covered_by_lod2, run_osm_pass
+from citycompiler.sources.osm_parse import Layers
 
 WORK = Path("/tmp/opencode/buildings-osm-test")
 
@@ -155,3 +158,73 @@ def test_bid_continuity(built) -> None:
     lod2_bids = {0.0, 1.0}
     osm_bids = set(npz["bid0"].tolist()) - lod2_bids
     assert osm_bids == {float(i) for i in range(2, 11)}
+
+
+def test_covered_by_lod2_containment_and_negative_controls() -> None:
+    from shapely.geometry import box
+    from shapely.strtree import STRtree
+
+    lod2 = [box(0, 0, 40, 30)]
+    tree = STRtree(lod2)
+    # Small OSM room inside the huge LoD2 hall: IoU ~ 0.04, overlap share 1.0.
+    inside = box(10, 10, 14, 14)
+    assert covered_by_lod2(inside, tree, lod2)
+    # Same-size footprint still matches via IoU.
+    assert covered_by_lod2(box(0, 0, 40, 30), tree, lod2)
+    # Negative control: only a small corner overlaps -> keep the OSM building.
+    corner = box(-5, -5, 5, 5)
+    assert not covered_by_lod2(corner, tree, lod2)
+    # Negative control: disjoint footprint -> keep.
+    assert not covered_by_lod2(box(60, 60, 70, 70), tree, lod2)
+    # No LoD2 polygons -> nothing is covered.
+    assert not covered_by_lod2(inside, None, [])
+
+
+def test_osm_pass_suppresses_contained_outline_and_part(tmp_path: Path) -> None:
+    from shapely.geometry import box
+
+    city = config.load("_fixture")
+    frame = Frame(city["frame"])
+    lod2 = [box(0, 0, 40, 30)]
+    layers = Layers()
+    layers.buildings.append({
+        "id": "w/inside", "tags": {"building": "yes", "building:levels": "1"},
+        "points": [(10, 10), (16, 10), (16, 16), (10, 16)],
+    })
+    layers.buildings.append({
+        "id": "w/outside", "tags": {"building": "yes", "building:levels": "1"},
+        "points": [(60, 10), (66, 10), (66, 16), (60, 16)],
+    })
+    layers.building_parts.append({
+        "id": "w/inside_part",
+        "tags": {"building:part": "yes", "building:levels": "2"},
+        "points": [(20, 10), (26, 10), (26, 16), (20, 16)],
+    })
+    layers.building_parts.append({
+        "id": "w/outside_part",
+        "tags": {"building:part": "yes", "building:levels": "2"},
+        "points": [(70, 10), (76, 10), (76, 16), (70, 16)],
+    })
+    work = tmp_path / "build"
+    qa = run_osm_pass(city, frame, layers, work, set(), 2, {}, lod2)
+    index = json.loads((work / "buildings" / "index_osm.json").read_text())
+    by_id = {e["id"]: e for e in index}
+    assert qa["osm_buildings"] == 2            # only the two outside LoD2
+    assert by_id["w/inside"]["skipped"] == "lod2"
+    assert by_id["w/inside_part"]["skipped"] == "lod2"
+    assert by_id["w/outside"]["bid"] == 2
+    assert by_id["w/outside_part"]["bid"] == 3
+
+
+def test_semantic_kinds_in_osm_buildings(built) -> None:
+    """OSM buildings must distinguish ground cap (0), walls (1), roof (2).
+    Mapping ground to walls rendered roof/ground caps as facade geometry."""
+    _city, _qa, npz, index = built
+    assert set(np.unique(npz["kind0"])) == {0.0, 1.0, 2.0}
+    e = _entry(index, "w/200033")
+    l0 = e["l0"]
+    kinds = npz["kind0"][l0["i0"]:l0["i0"] + l0["nverts"]]
+    tris = npz["tris0"][l0["it0"]:l0["it0"] + l0["ntris"]] - l0["i0"]
+    tri_kind = kinds[tris[:, 0]]
+    assert (tri_kind == 0.0).any() and (tri_kind == 1.0).any()
+    assert (tri_kind == 2.0).any()

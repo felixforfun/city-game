@@ -1,14 +1,18 @@
 """A1.8 buildings from OSM: fallback extrusion for footprints without LoD2.
 
-Builds meshes for OSM building footprints that no LoD2 building covered
-(IoU < 0.3) and for `building:part` ways (which replace their parent
-outline). Height = `height` tag > `building:levels` x 3.0 > default by
-building type. Roofs from `roof:shape` (gabled/hipped/pyramidal/skillion/
-dome/onion, gambrel -> gabled) with `roof:height` / `roof:angle` or the city
-`defaults.roof`; geometry from the oriented bounding box when
-rectangularity >= 0.85, otherwise flat (pyramidal for near-squares). Same
-surface conventions as A1.7: outward winding, -1.5 m wall skirts, wall UVs
-(u along wall, v height; TEXCOORD_1 = length/height), _BID/_STYLE/COLOR_0.
+Builds meshes for OSM building footprints that no LoD2 building covered and
+for `building:part` ways (which replace their parent outline). A footprint
+counts as covered when its IoU with a LoD2 footprint is >= 0.3 or at least
+half of the OSM footprint lies inside a LoD2 footprint — the second rule
+prevents small OSM footprints inside a large LoD2 building (e.g. station
+rooms inside the station hall) from being extruded as duplicates. Height =
+`height` tag > `building:levels` x 3.0 > default by building type. Roofs
+from `roof:shape` (gabled/hipped/pyramidal/skillion/dome/onion, gambrel ->
+gabled) with `roof:height` / `roof:angle` or the city `defaults.roof`;
+geometry from the oriented bounding box when rectangularity >= 0.85,
+otherwise flat (pyramidal for near-squares). Same surface conventions as
+A1.7: outward winding, -1.5 m wall skirts, wall UVs (u along wall, v
+height; TEXCOORD_1 = length/height), _BID/_STYLE/COLOR_0.
 
 Base heights are sampled from the final terrain bins (build/chunks), so
 buildings sit on the compiled ground. Writes buildings_osm.npz +
@@ -26,12 +30,14 @@ import numpy as np
 from shapely.geometry import Point, Polygon
 from shapely.prepared import prep
 
-from .buildings import (MAX_TRIS_WARN, NUDGE, SKIRT, Surface, _newell, _orient,
-                        _prism, _signed_volume, _skirt, _triangulate,
-                        _uv_planar, _uv_wall)
+from .buildings import (KIND_ID, MAX_TRIS_WARN, NUDGE, SKIRT, Surface,
+                        _newell, _orient, _prism, _signed_volume, _skirt,
+                        _triangulate, _uv_planar, _uv_wall)
 
 RECT_T = 0.85             # rectangularity above which the OBB drives geometry
 NEAR_SQUARE = 1.15        # aspect ratio under which a shape counts as square
+COVERED_IOU = 0.30        # LoD2 footprint overlap matching the old IoU rule
+COVERED_AREA_FRAC = 0.50  # share of an OSM footprint inside LoD2 => duplicate
 TYPE_HEIGHT = {"house": 7.0, "apartments": 14.0, "retail": 10.0,
                "commercial": 10.0, "office": 10.0, "garage": 3.0,
                "garages": 3.0, "shed": 2.5, "hut": 2.5, "church": 18.0,
@@ -309,11 +315,38 @@ def _qa_surfaces(surfaces: list, footprint: Polygon) -> tuple[int, int, float]:
     return ok, total, _signed_volume(v, t)
 
 
-def run_osm_pass(city, frame, layers, work_dir: Path, covered: set[str],
-                 skip_ids: set[str], bid0: int, defaults: dict) -> dict:
-    """A1.8: extrude OSM buildings without a LoD2 match (IoU < 0.3).
+def covered_by_lod2(poly: Polygon, tree, polygons: list[Polygon]) -> bool:
+    """True when LoD2 already represents this footprint.
 
-    building:part ways replace their parent outline. Writes
+    IoU >= 0.3 catches footprints matching a LoD2 building. A smaller
+    footprint fully (or mostly) inside a large LoD2 footprint has low IoU
+    (small area / huge union), so also test the share of the OSM footprint
+    covered by LoD2; intersections are summed across LoD2 candidates.
+    """
+    if tree is None or poly.is_empty or poly.area <= 0:
+        return False
+    inter = 0.0
+    for i in tree.query(poly):
+        other = polygons[i]
+        if other.is_empty or other.area <= 0 or not poly.intersects(other):
+            continue
+        ia = poly.intersection(other).area
+        if ia <= 0:
+            continue
+        union = poly.area + other.area - ia
+        if union > 0 and ia / union >= COVERED_IOU:
+            return True
+        inter += ia
+    return min(1.0, inter / poly.area) >= COVERED_AREA_FRAC
+
+
+def run_osm_pass(city, frame, layers, work_dir: Path,
+                 skip_ids: set[str], bid0: int, defaults: dict,
+                 lod2_polys: list[Polygon] | None = None) -> dict:
+    """A1.8: extrude OSM buildings without a LoD2 match.
+
+    building:part ways replace their parent outline, and both outlines and
+    parts largely covered by LoD2 are skipped as duplicates. Writes
     buildings_osm.npz + index_osm.json; returns QA counters for qa.json.
     """
     from shapely.strtree import STRtree
@@ -325,9 +358,11 @@ def run_osm_pass(city, frame, layers, work_dir: Path, covered: set[str],
 
     parts = [Polygon(r["points"]).buffer(0) for r in layers.building_parts]
     tree = STRtree(parts) if parts else None
+    lod2_polys = lod2_polys or []
+    lod2_tree = STRtree(lod2_polys) if lod2_polys else None
 
     verts, tris, norms, uv0s, uv1s = [], [], [], [], []
-    colors, styles, bids = [], [], []
+    colors, styles, bids, kinds = [], [], [], []
     verts2, tris2, colors2, styles2, bids2 = [], [], [], [], []
     index: list[dict] = []
     bid = bid0
@@ -358,6 +393,7 @@ def run_osm_pass(city, frame, layers, work_dir: Path, covered: set[str],
             colors.append(np.tile(tint, (nv_s, 1)))
             styles.append(np.full(nv_s, style, np.float32))
             bids.append(np.full(nv_s, float(bid), np.float32))
+            kinds.append(np.full(nv_s, KIND_ID[s.kind], np.float32))
             nv += nv_s
             nt += len(s.tris)
         ok, tris_qa, volume = _qa_surfaces(surfaces, mesh_poly)
@@ -393,11 +429,12 @@ def run_osm_pass(city, frame, layers, work_dir: Path, covered: set[str],
 
     for rec in layers.buildings:
         rid = rec["id"]
-        if rid in covered or rid in skip_ids:
-            index.append({"bid": None, "id": rid, "source": "osm",
-                          "skipped": "lod2" if rid in covered else "landmark"})
-            continue
         poly = Polygon(rec["points"]).buffer(0)
+        in_lod2 = covered_by_lod2(poly, lod2_tree, lod2_polys)
+        if in_lod2 or rid in skip_ids:
+            index.append({"bid": None, "id": rid, "source": "osm",
+                          "skipped": "lod2" if in_lod2 else "landmark"})
+            continue
         if tree is not None and any(
                 poly.buffer(0.5).covers(parts[i]) for i in tree.query(poly)):
             index.append({"bid": None, "id": rid, "source": "osm",
@@ -408,9 +445,16 @@ def run_osm_pass(city, frame, layers, work_dir: Path, covered: set[str],
             emit(rid, rec["tags"], built, "osm")
 
     for rec in layers.building_parts:
+        rid = rec["id"]
+        poly = Polygon(rec["points"]).buffer(0)
+        in_lod2 = covered_by_lod2(poly, lod2_tree, lod2_polys)
+        if in_lod2 or rid in skip_ids:
+            index.append({"bid": None, "id": rid, "source": "osm_part",
+                          "skipped": "lod2" if in_lod2 else "landmark"})
+            continue
         built = build_osm_building(rec, defaults, 0.0)
         if built is not None:
-            emit(rec["id"], rec["tags"], built, "osm_part")
+            emit(rid, rec["tags"], built, "osm_part")
 
     np.savez_compressed(
         out_dir / "buildings_osm.npz",
@@ -422,6 +466,7 @@ def run_osm_pass(city, frame, layers, work_dir: Path, covered: set[str],
         color0=np.concatenate(colors) if colors else empty((4,)),
         style0=np.concatenate(styles) if styles else empty(()),
         bid0=np.concatenate(bids) if bids else empty(()),
+        kind0=np.concatenate(kinds) if kinds else empty(()),
         verts2=np.concatenate(verts2) if verts2 else empty((3,)),
         tris2=np.concatenate(tris2).astype(np.uint32) if tris2 else empty((3,)),
         color2=np.concatenate(colors2) if colors2 else empty((4,)),

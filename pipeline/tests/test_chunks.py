@@ -86,8 +86,8 @@ def test_triangle_accounting(built) -> None:
         gl = _glb(c["files"]["l0"])
         for mesh in gl.meshes:
             n = sum(gl.accessors[pr.indices].count for pr in mesh.primitives)
-            if mesh.name in ("roads", "sidewalks", "plazas", "bridges",
-                             "rail", "piers"):
+            if mesh.name in ("roads", "road_markings", "sidewalks", "plazas",
+                             "bridges", "rail", "piers"):
                 seen_road += n // 3
             else:
                 seen_l0 += n // 3
@@ -96,8 +96,14 @@ def test_triangle_accounting(built) -> None:
             seen_l2 += sum(g2.accessors[pr.indices].count
                            for pr in mesh.primitives) // 3
     assert seen_road == want_road
-    npz_l0 = (len(np.load(BUILD / "work/buildings/buildings.npz")["tris0"])
-              + len(np.load(BUILD / "work/buildings/buildings_osm.npz")["tris0"]))
+    def rendered_l0(path):
+        data = np.load(BUILD / "work/buildings" / path)
+        tris = data["tris0"]
+        kinds = data["kind0"]
+        # Ground caps (kind 0) are intentionally not rendered in chunk GLBs.
+        return int((kinds[tris[:, 0]] != 0.0).sum())
+
+    npz_l0 = rendered_l0("buildings.npz") + rendered_l0("buildings_osm.npz")
     npz_l2 = (len(np.load(BUILD / "work/buildings/buildings.npz")["tris2"])
               + len(np.load(BUILD / "work/buildings/buildings_osm.npz")["tris2"]))
     assert seen_l0 == npz_l0
@@ -110,14 +116,15 @@ def test_props_json_format(built) -> None:
     inst = props["instances"]
     assert "tree" in inst and len(inst["tree"]) >= 10
     for entry in inst["tree"]:
-        assert len(entry) == 5
-        x, y, z, heading, scale = entry
+        assert len(entry) == 6
+        x, y, z, heading, scale, variant = entry
         assert -3.0 < y < 40.0
         assert 0.0 <= heading < 360.0
         assert scale == 1.0
+        assert isinstance(variant, int) and 0 <= variant <= 7
     # every prop lands in its own chunk: x/z within c_0_-2 (0..250, -500..-250)
     assert all(0 <= x < 250 and -500 <= z < -250
-               for x, _y, z, _h, _s in inst["tree"])
+               for x, _y, z, _h, _s, _v in inst["tree"])
 
 
 def test_road_mesh_name_mapping(built) -> None:
@@ -125,7 +132,8 @@ def test_road_mesh_name_mapping(built) -> None:
     names = set()
     for c in m["chunks"]:
         names |= {mesh.name for mesh in _glb(c["files"]["l0"]).meshes}
-    assert {"roads", "sidewalks", "plazas", "bridges", "rail", "piers"} <= names
+    assert {"roads", "road_markings", "sidewalks", "plazas", "bridges",
+            "rail", "piers"} <= names
     assert "railing" not in names and "bridge_deck" not in names
 
 
@@ -171,3 +179,41 @@ def test_deterministic(built) -> None:
     again = json.loads((BUILD / "manifest.json").read_text())
     _city, _qa2, first = built
     assert again["chunks"] == first["chunks"]
+
+
+def test_semantic_split_keeps_steep_roofs_out_of_walls() -> None:
+    """Steep roofs (|ny| < 0.5) must follow semantic kind, not normal sign."""
+    tris = np.array([[0, 1, 2], [3, 4, 5], [6, 7, 8]], dtype=np.int64)
+    # vertex 0 of each tri: wall=1, roof=2, ground=0 (taken from tri[0])
+    kinds = np.array([1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0], dtype=np.float32)
+    # steep roof has ny=0.2; old |ny|<0.5 heuristic put it in walls
+    normals = np.zeros((9, 3), dtype=np.float32)
+    normals[0, 1] = 0.0
+    normals[3, 1] = 0.2
+    normals[6, 1] = -1.0
+    walls, roofs = chunks_mod.split_surface_tris(tris, kinds, normals)
+    assert walls.tolist() == [[0, 1, 2]]
+    assert roofs.tolist() == [[3, 4, 5]]          # ground cap [6,7,8] dropped
+    # legacy fallback (no kind0): upward faces -> roofs, downward/vertical -> walls
+    walls_old, roofs_old = chunks_mod.split_surface_tris(tris, None, normals)
+    assert roofs_old.tolist() == [[3, 4, 5]]
+    assert walls_old.tolist() == [[0, 1, 2], [6, 7, 8]]
+
+
+def test_chunks_preserves_minimap_manifest_block(built) -> None:
+    """Chunk rebuilds must keep the minimap block written by the minimap stage."""
+    city, _qa, _m = built
+    area = config.resolve_area(city, "box:test")
+    manifest_p = BUILD / "manifest.json"
+    before = json.loads(manifest_p.read_text())
+    marker = {"tiles": "minimap/{z}/{x}_{y}.webp", "zooms": [0, 1],
+              "metersPerPixel": [4.0, 2.0]}
+    before["minimap"] = marker
+    manifest_p.write_text(json.dumps(before))
+    try:
+        chunks_mod.run_chunks(city, area, BUILD / "work")
+        after = json.loads(manifest_p.read_text())
+        assert after["minimap"] == marker
+    finally:
+        # leave the fixture manifest as the build test expects it
+        chunks_mod.run_chunks(city, area, BUILD / "work")

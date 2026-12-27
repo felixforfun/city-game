@@ -1,0 +1,865 @@
+{
+  "water_body": "r/1156846",
+  "jetties": [
+    {
+      "id": "jetty_segel_a",
+      "name": "Segelhafen Steg A",
+      "from": [
+        186.0,
+        162.0
+      ],
+      "to": [
+        216.0,
+        169.0
+      ],
+      "width_m": 2.2,
+      "piles": true,
+      "lamps": true
+    },
+    {
+      "id": "jetty_segel_b",
+      "name": "Segelhafen Steg B",
+      "from": [
+        182.0,
+        177.0
+      ],
+      "to": [
+        212.0,
+        190.0
+      ],
+      "width_m": 2.2,
+      "piles": true,
+      "lamps": true
+    },
+    {
+      "id": "jetty_segel_c",
+      "name": "Segelhafen Steg C",
+      "from": [
+        206.0,
+        148.0
+      ],
+      "to": [
+        232.0,
+        158.0
+      ],
+      "width_m": 2.2,
+      "piles": true
+    },
+    {
+      "id": "jetty_segel_d",
+      "name": "Segelhafen Steg D",
+      "from": [
+        172.0,
+        183.0
+      ],
+      "to": [
+        195.0,
+        203.0
+      ],
+      "width_m": 2.0,
+      "piles": true,
+      "lamps": true
+    },
+    {
+      "id": "jetty_harbor_a",
+      "name": "Hafensteg A",
+      "from": [
+        -223.7,
+        305.4
+      ],
+      "to": [
+        -212.0,
+        312.0
+      ],
+      "width_m": 2.4,
+      "piles": true,
+      "lamps": true
+    },
+    {
+      "id": "jetty_harbor_b",
+      "name": "Hafensteg B",
+      "from": [
+        -198.5,
+        290.6
+      ],
+      "to": [
+        -186.0,
+        296.0
+      ],
+      "width_m": 2.4,
+      "piles": true,
+      "lamps": true
+    },
+    {
+      "id": "jetty_harbor_c",
+      "name": "Hafensteg C",
+      "from": [
+        -172.0,
+        275.0
+      ],
+      "to": [
+        -159.0,
+        280.0
+      ],
+      "width_m": 2.4,
+      "piles": true,
+      "lamps": true
+    }
+  ],
+  "vessels": [
+    {
+      "id": "vessel_konstanz",
+      "name": "MS Konstanz",
+      "label": "KONSTANZ",
+      "kind": "ferry",
+      "pos": [
+        -218.3,
+        314.6
+      ],
+      "heading_deg": 120,
+      "length_m": 26,
+      "beam_m": 5.6,
+      "colors": {
+        "hull": "#f4f6f4",
+        "deck": "#7a5a3a",
+        "cabin": "#f6f7f5",
+        "trim": "#24558c",
+        "windows": "#203342",
+        "funnel": "#f0efe9",
+        "funnelBand": "#c33a2f",
+        "accent": "#d9b23c"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.05,
+        "period_s": 4.2,
+        "phase": 0.2
+      }
+    },
+    {
+      "id": "vessel_schwaben",
+      "name": "MS Schwaben",
+      "label": "SCHWABEN",
+      "kind": "ferry",
+      "pos": [
+        -192.9,
+        300.0
+      ],
+      "heading_deg": 120,
+      "length_m": 24,
+      "beam_m": 5.4,
+      "colors": {
+        "hull": "#f4f6f4",
+        "deck": "#7a5a3a",
+        "cabin": "#f6f7f5",
+        "trim": "#24558c",
+        "windows": "#203342",
+        "funnel": "#f0efe9",
+        "funnelBand": "#c33a2f",
+        "accent": "#d9b23c"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.06,
+        "period_s": 4.8,
+        "phase": 1.7
+      }
+    },
+    {
+      "id": "vessel_hohentwiel",
+      "name": "Hohentwiel paddle steamer",
+      "label": "HOHENTWIEL",
+      "kind": "steamboat",
+      "model": "models/vessels/paddle_steamer.glb",
+      "pos": [
+        -126.0,
+        262.0
+      ],
+      "heading_deg": 120,
+      "length_m": 56.84,
+      "beam_m": 13.0,
+      "colors": {
+        "hull": "#f1eee2",
+        "deck": "#8a6541",
+        "cabin": "#f4f1e6",
+        "trim": "#355444",
+        "windows": "#22313a",
+        "funnel": "#1f1f1f",
+        "funnelBand": "#e8e3d2",
+        "accent": "#b13c2e"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.05,
+        "period_s": 5.2,
+        "phase": 2.4
+      }
+    },
+    {
+      "id": "vessel_wasserschutzpolizei",
+      "name": "Wasserschutzpolizei patrol boat",
+      "label": "WASSERSCHUTZPOLIZEI",
+      "kind": "police",
+      "pos": [
+        -140.0,
+        295.0
+      ],
+      "heading_deg": 60,
+      "length_m": 11.5,
+      "beam_m": 3.5,
+      "colors": {
+        "hull": "#1e3f73",
+        "deck": "#8f969d",
+        "cabin": "#f2f4f6",
+        "trim": "#1e3f73",
+        "windows": "#17222c",
+        "accent": "#2f7fe0"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 3.1,
+        "phase": 0.9
+      }
+    },
+    {
+      "id": "vessel_harbor_motor_1",
+      "kind": "motorboat",
+      "pos": [
+        -220.6,
+        309.5
+      ],
+      "heading_deg": 61,
+      "length_m": 6.4,
+      "beam_m": 2.2,
+      "colors": {
+        "hull": "#e9ecef",
+        "cabin": "#e9ecef",
+        "trim": "#2d6a9f",
+        "windows": "#1e2c38",
+        "deck": "#8a6a48"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.05,
+        "period_s": 3.4,
+        "phase": 0.4
+      }
+    },
+    {
+      "id": "vessel_harbor_motor_2",
+      "kind": "motorboat",
+      "pos": [
+        -214.5,
+        308.3
+      ],
+      "heading_deg": 61,
+      "length_m": 5.8,
+      "beam_m": 2.1,
+      "colors": {
+        "hull": "#b3342c",
+        "cabin": "#f1f1ed",
+        "trim": "#f1f1ed",
+        "windows": "#1e2c38",
+        "deck": "#8a6a48"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 3.8,
+        "phase": 1.3
+      }
+    },
+    {
+      "id": "vessel_harbor_motor_3",
+      "kind": "motorboat",
+      "pos": [
+        -194.9,
+        294.3
+      ],
+      "heading_deg": 67,
+      "length_m": 6.2,
+      "beam_m": 2.2,
+      "colors": {
+        "hull": "#225c8a",
+        "cabin": "#f1f1ed",
+        "trim": "#e7e7e2",
+        "windows": "#1e2c38",
+        "deck": "#8a6a48"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.05,
+        "period_s": 4.0,
+        "phase": 2.1
+      }
+    },
+    {
+      "id": "vessel_harbor_motor_4",
+      "kind": "motorboat",
+      "pos": [
+        -189.0,
+        292.5
+      ],
+      "heading_deg": 67,
+      "length_m": 5.6,
+      "beam_m": 2.0,
+      "colors": {
+        "hull": "#e6e3d8",
+        "cabin": "#e6e3d8",
+        "trim": "#7a5a3a",
+        "windows": "#1e2c38",
+        "deck": "#8a6a48"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 3.6,
+        "phase": 2.8
+      }
+    },
+    {
+      "id": "vessel_harbor_motor_5",
+      "kind": "motorboat",
+      "pos": [
+        -168.2,
+        278.6
+      ],
+      "heading_deg": 69,
+      "length_m": 6.0,
+      "beam_m": 2.1,
+      "colors": {
+        "hull": "#2f7a5c",
+        "cabin": "#f1f1ed",
+        "trim": "#e7e7e2",
+        "windows": "#1e2c38",
+        "deck": "#8a6a48"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 4.4,
+        "phase": 0.8
+      }
+    },
+    {
+      "id": "vessel_harbor_motor_6",
+      "kind": "motorboat",
+      "pos": [
+        -162.2,
+        276.6
+      ],
+      "heading_deg": 69,
+      "length_m": 5.7,
+      "beam_m": 2.0,
+      "colors": {
+        "hull": "#d6d2c4",
+        "cabin": "#f1f1ed",
+        "trim": "#2d6a9f",
+        "windows": "#1e2c38",
+        "deck": "#8a6a48"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.05,
+        "period_s": 3.9,
+        "phase": 3.3
+      }
+    },
+    {
+      "id": "vessel_segel_dock_1",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        195.5,
+        162.1
+      ],
+      "heading_deg": 77,
+      "length_m": 7.2,
+      "beam_m": 2.3,
+      "colors": {
+        "hull": "#f1f1ed",
+        "trim": "#234b78",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 3.5,
+        "phase": 0.1
+      }
+    },
+    {
+      "id": "vessel_segel_dock_2",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        194.5,
+        166.1
+      ],
+      "heading_deg": 77,
+      "length_m": 6.8,
+      "beam_m": 2.2,
+      "colors": {
+        "hull": "#e8e6dc",
+        "trim": "#9b3a2e",
+        "deck": "#8a6a48",
+        "cabin": "#e8e6dc",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 3.8,
+        "phase": 1.1
+      }
+    },
+    {
+      "id": "vessel_segel_dock_3",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        203.0,
+        163.8
+      ],
+      "heading_deg": 77,
+      "length_m": 7.6,
+      "beam_m": 2.4,
+      "colors": {
+        "hull": "#244a77",
+        "trim": "#f1f1ed",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.05,
+        "period_s": 4.1,
+        "phase": 2.1
+      }
+    },
+    {
+      "id": "vessel_segel_dock_4",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        202.0,
+        167.9
+      ],
+      "heading_deg": 77,
+      "length_m": 6.6,
+      "beam_m": 2.1,
+      "colors": {
+        "hull": "#f1f1ed",
+        "trim": "#3c7d5a",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 3.3,
+        "phase": 2.9
+      }
+    },
+    {
+      "id": "vessel_segel_dock_5",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        191.8,
+        179.0
+      ],
+      "heading_deg": 67,
+      "length_m": 7.4,
+      "beam_m": 2.3,
+      "colors": {
+        "hull": "#f1f1ed",
+        "trim": "#234b78",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 3.7,
+        "phase": 0.7
+      }
+    },
+    {
+      "id": "vessel_segel_dock_6",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        197.7,
+        186.1
+      ],
+      "heading_deg": 67,
+      "length_m": 7.0,
+      "beam_m": 2.2,
+      "colors": {
+        "hull": "#9b3a2e",
+        "trim": "#f1f1ed",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.05,
+        "period_s": 4.3,
+        "phase": 1.9
+      }
+    },
+    {
+      "id": "vessel_segel_dock_7",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        214.6,
+        149.0
+      ],
+      "heading_deg": 69,
+      "length_m": 7.5,
+      "beam_m": 2.3,
+      "colors": {
+        "hull": "#e8e6dc",
+        "trim": "#234b78",
+        "deck": "#8a6a48",
+        "cabin": "#e8e6dc",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 3.6,
+        "phase": 2.5
+      }
+    },
+    {
+      "id": "vessel_segel_dock_8",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        221.1,
+        151.5
+      ],
+      "heading_deg": 69,
+      "length_m": 6.9,
+      "beam_m": 2.2,
+      "colors": {
+        "hull": "#f1f1ed",
+        "trim": "#b5802e",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 4.0,
+        "phase": 3.1
+      }
+    },
+    {
+      "id": "vessel_segel_dock_9",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        180.3,
+        187.4
+      ],
+      "heading_deg": 49,
+      "length_m": 7.1,
+      "beam_m": 2.2,
+      "colors": {
+        "hull": "#2e6b8f",
+        "trim": "#f1f1ed",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.04,
+        "period_s": 3.4,
+        "phase": 0.4
+      }
+    },
+    {
+      "id": "vessel_segel_dock_10",
+      "kind": "sailboat",
+      "rig": "mast",
+      "pos": [
+        186.0,
+        192.4
+      ],
+      "heading_deg": 49,
+      "length_m": 6.7,
+      "beam_m": 2.1,
+      "colors": {
+        "hull": "#f1f1ed",
+        "trim": "#9b3a2e",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#ece8da"
+      },
+      "motion": {
+        "kind": "static",
+        "bob_m": 0.05,
+        "period_s": 4.2,
+        "phase": 1.6
+      }
+    },
+    {
+      "id": "vessel_lake_sail_1",
+      "kind": "sailboat",
+      "rig": "sail",
+      "pos": [
+        340.0,
+        160.0
+      ],
+      "heading_deg": 60,
+      "length_m": 8.4,
+      "beam_m": 2.6,
+      "colors": {
+        "hull": "#f1f1ed",
+        "trim": "#234b78",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#f4f0e2"
+      },
+      "motion": {
+        "kind": "loop",
+        "path": [
+          [
+            340,
+            160
+          ],
+          [
+            382,
+            142
+          ],
+          [
+            422,
+            170
+          ],
+          [
+            400,
+            212
+          ],
+          [
+            354,
+            200
+          ]
+        ],
+        "speed_mps": 2.4,
+        "bob_m": 0.12,
+        "period_s": 4.6,
+        "heel_deg": 9,
+        "phase": 0.3
+      }
+    },
+    {
+      "id": "vessel_lake_sail_2",
+      "kind": "sailboat",
+      "rig": "sail",
+      "pos": [
+        320.0,
+        310.0
+      ],
+      "heading_deg": 45,
+      "length_m": 9.0,
+      "beam_m": 2.8,
+      "colors": {
+        "hull": "#9b3a2e",
+        "trim": "#f1f1ed",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#f6f1df"
+      },
+      "motion": {
+        "kind": "loop",
+        "path": [
+          [
+            320,
+            310
+          ],
+          [
+            370,
+            290
+          ],
+          [
+            422,
+            322
+          ],
+          [
+            390,
+            366
+          ],
+          [
+            336,
+            350
+          ]
+        ],
+        "speed_mps": 2.1,
+        "bob_m": 0.14,
+        "period_s": 5.0,
+        "heel_deg": 10,
+        "phase": 1.8
+      }
+    },
+    {
+      "id": "vessel_lake_sail_3",
+      "kind": "sailboat",
+      "rig": "sail",
+      "pos": [
+        460.0,
+        140.0
+      ],
+      "heading_deg": 30,
+      "length_m": 8.8,
+      "beam_m": 2.7,
+      "colors": {
+        "hull": "#244a77",
+        "trim": "#f1f1ed",
+        "deck": "#8a6a48",
+        "cabin": "#f1f1ed",
+        "windows": "#1e2c38",
+        "sail": "#f2eedf"
+      },
+      "motion": {
+        "kind": "loop",
+        "path": [
+          [
+            460,
+            140
+          ],
+          [
+            520,
+            160
+          ],
+          [
+            542,
+            212
+          ],
+          [
+            492,
+            232
+          ],
+          [
+            455,
+            190
+          ]
+        ],
+        "speed_mps": 2.6,
+        "bob_m": 0.12,
+        "period_s": 4.2,
+        "heel_deg": 8,
+        "phase": 2.6
+      }
+    },
+    {
+      "id": "vessel_lake_sail_4",
+      "kind": "sailboat",
+      "rig": "sail",
+      "pos": [
+        500.0,
+        330.0
+      ],
+      "heading_deg": 70,
+      "length_m": 9.4,
+      "beam_m": 2.9,
+      "colors": {
+        "hull": "#e8e6dc",
+        "trim": "#3c7d5a",
+        "deck": "#8a6a48",
+        "cabin": "#e8e6dc",
+        "windows": "#1e2c38",
+        "sail": "#f4f0e2"
+      },
+      "motion": {
+        "kind": "loop",
+        "path": [
+          [
+            500,
+            330
+          ],
+          [
+            560,
+            302
+          ],
+          [
+            602,
+            342
+          ],
+          [
+            562,
+            392
+          ],
+          [
+            506,
+            376
+          ]
+        ],
+        "speed_mps": 2.3,
+        "bob_m": 0.15,
+        "period_s": 5.4,
+        "heel_deg": 11,
+        "phase": 0.9
+      }
+    }
+  ],
+  "seagulls": [
+    {
+      "center": [
+        -178,
+        305
+      ],
+      "radius": 42,
+      "height": 14,
+      "count": 10,
+      "speed": 0.18,
+      "seed": 3
+    },
+    {
+      "center": [
+        206,
+        178
+      ],
+      "radius": 32,
+      "height": 12,
+      "count": 6,
+      "speed": 0.2,
+      "seed": 11
+    },
+    {
+      "center": [
+        385,
+        255
+      ],
+      "radius": 85,
+      "height": 24,
+      "count": 10,
+      "speed": 0.13,
+      "seed": 23
+    }
+  ]
+}

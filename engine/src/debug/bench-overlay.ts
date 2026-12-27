@@ -7,10 +7,14 @@ declare global {
     __scene?: import("three").Scene;
     __colliders?: () => number;
     __player?: import("../world/character-controller").OnFootController;
+    __playerAvatar?: import("../player/avatar").PlayerAvatar;
     __input?: { moveX: number; moveY: number; run: boolean; jump: boolean };
     __followCam?: import("../world/spring-arm").FollowCamera;
     __driving?: import("../vehicles/driving").Driving;
     __audio?: import("../audio/driving-audio").DrivingAudio;
+    __seagulls?: () => { count: number; baseY: number };
+    __waterAt?: (x: number, z: number) => boolean;
+    __pedestrians?: () => Array<{ x: number; z: number; role?: string; speed: number }>;
     __v3?: (x: number, y: number, z: number) => import("three").Vector3;
     __world?: import("@dimforge/rapier3d-compat").World;
     __rapier?: unknown;

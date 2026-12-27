@@ -8,6 +8,7 @@ import {
   OnFootController,
   RUN_SPEED,
   WALK_SPEED,
+  groundSpeedFromDisplacement,
 } from "../src/world/character-controller";
 import { interactionGroups } from "../src/world/physics-world";
 
@@ -19,7 +20,7 @@ function rig() {
   const world = new RAPIER.World(FLAT);
   const ground = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
   world.createCollider(
-    // 200 m wide: a 10 s run covers 74 m and must stay on the ground
+    // 200 m wide: a 10 s run covers 46 m and must stay on the ground
     RAPIER.ColliderDesc.cuboid(100, 0.5, 50).setTranslation(0, -0.5, 0),
     ground,
   );
@@ -40,18 +41,38 @@ function walk(c: OnFootController, world: RAPIER.World, seconds: number,
 describe("A3.2 on-foot controller (card numeric checks)", () => {
   beforeAll(async () => { await RAPIER.init(); });
 
-  it("walking 10 s on flat covers 41.5 ± 1 m", () => {
+  it("walking 10 s on flat covers 17 ± 1 m", () => {
     const { world, c } = rig();
     walk(c, world, 10);
-    expect(c.body.translation().x).toBeGreaterThanOrEqual(40.5);
-    expect(c.body.translation().x).toBeLessThanOrEqual(42.5);
+    expect(c.body.translation().x).toBeGreaterThanOrEqual(16.0);
+    expect(c.body.translation().x).toBeLessThanOrEqual(18.0);
   });
 
-  it("run speed is 7.4 m/s", () => {
+  it("run speed is 4.6 m/s", () => {
     const { world, c } = rig();
     walk(c, world, 10, { moveX: 1, moveZ: 0, run: true, jump: false });
     const x = c.body.translation().x;
     expect(Math.abs(x - RUN_SPEED * 10)).toBeLessThanOrEqual(1);
+  });
+
+  it("update reports the position it moved to, so per-step speed is non-zero", () => {
+    const { world, c } = rig();
+    for (let s = 0; s < 30; s++) {
+      c.update(DT, { moveX: 0, moveZ: 0, run: false, jump: false });
+      world.step();
+    }
+    const before = c.body.translation();
+    const st = c.update(DT, { moveX: 1, moveZ: 0, run: false, jump: false });
+    expect(groundSpeedFromDisplacement(st.x - before.x, st.z - before.z, DT))
+      .toBeCloseTo(WALK_SPEED, 3);
+    world.step();
+    expect(c.body.translation().x).toBeCloseTo(st.x, 5);
+    // Negative control: standing still reads zero ground speed.
+    const idleBefore = c.body.translation();
+    const idle = c.update(DT, { moveX: 0, moveZ: 0, run: false, jump: false });
+    expect(groundSpeedFromDisplacement(
+      idle.x - idleBefore.x, idle.z - idleBefore.z, DT,
+    )).toBe(0);
   });
 
   it("climbs a 0.3 m step", () => {
@@ -59,7 +80,7 @@ describe("A3.2 on-foot controller (card numeric checks)", () => {
     const step = world.createRigidBody(RAPIER.RigidBodyDesc.fixed()
       .setTranslation(2, 0.15, 0)); // 0.3 m tall box top at y=0.3
     world.createCollider(RAPIER.ColliderDesc.cuboid(0.3, 0.15, 2), step);
-    walk(c, world, 0.5); // x ≈ 2.1 — inside the box span
+    walk(c, world, 1.5); // x ≈ 2.5 — past the near face on the box
     const feet = c.body.translation().y - FEET_OFFSET;
     expect(feet).toBeGreaterThanOrEqual(0.25); // stepped up onto the box
     expect(c.isGrounded).toBe(true);
@@ -79,7 +100,7 @@ describe("A3.2 on-foot controller (card numeric checks)", () => {
       ramp,
     );
     c.spawn(0, 0, 0);
-    walk(c, world, 1);          // x ≈ 4.15, on the ramp at y ≈ 2.4
+    walk(c, world, 1);          // x ≈ 1.7, on the ramp at y ≈ 0.85
     walk(c, world, 2, { moveX: 0, moveZ: 0, run: false, jump: false }); // idle
     const t = c.body.translation();
     expect(t.x).toBeGreaterThan(1);                    // stayed up the ramp
@@ -125,8 +146,8 @@ describe("A3.2 on-foot controller (card numeric checks)", () => {
 
   it("JUMP_VELOCITY matches the apex target", () => {
     expect(JUMP_VELOCITY).toBeCloseTo(Math.sqrt(2 * 9.81 * 1.1), 2);
-    expect(WALK_SPEED).toBeCloseTo(4.15, 2);
-    expect(RUN_SPEED).toBeCloseTo(7.4, 2);
+    expect(WALK_SPEED).toBeCloseTo(1.7, 2);
+    expect(RUN_SPEED).toBeCloseTo(4.6, 2);
   });
 
   it("safety net: rescues capsule from void / NaN to last safe spot", () => {
@@ -144,6 +165,79 @@ describe("A3.2 on-foot controller (card numeric checks)", () => {
     const st2 = c.update(DT, { moveX: 0, moveZ: 0, run: false, jump: false });
     expect(c.rescues).toBe(2);
     expect(Number.isFinite(st2.x)).toBe(true);
+  });
+
+  it("player is blocked by a car but never pushes it", async () => {
+    // Production groups: capsule physically collides with the world only;
+    // its controller query still includes vehicles as obstacles.
+    const PHYS = interactionGroups(["player"], ["world"]);
+    const QUERY = interactionGroups(["player"], ["world", "vehicles"]);
+    const VEH = interactionGroups(["vehicles"], ["world", "vehicles", "player"]);
+    const makeWorld = (playerG: number, vehG: number, carX: number) => {
+      const world = new RAPIER.World(FLAT);
+      const ground = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+      world.createCollider(
+        RAPIER.ColliderDesc.cuboid(100, 0.5, 50).setTranslation(0, -0.5, 0),
+        ground,
+      );
+      const car = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic().setTranslation(carX, 0.7, 0),
+      );
+      world.createCollider(
+        RAPIER.ColliderDesc.cuboid(0.9, 0.7, 0.9)
+          .setMass(1200)
+          .setCollisionGroups(vehG),
+        car,
+      );
+      const c = new OnFootController(world, playerG, QUERY);
+      c.spawn(0, 0, 0);
+      for (let s = 0; s < 30; s++) {
+        c.update(DT, { moveX: 0, moveZ: 0, run: false, jump: false });
+        world.step();
+      }
+      return { world, c, car };
+    };
+    const blocked = makeWorld(PHYS, VEH, 3);
+    const carX0 = blocked.car.translation().x;
+    walk(blocked.c, blocked.world, 2, { moveX: 1, moveZ: 0, run: false, jump: false });
+    // Blocked at the car's near face (3 - 0.9 - 0.35 = 1.75), not passing.
+    expect(blocked.c.body.translation().x).toBeLessThan(2.0);
+    expect(blocked.c.body.translation().x).toBeGreaterThan(1.4);
+    expect(Math.abs(blocked.car.translation().x - carX0)).toBeLessThan(0.05);
+
+    // Negative control: old groups where the kinematic capsule physically
+    // touched a car. Dropping the player just inside the car's side shoves
+    // it away; with the new groups the same overlap leaves the car parked.
+    const overlapPush = (playerG: number, vehG: number) => {
+      const world = new RAPIER.World(FLAT);
+      const ground = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+      world.createCollider(
+        RAPIER.ColliderDesc.cuboid(100, 0.5, 50).setTranslation(0, -0.5, 0),
+        ground,
+      );
+      const car = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic().setTranslation(1.0, 0.7, 0),
+      );
+      world.createCollider(
+        RAPIER.ColliderDesc.cuboid(0.9, 0.7, 0.9)
+          .setMass(1200)
+          .setCollisionGroups(vehG),
+        car,
+      );
+      const c = new OnFootController(world, playerG, QUERY);
+      c.spawn(0, 0, 0);
+      for (let s = 0; s < 60; s++) {
+        c.update(DT, { moveX: 0, moveZ: 0, run: false, jump: false });
+        world.step();
+      }
+      return car.translation().x - 1.0;
+    };
+    expect(Math.abs(overlapPush(PHYS, VEH))).toBeLessThan(0.05);
+    const buggy = overlapPush(
+      interactionGroups(["player"], ["world", "vehicles"]),
+      interactionGroups(["vehicles"], ["world", "player", "vehicles"]),
+    );
+    expect(buggy).toBeGreaterThan(0.03);
   });
 
   it("safety net: rescues when falling 5 m below the queried terrain", () => {

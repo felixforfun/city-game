@@ -1,9 +1,10 @@
 """A1.6 terrain (final): carve water, apply flatten masks, write Uint16 bins.
 
 Applies, in order: synthetic bathymetry under water bodies (level − depth),
-road flatten specs (target = profile − 0.05 m, 2 m shoulder blend), and LoD2
-ground caps (terrain = min(terrain, ground height)). Per chunk output:
-build/chunks/c_<ix>_<iz>/terrain.bin (Uint16) + meta.json.terrain.
+slope-limited shore banks, road flatten specs (target = profile − 0.05 m,
+2 m shoulder blend), and LoD2 ground caps (terrain = min(terrain, ground
+height)). Per chunk output: build/chunks/c_<ix>_<iz>/terrain.bin (Uint16) +
+meta.json.terrain.
 """
 
 from __future__ import annotations
@@ -12,53 +13,111 @@ import json
 from pathlib import Path
 
 import numpy as np
+from shapely import contains_xy, distance as shp_distance, points as shp_points
+from shapely import prepare
 from shapely import wkt as shp_wkt
-from shapely.geometry import Point, Polygon
+from shapely.geometry import Polygon
 
-from .water import depth_at
+from .water import LAKE_MAX_DEPTH, LAKE_SLOPE, RIVER_MAX_DEPTH, RIVER_SLOPE
+
+# Largest vertical change per horizontal metre in the bank around water.
+# The DEM shoreline cliff (land beside a carved bed) was 5–20 m in one cell;
+# a 0.65 m/m slope stays below the 2 m QA spike threshold and reads as a
+# natural bank while letting roads flatten on top afterwards.
+SHORE_BANK_SLOPE = 0.65
+
+
+def _prepared(poly):
+    poly = poly.buffer(0)
+    prepare(poly)
+    return poly
 
 
 def _poly_distance(poly, pts: np.ndarray) -> np.ndarray:
-    """0 inside the polygon, boundary distance otherwise (flatten weights)."""
-    prepared = poly.buffer(0)
-    return np.array([prepared.distance(Point(x, y)) for x, y in pts])
-
-
-def _boundary_distance(poly, pts: np.ndarray) -> np.ndarray:
-    """Distance to the polygon boundary (works inside and outside)."""
-    ring = poly.exterior if len(poly.interiors) == 0 else poly.boundary
-    return np.array([ring.distance(Point(x, y)) for x, y in pts])
+    """0 inside the polygon, boundary distance otherwise."""
+    return shp_distance(poly, shp_points(pts))
 
 
 def _covers_mask(poly, pts: np.ndarray) -> np.ndarray:
-    return np.array([poly.covers(Point(x, y)) for x, y in pts])
+    return contains_xy(poly, pts[:, 0], pts[:, 1])
 
 
 def _apply_water(heights: np.ndarray, xs: np.ndarray, zs: np.ndarray,
                  bodies: list[dict]) -> np.ndarray:
-    """Synthetic bathymetry: terrain = level − min(max_depth, slope·d_shore).
+    """Synthetic bathymetry + slope-limited banks.
 
-    Replaces the DEM heights inside water polygons (DEMs store flat water
-    surfaces or, for rivers, a carved valley deeper than the game needs).
+    Inside a water polygon terrain becomes level − depth(d_shore). Outside,
+    heights ease toward the water level over a bank capped at SHORE_BANK_SLOPE
+    so the carve connects to the surrounding DEM without a cliff (and low
+    shoreline cells rise smoothly to the water level instead of leaving a
+    hidden trough). Both sides are vectorised via shapely 2.
     """
     X, Z = np.meshgrid(xs, zs)
-    flat_pts = np.column_stack([X.ravel(), Z.ravel()])
+    flat = heights.ravel()
     for body in bodies:
-        poly = shp_wkt.loads(body["poly"])
+        poly = _prepared(shp_wkt.loads(body["poly"]))
+        if poly.is_empty:
+            continue
         minx, miny, maxx, maxy = poly.bounds
-        region = (X >= minx) & (X <= maxx) & (Z >= miny) & (Z <= maxy)
-        if not region.any():
+        if (maxx < xs[0] - 160 or minx > xs[-1] + 160 or
+                maxy < zs[0] - 160 or miny > zs[-1] + 160):
             continue
-        mask = region.ravel()
-        pts = flat_pts[mask]
-        inside = _covers_mask(poly, pts)
-        if not inside.any():
-            continue
-        d = _boundary_distance(poly, pts)
-        depth = np.array([depth_at(v, body["river"]) for v in d])
-        carved = body["level"] - depth
-        heights.ravel()[mask] = np.where(inside, carved, heights.ravel()[mask])
+        d = shp_distance(poly.boundary, shp_points(
+            np.column_stack([X.ravel(), Z.ravel()]))).reshape(X.shape)
+        inside = contains_xy(poly, X, Z)
+        if inside.any():
+            slope, max_depth = ((RIVER_SLOPE, RIVER_MAX_DEPTH) if body["river"]
+                                else (LAKE_SLOPE, LAKE_MAX_DEPTH))
+            di = d[inside]
+            depth = np.minimum(max_depth, slope * di)
+            flat[inside.ravel()] = body["level"] - depth
+        outside = ~inside
+        if outside.any():
+            # Continuous at the boundary (d = 0 -> level) and reaches the
+            # DEM exactly once the slope budget covers the height delta.
+            delta = flat[outside.ravel()] - body["level"]
+            limit = SHORE_BANK_SLOPE * d[outside]
+            flat[outside.ravel()] = body["level"] + np.clip(delta, -limit, limit)
     return heights
+
+
+def _profile_sample(pts: np.ndarray, sx: np.ndarray, sz: np.ndarray,
+                    sy: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Interpolated profile height and distance to the centreline polyline.
+
+    Each point projects onto the nearest profile segment and the two sample
+    heights are interpolated by the segment parameter. Snapping to the
+    nearest sample instead turned short ways with few samples (OSM steps,
+    2 m spacing) into piecewise-constant heights — a 0.75 m vertical step
+    across the Voronoi boundary that the player controller cannot climb.
+    """
+    if len(sx) == 1:
+        height = np.full(len(pts), float(sy[0]))
+        dist = np.hypot(pts[:, 0] - sx[0], pts[:, 1] - sz[0])
+        return height, dist
+    ax, az = sx[:-1], sz[:-1]
+    dx, dz = sx[1:] - ax, sz[1:] - az
+    len2 = dx * dx + dz * dz
+    safe = np.where(len2 > 1e-12, len2, 1.0)
+    px = pts[:, 0, None] - ax[None, :]
+    pz = pts[:, 1, None] - az[None, :]
+    t = np.clip((px * dx[None, :] + pz * dz[None, :]) / safe[None, :],
+                0.0, 1.0)
+    d2 = (px - t * dx[None, :]) ** 2 + (pz - t * dz[None, :]) ** 2
+    d2[:, len2 <= 1e-12] = np.inf
+    seg = d2.argmin(axis=1)
+    rows = np.arange(len(pts))
+    tt = t[rows, seg]
+    y0 = sy[seg]
+    height = y0 + (sy[seg + 1] - y0) * tt
+    dist = np.sqrt(np.maximum(d2[rows, seg], 0.0))
+    return height, dist
+
+
+def _profile_at(pts: np.ndarray, sx: np.ndarray, sz: np.ndarray,
+                sy: np.ndarray) -> np.ndarray:
+    """Linearly interpolated profile height for points beside a polyline."""
+    return _profile_sample(pts, sx, sz, sy)[0]
 
 
 def _apply_flatten(heights: np.ndarray, xs: np.ndarray, zs: np.ndarray,
@@ -67,11 +126,22 @@ def _apply_flatten(heights: np.ndarray, xs: np.ndarray, zs: np.ndarray,
 
     Inside a spec polygon the target is the way profile − offset; outside it
     blends back to the terrain over the shoulder width (2 m per card).
+
+    Overlapping specs are resolved with the same ownership rule as
+    ``roads_mesh._group_drape``: a carriageway polygon beats a sidewalk
+    polygon, then the way whose centreline is nearest wins (ties keep the
+    earlier spec). Without this the first overlap spec won the terrain while
+    the road ribbon followed the nearest way, leaving the terrain 0.1–0.8 m
+    above the carriageway at junctions and side-by-side paths (bumpy
+    driving). Shoulders still defer to any full-strength spec and compare by
+    blend weight before centreline distance.
     """
     X, Z = np.meshgrid(xs, zs)
     flat_pts = np.column_stack([X.ravel(), Z.ravel()])
     flat = np.full(heights.size, np.nan)
-    wgt = np.zeros(heights.size)   # blend weight of the winning spec
+    cover = np.zeros(heights.size, dtype=np.int8)  # 2 inside, 1 shoulder
+    prio = np.zeros(heights.size)                  # road flag or blend weight
+    near = np.full(heights.size, -np.inf)           # -distance to centreline
     for spec in specs:
         poly = shp_wkt.loads(spec["poly"])
         minx, miny, maxx, maxy = poly.bounds
@@ -80,25 +150,38 @@ def _apply_flatten(heights: np.ndarray, xs: np.ndarray, zs: np.ndarray,
                  (Z >= miny - blend) & (Z <= maxy + blend)
         if not region.any():
             continue
-        mask = region.ravel()
-        pts = flat_pts[mask]
+        idx = np.flatnonzero(region.ravel())
+        pts = flat_pts[idx]
+        d_poly = shp_distance(_prepared(poly), shp_points(pts))
+        keep = d_poly <= blend
+        if not keep.any():
+            continue
+        idx = idx[keep]
+        terrain = heights.ravel()[idx]
         i0, n = spec["i0"], spec["n"]
         sx, sz = arrays["xs"][i0:i0 + n], arrays["zs"][i0:i0 + n]
         sy = arrays["ys"][i0:i0 + n]
-        dist = np.hypot(pts[:, 0, None] - sx[None, :], pts[:, 1, None] - sz[None, :])
-        prof = sy[dist.argmin(axis=1)] + spec["offset"]
-        d_poly = _poly_distance(poly, pts)
-        if (d_poly > blend).all():
-            continue
-        terrain = heights.ravel()[mask]
-        weight = np.clip(1.0 - d_poly / blend, 0.0, 1.0)
+        prof_at, line_d = _profile_sample(pts[keep], sx, sz, sy)
+        prof = prof_at + spec["offset"]
+        weight = np.clip(1.0 - d_poly[keep] / blend, 0.0, 1.0)
         mixed = terrain + (prof - terrain) * weight
-        cur = flat[mask]
-        # strongest flatten wins: a spec with higher blend weight replaces
-        # one that only weakly blends (its target is closer to raw terrain)
-        take = np.isnan(cur) | (weight > wgt[mask])
-        flat[mask] = np.where(take, mixed, cur)
-        wgt[mask] = np.where(take, weight, wgt[mask])
+
+        cand_cover = np.where(weight >= 1.0 - 1e-9, 2, 1).astype(np.int8)
+        is_road = spec.get("part", "carriageway") == "carriageway"
+        cand_prio = np.where(cand_cover == 2, 1.0 if is_road else 0.0, weight)
+        cand_near = -line_d
+        cur_cover, cur_prio, cur_near = cover[idx], prio[idx], near[idx]
+        take = (cand_cover > cur_cover) | (
+            (cand_cover == cur_cover) & (
+                (cand_prio > cur_prio + 1e-9) |
+                ((np.abs(cand_prio - cur_prio) <= 1e-9) &
+                 (cand_near > cur_near + 1e-9))
+            )
+        )
+        flat[idx] = np.where(take, mixed, flat[idx])
+        cover[idx] = np.where(take, cand_cover, cur_cover)
+        prio[idx] = np.where(take, cand_prio, cur_prio)
+        near[idx] = np.where(take, cand_near, cur_near)
     todo = np.isfinite(flat)
     heights.ravel()[todo] = flat[todo]
     return heights
@@ -127,7 +210,7 @@ def _lod2_ground_caps(heights: np.ndarray, xs: np.ndarray, zs: np.ndarray,
                 if poly.is_empty:
                     continue
                 height = float(np.mean(coords[:, 2])) - h0
-                inside = _poly_distance(poly, pts) == 0.0
+                inside = shp_distance(_prepared(poly), shp_points(pts)) == 0.0
                 ground = np.where(inside, np.minimum(ground, height), ground)
     cap = ground.reshape(heights.shape)
     finite = np.isfinite(cap)
@@ -170,9 +253,14 @@ def run_terrain_final(city, area, work_dir: Path) -> dict:
 
     written = 0
     for (ix, iz), raw in sampler.chunks.items():
+        x0, z0, x1, z1 = frame.chunk_bounds(ix, iz)
+        # A slice build only ships chunks in the hero area; skip stale raw
+        # chunks from earlier larger builds instead of rewriting them.
+        if not area.hero.intersects(
+                Polygon([(x0, z0), (x1, z0), (x1, z1), (x0, z1)])):
+            continue
         step = sampler.steps.get((ix, iz), frame.chunk_size)
         n = raw.shape[0] - 1
-        x0, z0, x1, z1 = frame.chunk_bounds(ix, iz)
         xs = np.linspace(x0, x1, n + 1)
         zs = np.linspace(z0, z1, n + 1)
         heights = np.array(raw, dtype=float)

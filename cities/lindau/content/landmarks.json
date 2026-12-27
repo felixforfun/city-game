@@ -13,10 +13,20 @@
         "wikidata": "Q1980205"
       },
       "model": {
-        "strategy": "lod2_only"
+        "strategy": "external_glb",
+        "glb": "models/landmarks/harbor_lighthouse.glb",
+        "placement": {
+          "position": [
+            -58.52,
+            373.36
+          ],
+          "y": 0.2,
+          "yaw_deg": 146.16,
+          "scale": 1.0
+        }
       },
       "discovery": {
-        "radius_m": 35,
+        "radius_m": 45,
         "blurb_key": "lm.lm_new_lighthouse.blurb",
         "facts": [
           "fact_new_lighthouse",
@@ -24,7 +34,26 @@
         ]
       },
       "status": "candidate",
-      "notes": "OSM way/Wikidata identity verified externally; no dedicated landmark kit geometry. Published coordinates place it south of the supplied slice bbox; retained because the brief explicitly names it."
+      "notes": "External GLB landmark replacing LoD2 building DEBY_LOD2_344024 (OSM way w/1159465811, Wikidata Q1980205). Placement measured from the chunk building centroid; base y 0.2 m so the harbor-stone foundation reaches the waterline; rotated 146.16 deg for the entrance toward the harbor and lion monument. CC0-1.0 original by Felix Motzko with declared ChatGPT assistance, no third-party textures or fonts.",
+      "lod2_ids": [
+        "DEBY_LOD2_344024"
+      ],
+      "measured": {
+        "w": 10.3,
+        "d": 10.3,
+        "h": 30.29,
+        "source": "tool"
+      },
+      "features": [
+        "octagonal stone base with cornice and tall windows",
+        "tapering white cylindrical shaft with slit windows",
+        "green round clock faces with dark rims and hands",
+        "corbelled gallery with red iron railing",
+        "glazed copper lantern, dome and lightning rod"
+      ],
+      "references": [
+        "asset_landmark_harbor_lighthouse"
+      ]
     },
     {
       "id": "lm_bavarian_lion",
@@ -38,10 +67,20 @@
         "osm": "w/969599437"
       },
       "model": {
-        "strategy": "lod2_only"
+        "strategy": "external_glb",
+        "glb": "models/landmarks/lion_monument.glb",
+        "placement": {
+          "position": [
+            -33.65,
+            336.27
+          ],
+          "y": 0.2,
+          "yaw_deg": -33.84,
+          "scale": 1.0
+        }
       },
       "discovery": {
-        "radius_m": 35,
+        "radius_m": 45,
         "blurb_key": "lm.lm_bavarian_lion.blurb",
         "facts": [
           "fact_bavarian_lion",
@@ -49,7 +88,25 @@
         ]
       },
       "status": "candidate",
-      "notes": "OSM ref explicitly supplied by the brief. No dedicated landmark kit geometry; status candidate. Content-kit POI position falls outside stated z slice bound; placement review required."
+      "notes": "External GLB landmark replacing LoD2 building DEBY_LOD2_344023 (OSM memorial w/969599437, POI poi_osm_w969599437). Placement measured from the chunk building centroid; base y 0.2 m so the rock bastion reaches the waterline; rotated -33.84 deg to face the lighthouse across the harbor mouth. CC0-1.0 original by Felix Motzko with declared ChatGPT assistance, no third-party textures or fonts.",
+      "lod2_ids": [
+        "DEBY_LOD2_344023"
+      ],
+      "measured": {
+        "w": 9.71,
+        "d": 9.71,
+        "h": 17.47,
+        "source": "tool"
+      },
+      "features": [
+        "stepped Nagelfluh stone pedestal with relief panel and cornice",
+        "colossal seated lion with open mouth and layered mane",
+        "straight forelegs, folded hind legs and tail tuft",
+        "rock bastion foundation reaching the harbor waterline"
+      ],
+      "references": [
+        "asset_landmark_lion_monument"
+      ]
     },
     {
       "id": "lm_mangturm",
@@ -75,15 +132,63 @@
         ]
       },
       "status": "candidate",
-      "notes": "Named landmark candidate in the content kit; no dedicated landmark kit geometry. Landmark-specific facade tuning is data-driven via visual hints (public OSM/description reference, no unlicensed photo textures).",
+      "notes": "Medieval square stone tower (12th-century shaft, 1856 upper storey and glazed-tile pyramid roof). LoD2 geometry supplies the 35 m mass; visual hints suppress generic apartment windows, add stone embrasures, the glowing yellow upper storey and a footprint-aligned multicoloured tile roof. Public OSM/description reference only, no unlicensed photo textures.",
       "visual": {
-        "style": 2,
-        "wall": "#a9a39a",
+        "style": 1,
+        "wall": "#a7a195",
         "pattern": "ashlar",
-        "plinth": "#6e6a64",
-        "plinth_height_m": 1.2,
-        "cornice": "#857f76",
-        "trim": "#4c443b"
+        "plinth": "#6f6a62",
+        "plinth_height_m": 1.4,
+        "cornice": "#827c72",
+        "trim": "#4a4239",
+        "windows": false,
+        "decor": [
+          {
+            "kind": "embrasures",
+            "base_y": 6.5,
+            "half_width": 4.05,
+            "color": "#2a2520",
+            "count": 2
+          },
+          {
+            "kind": "embrasures",
+            "base_y": 11.6,
+            "half_width": 4.05,
+            "color": "#2a2520",
+            "count": 2
+          },
+          {
+            "kind": "embrasures",
+            "base_y": 15.4,
+            "half_width": 4.05,
+            "color": "#2a2520",
+            "count": 2
+          },
+          {
+            "kind": "glow_band",
+            "y0": 17.3,
+            "y1": 20.25,
+            "half_width": 4.22,
+            "color": "#f0c258",
+            "trim": "#40352a",
+            "count": 4
+          },
+          {
+            "kind": "pyramid_roof",
+            "base_y": 20.35,
+            "height": 14.4,
+            "half_width": 4.75,
+            "colors": [
+              "#3f7d4e",
+              "#d6a23e",
+              "#a8482f",
+              "#e3cf7a",
+              "#2f6f5e",
+              "#b98c34"
+            ],
+            "finial": "#d9b54a"
+          }
+        ]
       }
     },
     {
@@ -331,6 +436,428 @@
         "cornice": "#d2bc98",
         "trim": "#4c3624"
       }
+    },
+    {
+      "id": "lm_bayerischer_hof",
+      "name": "Hotel Bayerischer Hof",
+      "name_en": "Hotel Bayerischer Hof",
+      "category": "house",
+      "district": "insel",
+      "tier": "A",
+      "importance": 78,
+      "ref": {
+        "osm": "n/3608856414",
+        "wikidata": "Q51568621"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 25,
+        "blurb_key": "lm.lm_bayerischer_hof.blurb"
+      },
+      "status": "candidate",
+      "notes": "Grand harbourfront hotel (Bahnhofplatz 2). Recognisable cream-yellow stucco, white trim, red tile roof, central balcony, gold sign band and roof flags; styling derived from public photos/description, no unlicensed textures.",
+      "visual": {
+        "style": 1,
+        "wall": "#efe4bf",
+        "pattern": "none",
+        "plinth": "#cfc7b4",
+        "plinth_height_m": 2.2,
+        "cornice": "#f7f4ec",
+        "trim": "#f7f4ec",
+        "decor": [
+          {
+            "kind": "awning",
+            "x": 28.1,
+            "z": -6.4,
+            "y": 3.45,
+            "width": 14.0,
+            "depth": 2.2,
+            "rotation_deg": 90,
+            "color": "#f0ede4",
+            "trim": "#d8d2c2"
+          },
+          {
+            "kind": "balcony",
+            "x": 27.35,
+            "z": -6.4,
+            "y": 8.8,
+            "width": 7.0,
+            "depth": 1.1,
+            "rotation_deg": 90,
+            "color": "#3a3936",
+            "trim": "#f4efe3"
+          },
+          {
+            "kind": "sign_band",
+            "x": 27.3,
+            "z": -6.4,
+            "y": 10.7,
+            "width": 7.5,
+            "height": 0.75,
+            "rotation_deg": 90,
+            "color": "#d4af4f",
+            "trim": "#e8dcc0"
+          },
+          {
+            "kind": "flag",
+            "x": 25.0,
+            "z": -12.5,
+            "base_y": 15.2,
+            "height": 5.2,
+            "color": "#2b5fa8",
+            "band": "#f4f4f0"
+          },
+          {
+            "kind": "flag",
+            "x": 22.5,
+            "z": 0.0,
+            "base_y": 15.2,
+            "height": 5.2,
+            "color": "#2b5fa8",
+            "band": "#f4f4f0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm_reutemann",
+      "name": "Hotel Reutemann / Seegarten",
+      "name_en": "Hotel Reutemann / Seegarten",
+      "category": "house",
+      "district": "insel",
+      "tier": "B",
+      "importance": 72,
+      "ref": {
+        "osm": "n/659261813"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 25,
+        "blurb_key": "lm.lm_reutemann.blurb"
+      },
+      "status": "candidate",
+      "notes": "Harbourfront hotel (Ludwigstrasse 23, with Seegarten). Salmon-terracotta stucco, cream trim, central balcony, rooftop flag and awnings; derived from public reference photos, no unlicensed textures.",
+      "visual": {
+        "style": 1,
+        "wall": "#d98f70",
+        "pattern": "none",
+        "plinth": "#b8765d",
+        "plinth_height_m": 1.6,
+        "cornice": "#f2e6d0",
+        "trim": "#f2e6d0",
+        "decor": [
+          {
+            "kind": "awning",
+            "x": 0.0,
+            "z": 9.15,
+            "y": 3.3,
+            "width": 18.0,
+            "depth": 1.5,
+            "color": "#8d2f2f",
+            "trim": "#f1e7d4"
+          },
+          {
+            "kind": "oriel",
+            "x": -8.0,
+            "z": 8.95,
+            "y0": 4.0,
+            "y1": 7.8,
+            "width": 2.4,
+            "depth": 1.0,
+            "rotation_deg": 0,
+            "color": "#f2e6d0",
+            "trim": "#5a3a2c"
+          },
+          {
+            "kind": "balcony",
+            "x": 0.0,
+            "z": 9.25,
+            "y": 8.6,
+            "width": 5.2,
+            "depth": 1.05,
+            "color": "#3b3833",
+            "trim": "#f4ead9"
+          },
+          {
+            "kind": "sign_band",
+            "x": 0.5,
+            "z": 8.8,
+            "y": 7.5,
+            "width": 4.8,
+            "height": 0.55,
+            "color": "#e6c46a",
+            "trim": "#5a3a2c"
+          },
+          {
+            "kind": "flag",
+            "x": 5.0,
+            "z": 0.0,
+            "base_y": 17.0,
+            "height": 4.8,
+            "color": "#f4f1e8",
+            "band": "#2b5fa8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm_helvetia",
+      "name": "Hotel Helvetia",
+      "name_en": "Hotel Helvetia",
+      "category": "house",
+      "district": "insel",
+      "tier": "B",
+      "importance": 70,
+      "ref": {
+        "osm": "n/659261817"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 25,
+        "blurb_key": "lm.lm_helvetia.blurb"
+      },
+      "status": "candidate",
+      "notes": "Old-town hotel by the harbour (Inselgraben 3). Warm yellow facade with pale trim, black iron balcony and white awnings; derived from public reference photos, no unlicensed textures.",
+      "visual": {
+        "style": 1,
+        "wall": "#e9d38d",
+        "pattern": "none",
+        "plinth": "#c0aa78",
+        "plinth_height_m": 1.4,
+        "cornice": "#f3ecdb",
+        "trim": "#f6f1e4",
+        "decor": [
+          {
+            "kind": "awning",
+            "x": -4.0,
+            "z": 6.25,
+            "y": 3.3,
+            "width": 10.0,
+            "depth": 1.4,
+            "color": "#f2ead8",
+            "trim": "#b23a2f"
+          },
+          {
+            "kind": "balcony",
+            "x": -4.0,
+            "z": 6.3,
+            "y": 8.25,
+            "width": 5.0,
+            "depth": 1.0,
+            "color": "#3a3835",
+            "trim": "#f2ead8"
+          },
+          {
+            "kind": "flag",
+            "x": -16.0,
+            "z": 7.0,
+            "base_y": 14.5,
+            "height": 4.8,
+            "color": "#f4f1e8",
+            "band": "#2b5fa8"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm_lindauer_hof",
+      "name": "Lindauer Hof",
+      "name_en": "Lindauer Hof",
+      "category": "house",
+      "district": "insel",
+      "tier": "B",
+      "importance": 74,
+      "ref": {
+        "osm": "w/54522785"
+      },
+      "model": {
+        "strategy": "lod2_only"
+      },
+      "discovery": {
+        "radius_m": 25,
+        "blurb_key": "lm.lm_lindauer_hof.blurb"
+      },
+      "status": "candidate",
+      "notes": "Landmark harbourfront hotel (Dammgasse 2). Red-orange rendered facade, cream window surrounds, steep tiled roof, awnings, balcony and flags; derived from public reference photos, no unlicensed textures.",
+      "visual": {
+        "style": 1,
+        "wall": "#c45b3d",
+        "pattern": "none",
+        "plinth": "#8d6f60",
+        "plinth_height_m": 1.5,
+        "cornice": "#ead9c0",
+        "trim": "#f4eadc",
+        "decor": [
+          {
+            "kind": "awning",
+            "x": 0.0,
+            "z": -9.1,
+            "y": 3.3,
+            "width": 15.0,
+            "depth": 1.4,
+            "color": "#f3ead9",
+            "trim": "#8f2d25"
+          },
+          {
+            "kind": "oriel",
+            "x": -6.0,
+            "z": -9.1,
+            "y0": 4.0,
+            "y1": 7.8,
+            "width": 2.2,
+            "depth": 1.0,
+            "rotation_deg": 180,
+            "color": "#f4eadc",
+            "trim": "#8d6f60"
+          },
+          {
+            "kind": "balcony",
+            "x": 0.0,
+            "z": -9.2,
+            "y": 8.4,
+            "width": 5.0,
+            "depth": 1.0,
+            "color": "#353330",
+            "trim": "#f4ecd8"
+          },
+          {
+            "kind": "flag",
+            "x": 9.0,
+            "z": -4.0,
+            "base_y": 16.5,
+            "height": 4.8,
+            "color": "#2b5fa8",
+            "band": "#ffffff"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lm_inselhalle",
+      "name": "Inselhalle",
+      "name_en": "Inselhalle",
+      "category": "civic",
+      "district": "insel",
+      "tier": "A",
+      "importance": 76,
+      "ref": {
+        "osm": "w/54601492",
+        "wikidata": "Q17576021"
+      },
+      "lod2_ids": [
+        "DEBY_LOD2_107770798"
+      ],
+      "measured": {
+        "w": 86.0,
+        "d": 65.64,
+        "h": 14.444,
+        "roof": "folded copper",
+        "source": "tool"
+      },
+      "features": [
+        "72 x 42 m hall with folded polygonal copper roof",
+        "ribbed copper upper facade",
+        "dark glazed ground floor and recessed entrance",
+        "entrance steps, accessible ramps and forecourt",
+        "self-authored mesh lettering on both long elevations"
+      ],
+      "model": {
+        "strategy": "external_glb",
+        "glb": "models/landmarks/hall_copper_roof.glb",
+        "placement": {
+          "position": [
+            70.231,
+            -250.963
+          ],
+          "y": 3.3,
+          "yaw_deg": 7.2113,
+          "scale": 1.0
+        }
+      },
+      "references": [
+        "asset_hall_copper_roof"
+      ],
+      "discovery": {
+        "radius_m": 45,
+        "blurb_key": "lm.lm_inselhalle.blurb"
+      },
+      "status": "candidate",
+      "notes": "External GLB landmark replacing LoD2 DEBY_LOD2_107770798 and OSM way w/54601492 during the pipeline build. Placement measured from footprint fit (IoU 0.851, origin 70.231,-250.963, yaw 7.2113 deg) with base y 3.3 m to seat the forecourt on the sloping lakeside terrain. CC0-1.0 original by Felix Motzko with declared ChatGPT assistance, no third-party textures or fonts."
+    },
+    {
+      "id": "lm_inselbahnhof",
+      "name": "Inselbahnhof",
+      "name_en": "Lindau-Insel Station",
+      "category": "station",
+      "district": "insel",
+      "tier": "A",
+      "importance": 84,
+      "ref": {
+        "osm": "w/51808512"
+      },
+      "lod2_ids": [
+        "DEBY_LOD2_343984"
+      ],
+      "replaced_osm_ids": [
+        "w/51808512",
+        "w/137729371",
+        "w/929724717",
+        "w/433239619",
+        "w/433239621",
+        "w/433239622",
+        "w/433239623",
+        "w/433833856",
+        "w/433833857",
+        "w/433833858",
+        "w/433833860",
+        "w/433833861",
+        "w/433833862",
+        "w/433833863",
+        "w/433833864",
+        "w/433833865",
+        "w/433833866"
+      ],
+      "model": {
+        "strategy": "external_glb",
+        "glb": "models/landmarks/rail_station.glb",
+        "placement": {
+          "position": [
+            -238.62,
+            199.22
+          ],
+          "y": 4.0,
+          "yaw_deg": 100.08,
+          "scale": 0.66
+        }
+      },
+      "discovery": {
+        "radius_m": 45,
+        "blurb_key": "lm.lm_inselbahnhof.blurb"
+      },
+      "status": "candidate",
+      "notes": "External GLB landmark replacing LoD2 building DEBY_LOD2_343984 and the OSM station building/building-part footprints (ways w/51808512, w/137729371, w/929724717 and associated parts) during the pipeline build. Placement measured from an oriented footprint fit to the OSM station-building union (60 x 22 m, centroid -241.62,199.22, yaw 100.08 deg) at scale 0.66, giving a roughly 56 x 24 m footprint centred at -238.62,199.22; base y 4.0 m sampled from the compiled terrain at the entrance frontage. City-side main entrance faces east toward Bahnhofplatz. Tracks, platforms and canopies are separate and remain in place. CC0-1.0 original by Felix Motzko with declared ChatGPT assistance, no third-party textures or fonts.",
+      "measured": {
+        "w": 84.18,
+        "d": 35.9,
+        "h": 19.55,
+        "source": "tool"
+      },
+      "features": [
+        "broad central ticket hall with monumental hall glazing and clock gable",
+        "symmetrical east and west wings with pitched roofs and dormers",
+        "terraced city-side entrance with stairs, podium and balustrades",
+        "harbour-side central hall glazing and regular window bays",
+        "mesh-built LINDAU station lettering on the city facade"
+      ],
+      "references": [
+        "asset_landmark_rail_station"
+      ]
     }
   ]
 }

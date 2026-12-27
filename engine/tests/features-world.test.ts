@@ -12,6 +12,11 @@ import {
   collectLandmarkOverrides,
   parseLandmarkVisual,
 } from "../src/landmarks/visuals";
+import {
+  collectLandmarkDecor,
+  footprintRotation,
+  parseLandmarkDecor,
+} from "../src/landmarks/decor";
 import type { CityPack } from "../src/world/city-pack";
 
 describe("landmark visuals", () => {
@@ -54,6 +59,8 @@ describe("landmark visuals", () => {
     expect(parsed.style).toBe(7);
     expect(parsed.plinthHeight).toBe(8);
     expect(parsed.pattern).toBeUndefined();
+    expect(parsed.windows).toBeUndefined();
+    expect(parseLandmarkVisual(1, { wall: "#112233", windows: false })!.windows).toBe(false);
     // negative control: no matching metadata produces no overrides
     expect(collectLandmarkOverrides([{ ref: { osm: "n/1" }, visual: { wall: "#ffffff" } }], [])).toEqual([]);
   });
@@ -77,6 +84,7 @@ describe("landmark visuals", () => {
     expect((shader.uniforms.uOverrideBid!.value as number[]).length).toBe(MAX_FACADE_OVERRIDES);
     expect((shader.uniforms.uOverrideBid!.value as number[])[0]).toBe(433);
     expect(shader.uniforms.uOverridePattern!.value).toEqual([2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    expect(shader.uniforms.uOverrideWindows!.value).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]);
     expect(shader.fragmentShader).toContain("findOverride");
     expect(shader.fragmentShader).toContain("uOverrideWall");
     // negative control: no overrides => count 0, shader still has fallback path
@@ -84,6 +92,113 @@ describe("landmark visuals", () => {
     (plain.onBeforeCompile as unknown as (s: typeof shader) => void)(shader);
     expect(shader.uniforms.uOverrideCount!.value).toBe(0);
     expect(shader.fragmentShader).toContain("gOverride >= 0");
+    // windows:false is passed as a 0 flag so stone towers skip the grid
+    const noWin = createFacadeMaterial({
+      atlas: new THREE.Texture(),
+      litRatio: 0,
+      overrides: [{ bid: 14, wall: "#a7a195", windows: false }],
+    });
+    (noWin.onBeforeCompile as unknown as (s: typeof shader) => void)(shader);
+    expect((shader.uniforms.uOverrideWindows!.value as number[])[0]).toBe(0);
+    expect(shader.fragmentShader).toContain("windowsOn");
+    // generic (non-landmark) walls get relief detail: plinth, string course,
+    // cornice and half-timber framing for the timber-frame style.
+    expect(shader.fragmentShader).toContain("half-timber");
+    expect(shader.fragmentShader).toContain("string course");
+    expect(shader.fragmentShader).toContain("stone plinth course");
+    expect(shader.fragmentShader).toContain("plaster/render mottling");
+    expect(shader.fragmentShader).toContain("if (si == 2)");
+  });
+});
+
+describe("landmark decor", () => {
+  it("computes footprint orientation from the longest edge", () => {
+    // rectangle rotated 16.7 deg clockwise: corners of a 8x7 box
+    const wkt = "POLYGON ((0 0, 8 0, 8 7, 0 7, 0 0))";
+    expect(footprintRotation(wkt)).toBeCloseTo(0, 5);
+    const rot = footprintRotation("POLYGON ((0 0, 8 -2, 10 6, 2 8, 0 0))");
+    expect(rot).toBeCloseTo(Math.atan2(2, 8), 4);
+    expect(footprintRotation(undefined)).toBe(0);
+    expect(footprintRotation("POLYGON EMPTY")).toBe(0);
+  });
+
+  it("parses new decor kinds and drops malformed entries", () => {
+    const specs = parseLandmarkDecor({
+      decor: [
+        { kind: "pyramid_roof", base_y: 20, height: 14, half_width: 4.7, colors: ["#3f7d4e"] },
+        { kind: "glow_band", y0: 17, y1: 20, half_width: 4.2, color: "#f0c258" },
+        { kind: "embrasures", base_y: 11, half_width: 4, count: 2 },
+        { kind: "awning", x: 1, z: 9, y: 3.3, width: 10, depth: 1.4, color: "#8d2f2f" },
+        { kind: "balcony", x: 0, z: 9, y: 8.5, width: 5, depth: 1, color: "#333333" },
+        { kind: "flag", x: 5, z: 0, base_y: 16, height: 5, color: "#2b5fa8", band: "#ffffff" },
+        { kind: "sign_band", x: 0, z: 9, y: 10, width: 8, height: 0.7, color: "#d4af4f" },
+        { kind: "oriel", x: 2, z: 6, y0: 4, y1: 9, width: 2.4, depth: 1.1 },
+        { kind: "pyramid_roof", colors: [] }, // negative: no colours
+        { kind: "unknown" },
+        null,
+      ],
+    });
+    expect(specs.map((s) => s.kind)).toEqual([
+      "pyramid_roof", "glow_band", "embrasures", "awning",
+      "balcony", "flag", "sign_band", "oriel",
+    ]);
+    const flag = specs[5]!;
+    if (flag.kind === "flag") expect(flag.height).toBe(5);
+    // clamps extreme values rather than emitting NaN
+    const clamped = parseLandmarkDecor({
+      decor: [{ kind: "awning", x: 9999, width: -5, depth: 999 }],
+    });
+    if (clamped[0]?.kind === "awning") {
+      expect(clamped[0].x).toBe(60);
+      expect(clamped[0].width).toBe(0.5);
+      expect(clamped[0].depth).toBe(8);
+    }
+  });
+
+  it("matches a standalone POI node to the building containing it", () => {
+    const metas = [{
+      buildings: [{
+        bid: 77, centroid: [-157.7, 216.8] as [number, number],
+        footprint: "POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0))",
+      }],
+      pois: [
+        { id: "poi_inside", osm: "n/77", pos: [4, 3.5, 6] },
+        { id: "poi_far", osm: "n/78", pos: [40, 3.5, 40] },
+      ],
+    }];
+    const landmarks = [
+      { id: "in", name: "Hotel", ref: { osm: "n/77" },
+        visual: { wall: "#efe4bf", decor: [{ kind: "awning", x: 2, z: 6, width: 8 }] } },
+      { id: "out", name: "Far", ref: { osm: "n/78" }, visual: { wall: "#efe4bf" } },
+    ];
+    const overrides = collectLandmarkOverrides(landmarks, metas);
+    expect(overrides.map((o) => o.bid)).toEqual([77]);
+    const decor = collectLandmarkDecor(landmarks, metas);
+    expect(decor).toHaveLength(1);
+    expect(decor[0]!.id).toBe("in");
+  });
+
+  it("matches decor placements through POI metadata with footprint rotation", () => {
+    const metas = [{
+      buildings: [{
+        bid: 14, poi: "poi_osm_n1",
+        centroid: [-66.2, 206.9] as [number, number],
+        footprint: "POLYGON ((0 0, 8 -2, 10 6, 2 8, 0 0))",
+      }],
+      pois: [{ id: "poi_osm_n1", osm: "n/1" }],
+    }];
+    const landmarks = [{
+      id: "tower", name: "Tower", ref: { osm: "n/1" },
+      visual: { wall: "#aaaaaa", decor: [{ kind: "embrasures", base_y: 10, half_width: 4, count: 2 }] },
+    }];
+    const out = collectLandmarkDecor(landmarks, metas);
+    expect(out).toHaveLength(1);
+    expect(out[0]!.x).toBe(-66.2);
+    expect(out[0]!.z).toBe(206.9);
+    expect(out[0]!.rotation).toBeCloseTo(Math.atan2(2, 8), 4);
+    // negative control: no metadata or no decor => no placement
+    expect(collectLandmarkDecor(landmarks, [])).toEqual([]);
+    expect(collectLandmarkDecor([{ ref: { osm: "n/1" }, visual: { wall: "#aaaaaa" } }], metas)).toEqual([]);
   });
 });
 

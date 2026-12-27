@@ -27,6 +27,8 @@ GLOBS: list[tuple[str, str]] = [
     ("content/facts.json", "facts"),
     ("content/collectibles.json", "collectibles"),
     ("content/world.json", "world"),
+    ("content/liveliness.json", "liveliness"),
+    ("content/harbor.json", "harbor"),
     ("content/businesses.json", "businesses"),
     ("content/identity.json", "identity"),
     ("content/i18n/*.json", "i18n"),

@@ -89,6 +89,25 @@ def test_pier_deck_at_water_plus_1(built) -> None:
         assert g["tris"] > 0
 
 
+def test_road_markings_only_on_asphalt(built) -> None:
+    _city, _frame, _counts, _meta, _graph, idx, npz = built
+    marks = [g for g in idx if g["kind"] == "road_marking"]
+    # fixture asphalt road gets paint; sett, gravel, plazas and bridges do not
+    assert [g["key"] for g in marks] == ["road_marking/asphalt/0"]
+    road = _span(idx, npz, "road/asphalt/0")
+    paint = _span(idx, npz, "road_marking/asphalt/0")
+    assert len(paint) > 0
+    assert float(np.mean(paint[:, 1])) - float(np.mean(road[:, 1])) > 0.0
+    assert float(np.max(paint[:, 1])) - float(np.max(road[:, 1])) < 0.2
+    # every paint vertex sits inside the fixture carriageway footprint
+    bx0, bx1 = float(road[:, 0].min()), float(road[:, 0].max())
+    bz0, bz1 = float(road[:, 2].min()), float(road[:, 2].max())
+    assert paint[:, 0].min() >= bx0 - 0.5 and paint[:, 0].max() <= bx1 + 0.5
+    assert paint[:, 2].min() >= bz0 - 0.5 and paint[:, 2].max() <= bz1 + 0.5
+    assert not any(g["kind"] == "road_marking" and g["key"] != "road_marking/asphalt/0"
+                   for g in idx)
+
+
 def test_bridge_and_pier_colliders(built) -> None:
     _city, _frame, _counts, _meta, _graph, idx, _npz = built
     deck = next(g for g in idx if g["kind"] == "bridge_deck")
@@ -130,6 +149,132 @@ def test_triangulation_respects_holes() -> None:
     assert area == pytest.approx(100 - 16, rel=0.02)
 
 
+def test_refine_drape_mesh_bounds_edges_and_area() -> None:
+    """R16 regression: long earcut triangles are refined so the ribbon follows
+    the 2 m road profile instead of burying under terrain between corners."""
+    from shapely.geometry import Polygon as P
+
+    poly = P([(0, 0), (40, 0), (40, 6), (0, 6)])
+    verts2, tris = roads_mesh._triangulate([poly])
+    road_mask, _ = roads_mesh._refine_drape_mesh(verts2, tris, max_edge=2.0)
+    # triangles are indices into the refined vertex array
+    # rebuild returned triangles via helper call for geometry check
+    v2, t2 = roads_mesh._triangulate([poly])
+    rv, rt = roads_mesh._refine_drape_mesh(v2, t2, max_edge=2.0)
+    tri_pts = rv[rt]
+    edges = np.stack([
+        np.linalg.norm(tri_pts[:, 1] - tri_pts[:, 0], axis=1),
+        np.linalg.norm(tri_pts[:, 2] - tri_pts[:, 1], axis=1),
+        np.linalg.norm(tri_pts[:, 0] - tri_pts[:, 2], axis=1),
+    ], axis=1)
+    assert float(edges.max()) <= 2.0 + 1e-4
+    # projected area is preserved (no cracks / overlaps introduced)
+    area = 0.0
+    for a, b, c in rv[rt]:
+        area += abs((b[0] - a[0]) * (c[1] - a[1])
+                    - (c[0] - a[0]) * (b[1] - a[1])) / 2
+    assert area == pytest.approx(240.0, rel=1e-4)
+    # negative control: a tiny max_edge must still terminate with area intact
+    rv2, rt2 = roads_mesh._refine_drape_mesh(v2, t2, max_edge=1.25)
+    assert len(rt2) > len(rt)
+    assert float(np.ptp(rv2[:, 0])) == pytest.approx(40.0)
+    del road_mask
+
+
+def test_group_drape_interpolates_profile_linearly() -> None:
+    way = _way("w/lin", [[0, 0], [10, 0]], [1, 2])
+    way.xy = [(0.0, 0.0), (2.0, 0.0), (4.0, 0.0), (6.0, 0.0),
+              (8.0, 0.0), (10.0, 0.0)]
+    way.profile = np.array([0.0, 1.0, 2.0, 3.0, 4.0, 5.0])
+    way.width = 6.0
+    way.sw = (0.0, 0.0)
+    drape = roads_mesh._group_drape([way], lambda x, z: -99.0)
+    # at 3 m the old nearest-sample drape jumped between 1 and 2 m
+    assert drape(3.0, 0.0) == pytest.approx(1.5, abs=1e-6)
+    # away from every road it falls back to terrain
+    assert drape(30.0, 30.0) == pytest.approx(-99.0)
+
+
+def _strip_way(wid, x, profile, width, sw=(0.0, 0.0), z0=0.0, z1=20.0):
+    """Vertical straight way with evenly spaced profile samples (2 m)."""
+    n = int(round((z1 - z0) / 2.0))
+    zs = np.linspace(z0, z1, n + 1)
+    way = _way(wid, [[x, z0], [x, z1]], [1, 2])
+    way.xy = [(x, float(z)) for z in zs]
+    way.profile = np.full(n + 1, float(profile))
+    way.width = width
+    way.sw = sw
+    return way
+
+
+def test_group_drape_uses_surface_owner_not_bare_nearest_line() -> None:
+    """R16 regression: a parallel sidepath must not lift the road edge.
+
+    Langenweg (carriageway half-width 1.6 m) had a separate asphalt sidepath
+    2.9 m away and 1.7 m higher. Picking the nearest centreline gave road
+    edge vertices the sidepath profile, twisting the carriageway by ~1.7 m
+    across 1.6 m. Ownership must follow the member whose own surface
+    contains the vertex, with carriageways beating sidewalk envelopes.
+    """
+    road = _strip_way("w/road", 0.0, 0.0, 4.0)          # x in [-2, 2]
+    path = _strip_way("w/path", 3.0, 2.5, 1.0)          # x in [2.5, 3.5]
+    drape = roads_mesh._group_drape([path, road], lambda x, z: -99.0)
+    # road edge vertex: distance 1.0 to path vs 2.0 to road. The old
+    # nearest-way rule (radius + 1.5 margin) selected the path.
+    naive = min((path, 1.0), (road, 2.0), key=lambda pair: pair[1])
+    assert naive[0] is path and naive[0].profile[0] == pytest.approx(2.5)
+    assert drape(2.0, 10.0) == pytest.approx(0.0, abs=1e-6)
+    assert drape(3.0, 10.0) == pytest.approx(2.5, abs=1e-6)
+    # outside both surfaces the nearest-way fallback (mesh gap vertices) runs
+    assert drape(2.25, 10.0) == pytest.approx(2.5, abs=1e-6)
+
+    # carriageway containment beats a closer centreline that only owns a
+    # wide sidewalk envelope.
+    wide = _strip_way("w/wide", 0.0, 1.0, 2.0, sw=(5.0, 5.0))  # outer 6 m
+    cross = _strip_way("w/cross", 4.0, 4.0, 5.0)                # half 2.5 m
+    drape2 = roads_mesh._group_drape([wide, cross], lambda x, z: -99.0)
+    # x=1.6: 1.6 m from wide (sidewalk only), 2.4 m from cross (carriageway)
+    assert drape2(1.6, 10.0) == pytest.approx(4.0, abs=1e-6)
+
+
+def test_flatten_and_drape_agree_inside_surfaces() -> None:
+    """Terrain flatten and road drape pick the same owner on overlaps."""
+    from shapely import points as shp_points, wkt as shp_wkt
+    from citycompiler.process import terrain_final
+
+    way_a = _strip_way("w/a", 0.0, 1.0, 4.0, sw=(2.0, 2.0))   # x [-2, 2], outer 4
+    way_b = _strip_way("w/b", 2.6, 4.0, 2.0)                   # x [1.6, 3.6]
+    way_p = _strip_way("w/p", 6.0, 2.5, 1.0)                   # x [5.5, 6.5]
+    ways = [way_a, way_b, way_p]
+    flat = roads.flatten_specs(ways)
+    arrays = {k: flat[k] for k in ("xs", "zs", "ys")}
+    specs = flat["specs"]
+    polys = [shp_wkt.loads(s["poly"]) for s in specs]
+    xs = np.arange(-5.0, 8.5, 0.5)
+    zs = np.arange(-1.0, 21.0, 0.5)
+    terrain = terrain_final._apply_flatten(
+        np.zeros((len(zs), len(xs))), xs, zs, specs, arrays)
+    drape = roads_mesh._group_drape(ways, lambda x, z: -99.0)
+    checked = 0
+    for r, z in enumerate(zs):
+        for c, x in enumerate(xs):
+            p = shp_points([(x, z)])[0]
+            inside = [i for i, poly in enumerate(polys)
+                      if poly.covers(p) and specs[i]["part"] == "carriageway"]
+            if not inside:
+                continue
+            checked += 1
+            assert float(terrain[r, c]) == pytest.approx(
+                drape(float(x), float(z)) - 0.05, abs=1e-4), (x, z)
+    assert checked > 300
+    # explicit overlap: B carriageway beats A's nearer sidewalk at (1.8, 10)
+    c = int(round((1.8 - xs[0]) / 0.5))
+    r = int(round((10.0 - zs[0]) / 0.5))
+    assert float(terrain[r, c]) == pytest.approx(3.95, abs=1e-4)
+    # negative control: first-spec-wins would leave A's 1.0 - 0.05 there
+    assert abs(float(terrain[r, c]) - 0.95) > 0.3
+
+
 # -- widths unit tests ---------------------------------------------------------
 def test_width_priority() -> None:
     assert W.car_width({"width": "7 m"}) == 7.0
@@ -152,6 +297,48 @@ def test_surface_classes() -> None:
     assert W.surface_class({"highway": "primary"}) == "asphalt"
 
 
+def _way(wid: str, points, nodes) -> roads.Way:
+    return roads.Way(
+        id=wid, tags={}, points=points, nodes=nodes, cls="residential",
+        surface="asphalt", elev="ground", layer=0, width=6.0, sw=(0.0, 0.0),
+    )
+
+
+def test_junction_snap_uses_profile_position_not_osm_index() -> None:
+    """R16 regression: multi-node ways snapped the wrong profile sample.
+
+    Way a has three OSM nodes over 20 m (11 profile samples every 2 m):
+    its interior node 2 sits at sample 5, not at OSM index 1. The old code
+    wrote the junction mean into profile[1], bending the road profile into
+    a bump (the Paradiesplatz / In der Grub sand heaps).
+    """
+    a = _way("w/a", [[0, 0], [10, 0], [20, 0]], [1, 2, 3])
+    a.profile = np.arange(11, dtype=float)
+    b = _way("w/b", [[10, 0], [10, 20]], [2, 4])
+    b.profile = np.full(11, 20.0)
+    graph = {"nodes": {"1": [0, 0], "2": [10, 0], "3": [20, 0], "4": [10, 20]}}
+
+    assert roads._node_profile_index(a, 1) == 5
+    assert roads._node_profile_index(a, 2) == 10
+    assert roads._node_profile_index(b, 0) == 0
+    assert roads._ramp_steps([a, b], graph) == 1
+
+    before = a.profile.copy()
+    roads._snap_junctions([a, b], graph)
+    target = (5.0 + 20.0) / 2.0
+    assert a.profile[5] == pytest.approx(target)
+    assert b.profile[0] == pytest.approx(target)
+    # only the mapped junction sample changes: OSM index 1 stays untouched
+    changed = np.flatnonzero(a.profile != before)
+    assert changed.tolist() == [5]
+    assert a.profile[1] == pytest.approx(1.0)
+    assert roads._ramp_steps([a, b], graph) == 0
+
+    # negative control: a real mismatch at the mapped sample is reported
+    b.profile[0] += 0.3
+    assert roads._ramp_steps([a, b], graph) == 1
+
+
 def test_game_axis_vertex_order(built) -> None:
     """02-conventions: mesh verts are (x = east, y = height, z = south).
 
@@ -165,3 +352,129 @@ def test_game_axis_vertex_order(built) -> None:
     assert float(np.ptp(road[:, 1])) < 15.0       # gentle terrain drape
     rail = _span(idx, npz, "rail/w/200060/-1")
     assert float(rail[:, 2].max()) <= 0.0 and rail[:, 1].min() >= -5.0
+
+
+# -- bridge envelope / clustering regressions ---------------------------------
+class _FlatBed:
+    def sample(self, _x: float, _z: float) -> float:
+        return -5.0
+
+
+def _bridge_way(wid, z, cls, width, surface="asphalt"):
+    pts = [(0.0, z), (80.0, z)]
+    w = roads.Way(
+        id=wid, tags={}, points=pts, nodes=[1, 2], cls=cls,
+        surface=surface, elev="bridge", layer=1, width=width,
+        sw=(0.0, 0.0),
+    )
+    w.xy = pts
+    w.profile = np.full(41, 5.0)
+    return w
+
+
+def _bridge_members(z0=0.0):
+    # mirrors Chelles-Allee: two one-way carriageways + outer footways
+    return [
+        _bridge_way("w/c0", z0 + 0.0, "tertiary", 3.25),
+        _bridge_way("w/c1", z0 + 5.2, "tertiary", 3.25),
+        _bridge_way("w/f0", z0 - 5.2, "footway", 2.5),
+        _bridge_way("w/f1", z0 + 9.6, "footway", 2.5),
+    ]
+
+
+def _mesh_area_xy(verts, tris) -> float:
+    tri = verts[tris]
+    return float(np.abs((tri[:, 1, 0] - tri[:, 0, 0])
+                        * (tri[:, 2, 2] - tri[:, 0, 2])
+                        - (tri[:, 2, 0] - tri[:, 0, 0])
+                        * (tri[:, 1, 2] - tri[:, 0, 2])).sum() / 2.0)
+
+
+def test_bridge_cluster_builds_one_envelope_deck() -> None:
+    members = _bridge_members()
+    assert len(roads_mesh._bridge_clusters(members)) == 1
+    # negative control: a second bridge 200 m away is its own cluster
+    far = _bridge_members(z0=-220.0)
+    assert len(roads_mesh._bridge_clusters(members + far)) == 2
+
+    sink = roads_mesh.MeshSink()
+    roads_mesh._bridge_mesh(
+        sink, ("asphalt", 1, "bridge"), members, None, None,
+        [w.id for w in members], sampler=_FlatBed(),
+    )
+    keys = [m["key"] for m in sink.meta]
+    decks = [m for m in sink.meta if m["key"].startswith("bridge_deck_top")]
+    assert len(decks) == 1
+    row = decks[0]
+    top = sink.verts[sink.meta.index(row)]
+    tris = sink.tris[sink.meta.index(row)]
+    # envelope fills every gap between the parallel OSM ways (one surface)
+    outer = roads_mesh.unary_union(
+        [roads_mesh.unary_union(roads_mesh._way_surfaces(w)[1])
+         for w in members])
+    env = outer.buffer(roads_mesh.BRIDGE_FILL).buffer(-roads_mesh.BRIDGE_FILL)
+    assert _mesh_area_xy(top, tris) == pytest.approx(env.area, rel=0.02)
+    # deck spans the full mapped width including the carriageway median
+    assert float(top[:, 2].min()) < -6.0
+    assert float(top[:, 2].max()) > 10.5
+    # upward-facing deck and downward-facing slab bottom
+    tri = top[tris]
+    ny = ((tri[:, 1, 2] - tri[:, 0, 2]) * (tri[:, 2, 0] - tri[:, 0, 0])
+          - (tri[:, 2, 2] - tri[:, 0, 2]) * (tri[:, 1, 0] - tri[:, 0, 0]))
+    assert np.all(ny > 0)
+    assert float(top[:, 1].max() - top[:, 1].min()) < 1e-3
+    # mapped footways become a sidewalk overlay, not duplicated carriageway
+    walks = [m for m in sink.meta if m["key"].startswith("bridge_sidewalk")]
+    assert len(walks) == 1
+    wv = sink.verts[sink.meta.index(walks[0])]
+    wt = sink.tris[sink.meta.index(walks[0])]
+    assert _mesh_area_xy(wv, wt) == pytest.approx(2 * 2.5 * 80.0, rel=0.05)
+    # railings exist on the outer sides but are open at both bridge ends
+    rails = [sink.verts[i] for i, m in enumerate(sink.meta)
+             if m["key"].startswith("railing/")]
+    assert rails
+    for rv in rails:
+        assert float(rv[:, 0].min()) > 0.4
+        assert float(rv[:, 0].max()) < 79.6
+    # structural supports reach from the deck slab down to the lake bed
+    sup = next(m for m in sink.meta
+               if m["key"].startswith("bridge_support"))
+    sv = sink.verts[sink.meta.index(sup)]
+    assert float(sv[:, 1].min()) <= -5.4
+    assert float(sv[:, 1].max()) >= 4.5
+    assert any(k.startswith("bridge_deck_wall/") for k in keys)
+
+
+def test_bridge_clusters_get_distinct_suffixes() -> None:
+    members = _bridge_members() + _bridge_members(z0=-220.0)
+    sink = roads_mesh.MeshSink()
+    roads_mesh._bridge_mesh(
+        sink, ("asphalt", 1, "bridge"), members, None, None,
+        [w.id for w in members], sampler=_FlatBed(),
+    )
+    tops = sorted(m["key"] for m in sink.meta
+                  if m["key"].startswith("bridge_deck_top"))
+    assert tops == ["bridge_deck_top/asphalt/1/0",
+                    "bridge_deck_top/asphalt/1/1"]
+
+
+def test_one_way_cycle_lane_and_side_specific_sidewalks() -> None:
+    # Zwanzigerstraße regression: lanes=1 one-way + advisory cycle lane is
+    # wider than one 3.25 m lane, and separate/no sidewalk tags mean 0 band.
+    tags = {"highway": "tertiary", "lanes": "1", "oneway": "yes",
+            "cycleway:right": "lane", "cycleway:right:lane": "advisory",
+            "sidewalk:left": "separate", "sidewalk:right": "yes"}
+    assert W.car_width(tags) == pytest.approx(3.25 + W.CYCLE_LANE_WIDTH)
+    assert W.sidewalk_widths(tags, True) == (0.0, 2.0)
+    both_lanes = {"highway": "tertiary", "lanes": "2",
+                  "cycleway:both": "lane"}
+    assert W.car_width(both_lanes) == pytest.approx(6.5 + 2 * W.CYCLE_LANE_WIDTH)
+    # negative controls: explicit no / separate sides never default to 2 m
+    assert W.sidewalk_widths({"highway": "tertiary",
+                              "sidewalk:left": "no",
+                              "sidewalk:right": "no"}, True) == (0.0, 0.0)
+    assert W.sidewalk_widths({"highway": "tertiary",
+                              "sidewalk": "left"}, True) == (2.0, 0.0)
+    # class default stays untouched when lanes is absent
+    assert W.car_width({"highway": "tertiary",
+                        "cycleway:both": "lane"}) == 7.5

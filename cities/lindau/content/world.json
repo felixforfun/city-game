@@ -1,6 +1,23 @@
 {
   "spawns": [
     {
+      "id": "sp_bayerischer_hof",
+      "district": "insel",
+      "place": {
+        "pos": [
+          -189.2,
+          232.0
+        ],
+        "src": "tool:spawn-placement"
+      },
+      "heading_deg": 307.4,
+      "title_key": "world.spawn.bayerischer_hof",
+      "modes": [
+        "on_foot"
+      ],
+      "unlocked": true
+    },
+    {
       "id": "sp_harbour_prom",
       "district": "insel",
       "place": {
@@ -55,6 +72,19 @@
   ],
   "vehicle_spots": [
     {
+      "id": "vs_bayerischer_hof",
+      "district": "insel",
+      "place": {
+        "pos": [
+          -191.0,
+          233.2
+        ],
+        "src": "tool:spawn-placement"
+      },
+      "heading_deg": 312.4,
+      "vehicle": "porsche_911"
+    },
+    {
       "id": "vs_harbour_car",
       "district": "insel",
       "place": {
@@ -77,5 +107,43 @@
     "code": "LI",
     "format": "LI-AB 123",
     "fact": "fact_li_registration_code"
+  },
+  "default_spawn": "sp_bayerischer_hof",
+  "default_vehicle_spot": "vs_bayerischer_hof",
+  "panorama": {
+    "ridges": [
+      {
+        "center_deg": 215,
+        "span_deg": 115,
+        "height_deg": 6.4,
+        "seed": 1.7,
+        "snow": true,
+        "color": "#7c93ad"
+      },
+      {
+        "center_deg": 148,
+        "span_deg": 78,
+        "height_deg": 5.0,
+        "seed": 4.2,
+        "snow": true,
+        "color": "#6e879f"
+      },
+      {
+        "center_deg": 126,
+        "span_deg": 44,
+        "height_deg": 5.6,
+        "seed": 7.3,
+        "snow": false,
+        "color": "#4d6b5c"
+      },
+      {
+        "center_deg": 170,
+        "span_deg": 54,
+        "height_deg": 2.5,
+        "seed": 9.1,
+        "snow": false,
+        "color": "#5b7668"
+      }
+    ]
   }
 }

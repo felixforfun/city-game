@@ -118,6 +118,8 @@
   "damage": {
     "thresholdN": 94500,
     "impulsePerHealth": 800,
+    "joulesPerHealth": 28000,
+    "minImpactEnergyJ": 3500,
     "lightSmokeAt": 70,
     "heavySmokeAt": 30,
     "heavyPowerScale": 0.5
@@ -132,6 +134,27 @@
     "distanceMax": 8,
     "fovMin": 70,
     "fovMax": 82
+  },
+  "audio": {
+    "idleHz": 24,
+    "pitchPerMs": 2.0,
+    "maxHz": 80,
+    "gainBase": 0.04,
+    "gainPerMs": 0.002,
+    "gainMax": 0.085,
+    "mainWave": "square",
+    "subWave": "triangle",
+    "mainGain": 0.9,
+    "subGain": 1.5,
+    "harmGain": 0.08,
+    "fifthGain": 0.03,
+    "filterBase": 180,
+    "filterPerMs": 16,
+    "filterMax": 600,
+    "sample": "heavy",
+    "samplePitchHz": 15.8,
+    "sampleMix": 0.85,
+    "ev": false
   },
   "tests": {
     "accelKmh": 30,

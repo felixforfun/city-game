@@ -67,18 +67,28 @@ describe("A3.1 physics world and colliders", () => {
     expect(interactionGroups(["world"], ["player"])).toBe((1 << 16) | (1 << 1));
   });
 
-  it("collectColliderMeshes filters walls/roofs/bridges/piers by prefix", () => {
+  it("collectColliderMeshes includes road surfaces and excludes paint/rail", () => {
     const root = new THREE.Group();
     const walls = syntheticWallsMesh();
     const road = syntheticWallsMesh();
     road.name = "roads";
+    const sidewalk = syntheticWallsMesh();
+    sidewalk.name = "sidewalks";
     const roof = syntheticWallsMesh();
     roof.name = "roofs_2";
-    root.add(walls, road, roof);
+    const paint = syntheticWallsMesh();
+    paint.name = "road_markings";
+    const rail = syntheticWallsMesh();
+    rail.name = "rail";
+    root.add(walls, road, sidewalk, roof, paint, rail);
     const found = collectColliderMeshes(root);
-    expect(found).toHaveLength(2);
+    expect(found).toHaveLength(4);
     expect(found).toContain(walls);
+    expect(found).toContain(road);
+    expect(found).toContain(sidewalk);
     expect(found).toContain(roof);
+    expect(found).not.toContain(paint);
+    expect(found).not.toContain(rail);
   });
 
   it("trimeshFromMesh applies the node world transform", () => {
@@ -123,6 +133,41 @@ describe("A3.1 physics world and colliders", () => {
     // worker load (flake in full-suite runs, passes solo).
     30000,
   );
+
+  it("addStatic attaches and removes world-space external mesh colliders", async () => {
+    const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
+    const colliders = new ChunkColliders(
+      world, interactionGroups(["world"], ["world", "player"]), { decimate: 1 },
+    );
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(
+      [-5, 0, -5, 5, 0, -5, 5, 0, 5, -5, 0, 5], 3));
+    geo.setIndex([0, 2, 1, 0, 3, 2]);
+    const mesh = new THREE.Mesh(geo);
+    mesh.name = "landmark_body";
+    mesh.position.set(2, 8, 4);
+    const root = new THREE.Group();
+    root.add(mesh);
+    root.position.set(1, 0, 0); // world transform of mesh becomes (3, 8, 4)
+    root.updateMatrixWorld(true);
+
+    expect(colliders.addStatic("landmark:test", [mesh])).toBe(1);
+    expect(colliders.addStatic("landmark:test", [mesh])).toBe(0); // idempotent
+    const drop = (x: number) => {
+      const rb = world.createRigidBody(
+        RAPIER.RigidBodyDesc.dynamic().setTranslation(x, 12, 4).setCcdEnabled(true),
+      );
+      world.createCollider(RAPIER.ColliderDesc.ball(0.5).setRestitution(0), rb);
+      for (let s = 0; s < 120; s++) world.step();
+      return rb.translation().y;
+    };
+    // Plane sits at y=8 under world x in [-2, 8]; sphere comes to rest at 8.5.
+    const resting = drop(3);
+    expect(resting).toBeGreaterThan(8.4);
+    expect(resting).toBeLessThan(8.6);
+    colliders.removeStatic("landmark:test");
+    expect(drop(-3)).toBeLessThan(0); // no collider left: falls through
+  });
 
   it("decodeTerrain + sampleHeight: rows run along +z, cols along +x", () => {
     const meta = { step: 2, n: 2, min: 0, scale: 1 };

@@ -133,17 +133,47 @@ def _profiles(ways: list[Way], sampler: TerrainSampler) -> None:
         way.profile = h
 
 
-def _snap_junctions(ways: list[Way], graph: dict) -> None:
-    """Set each way's profile at a shared node to the mean of incident ways
-    (QA ramp_steps must stay 0; card item 5 blends bridge ends here)."""
+def _node_profile_index(way: Way, node_i: int) -> int:
+    """Profile sample index nearest an OSM node, by distance along the way.
+
+    Profile samples are evenly spaced along the line (see `_profiles`), while
+    `way.nodes` indexes the OSM point list. Ways with more than two nodes
+    have different counts/positions, so using the OSM index directly snapped
+    and flattened the wrong interior profile sample (raised sand heaps).
+    """
+    n = len(way.profile) - 1
+    if n <= 0 or len(way.points) < 2:
+        return 0
+    upto = max(0, min(node_i, len(way.points) - 1))
+    total = 0.0
+    along = 0.0
+    for k in range(1, len(way.points)):
+        seg = math.dist(way.points[k - 1], way.points[k])
+        total += seg
+        if k <= upto:
+            along += seg
+    if total <= 0.0:
+        return 0
+    return max(0, min(n, int(round(along / total * n))))
+
+
+def _junction_entries(ways: list[Way], graph: dict) -> dict[int, list[tuple[Way, int]]]:
+    """OSM graph node id -> (way, profile sample index) for every incidence."""
     at: dict[int, list[tuple[Way, int]]] = {}
     for way in ways:
         if way.kind != "road" or not len(way.profile):
             continue
         for i, nid in enumerate(way.nodes):
             if str(nid) in graph["nodes"]:
-                at.setdefault(nid, []).append((way, min(i, len(way.profile) - 1)))
-    for entries in at.values():
+                at.setdefault(nid, []).append(
+                    (way, _node_profile_index(way, i)))
+    return at
+
+
+def _snap_junctions(ways: list[Way], graph: dict) -> None:
+    """Set each way's profile at a shared node to the mean of incident ways
+    (QA ramp_steps must stay 0; card item 5 blends bridge ends here)."""
+    for entries in _junction_entries(ways, graph).values():
         if len(entries) < 2:
             continue
         target = float(np.mean([way.profile[i] for way, i in entries]))
@@ -265,13 +295,8 @@ def _lcc_fraction(graph: dict) -> float:
 def _ramp_steps(ways: list[Way], graph: dict) -> int:
     """Junctions where incident way profile heights differ by > 0.1 m."""
     at: dict[int, list[float]] = {}
-    for way in ways:
-        if way.kind != "road" or not len(way.profile):
-            continue
-        for i, nid in enumerate(way.nodes):
-            if str(nid) in graph["nodes"]:
-                j = min(i, len(way.profile) - 1)
-                at.setdefault(nid, []).append(float(way.profile[j]))
+    for nid, entries in _junction_entries(ways, graph).items():
+        at[nid] = [float(way.profile[i]) for way, i in entries]
     return sum(1 for hs in at.values()
                if len(hs) > 1 and max(hs) - min(hs) > 0.1)
 
@@ -294,11 +319,15 @@ def flatten_specs(ways: list[Way]) -> dict:
         for name, poly in entries:
             start = len(xs_all)
             n = len(way.profile)
-            line = LineString(way.points)
+            line = LineString(way.points) if len(way.xy) != n else None
             for i in range(n):
-                p = line.interpolate(i / (n - 1), normalized=True)
-                xs_all.append(p.x)
-                zs_all.append(p.y)
+                if line is None:
+                    x, z = way.xy[i]
+                else:
+                    p = line.interpolate(i / (n - 1), normalized=True)
+                    x, z = p.x, p.y
+                xs_all.append(x)
+                zs_all.append(z)
                 ys_all.append(float(way.profile[i]))
             specs.append({"way": way.id, "part": name, "poly": poly.wkt,
                           "offset": -0.05, "blend": 2.0, "i0": start, "n": n})

@@ -1,0 +1,194 @@
+{
+  "hotspots": [
+    {
+      "id": "live_hafenplatz",
+      "label": "Hafenplatz / Mangturm waterfront",
+      "pos": [
+        -66.0,
+        191.0
+      ],
+      "radius_m": 55,
+      "crowd": 8,
+      "ambience": "harbor",
+      "performers": [
+        {
+          "id": "perf_hafen_statue",
+          "kind": "living_statue",
+          "pos": [
+            -85.1,
+            193.6
+          ],
+          "heading_deg": 20,
+          "prop": "plinth"
+        },
+        {
+          "id": "perf_hafen_guitar",
+          "kind": "musician",
+          "pos": [
+            -58.8,
+            183.6
+          ],
+          "heading_deg": 200,
+          "prop": "guitar"
+        },
+        {
+          "id": "perf_hafen_painter",
+          "kind": "painter",
+          "pos": [
+            -64.4,
+            176.3
+          ],
+          "heading_deg": 150,
+          "prop": "easel"
+        }
+      ]
+    },
+    {
+      "id": "live_seepromenade_west",
+      "label": "Seepromenade / Bayerischer Hof",
+      "pos": [
+        -145.0,
+        248.0
+      ],
+      "radius_m": 55,
+      "crowd": 10,
+      "ambience": "harbor",
+      "performers": [
+        {
+          "id": "perf_west_painter",
+          "kind": "painter",
+          "pos": [
+            -150.0,
+            252.5
+          ],
+          "heading_deg": 250,
+          "prop": "easel"
+        }
+      ]
+    },
+    {
+      "id": "live_dammgasse",
+      "label": "Dammgasse / Lindauer Hof",
+      "pos": [
+        -30.0,
+        155.0
+      ],
+      "radius_m": 45,
+      "crowd": 8,
+      "ambience": "harbor",
+      "performers": [
+        {
+          "id": "perf_dammgasse_violin",
+          "kind": "musician",
+          "pos": [
+            -42.3,
+            159.5
+          ],
+          "heading_deg": 120,
+          "prop": "violin"
+        }
+      ]
+    },
+    {
+      "id": "live_gustav_rohl",
+      "label": "Gustav-Röhl-Uferweg",
+      "pos": [
+        120.0,
+        160.0
+      ],
+      "radius_m": 55,
+      "crowd": 8,
+      "ambience": "harbor",
+      "performers": [
+        {
+          "id": "perf_rohl_guitar",
+          "kind": "musician",
+          "pos": [
+            70.9,
+            180.5
+          ],
+          "heading_deg": 80,
+          "prop": "guitar"
+        }
+      ]
+    },
+    {
+      "id": "live_loewenmole",
+      "label": "Löwenmole promenade",
+      "pos": [
+        -27.0,
+        334.0
+      ],
+      "radius_m": 52,
+      "crowd": 8,
+      "ambience": "harbor",
+      "performers": [
+        {
+          "id": "perf_mole_painter",
+          "kind": "painter",
+          "pos": [
+            -29.0,
+            338.8
+          ],
+          "heading_deg": 260,
+          "prop": "easel"
+        }
+      ]
+    },
+    {
+      "id": "live_segelhafen",
+      "label": "Segelhafen quay",
+      "pos": [
+        150.0,
+        255.0
+      ],
+      "radius_m": 52,
+      "crowd": 8,
+      "ambience": "harbor",
+      "performers": []
+    },
+    {
+      "id": "live_maximilianstrasse",
+      "label": "Maximilianstraße pedestrian zone",
+      "pos": [
+        -21.0,
+        -12.1
+      ],
+      "radius_m": 48,
+      "crowd": 10,
+      "ambience": "square",
+      "performers": [
+        {
+          "id": "perf_maxi_guitar",
+          "kind": "musician",
+          "pos": [
+            -20.6,
+            -10.7
+          ],
+          "heading_deg": 60,
+          "prop": "guitar"
+        },
+        {
+          "id": "perf_maxi_painter",
+          "kind": "painter",
+          "pos": [
+            -7.2,
+            -15.2
+          ],
+          "heading_deg": 280,
+          "prop": "easel"
+        },
+        {
+          "id": "perf_maxi_statue",
+          "kind": "living_statue",
+          "pos": [
+            -50.0,
+            -3.0
+          ],
+          "heading_deg": 180,
+          "prop": "plinth"
+        }
+      ]
+    }
+  ]
+}

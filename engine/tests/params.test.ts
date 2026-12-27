@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseParams } from "../src/core/params";
+import { parseParams, resolveSessionSeed } from "../src/core/params";
 import {
   DESKTOP,
   TABLET,
@@ -40,6 +40,20 @@ describe("parseParams (A2.1)", () => {
     expect(flagged.debug).toBe(true);
     expect(parseParams("?debug=false").debug).toBe(false);
     expect(parseParams("?seed=abc").seed).toBeNull();
+  });
+});
+
+describe("session seed", () => {
+  it("keeps an explicit ?seed= deterministic and varies unseeded sessions", () => {
+    expect(resolveSessionSeed(7, () => 0.99)).toBe(7);
+    expect(resolveSessionSeed(4294967295, () => 0.5)).toBe(4294967295);
+    const a = resolveSessionSeed(null, () => 0.25);
+    const b = resolveSessionSeed(null, () => 0.75);
+    expect(a).toBe(Math.floor(0.25 * 0x100000000));
+    expect(b).not.toBe(a);
+    expect(Number.isInteger(a) && a >= 0 && a <= 0xffffffff).toBe(true);
+    // Stubbed random values repeated yield the same reproducible session.
+    expect(resolveSessionSeed(null, () => 0.25)).toBe(a);
   });
 });
 

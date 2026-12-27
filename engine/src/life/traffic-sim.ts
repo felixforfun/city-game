@@ -33,6 +33,11 @@ export interface TrafficCarState {
   speed: number;
   color: number;
   model: number;
+  /** Set after a collision; the car leaves its lane, spins and stops. */
+  crashed?: boolean;
+  /** Body roll and pitch in radians (crash wobble). */
+  roll?: number;
+  pitch?: number;
 }
 
 export interface TrafficSimOptions {
@@ -54,7 +59,26 @@ interface TrafficAgent {
   cruise: number;
   color: number;
   model: number;
+  crashed: boolean;
+  crashX: number;
+  crashZ: number;
+  crashHeading: number;
+  crashVx: number;
+  crashVz: number;
+  crashYawRate: number;
+  crashRoll: number;
+  crashPitch: number;
+  crashTimer: number;
 }
+
+const CRASH_RECOVER_S = 14;
+
+/** Road classes where ambient cars belong. Pedestrian streets, plazas
+ * tagged as living streets, service/parking aisles and paths stay car-free. */
+export const TRAFFIC_CLASSES = new Set([
+  "primary", "secondary", "tertiary", "secondary_link",
+  "residential", "unclassified",
+]);
 
 function edgeSpeed(edge: GraphEdge): number {
   const limit = typeof edge.maxspeed === "number" && edge.maxspeed > 0
@@ -79,6 +103,7 @@ export class TrafficSim {
   private readonly rng: Rng;
   private readonly laneOffset: number;
   private readonly states: TrafficCarState[] = [];
+  private pendingImpactSeverity = 0;
 
   constructor(graph: RoadGraph, opts: TrafficSimOptions) {
     this.rng = mulberry32(opts.seed ?? 0x51a7c0de);
@@ -86,6 +111,7 @@ export class TrafficSim {
     this.network = buildNetwork(graph, opts.bounds, {
       filter: (e) =>
         e.car === true &&
+        TRAFFIC_CLASSES.has(e.class ?? "") &&
         (e.layer ?? 0) === 0 &&
         e.elev !== "tunnel" &&
         e.elev !== "bridge" &&
@@ -128,6 +154,10 @@ export class TrafficSim {
           cruise: 0.82 + this.rng() * 0.16,
           color: Math.floor(this.rng() * TRAFFIC_COLOR_COUNT) % TRAFFIC_COLOR_COUNT,
           model: Math.floor(this.rng() * TRAFFIC_MODEL_COUNT) % TRAFFIC_MODEL_COUNT,
+          crashed: false,
+          crashX: 0, crashZ: 0, crashHeading: 0,
+          crashVx: 0, crashVz: 0, crashYawRate: 0,
+          crashRoll: 0, crashPitch: 0, crashTimer: 0,
         });
         placed = true;
       }
@@ -153,6 +183,25 @@ export class TrafficSim {
     for (let i = 0; i < this.agents.length; i++) {
       const a = this.agents[i]!;
       const pos = positions[i]!;
+      if (a.crashed) {
+        a.crashTimer += step;
+        const drag = Math.exp(-2.6 * step);
+        a.crashVx *= drag;
+        a.crashVz *= drag;
+        a.crashX += a.crashVx * step;
+        a.crashZ += a.crashVz * step;
+        a.crashHeading += a.crashYawRate * step;
+        a.crashYawRate *= Math.exp(-2.4 * step);
+        a.crashRoll *= Math.exp(-1.7 * step);
+        a.crashPitch *= Math.exp(-1.7 * step);
+        if (a.crashTimer >= CRASH_RECOVER_S) {
+          a.crashed = false;
+          a.crashX = a.crashZ = a.crashVx = a.crashVz = 0;
+          a.crashYawRate = a.crashRoll = a.crashPitch = 0;
+          a.speed = 0;
+        }
+        continue;
+      }
       let target = edgeSpeed(a.path.edge) * a.cruise;
       let hardBrake = false;
 
@@ -170,13 +219,24 @@ export class TrafficSim {
         }
       }
 
-      // Yield to player / driven vehicle in the lane ahead.
+      // Yield to player / driven vehicle in the lane ahead; a fast vehicle
+      // that reaches the bodywork triggers a crash instead of passing through.
+      let crashedBy: LifeHazard | null = null;
       for (const h of hazards) {
         const dx = h.x - pos.x;
         const dz = h.z - pos.z;
         const ahead = dx * pos.tx + dz * pos.tz;
-        const lateral = Math.abs(-dx * pos.tz + dz * pos.tx);
+        const lateralSigned = -dx * pos.tz + dz * pos.tx;
+        const lateral = Math.abs(lateralSigned);
         const reach = Math.max(0.2, h.radius) + 1.5;
+        const hSpeed = Math.hypot(h.vx ?? 0, h.vz ?? 0);
+        const carLike = h.kind === "vehicle" || h.radius >= 1.1 || hSpeed >= 3.0;
+        if (carLike &&
+            Math.abs(ahead) < 2.1 + Math.max(0.2, h.radius) * 0.9 &&
+            lateral < 0.9 + Math.max(0.2, h.radius) * 0.8) {
+          crashedBy = h;
+          break;
+        }
         if (ahead < -0.6 || ahead > 13 || lateral > reach) continue;
         const clearance = Math.max(0, ahead - (Math.max(0.2, h.radius) + 2.0));
         const hazardTarget = clearance * 1.15;
@@ -184,6 +244,10 @@ export class TrafficSim {
           target = hazardTarget;
           if (ahead < Math.max(0.2, h.radius) + 2.6) hardBrake = true;
         }
+      }
+      if (crashedBy) {
+        this.triggerCrash(a, pos, crashedBy);
+        continue;
       }
 
       if (a.speed < target) a.speed = Math.min(target, a.speed + 2.8 * step);
@@ -202,6 +266,49 @@ export class TrafficSim {
       }
     }
     this.snapshot();
+  }
+
+  private triggerCrash(
+    a: TrafficAgent,
+    pos: { x: number; z: number; tx: number; tz: number },
+    h: LifeHazard,
+  ): void {
+    const hvx = h.vx ?? 0;
+    const hvz = h.vz ?? 0;
+    const speed = Math.hypot(hvx, hvz);
+    const dx = h.x - pos.x;
+    const dz = h.z - pos.z;
+    const len = Math.hypot(dx, dz) || 1;
+    // Push away from the hazard plus a share of its momentum.
+    const rux = -dx / len, ruz = -dz / len;
+    const push = 1.6 + Math.min(5.0, speed * 0.28);
+    const lateral = -dx * pos.tz + dz * pos.tx;
+    const spinSign = lateral >= 0 ? -1 : 1;
+    a.crashed = true;
+    a.crashX = pos.x;
+    a.crashZ = pos.z;
+    a.crashHeading = Math.atan2(-pos.tz, pos.tx);
+    a.crashVx = hvx * 0.45 + rux * push;
+    a.crashVz = hvz * 0.45 + ruz * push;
+    a.crashYawRate = spinSign * (1.8 + Math.min(4.5, speed * 0.09));
+    a.crashRoll = spinSign * 0.16;
+    a.crashPitch = Math.max(-0.12, Math.min(0.12, -speed * 0.006));
+    // Closing speed squared drives damage on the player's side: a fast hit
+    // hurts far more than a slow nudge, and head-on traffic is worse still.
+    const agentVx = pos.tx * a.dir * a.speed;
+    const agentVz = pos.tz * a.dir * a.speed;
+    const rel2 = (hvx - agentVx) ** 2 + (hvz - agentVz) ** 2;
+    a.crashTimer = 0;
+    a.speed = 0;
+    if (h.kind === "vehicle") this.pendingImpactSeverity += rel2;
+  }
+
+  /** Sum of squared closing speeds (m²/s²) for vehicle-on-ambient-car
+   * crashes since the last call; multiply by player mass for collision energy. */
+  consumeImpacts(): number {
+    const n = this.pendingImpactSeverity;
+    this.pendingImpactSeverity = 0;
+    return n;
   }
 
   private crossNode(
@@ -255,17 +362,30 @@ export class TrafficSim {
   private snapshot(): void {
     for (let i = 0; i < this.agents.length; i++) {
       const a = this.agents[i]!;
-      const s = this.lanePosition(a);
-      const heading = Math.atan2(-s.tz, s.tx);
+      let x: number, z: number, tx: number, tz: number, heading: number;
+      if (a.crashed) {
+        x = a.crashX;
+        z = a.crashZ;
+        heading = a.crashHeading;
+        tx = Math.cos(heading);
+        tz = -Math.sin(heading);
+      } else {
+        const s = this.lanePosition(a);
+        x = s.x; z = s.z; tx = s.tx; tz = s.tz;
+        heading = Math.atan2(-s.tz, s.tx);
+      }
+      const speed = a.crashed ? 0 : a.speed;
       const prev = this.states[i];
       if (prev) {
-        prev.x = s.x; prev.z = s.z; prev.tx = s.tx; prev.tz = s.tz;
-        prev.heading = heading; prev.speed = a.speed;
+        prev.x = x; prev.z = z; prev.tx = tx; prev.tz = tz;
+        prev.heading = heading; prev.speed = speed;
         prev.color = a.color; prev.model = a.model;
+        prev.crashed = a.crashed;
+        prev.roll = a.crashRoll; prev.pitch = a.crashPitch;
       } else {
         this.states.push({
-          x: s.x, z: s.z, tx: s.tx, tz: s.tz,
-          heading, speed: a.speed, color: a.color, model: a.model,
+          x, z, tx, tz, heading, speed, color: a.color, model: a.model,
+          crashed: a.crashed, roll: a.crashRoll, pitch: a.crashPitch,
         });
       }
     }

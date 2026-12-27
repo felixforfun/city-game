@@ -1,10 +1,10 @@
 {
   "osm_overpass": [
     {
-      "file": "cache/osm_overpass/bbox_47.5214_9.6470_47.5713_9.7208.osm",
+      "file": "cache/osm_overpass/bbox_47.5168_9.6403_47.5758_9.7275.osm",
       "url": "",
-      "retrieved": "2026-12-25",
-      "sha256": "a62d6a81e961759642f427eb8f24f47a195f85beff162a345304db15b5e94508",
+      "retrieved": "2026-12-26",
+      "sha256": "20fd10729dfac6f94600b3c517bb4d882a84e7f2d28a929d836667a421bc4fbe",
       "crs": "EPSG:4326",
       "licence": "ODbL-1.0",
       "attribution": "\u00a9 OpenStreetMap contributors",
@@ -12,6 +12,16 @@
     }
   ],
   "lod2_de_by": [
+    {
+      "file": "cache/manual/lod2_de_by/550_5264.gml",
+      "url": "",
+      "retrieved": "2026-12-26",
+      "sha256": "a1894e158eaf09fb75eeeaafd4681aabf8141c1fbbbd18d1c22c959252a2a9dd",
+      "crs": "",
+      "licence": "CC-BY-4.0",
+      "attribution": "Geobasisdaten: Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de, Lizenz: CC BY 4.0",
+      "modified": true
+    },
     {
       "file": "cache/manual/lod2_de_by/550_5266.gml",
       "url": "",
@@ -21,9 +31,39 @@
       "licence": "CC-BY-4.0",
       "attribution": "Geobasisdaten: Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de, Lizenz: CC BY 4.0",
       "modified": true
+    },
+    {
+      "file": "cache/manual/lod2_de_by/552_5266.gml",
+      "url": "",
+      "retrieved": "2026-12-26",
+      "sha256": "8c67e7345f5a5d1052ac9c4c1d8ac025273c86cb99a46d72a61b4070745d0fb7",
+      "crs": "",
+      "licence": "CC-BY-4.0",
+      "attribution": "Geobasisdaten: Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de, Lizenz: CC BY 4.0",
+      "modified": true
     }
   ],
   "dgm1_de_by": [
+    {
+      "file": "cache/manual/dgm1_de_by/550_5265.tif",
+      "url": "",
+      "retrieved": "2026-12-26",
+      "sha256": "34675b62a44e061a06698d9e16780efe5b44706c1a0969a193de66d86bebfdb0",
+      "crs": "",
+      "licence": "CC-BY-4.0",
+      "attribution": "Geobasisdaten: Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de, Lizenz: CC BY 4.0",
+      "modified": true
+    },
+    {
+      "file": "cache/manual/dgm1_de_by/550_5266.tif",
+      "url": "",
+      "retrieved": "2026-12-26",
+      "sha256": "ecc6c1028e04b0a8cd1a30db311cacb4db79be6b59cd5c1af306e9fa0063f3a7",
+      "crs": "",
+      "licence": "CC-BY-4.0",
+      "attribution": "Geobasisdaten: Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de, Lizenz: CC BY 4.0",
+      "modified": true
+    },
     {
       "file": "cache/manual/dgm1_de_by/551_5265.tif",
       "url": "",
@@ -39,6 +79,16 @@
       "url": "",
       "retrieved": "2026-12-25",
       "sha256": "c91aa586d500316537f7fa2d6735a3e239590c9fe74d958d4d99b00e95fd3cf8",
+      "crs": "",
+      "licence": "CC-BY-4.0",
+      "attribution": "Geobasisdaten: Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de, Lizenz: CC BY 4.0",
+      "modified": true
+    },
+    {
+      "file": "cache/manual/dgm1_de_by/552_5266.tif",
+      "url": "",
+      "retrieved": "2026-12-26",
+      "sha256": "7868bc14efeff7f220e2d8896ba05866df8c3ab0c13811dee1f960f89b48c553",
       "crs": "",
       "licence": "CC-BY-4.0",
       "attribution": "Geobasisdaten: Bayerische Vermessungsverwaltung \u2013 www.geodaten.bayern.de, Lizenz: CC BY 4.0",

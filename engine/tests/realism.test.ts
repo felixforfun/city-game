@@ -289,6 +289,36 @@ describe("ambient life layer", () => {
     expect(scene.getObjectByName("ambient-life")).toBeUndefined();
   });
 
+  it("seed determines traffic and pedestrian placement across sessions", () => {
+    const make = (seed: number) => {
+      const life = new AmbientLife({
+        scene: new THREE.Scene(),
+        graph: miniGraph(),
+        bounds: BOUNDS,
+        focus: [30, 30],
+        heightAt: () => 0,
+        carCount: 4,
+        pedCount: 8,
+        seed,
+      });
+      const cars = life.traffic.snapshotCars().map((c) => [
+        c.x, c.z, c.model, c.color,
+      ]);
+      const peds = life.pedestrians.snapshotPedestrians().map((p) => [
+        p.x, p.z, p.look.shirt, p.look.skin, p.heading,
+      ]);
+      life.dispose();
+      return { cars, peds };
+    };
+    const a = make(11);
+    const aAgain = make(11);
+    const b = make(23);
+    expect(a.cars.length).toBeGreaterThan(0);
+    expect(a.peds.length).toBeGreaterThan(0);
+    expect(aAgain).toEqual(a);
+    expect(b).not.toEqual(a);
+  });
+
   it("negative control: no graph paths produces no draw meshes", () => {
     const scene = new THREE.Scene();
     const life = new AmbientLife({

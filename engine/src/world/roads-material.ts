@@ -28,16 +28,19 @@ vec3 gSurf = vec3(1.0);
 vec2 p = vWorldPos.xz;
 if (uKind < 0.5) {
   if (uHasMap > 0.5) {
-    // CC0 asphalt photo tiled in world metres, slightly cooled/darkened.
+    // CC0 asphalt photo tiled in world metres: neutral grey aggregate
+    // (the source scan carries a warm brown cast, so desaturate + lift it).
     vec3 photo = texture2D(uAlbedoMap, p / uMapTile).rgb;
+    float lum = dot(photo, vec3(0.299, 0.587, 0.114));
+    vec3 grey = mix(vec3(lum), photo, 0.18) * vec3(1.30, 1.32, 1.36);
     float wearPatch = rNoise(p * 0.13) * 0.55 + rNoise(p * 0.41) * 0.45;
-    gSurf = photo * vec3(0.86, 0.88, 0.92) * (0.9 + 0.2 * wearPatch);
+    gSurf = grey * (0.9 + 0.2 * wearPatch);
   } else {
   // Asphalt: dark charcoal aggregate, tar patch variation, fine grain.
   float wearPatch = rNoise(p * 0.13) * 0.55 + rNoise(p * 0.41) * 0.45;
   float grain = rNoise(p * 48.0) * 0.55 + rNoise(p * 20.0) * 0.45;
   float fine = rNoise(p * 130.0);
-  vec3 base = vec3(0.235, 0.24, 0.255) * (0.86 + 0.26 * wearPatch);
+  vec3 base = vec3(0.40, 0.41, 0.43) * (0.86 + 0.26 * wearPatch);
   base += vec3(0.065, 0.065, 0.07) * (grain - 0.5);
   base *= 0.94 + 0.12 * fine;
   // faint lighter wheel wear along the road surface
@@ -48,6 +51,8 @@ if (uKind < 0.5) {
   if (uHasMap > 0.5) {
     // CC0 cobble/sett photo; keep the procedural bevel shade for depth.
     vec3 photo = texture2D(uAlbedoMap, p / uMapTile).rgb;
+    float cl = dot(photo, vec3(0.299, 0.587, 0.114));
+    photo = mix(vec3(cl), photo, 0.28) * vec3(0.98, 0.98, 1.0);
     float mottle = rNoise(p * 2.3);
     gSurf = photo * (0.88 + 0.22 * mottle);
   } else {
@@ -66,9 +71,9 @@ if (uKind < 0.5) {
   float bevel = smoothstep(0.04, 0.22, f.x) * smoothstep(0.04, 0.22, 1.0 - f.x) *
                 smoothstep(0.05, 0.24, f.y) * smoothstep(0.05, 0.24, 1.0 - f.y);
   float mottle = rNoise(p * 11.0);
-  vec3 stoneCol = mix(vec3(0.43, 0.40, 0.37), vec3(0.68, 0.64, 0.59), stone);
+  vec3 stoneCol = mix(vec3(0.42, 0.41, 0.40), vec3(0.64, 0.63, 0.61), stone);
   stoneCol *= 0.86 + 0.24 * mottle;
-  gSurf = mix(vec3(0.115, 0.105, 0.095), stoneCol * mix(0.76, 1.0, bevel),
+  gSurf = mix(vec3(0.11, 0.105, 0.10), stoneCol * mix(0.76, 1.0, bevel),
               joint);
   }
 }
@@ -116,12 +121,23 @@ export function createRoadMaterial(
 export interface RoadMaterialSet {
   asphalt: THREE.MeshStandardMaterial;
   cobble: THREE.MeshStandardMaterial;
+  paint: THREE.MeshStandardMaterial;
 }
 
 export function createRoadMaterials(textures?: SurfaceTextures): RoadMaterialSet {
+  const paint = new THREE.MeshStandardMaterial({
+    color: 0xe9e7df,
+    roughness: 0.78,
+    metalness: 0.0,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  paint.name = "road-marking";
   return {
     asphalt: createRoadMaterial("asphalt", textures?.asphalt),
     cobble: createRoadMaterial("cobble", textures?.cobble),
+    paint,
   };
 }
 
@@ -130,6 +146,7 @@ export function createRoadMaterials(textures?: SurfaceTextures): RoadMaterialSet
  * ride cobble (most old-town sidewalks and plazas here are paved). */
 const ASPHALT_PREFIX = /^(roads|bridges)/;
 const COBBLE_PREFIX = /^(sidewalks|plazas|piers|rail)/;
+const PAINT_PREFIX = /^road_markings/;
 
 export function assignRoadMaterials(
   root: THREE.Object3D,
@@ -144,6 +161,9 @@ export function assignRoadMaterials(
       n++;
     } else if (COBBLE_PREFIX.test(mesh.name)) {
       mesh.material = mats.cobble;
+      n++;
+    } else if (PAINT_PREFIX.test(mesh.name)) {
+      mesh.material = mats.paint;
       n++;
     }
   });

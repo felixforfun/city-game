@@ -5,6 +5,11 @@ import type * as THREE from "three";
 import { AmbientLifeLayer } from "./ambient-life-layer";
 import { PedestrianSim } from "./pedestrian-sim";
 import type { LifeHazard } from "./avoidance";
+import { LivelinessProps } from "./liveliness-props";
+import {
+  livelinessAt as computeLiveliness,
+  type LivelinessHotspot,
+} from "./liveliness";
 import type { LifeModels } from "./models";
 import type { RoadGraph, WorldBounds } from "./road-network";
 import { TrafficSim } from "./traffic-sim";
@@ -20,6 +25,10 @@ export interface AmbientLifeOptions {
   seed?: number;
   /** Optional CC0 GLB models; missing sets keep procedural meshes. */
   models?: LifeModels;
+  /** Optional lively hotspots (crowd density + performers). */
+  hotspots?: readonly LivelinessHotspot[];
+  /** Optional point-in-water predicate; pedestrians/crowds stay on land. */
+  isWater?: (x: number, z: number) => boolean;
 }
 
 export interface AmbientLifeStats {
@@ -33,8 +42,13 @@ export class AmbientLife {
   readonly traffic: TrafficSim;
   readonly pedestrians: PedestrianSim;
   readonly layer: AmbientLifeLayer;
+  private readonly hotspots: readonly LivelinessHotspot[];
+  private readonly props: LivelinessProps;
+  private readonly heightAt: (x: number, z: number) => number | null;
 
   constructor(opts: AmbientLifeOptions) {
+    this.hotspots = opts.hotspots ?? [];
+    this.heightAt = opts.heightAt;
     this.traffic = new TrafficSim(opts.graph, {
       bounds: opts.bounds,
       count: opts.carCount ?? 14,
@@ -46,10 +60,21 @@ export class AmbientLife {
       count: opts.pedCount ?? 34,
       seed: opts.seed === undefined ? undefined : opts.seed ^ 0x9e3779b9,
       focus: opts.focus,
+      hotspots: this.hotspots,
+      isWater: opts.isWater,
     });
     this.layer = new AmbientLifeLayer(
       opts.scene, this.traffic, this.pedestrians, opts.heightAt, opts.models,
+      this.hotspots, opts.seed,
     );
+    this.props = new LivelinessProps(this.hotspots);
+    opts.scene.add(this.props.group);
+    this.props.sync(this.heightAt);
+  }
+
+  /** 0..1 proximity to lively hotspots, used to fade harbor ambience. */
+  livelinessAt(x: number, z: number): number {
+    return computeLiveliness(this.hotspots, x, z);
   }
 
   update(dt: number, hazards: readonly LifeHazard[] = []): void {
@@ -59,8 +84,15 @@ export class AmbientLife {
   }
 
 
+  /** Sum of squared closing speeds (m²/s²) of vehicle impacts since the last
+   * call (for driven-car collision energy). */
+  consumeImpacts(): number {
+    return this.traffic.consumeImpacts();
+  }
+
   sync(): void {
     this.layer.sync();
+    this.props.sync(this.heightAt);
   }
 
   stats(): AmbientLifeStats {
@@ -74,5 +106,6 @@ export class AmbientLife {
 
   dispose(): void {
     this.layer.dispose();
+    this.props.dispose();
   }
 }

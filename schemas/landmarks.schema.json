@@ -132,6 +132,13 @@
             "type": "string"
           }
         },
+        "replaced_osm_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[nwr]/[0-9]+$"
+          }
+        },
         "measured": {
           "type": "object",
           "required": [
@@ -203,6 +210,40 @@
             },
             "glb": {
               "type": "string"
+            },
+            "placement": {
+              "type": "object",
+              "properties": {
+                "position": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "offset": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "y": {
+                  "type": "number"
+                },
+                "yaw_deg": {
+                  "type": "number",
+                  "minimum": -360,
+                  "maximum": 360
+                },
+                "scale": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "additionalProperties": false
             }
           },
           "additionalProperties": false
@@ -285,6 +326,104 @@
             "trim": {
               "type": "string",
               "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "decor": {
+              "type": "array",
+              "maxItems": 16,
+              "items": {
+                "type": "object",
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "enum": [
+                      "pyramid_roof",
+                      "glow_band",
+                      "embrasures",
+                      "awning",
+                      "balcony",
+                      "flag",
+                      "sign_band",
+                      "oriel",
+                      "lion_statue"
+                    ]
+                  },
+                  "base_y": {
+                    "type": "number"
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 40
+                  },
+                  "half_width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0.2,
+                    "maximum": 30
+                  },
+                  "y0": {
+                    "type": "number"
+                  },
+                  "y1": {
+                    "type": "number"
+                  },
+                  "color": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "trim": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "colors": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 12
+                  },
+                  "finial": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "x": {
+                    "type": "number"
+                  },
+                  "z": {
+                    "type": "number"
+                  },
+                  "y": {
+                    "type": "number"
+                  },
+                  "width": {
+                    "type": "number"
+                  },
+                  "depth": {
+                    "type": "number"
+                  },
+                  "band": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-fA-F]{6}$"
+                  },
+                  "rotation_deg": {
+                    "type": "number",
+                    "minimum": -360,
+                    "maximum": 360
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "windows": {
+              "type": "boolean"
             }
           },
           "required": [

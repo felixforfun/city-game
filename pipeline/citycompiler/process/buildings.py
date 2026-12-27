@@ -37,6 +37,7 @@ BRIDGE_OVERLAP = 0.5       # LoD2 footprint mostly on a bridge = bridge structur
 KIND = {"GroundSurface": "ground", "FloorSurface": "ground",
         "WallSurface": "wall", "InteriorWallSurface": "wall",
         "RoofSurface": "roof"}
+KIND_ID = {"ground": 0, "wall": 1, "roof": 2}
 
 
 @dataclass
@@ -214,6 +215,166 @@ def _build_surface(frame, poly, footprint: Polygon, kind: str) -> Surface | None
     return surface
 
 
+ROOF_MIN_COVER = 0.70     # projected roof area / footprint area needed to keep
+ROOF_MIN_NY = 0.08        # roof triangles flatter than this are vertical dupes
+ROOF_BASE_TOL = 0.5       # flat roof dupes sit on the ground cap height
+WALL_MAX_NY = 0.15        # non-vertical "wall" triangles are mislabelled roofs
+ROOF_SHAPE_ALIAS = {"gambrel": "gabled", "double_saltbox": "gabled",
+                    "saltbox": "gabled", "mansard": "hipped",
+                    "gable": "gabled", "hip": "hipped"}
+ROOF_SHAPES = {"flat", "gabled", "hipped", "pyramidal", "skillion"}
+
+
+def _tri_frames(verts: np.ndarray, tris: np.ndarray):
+    tv = verts[tris].astype(np.float64)
+    n = np.cross(tv[:, 1] - tv[:, 0], tv[:, 2] - tv[:, 0])
+    area = np.linalg.norm(n, axis=1) / 2
+    nn = n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    return tv, nn, area
+
+
+def _roof_surface(rings: list[np.ndarray], footprint: Polygon,
+                  base_y: float) -> Surface | None:
+    outer = rings[0]
+    inners = rings[1:]
+    normal = _newell(outer)
+    tris = _triangulate(outer, inners, normal)
+    if not len(tris):
+        return None
+    allv = np.vstack([outer, *inners]) if inners else outer
+    used = np.unique(tris)
+    remap = np.full(len(allv), -1, dtype=np.int64)
+    remap[used] = np.arange(len(used))
+    verts, tris = allv[used], remap[tris]
+    s = Surface("roof", verts, tris, normal, base_y)
+    _orient(s, footprint)
+    _uv_planar(s)
+    return s
+
+
+def _replacement_roof(footprint: Polygon, eave_y: float, ridge_y: float,
+                      shape: str) -> list[Surface]:
+    """Clean procedural roof over the footprint OBB when LoD2 roof data is
+    missing, vertical, base-level or covers too little of the footprint."""
+    if footprint.is_empty or footprint.area <= 0:
+        return []
+    rect = footprint.minimum_rotated_rectangle
+    if not isinstance(rect, Polygon) or rect.is_empty:
+        return []
+    corners = np.asarray(rect.exterior.coords)[:-1][:4]
+    if len(corners) < 4:
+        return []
+    if footprint.area / max(rect.area, 1e-6) < 0.6 or shape == "flat" \
+            or ridge_y - eave_y < 0.3:
+        ring = np.asarray(footprint.exterior.coords)[:-1]
+        rings = [np.column_stack([ring[:, 0],
+                                  np.full(len(ring), ridge_y), ring[:, 1]])]
+        out = _roof_surface(rings, footprint, eave_y)
+        return [out] if out is not None else []
+    d01 = float(np.linalg.norm(corners[1] - corners[0]))
+    d12 = float(np.linalg.norm(corners[2] - corners[1]))
+    if d12 > d01:
+        corners = np.roll(corners, -1, axis=0)
+
+    def P(i: int, y: float) -> np.ndarray:
+        return np.array([corners[i][0], y, corners[i][1]])
+
+    p0, p1, p2, p3 = (P(i, eave_y) for i in range(4))
+    m03 = np.array([(p0[0] + p3[0]) / 2, ridge_y, (p0[2] + p3[2]) / 2])
+    m12 = np.array([(p1[0] + p2[0]) / 2, ridge_y, (p1[2] + p2[2]) / 2])
+    faces: list[np.ndarray] = []
+    if shape == "pyramidal":
+        apex = np.array([(p0[0] + p2[0]) / 2, ridge_y,
+                         (p0[2] + p2[2]) / 2])
+        faces = [np.array([p0, p1, apex]), np.array([p1, p2, apex]),
+                 np.array([p2, p3, apex]), np.array([p3, p0, apex])]
+    elif shape == "hipped":
+        u = m12 - m03
+        u = u / max(float(np.linalg.norm(u)), 1e-9)
+        inset = float(np.linalg.norm(p1 - p0)) / 2 * u
+        rs, re = m03 + inset, m12 - inset
+        faces = [np.array([p0, p1, re, rs]), np.array([p2, p3, rs, re]),
+                 np.array([p1, p2, re]), np.array([p3, p0, rs])]
+    elif shape == "skillion":
+        faces = [np.array([p0, p1, P(2, ridge_y), P(3, ridge_y)])]
+    else:                                              # gabled
+        faces = [np.array([p0, p1, m12, m03]),
+                 np.array([p2, p3, m03, m12])]
+    return [s for f in faces
+            if (s := _roof_surface([f], footprint, eave_y)) is not None]
+
+
+def sanitize_building_surfaces(surfaces: list[Surface], footprint: Polygon,
+                               top_y: float, tags: dict,
+                               defaults: dict) -> list[Surface]:
+    """Remove LoD2 roof artifacts and replace under-covering roofs.
+
+    Real Bavarian LoD2 contains RoofSurface duplicates of the ground cap and
+    of wall faces, plus non-planar roof rings whose triangulation covers only
+    a fraction of the footprint. Ground caps stay (kind 0; chunks drops
+    them from render output) but malformed roofs become clean procedural
+    gable/hip/pyramid roofs so no building renders roofless or with thin
+    diagonal sheets.
+    """
+    if not surfaces:
+        return surfaces
+    grounds = [s for s in surfaces if s.kind == "ground"]
+    base_y = min((float(s.verts[:, 1].min()) for s in grounds),
+                 default=min(float(s.verts[:, 1].min()) for s in surfaces))
+    clean: list[Surface] = []
+    proj_area = 0.0
+    roof_min: float | None = None
+    roof_max: float | None = None
+    for s in surfaces:
+        if s.kind == "wall":
+            tv, nn, area = _tri_frames(s.verts, s.tris)
+            bad = (np.abs(nn[:, 1]) > WALL_MAX_NY) & (area > 1.0)
+            if bad.any():
+                keep = ~bad
+                if not keep.any():
+                    continue
+                s.tris = s.tris[keep]
+            clean.append(s)
+        elif s.kind == "roof":
+            tv, nn, area = _tri_frames(s.verts, s.tris)
+            keep = ((nn[:, 1] > ROOF_MIN_NY)
+                    & (tv[:, :, 1].max(axis=1) > base_y + ROOF_BASE_TOL)
+                    & (area > 1e-4))
+            if not keep.any():
+                continue
+            s.tris = s.tris[keep]
+            tvk = tv[keep]
+            e1 = tvk[:, 1][:, [0, 2]] - tvk[:, 0][:, [0, 2]]
+            e2 = tvk[:, 2][:, [0, 2]] - tvk[:, 0][:, [0, 2]]
+            proj_area += float(np.abs(e1[:, 0] * e2[:, 1]
+                                      - e1[:, 1] * e2[:, 0]).sum() / 2)
+            ymin = float(tvk[:, :, 1].min())
+            ymax = float(tvk[:, :, 1].max())
+            roof_min = ymin if roof_min is None else min(roof_min, ymin)
+            roof_max = ymax if roof_max is None else max(roof_max, ymax)
+            clean.append(s)
+        else:
+            clean.append(s)
+    fp_area = float(footprint.area)
+    if fp_area > 0 and proj_area >= ROOF_MIN_COVER * fp_area:
+        return clean
+    clean = [s for s in clean if s.kind != "roof"]
+    shape = str(tags.get("roof:shape")
+                or defaults.get("shape") or "gabled").lower()
+    shape = ROOF_SHAPE_ALIAS.get(shape, shape)
+    if shape not in ROOF_SHAPES:
+        shape = "gabled"
+    if roof_min is not None and roof_max is not None \
+            and roof_max - roof_min > 0.4:
+        eave = max(base_y + 0.5, min(roof_min, top_y - 0.3))
+    else:
+        eave = base_y + 0.62 * (top_y - base_y)
+    if top_y - eave < 0.4:
+        shape, eave = "flat", top_y
+    clean.extend(_replacement_roof(footprint, eave, top_y, shape))
+    return clean
+
+
 def _prism(footprint: Polygon, base_y: float, top_y: float) -> tuple:
     """L2: simplified footprint extruded into a closed prism."""
     simple = footprint.simplify(SIMPLIFY_M)
@@ -292,12 +453,16 @@ def _landmark_replace(city) -> tuple[dict[str, str], set[str]]:
         return out, osm_ids
     data = json.loads(path.read_text())
     for lm in data.get("landmarks", []):
-        if "replace" in (lm.get("model") or {}).get("strategy", ""):
+        strategy = str((lm.get("model") or {}).get("strategy", ""))
+        if "replace" in strategy or strategy == "external_glb":
             for gml_id in lm.get("lod2_ids", []) or []:
                 out[gml_id] = lm["id"]
             ref = (lm.get("ref") or {}).get("osm")
             if ref:
                 osm_ids.add(ref)
+            for osm_id in lm.get("replaced_osm_ids", []) or []:
+                if isinstance(osm_id, str):
+                    osm_ids.add(osm_id)
     return out, osm_ids
 
 
@@ -354,11 +519,13 @@ def run_buildings(city, area, work_dir: Path) -> dict:
     tree = STRtree(osm_polys) if osm_polys else None
     replace, landmark_osm = _landmark_replace(city)
     bridge_corridor = _bridge_corridor(layers)
-    covered: set[str] = set()
+    lod2_polys: list[Polygon] = []
+    roof_defaults = city.get("defaults", {}).get("roof", {})
 
     verts0, tris0, norm0, uv0a, uv1a = [], [], [], [], []
     vertsb, trisb = [], []
     color0, style0, bid0 = [], [], []
+    kind0 = []
     colorb, styleb, bidb = [], [], []
     index: list[dict] = []
     bid = 0
@@ -385,6 +552,7 @@ def run_buildings(city, area, work_dir: Path) -> dict:
                               "height_m": rec.height_m,
                               "skipped": "bridge_structure"})
                 continue
+            lod2_polys.append(footprint)
             osm_tags: dict = {}
             osm_id = None
             if tree is not None:
@@ -393,8 +561,6 @@ def run_buildings(city, area, work_dir: Path) -> dict:
                     inter = footprint.intersection(other).area
                     union = footprint.union(other).area
                     iou = inter / union if union > 0 else 0.0
-                    if iou >= 0.3:               # LoD2 represents this footprint
-                        covered.add(osm_metas[i]["id"])
                     if iou > IOU_JOIN:
                         osm_id = osm_metas[i]["id"]
                         osm_tags = dict(osm_metas[i]["tags"])
@@ -408,6 +574,11 @@ def run_buildings(city, area, work_dir: Path) -> dict:
                 s = _build_surface(frame, p, footprint, kind)
                 if s is not None:
                     surfaces.append(s)
+            if not surfaces:
+                continue
+            top_y = max(float(s.verts[:, 1].max()) for s in surfaces)
+            surfaces = sanitize_building_surfaces(
+                surfaces, footprint, top_y, osm_tags, roof_defaults)
             if not surfaces:
                 continue
             style, tint = _identity(city, osm_tags, bid)
@@ -426,6 +597,7 @@ def run_buildings(city, area, work_dir: Path) -> dict:
                 color0.append(np.tile(tint, (nv_s, 1)))
                 style0.append(np.full(nv_s, style, np.float32))
                 bid0.append(np.full(nv_s, float(bid), np.float32))
+                kind0.append(np.full(nv_s, KIND_ID[s.kind], np.float32))
                 nv += nv_s
                 nt += len(s.tris)
             tri_ok, tri_n, volume = _qa_surfaces(surfaces, footprint)
@@ -472,6 +644,7 @@ def run_buildings(city, area, work_dir: Path) -> dict:
         color0=np.concatenate(color0) if color0 else np.zeros((0, 4), np.float32),
         style0=np.concatenate(style0) if style0 else np.zeros((0,), np.float32),
         bid0=np.concatenate(bid0) if bid0 else np.zeros((0,), np.float32),
+        kind0=np.concatenate(kind0) if kind0 else np.zeros((0,), np.float32),
         verts2=np.concatenate(vertsb) if vertsb else np.zeros((0, 3), np.float32),
         tris2=(np.concatenate(trisb) if trisb else np.zeros((0, 3), np.uint32)),
         color2=np.concatenate(colorb) if colorb else np.zeros((0, 4), np.float32),
@@ -484,8 +657,8 @@ def run_buildings(city, area, work_dir: Path) -> dict:
           if tri_total else 1.0,
           "volume_ok": volume_ok, "tris": tri_total, "warnings": warnings}
     if layers.buildings or layers.building_parts:
-        defaults = city.get("defaults", {})
-        qa.update(run_osm_pass(city, frame, layers, work_dir, covered,
-                               set(landmark_osm), bid, defaults.get("roof", {})))
+        qa.update(run_osm_pass(city, frame, layers, work_dir,
+                               set(landmark_osm), bid, roof_defaults,
+                               lod2_polys))
     (out_dir / "qa.json").write_text(json.dumps(qa, indent=1))
     return qa

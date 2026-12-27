@@ -8,7 +8,7 @@ Geometry sources:
 - buildings: work/buildings/{buildings.npz,index.json} (LoD2) and
   buildings_osm.npz + index_osm.json. Each entry carries l0 {i0, it0,
   nverts, ntris} and l2 {i0, it2, nverts, ntris} slices. l0 triangles are
-  split by vertex normal (|ny| >= 0.5 -> roofs, else walls); l2 prisms ship
+  split by surface kind (wall vs roof; normal-sign fallback); l2 prisms ship
   as mesh `walls` with recomputed flat normals and no UVs.
 - landmark-replaced buildings (bid null) are skipped: the engine builds
   them from the landmark kit.
@@ -17,7 +17,7 @@ Geometry sources:
 
 Per chunk: l0.glb (l0 geometry + roads), l1.glb (same content — the
 surrounding tier differs only in shader), l2.glb (prisms), props.json
-({"instances": {catalog: [[x, y, z, headingDeg, scale], ...]}}), meta.json
+({"instances": {catalog: [[x, y, z, headingDeg, scale, variant?], ...]}}), meta.json
 (as written by the pois stage; landmark key renamed to landmarkAnchors).
 
 build/manifest.json per the 02-conventions shape, build/LICENSE-DATA.txt
@@ -41,6 +41,7 @@ from pygltflib import (GLTF2, Accessor, Attributes, Buffer, BufferView,
 from shapely import wkt as shp_wkt
 
 MESH_KIND = {"road": "roads", "sidewalk": "sidewalks", "plaza": "plazas",
+             "road_marking": "road_markings",
              "bridge_deck": "bridges", "railing": "bridges", "rail": "rail",
              "platform": "plazas", "pier": "piers"}
 
@@ -128,6 +129,29 @@ class _Glb:
         self.gltf.save(str(path))
 
 
+def split_surface_tris(
+    tris: np.ndarray,
+    kinds: np.ndarray | None,
+    normals: np.ndarray,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Split building triangles into (walls, roofs); drop ground caps.
+
+    Semantic CityGML/OSM surface kinds win when present: LiDAR LoD2 roofs
+    are often steep (|ny| < 0.5) and a normal threshold used to drape them
+    with the facade window shader. Ground caps (kind 0) sit at the base and
+    are never rendered: emitting them as roofs produced overlapping planes
+    at street level. Legacy arrays without ``kind0`` fall back to the
+    upward-normal heuristic.
+    """
+    if kinds is not None:
+        k = kinds[tris[:, 0]]
+        walls = np.abs(k - 1.0) < 0.5
+        roofs = np.abs(k - 2.0) < 0.5
+        return tris[walls], tris[roofs]
+    ny = normals[tris[:, 0], 1]
+    return tris[ny <= 0.08], tris[ny > 0.08]
+
+
 def _remap(verts: np.ndarray, tris_slice: np.ndarray) -> dict:
     """Extract the used verts for triangle rows and rebuild local indices."""
     used, local = np.unique(tris_slice.reshape(-1), return_inverse=True)
@@ -164,31 +188,45 @@ def _buildings(npz, index: list[dict], chunk_size: float) -> tuple[dict, list]:
     """
     verts_all = npz["verts0"]
     norm_all = npz["norm0"]
+    tris0_all = npz["tris0"]
     base_all = {k: npz[k] for k in ("uv0", "uv1", "color0", "style0", "bid0")}
+    kind_all = npz["kind0"] if "kind0" in npz.files else None
     verts2_all = npz["verts2"]
+    tris2_all = npz["tris2"]
     base2_all = {k: npz[k] for k in ("color2", "style2", "bid2")}
     per_chunk: dict[str, dict] = {}
     large: list[dict] = []
+
     for e in index:
         if e.get("bid") is None or "l0" not in e:
             continue
         l0, l2 = e["l0"], e["l2"]
-        tris0 = npz["tris0"][l0["it0"]:l0["it0"] + l0["ntris"]].astype(np.int64)
-        ny = norm_all[tris0[:, 0], 1]
-        tris2 = npz["tris2"][l2["it2"]:l2["it2"] + l2["ntris"]].astype(np.int64)
+        # NpzFile decompresses an array on every __getitem__, so read the
+        # shared triangle pools once instead of once per building.
+        tris0 = tris0_all[l0["it0"]:l0["it0"] + l0["ntris"]].astype(np.int64)
+        wall_tris, roof_tris = split_surface_tris(
+            tris0, kind_all, norm_all)
+        tris2 = tris2_all[l2["it2"]:l2["it2"] + l2["ntris"]].astype(np.int64)
 
         poly = shp_wkt.loads(e["footprint"])
         minx, minz, maxx, maxz = poly.bounds
         spans = (int(maxx // chunk_size) != int(minx // chunk_size)
                  or int(maxz // chunk_size) != int(minz // chunk_size))
         if spans:
-            part0 = _remap(verts_all, tris0)
-            used = part0.pop("used")
-            part0.update({"norm": norm_all[used], "uv0": base_all["uv0"][used],
-                          "uv1": base_all["uv1"][used],
-                          "color": base_all["color0"][used],
-                          "style": base_all["style0"][used],
-                          "bid": base_all["bid0"][used]})
+            l0_parts: dict[str, dict] = {}
+            for name, tri_rows in (("walls", wall_tris),
+                                   ("roofs", roof_tris)):
+                if len(tri_rows) == 0:
+                    continue
+                part0 = _remap(verts_all, tri_rows)
+                used = part0.pop("used")
+                part0.update({"norm": norm_all[used],
+                              "uv0": base_all["uv0"][used],
+                              "uv1": base_all["uv1"][used],
+                              "color": base_all["color0"][used],
+                              "style": base_all["style0"][used],
+                              "bid": base_all["bid0"][used]})
+                l0_parts[name] = part0
             part2 = _remap(verts2_all, tris2)
             used2 = part2.pop("used")
             part2.update({"color": base2_all["color2"][used2],
@@ -196,12 +234,11 @@ def _buildings(npz, index: list[dict], chunk_size: float) -> tuple[dict, list]:
                           "bid": base2_all["bid2"][used2]})
             large.append({"bid": e["bid"], "id": e["id"],
                           "bbox": [minx, minz, maxx, maxz],
-                          "l0": part0, "l2": part2})
+                          "l0": l0_parts, "l2": part2})
             continue
         chunk = e["chunk"]
         slot = per_chunk.setdefault(chunk, {})
-        for name, tri_rows in {"walls": tris0[np.abs(ny) < 0.5],
-                               "roofs": tris0[np.abs(ny) >= 0.5]}.items():
+        for name, tri_rows in (("walls", wall_tris), ("roofs", roof_tris)):
             if len(tri_rows) == 0:
                 continue
             part = _remap(verts_all, tri_rows)
@@ -297,8 +334,14 @@ def run_chunks(city, area, work_dir: Path) -> dict:
     for p in props_all:
         inst = props_by_chunk.setdefault(p["chunk"], {}).setdefault(
             p["catalog"], [])
-        inst.append([p["pos"][0], p["pos"][1], p["pos"][2],
-                     round(p["rot"] * 180.0 / math.pi, 1), 1.0])
+        row = [p["pos"][0], p["pos"][1], p["pos"][2],
+               round(p["rot"] * 180.0 / math.pi, 1),
+               float(p.get("scale", 1.0))]
+        if "variant" in p:
+            v = p["variant"]
+            row.append(int(v) if isinstance(v, int) and not isinstance(v, bool)
+                       else round(float(v), 2))
+        inst.append(row)
 
     # ---- per-chunk GLBs --------------------------------------------------------
     sizes: dict[str, int] = {}
@@ -314,8 +357,8 @@ def run_chunks(city, area, work_dir: Path) -> dict:
             continue
         slot = bld_parts.get(cid, {})
         l0 = _Glb()
-        for name in ("walls", "roofs", "roads", "sidewalks", "plazas",
-                     "bridges", "rail", "piers"):
+        for name in ("walls", "roofs", "roads", "road_markings", "sidewalks",
+                     "plazas", "bridges", "rail", "piers"):
             prims = slot.get(("l0", name), []) + road_parts.get(
                 (cid, name), [])
             if prims:
@@ -350,7 +393,12 @@ def run_chunks(city, area, work_dir: Path) -> dict:
         files = {}
         for lod in ("l0", "l2"):
             g = _Glb()
-            g.mesh("walls", [e[lod]])
+            if lod == "l0":
+                for name in ("walls", "roofs"):
+                    if e["l0"].get(name):
+                        g.mesh(name, [e["l0"][name]])
+            else:
+                g.mesh("walls", [e[lod]])
             rel = f"large/b_{e['bid']}_{lod}.glb"
             g.save(build / rel)
             files[lod] = rel
@@ -379,7 +427,22 @@ def run_chunks(city, area, work_dir: Path) -> dict:
         "large": large_entries,
         "water": water,
     }
-    (build / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    # The minimap stage adds its tile block to manifest.json after chunks.
+    # Rebuilding chunks must not silently erase those tiles from the engine
+    # (installMinimap returns a no-op without the block), so carry over any
+    # valid existing minimap descriptor.
+    manifest_p = build / "manifest.json"
+    if manifest_p.is_file():
+        try:
+            old = json.loads(manifest_p.read_text())
+        except (OSError, ValueError):
+            old = {}
+        mm = old.get("minimap") if isinstance(old, dict) else None
+        if (isinstance(mm, dict) and isinstance(mm.get("tiles"), str)
+                and isinstance(mm.get("zooms"), list)
+                and isinstance(mm.get("metersPerPixel"), list)):
+            manifest["minimap"] = mm
+    manifest_p.write_text(json.dumps(manifest, indent=1))
     _licence(city, build)
     _maybe_optimize(build)
 

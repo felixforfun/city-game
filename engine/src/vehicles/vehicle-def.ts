@@ -3,6 +3,38 @@
 
 export type Vec3Tuple = [number, number, number];
 
+/** Per-vehicle engine sound profile; every field has a safe default in the
+ * audio engine so older definitions keep working unchanged. */
+export interface VehicleAudioProfile {
+  idleHz: number;
+  pitchPerMs: number;
+  maxHz: number;
+  gainBase: number;
+  gainPerMs: number;
+  gainMax: number;
+  mainWave: string;
+  subWave: string;
+  mainGain: number;
+  subGain: number;
+  harmGain: number;
+  fifthGain: number;
+  filterBase: number;
+  filterPerMs: number;
+  filterMax: number;
+  /** Key of a recorded engine loop in the audio engine's sample table. */
+  sample?: string;
+  /** Native pitch (Hz) of the recorded loop at playbackRate 1. */
+  samplePitchHz?: number;
+  /** Share of the engine layer carried by the sample loop once loaded (0..1). */
+  sampleMix?: number;
+  /** Electric drivetrain: uses the motor whine loop and near-silent standstill. */
+  ev?: boolean;
+}
+
+/** Profile after defaults have been merged; `sample` is null for synth-only cars. */
+export type ResolvedVehicleAudioProfile =
+  Required<Omit<VehicleAudioProfile, "sample">> & { sample: string | null };
+
 export interface VehicleDef {
   id: string;
   class: "car" | "boat" | "bicycle" | "motorbike" | "soapbox" | "plane" | "helicopter";
@@ -15,6 +47,8 @@ export interface VehicleDef {
     driven: number[];
     radius: number;
     suspensionRestLength: number;
+    /** Static suspension sag at rest (m), used to seat the GLB visual. */
+    staticSagM?: number;
     maxSuspensionTravel: number;
     suspensionStiffness: number;
     compressionDamping: number;
@@ -51,14 +85,27 @@ export interface VehicleDef {
   damage: {
     thresholdN: number;
     impulsePerHealth: number;
+    /** Collision energy (J) absorbed per health point. Defaults to 8 × mass. */
+    joulesPerHealth?: number;
+    /** Collisions below this energy (J) only bump the bodywork. Defaults to mass. */
+    minImpactEnergyJ?: number;
     lightSmokeAt: number;
     heavySmokeAt: number;
     heavyPowerScale: number;
   };
   seat: Vec3Tuple;
   chaseCamera: { distanceMin: number; distanceMax: number; fovMin: number; fovMax: number };
+  /** Optional engine sound parameters overriding the built-in default. */
+  audio?: Partial<VehicleAudioProfile>;
   /** Numeric targets used by the headless test table (card A3.4/A3.6). */
   tests: Record<string, number | [number, number]>;
+}
+
+/** Vertical model offset that seats a vehicle GLB's tyres on the ground
+ * when the chassis is at static equilibrium. */
+export function vehicleModelDropY(def: VehicleDef): number {
+  const w = def.wheels;
+  return -(w.suspensionRestLength + w.radius - (w.staticSagM ?? 0));
 }
 
 /** Linear interpolation on an ascending [x, y] table, clamped at both ends. */
@@ -92,5 +139,37 @@ export function validateVehicleDef(def: VehicleDef): VehicleDef {
     if (c[i]![0] <= c[i - 1]![0]) fail("forceCurve speeds must ascend");
   }
   if (def.mass <= 0) fail("mass must be positive");
+  if (def.audio) {
+    const a = def.audio;
+    for (const key of [
+      "idleHz", "pitchPerMs", "maxHz", "gainBase", "gainPerMs", "gainMax",
+      "mainGain", "subGain", "harmGain", "fifthGain",
+      "filterBase", "filterPerMs", "filterMax", "sampleMix",
+    ] as const) {
+      const v = a[key];
+      if (v !== undefined && (!Number.isFinite(v) || v < 0)) {
+        fail(`audio.${key} must be a finite non-negative number`);
+      }
+    }
+    if (a.sampleMix !== undefined && a.sampleMix > 1) {
+      fail("audio.sampleMix must be between 0 and 1");
+    }
+    if (a.samplePitchHz !== undefined && (!Number.isFinite(a.samplePitchHz) || a.samplePitchHz <= 0)) {
+      fail("audio.samplePitchHz must be a finite positive number");
+    }
+    if (a.sample !== undefined &&
+        (typeof a.sample !== "string" || !/^[a-z0-9][a-z0-9_-]*$/i.test(a.sample))) {
+      fail("audio.sample must be a sample-loop key");
+    }
+    if (a.ev !== undefined && typeof a.ev !== "boolean") {
+      fail("audio.ev must be a boolean");
+    }
+    for (const key of ["mainWave", "subWave"] as const) {
+      const v = a[key];
+      if (v !== undefined && (typeof v !== "string" || v.length === 0)) {
+        fail(`audio.${key} must be a non-empty string`);
+      }
+    }
+  }
   return def;
 }

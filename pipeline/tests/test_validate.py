@@ -172,3 +172,24 @@ def test_poi_references_resolve_when_build_exists(tmp_path: Path) -> None:
     assert result.returncode == 1
     assert "unknown POI 'poi_osm_n100001'" in result.stderr
     assert "unknown entrance 'ent_osm_n100008'" in result.stderr
+
+
+def test_city_content_can_reference_engine_ledger_assets(tmp_path: Path) -> None:
+    city = tmp_path / "city"
+    shutil.copytree(FIXTURE, city)
+    landmarks = city / "content" / "landmarks.json"
+    data = json.loads(landmarks.read_text(encoding="utf-8"))
+    data["landmarks"][0]["references"] = [
+        "asset_hall_copper_roof", "asset_fixture_tower_photo_1",
+        "asset_fixture_tower_photo_2",
+    ]
+    landmarks.write_text(json.dumps(data), encoding="utf-8")
+    ok = run_validate(city)
+    assert ok.returncode == 0, ok.stderr
+
+    # Negative control: unknown asset ids still fail.
+    data["landmarks"][0]["references"].append("asset_does_not_exist")
+    landmarks.write_text(json.dumps(data), encoding="utf-8")
+    bad = run_validate(city)
+    assert bad.returncode == 1
+    assert "unknown asset 'asset_does_not_exist'" in bad.stderr

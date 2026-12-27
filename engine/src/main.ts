@@ -5,7 +5,7 @@ import "./style.css";
 import { installBenchOverlay } from "./debug/bench-overlay";
 import { installGameApi, installPositionPicker } from "./core/game-api";
 import { installShotMode } from "./core/shot-mode";
-import { parseParams } from "./core/params";
+import { parseParams, resolveSessionSeed } from "./core/params";
 import { describeProfile, resolveProfile } from "./core/profiles";
 import { createFailurePanel, createShell, FIXED_STEP_HZ } from "./core/shell";
 import { createPhysicsDemo } from "./physics/init";
@@ -15,9 +15,15 @@ import { GroundLayer } from "./world/ground-layer";
 import { paintFacadeAtlas } from "./world/facade-atlas";
 import { assignRoadMaterials, createRoadMaterials } from "./world/roads-material";
 import { PropsLayer } from "./world/props-layer";
+import { BusinessSignLayer } from "./world/business-signs";
 import { WaterLayer } from "./world/water-layer";
-import { SkyDome, parseTimeParam, type TimeOfDay } from "./world/sky";
-import { installStreetHud } from "./world/street-hud";
+import { resolveWorldSpawn } from "./world/spawn";
+import { SkyDome, parseSkyPanorama, parseTimeParam, type TimeOfDay } from "./world/sky";
+import { nearestNamedStreet } from "./world/street-hud";
+import { installMinimap } from "./world/minimap";
+import { parseHarbor } from "./world/harbor";
+import { parseSeagullFlocks, SeagullLayer } from "./world/seagulls";
+import { HarborLayer } from "./world/harbor-layer";
 import { assignFacadeMaterials, createFacadeMaterial } from "./world/facade-material";
 import { createRoofMaterial } from "./world/roof-material";
 import { createPhysicsWorld } from "./world/physics-world";
@@ -26,15 +32,25 @@ import {
   chunkColliderData,
   collectColliderMeshes,
 } from "./world/chunk-colliders";
-import { FEET_OFFSET, OnFootController } from "./world/character-controller";
+import {
+  FEET_OFFSET, OnFootController, groundSpeedFromDisplacement,
+} from "./world/character-controller";
 import { FollowCamera } from "./world/spring-arm";
 import { createInputBindings } from "./input/bindings";
 import { installDriving, type Driving } from "./vehicles/driving";
+import { ParkedCarManager } from "./vehicles/parked-cars";
+import { installDrivingHud } from "./vehicles/driving-hud";
 import { AmbientLife } from "./life/ambient-life";
 import type { LifeHazard } from "./life/avoidance";
 import { loadLifeModels } from "./life/models";
+import { parseLiveliness } from "./life/liveliness";
 import { PlayerAvatar } from "./player/avatar";
 import { loadLandmarkOverrides } from "./landmarks/visuals";
+import { LandmarkDecorLayer, loadLandmarkDecor } from "./landmarks/decor";
+import {
+  LandmarkModelLayer,
+  loadExternalLandmarks,
+} from "./landmarks/external";
 import { loadSurfaceTextures } from "./world/surface-textures";
 import type { RoadGraph } from "./life/road-network";
 import { createDrivingAudio } from "./audio/driving-audio";
@@ -60,6 +76,37 @@ const profile = resolveProfile(params.profile || "desktop");
 const container = document.getElementById("app");
 if (!container) throw new Error("missing #app container");
 
+// Loading overlay: the world streams in asynchronously after the renderer
+// starts, so show progress instead of a frozen empty sky/terrain frame.
+const loadingEl = document.createElement("div");
+loadingEl.id = "loading-overlay";
+loadingEl.style.cssText =
+  "position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;" +
+  "align-items:center;justify-content:center;gap:14px;" +
+  "background:rgba(14,20,26,0.82);color:#eef4f7;" +
+  "font:600 15px/1.4 system-ui,sans-serif;text-align:center;padding:24px;" +
+  "transition:opacity 0.25s ease;";
+const spinnerEl = document.createElement("div");
+spinnerEl.style.cssText =
+  "width:34px;height:34px;border-radius:50%;" +
+  "border:3px solid rgba(255,255,255,0.22);border-top-color:#eef4f7;" +
+  "animation:cg-spin 0.9s linear infinite;";
+const loadingText = document.createElement("div");
+loadingText.textContent = params.lang === "de" || !params.lang
+  ? "Stadt wird geladen …" : "Loading city …";
+loadingEl.append(spinnerEl, loadingText);
+const styleEl = document.createElement("style");
+styleEl.textContent = "@keyframes cg-spin{to{transform:rotate(360deg)}}";
+document.head.appendChild(styleEl);
+document.body.appendChild(loadingEl);
+let loadingHidden = false;
+const hideLoading = () => {
+  if (loadingHidden) return;
+  loadingHidden = true;
+  loadingEl.style.opacity = "0";
+  window.setTimeout(() => loadingEl.remove(), 300);
+};
+
 const shell = createShell(profile);
 const { scene, camera, sun } = shell;
 const physicsWorld = await createPhysicsWorld();
@@ -74,7 +121,11 @@ shell.onStep(() => { if (!driving) physics.step(); });
 const VOID_Y = -25;
 
 // A3.2: the player. Spawned once the city loads (on the terrain).
-const player = new OnFootController(physicsWorld.world, physicsWorld.playerGroups);
+const player = new OnFootController(
+  physicsWorld.world,
+  physicsWorld.playerGroups,
+  physicsWorld.playerQueryGroups,
+);
 const playerAvatar = new PlayerAvatar();
 void playerAvatar.load();
 scene.add(playerAvatar.root);
@@ -82,6 +133,8 @@ playerAvatar.setVisible(false);
 let playerMoveX = 0;
 let playerMoveZ = 0;
 let playerRunning = false;
+/** Horizontal speed from the last fixed simulation step (stable at any render rate). */
+let playerGroundSpeed = 0;
 const input = createInputBindings();
 
 // Small physics demo markers (A0 scaffold sanity: loop + Rapier still run
@@ -110,6 +163,8 @@ void (async () => {
     const pack = await loadCityPack(cityId, {
       langs: Array.from(new Set(["de", "en", lang])),
     });
+    const worldSpawn = resolveWorldSpawn(pack.content.world, params.spawn);
+    const sessionSeed = resolveSessionSeed(params.seed);
     const events = new GameEventBus();
     const timers = new TimerSystem(events);
     // Optional road graph, shared by the street-name HUD and ambient life.
@@ -137,7 +192,57 @@ void (async () => {
 
     // A2.6-thin: baked water meshes at their body level, water shader.
     const waterLayer = new WaterLayer(pack, scene);
-    void waterLayer.loadAll();
+    const waterPromise = waterLayer.loadAll().catch(() => 0);
+    void waterPromise;
+
+    // Data-driven harbor vessels and jetties at the resolved water level.
+    const harborSpec = parseHarbor(pack.content.harbor);
+    const harborWater = pack.manifest.water?.find(
+      (w) => w.id === harborSpec.waterBody,
+    ) ?? pack.manifest.water?.find((w) => w.id.startsWith("r/"));
+    const harborLayer = new HarborLayer({
+      spec: harborSpec,
+      waterLevel: harborWater?.level ?? 0,
+      scene,
+    });
+    const seagullLayer = new SeagullLayer(
+      scene,
+      parseSeagullFlocks(pack.content.harbor),
+      harborWater?.level ?? 0,
+    );
+
+    // Unobtrusive minimap from the build's raster tiles (top-left).
+    let minimapStreet = "";
+    const minimapDir = new THREE.Vector3();
+    const minimap = installMinimap({
+      pack,
+      visible: () => !shotActive && (playerSpawned || !!driving?.isDriving),
+      streetName: () => minimapStreet,
+      target: () => {
+        const car = driving?.isDriving ? driving.system.driven : null;
+        if (car) {
+          const st = car.state();
+          const rad = (st.headingDeg * Math.PI) / 180;
+          return {
+            x: st.position.x,
+            z: st.position.z,
+            dirX: Math.sin(rad),
+            dirZ: -Math.cos(rad),
+            speed: st.speedMs,
+          };
+        }
+        if (!playerSpawned) return null;
+        const p = player.body.translation();
+        camera.getWorldDirection(minimapDir);
+        return {
+          x: p.x,
+          z: p.z,
+          dirX: minimapDir.x,
+          dirZ: minimapDir.z,
+          speed: Math.hypot(player.body.linvel().x, player.body.linvel().z),
+        };
+      },
+    });
 
     // A2.7-thin: instanced simple props (tree / lamp / bench) per chunk.
     const propsLayer = new PropsLayer(pack, scene);
@@ -154,6 +259,18 @@ void (async () => {
 
     // A3.1: static colliders for chunks at L0 (~300 m around the focus).
     const colliders = new ChunkColliders(physicsWorld.world, physicsWorld.worldGroups);
+    const decorLayer = new LandmarkDecorLayer(scene);
+    void loadLandmarkDecor(pack).then((d) => decorLayer.set(d));
+    const landmarkModels = new LandmarkModelLayer(scene);
+    void loadExternalLandmarks(pack).then((models) => {
+      landmarkModels.set(models);
+      landmarkModels.group.updateWorldMatrix(true, true);
+      for (const model of models) {
+        colliders.addStatic(`landmark:${model.id}`, model.colliderMeshes);
+      }
+      landmarkModels.sync((x, z) => colliders.terrainHeight(x, z));
+    });
+    const businessSigns = new BusinessSignLayer(scene, pack.content.businesses);
     let playerSpawned = false;
     // `?activity=<id>` may start outside the initial city-centre chunks;
     // keep the streamer focused on that place until its collider exists so
@@ -173,23 +290,30 @@ void (async () => {
       void (async () => {
         const data = await chunkColliderData(pack, e.id);
         colliders.add(e.id, data, collectColliderMeshes(e.object));
+        businessSigns.sync((x, z) => colliders.terrainHeight(x, z));
+        landmarkModels.sync((x, z) => colliders.terrainHeight(x, z));
         flushPendingGround();
-        // A3.2: spawn the player on the terrain at the city focus once
-        // the chunk holding that point has colliders ready.
+        // A3.2: spawn the player on the terrain at the configured start
+        // point once the chunk holding that point has colliders ready.
         if (!playerSpawned && data) {
           const s = pack.manifest.chunkSize;
           const chunk = pack.manifest.chunks.find((c) => c.id === e.id)!;
-          if (cx >= chunk.ix * s && cx < (chunk.ix + 1) * s &&
-              cz >= chunk.iz * s && cz < (chunk.iz + 1) * s) {
-            const spawnH = colliders.terrainHeight(cx, cz);
+          if (spawnX >= chunk.ix * s && spawnX < (chunk.ix + 1) * s &&
+              spawnZ >= chunk.iz * s && spawnZ < (chunk.iz + 1) * s) {
+            const spawnH = colliders.terrainHeight(spawnX, spawnZ);
             if (spawnH !== null) {
-              player.spawn(cx, spawnH, cz);
-              driving?.spawnCar(cx + 6, spawnH, cz, 0);
+              player.spawn(spawnX, spawnH, spawnZ);
+              const carH = colliders.terrainHeight(carSpawn.x, carSpawn.z) ?? spawnH;
+              driving?.spawnCar(
+                carSpawn.x, carH, carSpawn.z, carSpawn.headingDeg,
+                worldSpawn.vehicleType,
+              );
               playerAvatar.setVisible(true);
-              controls.target.set(cx, spawnH + 1.2, cz);
-              camera.position.set(cx + 14, spawnH + 9, cz + 26);
+              controls.target.set(spawnX, spawnH + 1.2, spawnZ);
+              camera.position.set(spawnX + 14, spawnH + 9, spawnZ + 26);
               playerSpawned = true;
               signalSpawned();
+              if (!params.activity) hideLoading();
             }
           }
         }
@@ -206,16 +330,23 @@ void (async () => {
     void graphPromise.then(async (graph) => {
       if (!graph?.edges) return;
       const models = await modelsPromise;
-      const hud = installStreetHud(graph, {
-        active: () => playerSpawned,
-        position: () => {
-          const c = driving?.carPosition();
-          if (c) return { x: c.x, z: c.z };
+      await waterPromise;
+      // Current street name is drawn inside the mini map, not a separate HUD.
+      let streetName = "";
+      let streetTimer = 0;
+      shell.onFrame((dt) => {
+        streetTimer += dt;
+        if (streetTimer < 0.2) return;
+        streetTimer = 0;
+        if (!playerSpawned) return;
+        const c = driving?.carPosition();
+        const pos = c ?? (() => {
           const p = player.body.translation();
           return { x: p.x, z: p.z };
-        },
+        })();
+        streetName = nearestNamedStreet(pos.x, pos.z, graph, 25)?.name ?? "";
+        minimapStreet = streetName;
       });
-      shell.onFrame((dt) => hud.update(dt));
 
       const cs = pack.manifest.chunkSize;
       let bMinX = Infinity, bMaxX = -Infinity, bMinZ = Infinity, bMaxZ = -Infinity;
@@ -226,6 +357,7 @@ void (async () => {
         bMaxZ = Math.max(bMaxZ, (c.iz + 1) * cs);
       }
       if (Number.isFinite(bMinX)) {
+        const hotspots = parseLiveliness(pack.content.liveliness);
         ambientLife = new AmbientLife({
           scene,
           graph,
@@ -233,6 +365,9 @@ void (async () => {
           focus: [(bMinX + bMaxX) / 2, (bMinZ + bMaxZ) / 2],
           heightAt: (x, z) => colliders.terrainHeight(x, z),
           models,
+          hotspots,
+          seed: sessionSeed,
+          isWater: (x, z) => waterLayer.isWaterNear(x, z, 0.35),
         });
       }
     });
@@ -241,7 +376,10 @@ void (async () => {
     // A2.8-thin: fixed time of day — sky dome, fog colour, light levels
     // (?time=day|dusk|night); the dome also drives the facade lit windows.
     const time: TimeOfDay = parseTimeParam(params.time);
-    const sky = new SkyDome(scene, profile.farPlane * 0.9, time);
+    const sky = new SkyDome(
+      scene, profile.farPlane * 0.9, time,
+      parseSkyPanorama(pack.content.world),
+    );
     sky.apply(time, { fog: scene.fog as THREE.Fog, hemi: shell.hemi, sun: shell.sun });
     const night = time === "night";
     const facadeCanvas = document.createElement("canvas");
@@ -278,6 +416,11 @@ void (async () => {
     }
     const cx = (minX + maxX) / 2;
     const cz = (minZ + maxZ) / 2;
+    const spawnX = worldSpawn.player?.x ?? cx;
+    const spawnZ = worldSpawn.player?.z ?? cz;
+    const spawnHeadingDeg = worldSpawn.player?.headingDeg ?? 0;
+    const carSpawn = worldSpawn.vehicle ??
+      { x: spawnX + 6, z: spawnZ, headingDeg: 0 };
     const shadow = sun.shadow.camera;
     shadow.near = 50;
     shadow.far = 2000;   // sun sits ~800 m out; default far 500 clips the city
@@ -314,6 +457,69 @@ void (async () => {
       groundQuery: (x, z) => colliders.terrainHeight(x, z),
       voidY: VOID_Y,
     });
+    const drivingHud = installDrivingHud(() => {
+      const car = driving?.isDriving ? driving.system.driven : null;
+      if (!car) return null;
+      const st = car.state();
+      return {
+        speedKmh: st.speedKmh,
+        health: st.health,
+        damageLevel: st.damageLevel,
+      };
+    });
+    // Drivable parked cars from OSM parking spots in loaded L0 chunks, with
+    // a deterministic mix of body styles and per-type handling/audio.
+    const parkedCars = driving ? new ParkedCarManager({
+      driving,
+      seed: sessionSeed,
+      exclude: [
+        { x: spawnX, z: spawnZ, radius: 3.6 },
+        { x: carSpawn.x, z: carSpawn.z, radius: 4.6 },
+      ],
+    }) : null;
+    if (parkedCars) {
+      const offParkedLoad = streamer.on("chunk:loaded", (e) => {
+        if (e.lod !== "l0") return;
+        const chunk = pack.manifest.chunks.find((c) => c.id === e.id);
+        const propsFile = chunk?.files.props;
+        if (!propsFile) return;
+        void fetch(pack.file(propsFile))
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data: { instances?: Record<string, number[][]> } | null) => {
+            parkedCars.addChunk(e.id, data?.instances?.car_parked);
+          })
+          .catch(() => {});
+      });
+      const offParkedUnload = streamer.on("chunk:unloaded", (e) => {
+        parkedCars.removeChunk(e.id);
+      });
+      void offParkedLoad;
+      void offParkedUnload;
+    }
+
+    // Fictional shop signs on loaded chunk facades.
+    const signChunks = new Set<string>();
+    const offSignLoad = streamer.on("chunk:loaded", (e) => {
+      if (signChunks.has(e.id)) return;
+      const chunk = pack.manifest.chunks.find((c) => c.id === e.id);
+      const metaFile = chunk?.files.meta;
+      if (!metaFile) return;
+      signChunks.add(e.id);
+      void fetch(pack.file(metaFile))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((meta) => {
+          if (!meta || !signChunks.has(e.id)) return;
+          businessSigns.setChunk(e.id, meta);
+          businessSigns.sync((x, z) => colliders.terrainHeight(x, z));
+        })
+        .catch(() => {});
+    });
+    const offSignUnload = streamer.on("chunk:unloaded", (e) => {
+      signChunks.delete(e.id);
+      businessSigns.removeChunk(e.id);
+    });
+    void offSignLoad;
+    void offSignUnload;
 
     // A5.1/A5.4/A5.6-thin: resolve content places from chunk metadata and
     // start `?activity=<id>` once the player has spawned.
@@ -390,6 +596,7 @@ void (async () => {
             if (!activityRuntime || activityRuntime.host.hasStarted) return;
             activityFocus = null;
             activityRuntime.api.start();
+            hideLoading();
           };
           if (colliders.terrainHeight(start.x, start.z) !== null) {
             begin();
@@ -400,6 +607,7 @@ void (async () => {
         });
       } catch (err) {
         console.error("activity:", err);
+        hideLoading();
         const msg = document.createElement("div");
         msg.textContent =
           `Activity "${params.activity}" could not start: ` +
@@ -414,10 +622,12 @@ void (async () => {
     // A5.10-thin: synthesized engine pitch + one CC0 ambience bed.
     const drivingAudio = createDrivingAudio({
       ambienceUrl: new URL("../assets/audio/ambience-oldtown.wav", import.meta.url).href,
+      harborUrl: new URL("../assets/audio/ambience-harbor.wav", import.meta.url).href,
     });
     // A3 step 6 safety net on foot: last safe spot + void floor.
     player.setSafety((x, z) => colliders.terrainHeight(x, z), VOID_Y);
-    followCam.yaw = 0.5;   // boom back toward +x/+z at spawn
+    // Face the spawn heading; the third-person boom sits opposite it.
+    followCam.yaw = -THREE.MathUtils.degToRad(spawnHeadingDeg);
     followCam.pitch = 0.25;
     controls.enabled = false;
 
@@ -508,17 +718,27 @@ void (async () => {
       wish.y = 0;
       wish.normalize();
       right.set(-wish.z, 0, wish.x);
-      if (driving) driving.step(1 / FIXED_STEP_HZ, st); // drives the car and steps the world
-      if (driving?.isDriving) return; // the on-foot body is disabled while driving
+      if (driving) {
+        driving.step(1 / FIXED_STEP_HZ, st); // drives the car and steps the world
+        colliders.knockLampsForCars(driving.system.cars);
+      }
+      if (driving?.isDriving) { // the on-foot body is disabled while driving
+        playerGroundSpeed = 0;
+        return;
+      }
       playerMoveX = wish.x * st.moveY + right.x * st.moveX;
       playerMoveZ = wish.z * st.moveY + right.z * st.moveX;
       playerRunning = st.run;
-      player.update(1 / FIXED_STEP_HZ, {
+      const before = player.body.translation();
+      const walked = player.update(1 / FIXED_STEP_HZ, {
         moveX: playerMoveX,
         moveZ: playerMoveZ,
         run: st.run,
         jump: st.jump,
       });
+      playerGroundSpeed = groundSpeedFromDisplacement(
+        walked.x - before.x, walked.z - before.z, 1 / FIXED_STEP_HZ,
+      );
     });
 
     // Stream around what is actually moving: the driven car, else the
@@ -526,9 +746,10 @@ void (async () => {
     // behind once the player walked or drove past ~300 m from spawn —
     // visible ground with no physics underneath, so vehicles fell
     // through into an abyss.
-    const focus = new THREE.Vector2(cx, cz);
+    const focus = new THREE.Vector2(spawnX, spawnZ);
     const focusVel = new THREE.Vector2();
-    const lastFocus = new THREE.Vector2(cx, cz);
+    let harborAudioLevel = 0;
+    const lastFocus = new THREE.Vector2(spawnX, spawnZ);
     let shotActive = false;
     let avatarFaced = false;
     const avatarFacing = new THREE.Vector3();
@@ -563,15 +784,16 @@ void (async () => {
         { x: activityForward.x, z: activityForward.z },
         speedKmh,
       );
+      if (activityRuntime.host.hasStarted) hideLoading();
     });
     shell.onFrame((dt: number) => {
       const p = player.body.translation();
       const carP = driving?.carPosition();
       // Before the spawn handshake the capsule still sits at the origin;
-      // stream around the city centre until then. An activity waiting for
-      // its start collider overrides the focus.
-      const fx = activityFocus ? activityFocus.x : carP ? carP.x : playerSpawned ? p.x : cx;
-      const fz = activityFocus ? activityFocus.z : carP ? carP.z : playerSpawned ? p.z : cz;
+      // stream around the configured spawn point until then. An activity
+      // waiting for its start collider overrides the focus.
+      const fx = activityFocus ? activityFocus.x : carP ? carP.x : playerSpawned ? p.x : spawnX;
+      const fz = activityFocus ? activityFocus.z : carP ? carP.z : playerSpawned ? p.z : spawnZ;
       if (dt > 1e-4) {
         focusVel.set((fx - lastFocus.x) / dt, (fz - lastFocus.y) / dt);
         if (focusVel.length() > 60) focusVel.setLength(60);
@@ -579,36 +801,69 @@ void (async () => {
       lastFocus.set(fx, fz);
       focus.set(fx, fz);
       streamer.update(focus, focusVel);
+      parkedCars?.update(dt, { x: fx, z: fz }, playerSpawned);
+      const drivenCar = driving?.isDriving ? driving.system.driven : null;
       if (ambientLife) {
         const hazards: LifeHazard[] = [];
         if (playerSpawned) {
-          hazards.push({ x: p.x, z: p.z, radius: 0.55 });
+          const pv = player.body.linvel();
+          hazards.push({
+            x: p.x, z: p.z, radius: 0.55,
+            vx: pv.x, vz: pv.z, kind: "player",
+          });
         }
-        const hzCar = driving?.isDriving ? driving.system.driven : null;
-        if (hzCar) {
-          const hs = hzCar.state();
-          hazards.push({ x: hs.position.x, z: hs.position.z, radius: 1.6 });
+        if (drivenCar) {
+          const hs = drivenCar.state();
+          const cv = drivenCar.body.linvel();
+          hazards.push({
+            x: hs.position.x, z: hs.position.z, radius: 1.6,
+            vx: cv.x, vz: cv.z, kind: "vehicle",
+          });
         }
         ambientLife.update(dt, hazards);
+        // Hitting an ambient car damages the driven car based on closing
+        // speed (kinetic energy) and bleeds speed, so crashes scale with
+        // impact speed instead of costing a flat amount.
+        const impactRel2 = ambientLife.consumeImpacts();
+        if (drivenCar && impactRel2 > 0) {
+          // Both cars share the crumple energy; the player's half is
+          // 0.5 * m * v_rel² * 0.5.
+          const energy = 0.25 * drivenCar.def.mass * impactRel2;
+          drivenCar.impactEnergy(energy);
+          const lv = drivenCar.body.linvel();
+          drivenCar.body.setLinvel(
+            { x: lv.x * 0.45, y: lv.y, z: lv.z * 0.45 }, true,
+          );
+        }
+        if (drivenCar) {
+          for (const ev of drivenCar.consumeCrashEvents()) {
+            drivingAudio.crash(ev.severity);
+          }
+        }
         ambientLife.sync();
+        // Harbor ambience needs both a lively hotspot and shoreline
+        // proximity, so the water bed does not follow the player inland.
+        const camPos = camera.position;
+        const crowd = ambientLife.livelinessAt(camPos.x, camPos.z);
+        const shore = waterLayer.shoreProximityAt(camPos.x, camPos.z);
+        harborAudioLevel = crowd * shore;
       }
-      const drivenCar = driving?.isDriving ? driving.system.driven : null;
-      drivingAudio.update(dt, !!drivenCar, drivenCar?.state().speedMs ?? 0);
+      drivingAudio.update(
+        dt, !!drivenCar, drivenCar?.state().speedMs ?? 0, harborAudioLevel,
+        drivenCar?.def.audio ?? null, drivenCar?.handbrakeSkidLevel() ?? 0,
+      );
+      drivingHud.update();
+      minimap.update();
+      harborLayer.update(dt);
+      seagullLayer.update(dt);
+      decorLayer.sync((x, z) => colliders.terrainHeight(x, z));
+      colliders.syncKnockedLamps((chunkId, index, pos, quat) => {
+        propsLayer.updateLamp(chunkId, index, pos, quat);
+      });
       sky.follow(camera);
       if (shotActive) return; // shot mode owns the camera
       // player avatar + camera follow the capsule
-      if (!haveLastPlayer) {
-        lastPlayerX = p.x;
-        lastPlayerZ = p.z;
-      }
-      let speed = 0;
-      if (dt > 1e-4 && haveLastPlayer) {
-        const dist = Math.hypot(p.x - lastPlayerX, p.z - lastPlayerZ);
-        speed = dist < 5 ? dist / dt : 0;
-      }
-      lastPlayerX = p.x;
-      lastPlayerZ = p.z;
-      haveLastPlayer = true;
+      const speed = playerGroundSpeed;
       const showAvatar =
         playerSpawned && !shotActive && !driving?.isDriving && followCam.mode !== "first";
       if (playerSpawned && !avatarFaced) {
@@ -666,12 +921,16 @@ void (async () => {
       window.__cam = camera; // test API: camera manipulation in debug mode
       window.__scene = scene;
       window.__player = player;
+      window.__playerAvatar = playerAvatar;
       window.__input = input.state;
       window.__world = physicsWorld.world;
       window.__rapier = RAPIER;
       window.__followCam = followCam;
       window.__driving = driving ?? undefined;
       window.__audio = drivingAudio;
+      window.__seagulls = () => ({ count: seagullLayer.count, baseY: seagullLayer.baseY });
+      window.__waterAt = (x: number, z: number) => waterLayer.isWaterAt(x, z);
+      window.__pedestrians = () => ambientLife?.pedestrians.snapshotPedestrians() ?? [];
       window.__v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
       // A2.12-thin: game test API + click position picker.

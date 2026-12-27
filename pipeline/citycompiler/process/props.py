@@ -36,7 +36,7 @@ from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
 
 from .buildings_osm import final_height
-from .widths import car_width, road_class
+from .widths import car_width, road_class, sidewalk_widths
 from ..util.rng import seeded
 
 TREE_ROW_STEP = 8.0
@@ -45,13 +45,19 @@ PARK_STEP = 14.0
 PATH_CLEAR = 1.5
 LAMP_STEP = 28.0
 LAMP_CLEAR = 15.0
-LAMP_OFFSET = 0.8          # from carriageway edge
+LAMP_OFFSET = 0.8          # from carriageway edge when no sidewalk
+LAMP_CURB_INSET = 0.5      # lamp offset inside a mapped sidewalk band
 BIN_OFFSET = 1.5
 CAR_W, CAR_L = 2.5, 5.0
 CAR_SLOT = 5.5
-CAR_FILL = 0.6
+CAR_FILL = 0.35
+CAR_LANE_FILL = 0.45
+# Parked cars belong on normal carriageways; living streets/plazas and
+# service aisles stay clear of generated car props.
 CAR_CLASSES = {"primary", "secondary", "tertiary", "residential",
-               "unclassified", "living_street", "service", "road"}
+               "unclassified", "road"}
+NO_PARK_CLASSES = {"pedestrian", "living_street", "footway", "path",
+                   "cycleway", "steps", "track", "bridleway"}
 LAMP_CLASSES = {"primary", "secondary", "tertiary", "residential",
                 "living_street", "pedestrian"}
 FOOT_CLASSES = {"footway", "path", "steps", "track", "pedestrian"}
@@ -59,6 +65,11 @@ FURNITURE = {"bench": "bench", "waste_basket": "waste_basket",
              "fountain": "fountain", "bicycle_parking": "bicycle_parking",
              "post_box": "post_box", "vending_machine": "vending_machine",
              "street_lamp": "lamp_street"}
+WALL_BARRIERS = {"wall", "retaining_wall", "city_wall"}
+WALL_HEIGHT = 2.4
+WALL_SEG_MAX = 8.0
+SEATING_AMENITIES = {"cafe", "restaurant", "pub", "bar", "biergarten",
+                     "ice_cream", "fast_food"}
 
 
 def _poisson(poly: Polygon, min_d: float, seed_id: str, avoid=None,
@@ -111,6 +122,133 @@ def _offset_side(line: LineString, t: float, side: int, off: float
     return p.x + nx * s, p.y + nz * s
 
 
+def _car_footprint(x: float, z: float, heading: float,
+                   width: float = CAR_W, length: float = CAR_L) -> Polygon:
+    """Rotated rectangle of a parked car (heading = compass radians)."""
+    fx, fz = math.sin(heading), -math.cos(heading)
+    rx, rz = math.cos(heading), math.sin(heading)
+    hl, hw = length / 2, width / 2
+    corners = [
+        (x + sx * hl * fx + sy * hw * rx, z + sx * hl * fz + sy * hw * rz)
+        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+    ]
+    return Polygon(corners)
+
+
+def _has_parking(value: str | None) -> bool:
+    return bool(value) and value.lower() not in (
+        "no", "none", "separate", "disabled", "private",
+    )
+
+
+def _parking_sides(tags: dict) -> list[str]:
+    """Mapped on-street parking sides from OSM parking/lane tags."""
+    if (_has_parking(tags.get("parking:lane:both"))
+            or _has_parking(tags.get("parking:both"))
+            or tags.get("parking:lane:left") == "both"
+            or tags.get("parking:lane:right") == "both"):
+        return ["left", "right"]
+    out = []
+    for side in ("left", "right"):
+        if (_has_parking(tags.get(f"parking:lane:{side}"))
+                or _has_parking(tags.get(f"parking:{side}"))):
+            out.append(side)
+    return out
+
+
+def _line_heading(line: LineString, t: float) -> float:
+    """Compass heading (radians) of a road tangent at distance t."""
+    d = min(1.0, max(0.25, line.length / 10.0))
+    a = line.interpolate(max(0.0, t - d))
+    b = line.interpolate(min(line.length, t + d))
+    dx, dz = b.x - a.x, b.y - a.y
+    if abs(dx) + abs(dz) < 1e-9:
+        return 0.0
+    return math.atan2(dx, -dz)
+
+
+# Engine vegetation variants (indices match engine/assets/models/trees order):
+# 0 round broadleaf, 1 birch, 2 fir/spruce, 3 pine, 4 broad crown,
+# 5 compact broadleaf, 6 tall broadleaf, 7 willow.
+TREE_VARIANTS = {
+    "broadleaf": (0, 4, 5, 6),
+    "needleleaf": (2, 3),
+    "birch": (1,),
+    "willow": (7,),
+}
+
+_SPECIES_GROUPS = (
+    ("birch", ("betula",)),
+    ("willow", ("salix",)),
+    ("needleleaf", ("abies", "picea", "pinus", "larix", "pseudotsuga",
+                    "sequoia", "sequoiadendron", "cedrus", "taxus",
+                    "juniperus", "thuja")),
+    ("broadleaf", ("fagus", "quercus", "tilia", "acer", "platanus",
+                   "magnolia", "aesculus", "ulmus", "fraxinus", "carpinus",
+                   "juglans", "robinia", "castanea", "populus", "pyrus",
+                   "malus", "prunus", "sorbus", "aesculus")),
+)
+
+
+def tree_variant(tags: dict, pid: str) -> int:
+    """Pick a deterministic tree variant index from OSM species tags.
+
+    Explicit genus/species wins over leaf_type; unknown trees use a seeded
+    mix of broadleaf/birch/conifer forms so groves are not uniform.
+    """
+    text = " ".join(str(tags.get(k, "")).lower() for k in
+                    ("species", "genus", "leaf_type"))
+    group = ""
+    for name, words in _SPECIES_GROUPS:
+        if any(w in text for w in words):
+            group = name
+            break
+    if not group:
+        if tags.get("leaf_type") == "needleleaved":
+            group = "needleleaf"
+        elif tags.get("leaf_type") == "broadleaved":
+            group = "broadleaf"
+        else:
+            rng = seeded(0, f"tree_variant_{pid}")
+            choices = (0, 1, 2, 3, 4, 5, 6, 4, 0, 6)
+            return choices[int(rng() * len(choices))]
+    choices = TREE_VARIANTS[group]
+    if len(choices) == 1:
+        return choices[0]
+    rng = seeded(0, f"tree_variant_{pid}")
+    return choices[int(rng() * len(choices))]
+
+
+def orient_wall_fountains(props: list[dict],
+                          wall_segments: list[tuple[float, float, float]],
+                          max_dist: float = 12.0) -> None:
+    """Turn wall-adjacent fountains so their +Z side faces into the square.
+
+    A wall prop runs along local X; its +Z normal after yaw ``wrot`` is
+    ``(sin(wrot), cos(wrot))``. The fountain takes the normal of the nearest
+    wall segment, flipped toward the side of the wall the fountain stands on.
+    Fountains farther than ``max_dist`` from every wall keep their rotation.
+    """
+    if not wall_segments:
+        return
+    for p in props:
+        if p["catalog"] != "fountain":
+            continue
+        fx, fz = p["pos"][0], p["pos"][2]
+        best = None
+        for wx, wz, wrot in wall_segments:
+            d = math.hypot(fx - wx, fz - wz)
+            if d <= max_dist and (best is None or d < best[0]):
+                best = (d, wx, wz, wrot)
+        if best is None:
+            continue
+        _, wx, wz, wrot = best
+        nx, nz = math.sin(wrot), math.cos(wrot)
+        if (fx - wx) * nx + (fz - wz) * nz < 0:
+            nx, nz = -nx, -nz
+        p["rot"] = round(math.atan2(nx, nz), 3)
+
+
 def run_props(city, area, work_dir: Path) -> dict:
     from ..frame import Frame
     from .inputs import load_layers
@@ -150,38 +288,50 @@ def run_props(city, area, work_dir: Path) -> dict:
     skipped = {"footprint": 0, "carriageway": 0, "water": 0}
 
     def add(catalog: str, x: float, z: float, pid: str, tags=None,
-            rot: float | None = None, validate: bool = True) -> None:
+            rot: float | None = None, validate: bool = True,
+            scale: float | None = None, variant=None) -> bool:
         x, z = round(x, 2), round(z, 2)      # stored pos must match stored y
         p = Point(x, z)
         if validate:
             if not built.is_empty and built.covers(p):
                 skipped["footprint"] += 1
-                return
+                return False
             if not carriageway.is_empty and carriageway.covers(p):
                 skipped["carriageway"] += 1
-                return
+                return False
             if not water.is_empty and water.covers(p):
                 skipped["water"] += 1
-                return
-        props.append({
+                return False
+        entry = {
             "id": pid, "catalog": catalog,
             "pos": [x, round(final_height(
                 chunk_root, x, z, chunk_size), 2), z],
             "rot": round(rot if rot is not None else seeded(0, pid)() * 2 * math.pi, 3),
             "chunk": frame.chunk_of(x, z),
             **({"tags": tags} if tags else {}),
-        })
+        }
+        if scale is not None:
+            entry["scale"] = round(float(scale), 3)
+        if catalog == "tree":
+            entry["variant"] = tree_variant(tags or {}, pid)
+        elif variant is not None:
+            entry["variant"] = variant
+        props.append(entry)
+        return True
 
     # 1-2: OSM trees and tree rows ------------------------------------------
+    def tree_tags(tags: dict) -> dict:
+        return {k: tags[k] for k in ("leaf_type", "genus", "species",
+                                     "taxon") if tags.get(k)}
+
     for rec in layers.trees:
         x, z = rec["points"][0][:2]
-        add("tree", x, z, f"pr_{rec['id']}", tags={"leaf_type":
-            rec["tags"].get("leaf_type", "")})
+        add("tree", x, z, f"pr_{rec['id']}", tags=tree_tags(rec["tags"]))
     for rec in layers.tree_rows:
         line = LineString(rec["points"])
         for k, (x, z) in enumerate(_along(line, TREE_ROW_STEP)):
             add("tree", x, z, f"pr_{rec['id']}_t{k}",
-                tags={"leaf_type": rec["tags"].get("leaf_type", "")})
+                tags=tree_tags(rec["tags"]))
 
     # 3-4: forests and parks -------------------------------------------------
     forests, parks = [], []
@@ -227,6 +377,72 @@ def run_props(city, area, work_dir: Path) -> dict:
                 rec["points"][0][1] + BIN_OFFSET * math.sin(ang),
                 f"pr_bin_{rec['id']}")
 
+    # 5b: walls (barrier=wall ways) split into straight segments -----------
+    wall_segments: list[tuple[float, float, float]] = []
+    for rec in layers.barriers:
+        if rec["tags"].get("barrier") not in WALL_BARRIERS:
+            continue
+        try:
+            height = float(rec["tags"].get("height", WALL_HEIGHT))
+        except (TypeError, ValueError):
+            height = WALL_HEIGHT
+        height = max(1.0, min(6.0, height))
+        pts = rec["points"]
+        k = 0
+        for a, b in zip(pts, pts[1:]):
+            dx, dz = b[0] - a[0], b[1] - a[1]
+            seg = math.hypot(dx, dz)
+            if seg < 0.3:
+                continue
+            pieces = max(1, int(math.ceil(seg / WALL_SEG_MAX)))
+            rot = math.atan2(-dz, dx)
+            for j in range(pieces):
+                t0, t1 = j / pieces, (j + 1) / pieces
+                cx = a[0] + dx * (t0 + t1) / 2
+                cz = a[1] + dz * (t0 + t1) / 2
+                piece_len = seg / pieces
+                if add("wall", cx, cz, f"pr_wall_{rec['id']}_{k}",
+                       rot=rot, validate=False, scale=piece_len,
+                       variant=round(height, 2)):
+                    wall_segments.append((cx, cz, rot))
+                k += 1
+
+    # Wall fountains face away from the wall they stand against so the
+    # basin projects into the square instead of a random direction.
+    orient_wall_fountains(props, wall_segments)
+
+    # 5c: cafe / restaurant outdoor seating parasols -----------------------
+    for rec in layers.pois:
+        tags = rec["tags"]
+        if tags.get("outdoor_seating") != "yes":
+            continue
+        amen = tags.get("amenity", "")
+        if amen not in SEATING_AMENITIES:
+            continue
+        pts = rec["points"]
+        if not pts:
+            continue
+        if len(pts) == 1:
+            cx, cz = pts[0][0], pts[0][1]
+        else:
+            cx = sum(p[0] for p in pts) / len(pts)
+            cz = sum(p[1] for p in pts) / len(pts)
+        rng = seeded(0, f"seating_{rec['id']}")
+        want = 2 + int(rng() * 3)
+        placed = 0
+        for k in range(want):
+            for attempt in range(12):
+                ang = rng() * 2 * math.pi
+                rad = 2.2 + rng() * 3.0
+                x, z = cx + math.cos(ang) * rad, cz + math.sin(ang) * rad
+                if add("cafe_umbrella", x, z,
+                       f"pr_umbrella_{rec['id']}_{k}",
+                       validate=True, rot=rng() * 2 * math.pi):
+                    placed += 1
+                    break
+            if placed >= want:
+                break
+
     # 6: street lamps ----------------------------------------------------------
     mapped_lamps = unary_union([Point(rec["points"][0][:2]).buffer(LAMP_CLEAR)
                                 for rec in layers.pois
@@ -245,11 +461,20 @@ def run_props(city, area, work_dir: Path) -> dict:
                 LineString(rec["points"]))):
             continue
         line = LineString(rec["points"])
-        off = car_width(tags) / 2 + LAMP_OFFSET
+        half = car_width(tags) / 2
+        sw = sidewalk_widths(tags, built_up.intersects(line))
+        # Put poles on the sidewalk side(s) just behind the curb; only fall
+        # back to alternating off-carriageway spots when the way has no
+        # mapped sidewalk band (e.g. a separate footway or no sidewalk).
+        sides = [(si, half + min(LAMP_CURB_INSET, side_w * 0.5))
+                 for si, side_w in enumerate(sw) if side_w > 0]
+        if not sides:
+            sides = [(0, half + LAMP_OFFSET), (1, half + LAMP_OFFSET)]
         n = max(int(line.length / LAMP_STEP), 1)
         for k in range(1, n + 1):
             t = k * line.length / (n + 1)
-            spot = _offset_side(line, t, k % 2, off)
+            si, off = sides[(k - 1) % len(sides)]
+            spot = _offset_side(line, t, si, off)
             if spot is None:
                 continue
             x, z = spot
@@ -279,28 +504,50 @@ def run_props(city, area, work_dir: Path) -> dict:
                 k += 1
 
     # 8: parked cars ------------------------------------------------------------
-    # parking:lane:* tags -> slots every 5.5 m along the road edge
+    def parked_clear(fp: Polygon, inside=None) -> bool:
+        if not built.is_empty and built.intersects(fp):
+            return False
+        if not water.is_empty and water.intersects(fp):
+            return False
+        if inside is not None and not inside.covers(fp):
+            return False
+        return True
+
+    # parking:lane:* tags -> slots every 5.5 m along the road edge, fully
+    # inside the paved carriageway (the car's outer edge touches the kerb).
     for rec in layers.highways:
         tags = rec["tags"]
-        sides = [side for side in ("left", "right", "both")
-                 if tags.get(f"parking:lane:{side}")
-                 or (side == "both" and (tags.get("parking:both")
-                                         or tags.get("parking:left")
-                                         or tags.get("parking:right")))]
+        sides = _parking_sides(tags)
         if not sides or road_class(tags) not in CAR_CLASSES:
+            continue
+        half = car_width(tags) / 2
+        off = half - CAR_W / 2
+        if off < 0:
             continue
         line = LineString(rec["points"])
         n = max(int(line.length / CAR_SLOT), 1)
+
         for k in range(1, n + 1):
             t = k * line.length / (n + 1)
-            for si, side in enumerate(sides[:2] if "both" not in sides
-                                      else ("left", "right")):
-                spot = _offset_side(line, t, si, car_width(tags) / 2 + CAR_W / 2)
-                if spot is not None:
+            tangent = _line_heading(line, t)
+            for side in sides:
+                # Leave gaps along the kerb instead of filling every slot.
+                if seeded(0, f"carlane_{rec['id']}_{k}_{side}")() >= CAR_LANE_FILL:
+                    continue
+                si = 0 if side == "right" else 1
+                spot = _offset_side(line, t, si, off)
+                if spot is None:
+                    continue
+                # Right-hand traffic: the right-hand kerb faces along the
+                # way, the opposite kerb faces the other way.
+                heading = tangent if si == 0 else tangent + math.pi
+                fp = _car_footprint(spot[0], spot[1], heading)
+                if parked_clear(fp, inside=carriageway):
                     add("car_parked", spot[0], spot[1],
                         f"pr_carlane_{rec['id']}_{k}_{side}",
-                        rot=round(math.pi / 2, 3), validate=False)
-    # amenity=parking surface areas -> 2.5 x 5 m grid filled 60% (seeded)
+                        rot=round(heading, 3), validate=False)
+    # amenity=parking surface areas -> 2.5 x 5 m grid filled ~35% (seeded),
+    # validated against the rotated car footprint inside the lot.
     for rec in layers.pois + layers.highways:
         tags = rec["tags"]
         if tags.get("amenity") != "parking" or len(rec["points"]) < 3:
@@ -312,13 +559,14 @@ def run_props(city, area, work_dir: Path) -> dict:
         rng = seeded(0, f"cars_{rec['id']}")
         k = 0
         z = minz + CAR_W / 2
+        heading = math.pi / 2
         while z < maxz:
             x = minx + CAR_L / 2
             while x < maxx:
-                if rng() < CAR_FILL and poly.covers(
-                        Point(x, z).buffer(max(CAR_W, CAR_L) / 3)):
+                fp = _car_footprint(x, z, heading)
+                if rng() < CAR_FILL and parked_clear(fp, inside=poly):
                     add("car_parked", x, z, f"pr_car_{rec['id']}_{k}",
-                        rot=round(math.pi / 2, 3), validate=False)
+                        rot=round(heading, 3), validate=False)
                     k += 1
                 x += CAR_L
             z += CAR_W

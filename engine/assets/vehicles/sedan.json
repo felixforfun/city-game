@@ -1,0 +1,196 @@
+{
+  "id": "sedan",
+  "class": "car",
+  "model": "models/cars/sedan.glb",
+  "mass": 1350,
+  "chassis": {
+    "halfExtents": [
+      0.93,
+      0.62,
+      2.28
+    ],
+    "offset": [
+      0,
+      0.22,
+      0
+    ],
+    "centerOfMass": [
+      0,
+      -0.18,
+      0
+    ]
+  },
+  "wheels": {
+    "positions": [
+      [
+        -0.74,
+        0,
+        -1.416
+      ],
+      [
+        0.74,
+        0,
+        -1.416
+      ],
+      [
+        -0.74,
+        0,
+        1.364
+      ],
+      [
+        0.74,
+        0,
+        1.364
+      ]
+    ],
+    "front": [
+      0,
+      1
+    ],
+    "driven": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "radius": 0.33,
+    "suspensionRestLength": 0.35,
+    "maxSuspensionTravel": 0.3,
+    "suspensionStiffness": 30,
+    "compressionDamping": 3.2,
+    "relaxationDamping": 4.4,
+    "maxSuspensionForce": 85000,
+    "frictionSlipFront": 1.45,
+    "frictionSlipRear": 1.3,
+    "sideFrictionStiffness": 1.0,
+    "staticSagM": 0.0752
+  },
+  "steering": {
+    "maxAngleRad": 0.48,
+    "rateRadPerS": 3.2,
+    "speedSensitivity": 0.58,
+    "fullSensitivitySpeed": 30
+  },
+  "engine": {
+    "coastDecelG": 0.13,
+    "forceCurve": [
+      [
+        0,
+        7200
+      ],
+      [
+        10,
+        6800
+      ],
+      [
+        20,
+        6000
+      ],
+      [
+        30,
+        4800
+      ],
+      [
+        40,
+        3400
+      ],
+      [
+        48,
+        2100
+      ],
+      [
+        54,
+        1350
+      ],
+      [
+        58,
+        600
+      ],
+      [
+        60,
+        0
+      ]
+    ],
+    "reverseForce": 2200,
+    "reverseMaxSpeed": 8,
+    "handbrakeRearGrip": 0.34,
+    "topSpeedCap": 60,
+    "brakeDecelG": 1.05,
+    "handbrakeDecelG": 1.15
+  },
+  "aero": {
+    "dragK": 0.38,
+    "rollingResistance": 130,
+    "downforceK": 1.4
+  },
+  "assists": {
+    "yawDamping": 950,
+    "antiRoll": 3600,
+    "autoRightSeconds": 2.0
+  },
+  "damage": {
+    "thresholdN": 30000,
+    "impulsePerHealth": 800,
+    "joulesPerHealth": 10800,
+    "minImpactEnergyJ": 1350,
+    "lightSmokeAt": 70,
+    "heavySmokeAt": 30,
+    "heavyPowerScale": 0.5
+  },
+  "seat": [
+    -0.35,
+    0.72,
+    0.2
+  ],
+  "chaseCamera": {
+    "distanceMin": 5.5,
+    "distanceMax": 8,
+    "fovMin": 70,
+    "fovMax": 82
+  },
+  "audio": {
+    "idleHz": 44,
+    "pitchPerMs": 2.3,
+    "maxHz": 220,
+    "gainBase": 0.028,
+    "gainPerMs": 0.0017,
+    "gainMax": 0.07,
+    "mainWave": "sawtooth",
+    "subWave": "sine",
+    "mainGain": 1.0,
+    "subGain": 0.9,
+    "harmGain": 0.2,
+    "fifthGain": 0.09,
+    "filterBase": 300,
+    "filterPerMs": 20,
+    "filterMax": 1300,
+    "sample": "race-2",
+    "samplePitchHz": 64.6,
+    "sampleMix": 0.8,
+    "ev": false
+  },
+  "tests": {
+    "accelKmh": 100,
+    "accelS": [
+      5.8,
+      7.8
+    ],
+    "topSpeedKmh": [
+      155,
+      185
+    ],
+    "brakeFromKmh": 100,
+    "brakeMaxM": 44,
+    "turnAtKmh": 15,
+    "turnCircleM": [
+      10,
+      14.5
+    ],
+    "rollMaxDeg": 18,
+    "settleS": 1.6,
+    "lateralG60": [
+      0.9,
+      2.0
+    ]
+  }
+}

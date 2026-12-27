@@ -31,21 +31,33 @@ export interface PhysicsWorld {
   world: RAPIER.World;
   /** Groups for static world geometry (terrain, buildings, props). */
   worldGroups: number;
-  /** Groups for the player capsule (collides with world + triggers). */
+  /** Physical groups for the player capsule. Vehicles are deliberately
+   * excluded: a kinematic capsule pushing dynamic cars sent them flying;
+   * the character controller still queries vehicles as obstacles. */
   playerGroups: number;
-  /** Groups for vehicles. */
+  /** Groups for vehicles (world, cargo and other vehicles). */
   vehicleGroups: number;
+  /** Query groups used by the character controller so the player still
+   * cannot walk through vehicles without physically shoving them. */
+  playerQueryGroups: number;
 }
 
 export async function createPhysicsWorld(): Promise<PhysicsWorld> {
   await RAPIER.init();
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
-  // world collides with everything physical; player/vehicles see world
-  // and triggers but not each other's internals via separate filters.
+  // Solid interactions: world geometry collides with the player and cars,
+  // cars collide with each other (ambient traffic carries kinematic colliders
+  // in the "vehicles" group), while triggers stay query-only. The player
+  // capsule itself only collides with the world; the character controller
+  // queries vehicles as obstacles but never pushes them.
   return {
     world,
     worldGroups: interactionGroups(["world"], ["world", "player", "vehicles", "cargo"]),
     playerGroups: interactionGroups(["player"], ["world", "triggers"]),
-    vehicleGroups: interactionGroups(["vehicles"], ["world", "cargo"]),
+    // The player bit in the vehicle filter is only matched by the character
+    // controller's query groups (the capsule's physical filter prevents any
+    // solver contact with vehicles, so cars are never pushed).
+    vehicleGroups: interactionGroups(["vehicles"], ["world", "cargo", "vehicles", "player"]),
+    playerQueryGroups: interactionGroups(["player"], ["world", "triggers", "vehicles"]),
   };
 }

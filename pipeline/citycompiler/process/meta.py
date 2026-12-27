@@ -23,7 +23,7 @@ from pathlib import Path
 
 from shapely import wkt as shp_wkt
 from shapely.geometry import LineString, Point, Polygon
-from shapely.ops import unary_union
+from shapely.strtree import STRtree
 
 from .buildings_osm import final_height
 from .widths import road_class
@@ -57,9 +57,21 @@ def run_pois(city, area, work_dir: Path) -> dict:
     chunk_root = work_dir.parent / "chunks"
     chunk_size = frame.chunk_size
 
-    car_lines = unary_union([LineString(rec["points"])
-                             for rec in layers.highways
-                             if road_class(rec["tags"]) in CAR_CLASSES])
+    car_segments = [LineString([a[:2], b[:2]])
+                    for rec in layers.highways
+                    if road_class(rec["tags"]) in CAR_CLASSES
+                    for a, b in zip(rec["points"][:-1], rec["points"][1:])]
+    car_tree = STRtree(car_segments) if car_segments else None
+
+    def road_distance(a, b) -> float:
+        if car_tree is None:
+            return float("inf")
+        seg = LineString([a[:2], b[:2]])
+        hits = car_tree.query(seg, predicate="dwithin", distance=ROAD_NEAR)
+        if not len(hits):
+            return float("inf")
+        return min(seg.distance(car_segments[int(i)]) for i in hits)
+
     mapped = _mapped(layers, chunk_root, chunk_size, frame)
 
     # ---- POIs --------------------------------------------------------------
@@ -95,7 +107,11 @@ def run_pois(city, area, work_dir: Path) -> dict:
     # ---- buildings + synthetic entrances ------------------------------------
     buildings: list[dict] = []
     syn_entrances: list[dict] = []
+    building_polys: list[Polygon] = []
     mapped_points = [Point(e["pos"][0], e["pos"][2]) for e in mapped]
+    mapped_buf = [pt.buffer(0.5) for pt in mapped_points]
+    mapped_tree = STRtree(mapped_buf) if mapped_buf else None
+    poi_tree = STRtree([Point(p["pos"][0], p["pos"][2]) for p in pois]) if pois else None
     for source, name in ((work_dir / "buildings" / "index.json", "lod2"),
                          (work_dir / "buildings" / "index_osm.json", "osm")):
         if not source.is_file():
@@ -106,9 +122,11 @@ def run_pois(city, area, work_dir: Path) -> dict:
             poly = shp_wkt.loads(e["footprint"])
             tags = e.get("tags", {})
             edges = list(poly.exterior.coords)
-            near = [(i, LineString([a, b]).distance(car_lines))
-                    for i, (a, b) in enumerate(zip(edges[:-1], edges[1:]))
-                    if LineString([a, b]).distance(car_lines) <= ROAD_NEAR]
+            near = []
+            for i, (a, b) in enumerate(zip(edges[:-1], edges[1:])):
+                d = road_distance(a, b)
+                if d <= ROAD_NEAR:
+                    near.append((i, d))
             walls = []
             for i, _d in near:
                 a, b = edges[i], edges[i + 1]
@@ -120,6 +138,7 @@ def run_pois(city, area, work_dir: Path) -> dict:
                                   LineString([a, b]).length, 2)})
             entry = {
                 "bid": e["bid"], "id": e["id"], "source": name,
+                "osm": e.get("matched"),
                 "function": tags.get("building", "yes"),
                 "levels": tags.get("building:levels"),
                 "height": e.get("height_m") or e.get("wall_y"),
@@ -131,14 +150,19 @@ def run_pois(city, area, work_dir: Path) -> dict:
             }
             linked = None
             best = LINK_DIST
-            for poi in pois:
-                d = poly.distance(Point(poi["pos"][0], poi["pos"][2]))
-                if d < best:
-                    best, linked = d, poi["id"]
+            if poi_tree is not None:
+                for idx in sorted(poi_tree.query(poly, predicate="dwithin",
+                                                 distance=LINK_DIST).tolist()):
+                    poi = pois[idx]
+                    d = poly.distance(Point(poi["pos"][0], poi["pos"][2]))
+                    if d < best:
+                        best, linked = d, poi["id"]
             entry["poi"] = linked
             buildings.append(entry)
-            if near and not any(pt.buffer(0.5).intersects(poly)
-                                for pt in mapped_points):
+            building_polys.append(poly)
+            has_mapped = bool(mapped_tree is not None and len(
+                mapped_tree.query(poly, predicate="intersects")))
+            if near and not has_mapped:
                 i, _d = min(near, key=lambda t: t[1])
                 a, b = edges[i], edges[i + 1]
                 x = round((a[0] + b[0]) / 2, 2)
@@ -149,11 +173,15 @@ def run_pois(city, area, work_dir: Path) -> dict:
                         chunk_root, x, z, chunk_size), 2), round(z, 2)],
                     "chunk": frame.chunk_of(x, z),
                 })
-    for ent in mapped:
-        for b in buildings:
-            if shp_wkt.loads(b["footprint"]).buffer(0.5).covers(
-                    Point(ent["pos"][0], ent["pos"][2])):
-                ent["building"] = b["bid"]
+    if buildings:
+        buffered = [p.buffer(0.5) for p in building_polys]
+        btree = STRtree(buffered)
+        for ent in mapped:
+            pt = Point(ent["pos"][0], ent["pos"][2])
+            for idx in sorted(btree.query(pt, predicate="intersects").tolist()):
+                if buffered[idx].covers(pt):
+                    ent["building"] = buildings[idx]["bid"]
+                    break
 
     # ---- landmark anchors ----------------------------------------------------
     landmarks: list[dict] = []

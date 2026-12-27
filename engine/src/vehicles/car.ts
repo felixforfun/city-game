@@ -40,6 +40,17 @@ const BRAKE_UNITS_PER_G = 6.6;
 const PARK_DAMP = 0.2;
 const clamp = (x: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, x));
 
+export interface CrashEvent {
+  /** Kinetic energy absorbed by the collision (J). */
+  energyJ: number;
+  /** Change in speed magnitude across the impact (m/s). */
+  dvMs: number;
+  /** 0..1 cue strength for audio/effects. */
+  severity: number;
+  /** Health points lost (0 when already dead or below threshold). */
+  healthLost: number;
+}
+
 export interface WheelInfo {
   inContact: boolean;
   suspensionLength: number;
@@ -67,6 +78,10 @@ export class Car implements VehicleController {
   private groundQuery: GroundQuery | null = null;
   private voidY = -25;
   private disposed = false;
+  private preStepVel: V3 = [0, 0, 0];
+  private pendingCrashes: CrashEvent[] = [];
+  /** 0..1 locked-rear handbrake skid intensity (audio + tyre marks). */
+  private handbrakeSkid = 0;
 
   constructor(
     private readonly world: RAPIER.World,
@@ -141,6 +156,7 @@ export class Car implements VehicleController {
     });
     this.steerAngle = 0;
     this.health = 100;
+    this.handbrakeSkid = 0;
     this.lastSafe = { p: { ...at }, headingDeg };
   }
 
@@ -267,18 +283,41 @@ export class Car implements VehicleController {
 
     this.ctl.updateVehicle(dt, undefined, this.rayGroups, (c) => c.handle !== this.chassis.handle);
 
+    // Locked rear wheels under a rolling handbrake produce the squeal and
+    // rubber marks. Standstill handbrake use is a silent parking brake.
+    this.handbrakeSkid = 0;
+    if (inp.handbrake) {
+      const rearGrounded = d.wheels.positions.some(
+        (_, i) => !d.wheels.front.includes(i) && this.ctl.wheelIsInContact(i),
+      );
+      const lv = this.body.linvel();
+      const groundSpeed = Math.hypot(lv.x, lv.z);
+      if (rearGrounded && groundSpeed >= PARK_SPEED) {
+        this.handbrakeSkid = clamp(0.2 + (groundSpeed - PARK_SPEED) / 10, 0, 1);
+      }
+    }
+
     // Parking lock: Rapier's wheel brake saturates and leaves a slow creep on
     // slopes (measured 0.04 m/s on 20 %), so at standstill the handbrake also
-    // damps the chassis, like static friction.
+    // damps the chassis, like static friction. Only x/z are damped: updateVehicle
+    // has already applied the suspension's vertical impulse to linvel, and
+    // overwriting y with the pre-update velocity makes the car sink onto its
+    // chassis until its springs bottom out.
     if (inp.handbrake && Math.abs(fwd) < PARK_SPEED && speed < PARK_SPEED && this.groundedCount() >= 3 && thr <= 0) {
-      this.body.setLinvel({ x: v.x * PARK_DAMP, y: v.y, z: v.z * PARK_DAMP }, true);
+      const cur = this.body.linvel();
+      this.body.setLinvel({ x: cur.x * PARK_DAMP, y: cur.y, z: cur.z * PARK_DAMP }, true);
     }
 
     // --- flip recovery and safety --------------------------------------
     if (u[1] < 0.2 && this.groundedCount() <= 1) this.flippedFor += dt; else this.flippedFor = 0;
     if (d.assists.autoRightSeconds > 0 && this.flippedFor >= d.assists.autoRightSeconds) this.right();
     this.updateSafety(dt);
+    const lv = this.body.linvel();
+    this.preStepVel = [lv.x, lv.y, lv.z];
   }
+
+  /** 0..1 intensity of the rolling handbrake skid (0 when parked/off). */
+  handbrakeSkidLevel(): number { return this.handbrakeSkid; }
 
   /** Upright the car in place (auto-right after a flip, or the R key). */
   right(): void {
@@ -290,6 +329,7 @@ export class Car implements VehicleController {
     this.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
     this.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
     this.flippedFor = 0;
+    this.handbrakeSkid = 0;
   }
 
   private respawnSafe(): void {
@@ -301,6 +341,7 @@ export class Car implements VehicleController {
     this.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
     this.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
     this.steerAngle = 0;
+    this.handbrakeSkid = 0;
   }
 
   /** Card step 6: record a safe spot every 2 s while grounded; teleport back
@@ -320,22 +361,61 @@ export class Car implements VehicleController {
     }
   }
 
-  /** Drain contact-force events from the step queue and apply damage. */
-  applyContactForces(queue: RAPIER.EventQueue, dt: number): void {
+  /** Drain contact-force events from the step queue and convert each impact
+   * into collision damage from the velocity change over the physics step.
+   * Contact force × dt badly under-counted short, hard impacts (a 100 km/h
+   * frontal hit only cost ~3 health); kinetic energy scales with v², matching
+   * how crashes actually feel. */
+  applyContactForces(queue: RAPIER.EventQueue, _dt: number): void {
     const handle = this.chassis.handle;
     queue.drainContactForceEvents((ev) => {
       if (ev.collider1() !== handle && ev.collider2() !== handle) return;
-      this.damage((ev.totalForceMagnitude() - this.def.damage.thresholdN) * dt);
+      const v = this.body.linvel();
+      const dvx = v.x - this.preStepVel[0];
+      const dvy = v.y - this.preStepVel[1];
+      const dvz = v.z - this.preStepVel[2];
+      const dvMs = Math.hypot(dvx, dvy, dvz);
+      this.impactEnergy(0.5 * this.def.mass * dvMs * dvMs);
     });
   }
 
-  /** Impulse-style damage in N·s above the threshold. */
+  /** Apply collision damage for a given absorbed impact energy in joules.
+   * Returns health lost and queues a crash cue for audio/visual feedback. */
+  impactEnergy(energyJ: number): number {
+    if (!Number.isFinite(energyJ) || energyJ <= 0) return 0;
+    const d = this.def.damage;
+    const perHealth = d.joulesPerHealth ?? 8 * this.def.mass;
+    const minEnergy = d.minImpactEnergyJ ?? this.def.mass;
+    if (energyJ <= minEnergy) return 0;
+    const nominal = (energyJ - minEnergy) / perHealth;
+    const before = this.health;
+    this.health = Math.max(0, this.health - nominal);
+    const healthLost = before - this.health;
+    if (healthLost > 0.05 || nominal > 0.05) {
+      const dvMs = Math.sqrt((2 * energyJ) / this.def.mass);
+      const severity = clamp(nominal / 40, 0.12, 1);
+      this.pendingCrashes.push({ energyJ, dvMs, severity, healthLost });
+    }
+    return healthLost;
+  }
+
+  /** Drain queued crash cues (one per damaging impact). */
+  consumeCrashEvents(): CrashEvent[] {
+    const out = this.pendingCrashes;
+    this.pendingCrashes = [];
+    return out;
+  }
+
+  /** Impulse-style damage in N·s above the threshold (legacy callers/tests). */
   damage(impulseNs: number): void {
     if (impulseNs <= 0) return;
     this.health = Math.max(0, this.health - impulseNs / this.def.damage.impulsePerHealth);
   }
 
-  repair(): void { this.health = 100; }
+  repair(): void {
+    this.health = 100;
+    this.pendingCrashes.length = 0;
+  }
 
   private groundedCount(): number {
     let c = 0;

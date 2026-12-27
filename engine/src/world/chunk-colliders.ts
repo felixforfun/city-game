@@ -7,7 +7,9 @@
 import * as THREE from "three";
 import RAPIER from "@dimforge/rapier3d-compat";
 
+import type { Car } from "../vehicles/car";
 import type { CityPack } from "./city-pack";
+import { GROUP_BITS } from "./physics-world";
 import { decodeTerrain, sampleHeight, type TerrainMeta } from "./terrain";
 
 /** Take every k-th heightfield point for the collider. Full resolution is
@@ -64,27 +66,77 @@ const PROP_SHAPES: Record<string, { kind: "cylinder" | "cuboid"; a: number; b: n
   tree: { kind: "cylinder", a: 0.3, b: 0.3, h: 4.3 },
   lamp_street: { kind: "cylinder", a: 0.25, b: 0.25, h: 4.7 },
   bench: { kind: "cuboid", a: 0.9, b: 0.3, h: 0.52 },
+  fountain: { kind: "cylinder", a: 1.45, b: 1.45, h: 0.6 },
+  cafe_umbrella: { kind: "cylinder", a: 0.36, b: 0.36, h: 2.3 },
 };
 
-/** Wall/roof/bridge/pier meshes from a loaded chunk GLB scene. */
+/** Wall/roof/road/sidewalk/plaza/bridge/pier meshes from a loaded chunk GLB
+ * scene. Road surfaces sit ~5 cm above the terrain collider, so vehicles and
+ * the player must stand on the visible mesh instead of the terrain below it. */
 export function collectColliderMeshes(root: THREE.Object3D): THREE.Mesh[] {
   const meshes: THREE.Mesh[] = [];
   root.traverse((child) => {
     const mesh = child as THREE.Mesh;
-    if (mesh.isMesh && /^(walls|roofs|bridges|piers)/.test(mesh.name)) {
+    if (mesh.isMesh && /^(walls|roofs|roads|sidewalks|plazas|bridges|piers)/.test(mesh.name)) {
       meshes.push(mesh);
     }
   });
   return meshes;
 }
 
+/** Street-lamp knockdown tuning. Upright lamp colliders exclude vehicles so
+ * a car is not stopped dead by a thin pole; a moving car footprint knocks
+ * the lamp into a dynamic body that tips over and settles on the ground. */
+export const LAMP_KNOCK_MIN_SPEED = 1.2;
+export const LAMP_KNOCK_MASS = 55;
+const LAMP_KNOCK_RADIUS = 0.16;
+const LAMP_HIT_MARGIN = 0.25;
+
+export interface LampKnockFootprint {
+  /** Chassis centre (world frame). */
+  x: number;
+  y: number;
+  z: number;
+  forwardX: number;
+  forwardZ: number;
+  rightX: number;
+  rightZ: number;
+  halfWidth: number;
+  halfLength: number;
+  vx: number;
+  vz: number;
+  speed: number;
+}
+
+interface LampRecord {
+  chunkId: string;
+  /** Index within the chunk's props.json `lamp_street` array. */
+  index: number;
+  x: number;
+  y: number;
+  z: number;
+  height: number;
+  yawDeg: number;
+  body: RAPIER.RigidBody;
+  /** Position of `body` in the chunk entry's cleanup list. */
+  bodyIndex: number;
+  knocked: boolean;
+}
+
 interface ChunkColliderEntry {
   bodies: RAPIER.RigidBody[];
   terrain?: TerrainColliderData;
+  lamps: LampRecord[];
+}
+
+interface StaticColliderEntry {
+  bodies: RAPIER.RigidBody[];
 }
 
 export class ChunkColliders {
   private readonly chunks = new Map<string, ChunkColliderEntry>();
+  private readonly statics = new Map<string, StaticColliderEntry>();
+  private readonly knockedLamps = new Set<LampRecord>();
   private readonly decimate: number;
 
   constructor(
@@ -103,7 +155,7 @@ export class ChunkColliders {
   ): number {
     if (this.chunks.has(id)) return 0;
     const bodies: RAPIER.RigidBody[] = [];
-    const entry: ChunkColliderEntry = { bodies };
+    const entry: ChunkColliderEntry = { bodies, lamps: [] };
     if (terrain) {
       const body = this.terrainBody(terrain);
       if (body) {
@@ -126,19 +178,61 @@ export class ChunkColliders {
     }
     for (const [name, instances] of Object.entries(terrain?.props ?? {})) {
       const shape = PROP_SHAPES[name];
-      if (!shape) continue;
-      for (const inst of instances) {
-        const [px = 0, py = 0, pz = 0] = inst;
+      const isWall = name === "wall";
+      if (!shape && !isWall) continue;
+      for (let index = 0; index < instances.length; index++) {
+        const inst = instances[index]!;
+        const [px = 0, py = 0, pz = 0, rotDeg = 0] = inst;
+        const yaw = (rotDeg * Math.PI) / 180;
+        const quat = { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) };
+        if (isWall) {
+          // props.json wall row: [x, y, z, rotDeg, length, height?]
+          const length = Math.max(0.3, inst[4] ?? 1);
+          const height = Math.max(0.8, typeof inst[5] === "number" ? inst[5] : 2.4);
+          const body = this.world.createRigidBody(
+            RAPIER.RigidBodyDesc.fixed()
+              .setTranslation(px, py + height / 2, pz)
+              .setRotation(quat),
+          );
+          body.userData = { kind: "prop", chunk: id, name };
+          this.world.createCollider(
+            RAPIER.ColliderDesc.cuboid(length / 2, height / 2, 0.17)
+              .setCollisionGroups(this.groups),
+            body,
+          );
+          bodies.push(body);
+          continue;
+        }
+        const sh = shape!;
         // props.json stores the visual ground point at py; the collider
         // shapes are centred, so lift them by half their height.
         const body = this.world.createRigidBody(
-          RAPIER.RigidBodyDesc.fixed().setTranslation(px, py + shape.h / 2, pz),
+          RAPIER.RigidBodyDesc.fixed()
+            .setTranslation(px, py + sh.h / 2, pz)
+            .setRotation(quat),
         );
         body.userData = { kind: "prop", chunk: id, name };
-        const desc = shape.kind === "cylinder"
-          ? RAPIER.ColliderDesc.cylinder(shape.h / 2, shape.a)
-          : RAPIER.ColliderDesc.cuboid(shape.a, shape.h / 2, shape.b);
-        this.world.createCollider(desc.setCollisionGroups(this.groups), body);
+        const desc = sh.kind === "cylinder"
+          ? RAPIER.ColliderDesc.cylinder(sh.h / 2, sh.a)
+          : RAPIER.ColliderDesc.cuboid(sh.a, sh.h / 2, sh.b);
+        const propGroups = name === "lamp_street"
+          ? this.lampFixedGroups()
+          : this.groups;
+        this.world.createCollider(desc.setCollisionGroups(propGroups), body);
+        if (name === "lamp_street") {
+          entry.lamps.push({
+            chunkId: id,
+            index,
+            x: px,
+            y: py,
+            z: pz,
+            height: sh.h,
+            yawDeg: rotDeg,
+            body,
+            bodyIndex: bodies.length,
+            knocked: false,
+          });
+        }
         bodies.push(body);
       }
     }
@@ -146,11 +240,174 @@ export class ChunkColliders {
     return bodies.length;
   }
 
+  /** Add world-space static meshes that stay loaded independently of
+   * streamed chunks (external landmark models). Idempotent per key. */
+  addStatic(id: string, meshes: THREE.Mesh[]): number {
+    if (this.statics.has(id)) return 0;
+    for (const mesh of meshes) mesh.updateWorldMatrix(true, true);
+    const bodies: RAPIER.RigidBody[] = [];
+    for (const mesh of meshes) {
+      const tri = trimeshFromMesh(mesh);
+      if (!tri) continue;
+      const body = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+      body.userData = { kind: "mesh", chunk: id, name: mesh.name };
+      this.world.createCollider(
+        RAPIER.ColliderDesc.trimesh(tri.verts, tri.idx, RAPIER.TriMeshFlags.FIX_INTERNAL_EDGES)
+          .setCollisionGroups(this.groups),
+        body,
+      );
+      bodies.push(body);
+    }
+    if (bodies.length) this.statics.set(id, { bodies });
+    return bodies.length;
+  }
+
+  removeStatic(id: string): void {
+    const entry = this.statics.get(id);
+    if (!entry) return;
+    for (const body of entry.bodies) this.world.removeRigidBody(body);
+    this.statics.delete(id);
+  }
+
   remove(id: string): void {
     const entry = this.chunks.get(id);
     if (!entry) return;
+    for (const lamp of entry.lamps) this.knockedLamps.delete(lamp);
     for (const body of entry.bodies) this.world.removeRigidBody(body);
     this.chunks.delete(id);
+  }
+
+  /** Upright lamp colliders keep world/player/cargo contacts but exclude
+   * vehicles: the knock sweep topples them instead of stopping the car. */
+  private lampFixedGroups(): number {
+    const memberships = this.groups & 0xffff0000;
+    const filter = (this.groups & 0xffff) & ~GROUP_BITS.vehicles;
+    return memberships | filter;
+  }
+
+  /** Knock over every upright lamp within a moving vehicle footprint.
+   * Returns how many lamps were toppled this call. */
+  knockLampsInFootprint(fp: LampKnockFootprint): number {
+    if (!Number.isFinite(fp.speed) || fp.speed < LAMP_KNOCK_MIN_SPEED) return 0;
+    const vlen = Math.hypot(fp.vx, fp.vz);
+    let dirX = fp.forwardX;
+    let dirZ = fp.forwardZ;
+    if (vlen > 0.05) { dirX = fp.vx / vlen; dirZ = fp.vz / vlen; }
+    const dlen = Math.hypot(dirX, dirZ) || 1;
+    dirX /= dlen;
+    dirZ /= dlen;
+    let count = 0;
+    for (const entry of this.chunks.values()) {
+      for (const lamp of entry.lamps) {
+        if (lamp.knocked) continue;
+        const dx = lamp.x - fp.x;
+        const dz = lamp.z - fp.z;
+        if (Math.abs(dx * fp.rightX + dz * fp.rightZ) >
+            fp.halfWidth + LAMP_HIT_MARGIN) continue;
+        if (Math.abs(dx * fp.forwardX + dz * fp.forwardZ) >
+            fp.halfLength + LAMP_HIT_MARGIN) continue;
+        const dy = lamp.y - fp.y;
+        if (dy > 2.5 || dy < -3.5) continue;
+        if (this.knockLamp(lamp, dirX, dirZ, fp.speed)) count++;
+      }
+    }
+    return count;
+  }
+
+  /** Convenience hook for the fixed step: test every physical car. */
+  knockLampsForCars(cars: readonly Car[]): number {
+    let count = 0;
+    for (const car of cars) {
+      const lv = car.body.linvel();
+      const speed = Math.hypot(lv.x, lv.z);
+      if (speed < LAMP_KNOCK_MIN_SPEED) continue;
+      const t = car.body.translation();
+      const a = car.axes();
+      const [hx, , hz] = car.def.chassis.halfExtents;
+      const [ox, , oz] = car.def.chassis.offset;
+      const cx = t.x + a.right[0] * ox - a.forward[0] * oz;
+      const cz = t.z + a.right[2] * ox - a.forward[2] * oz;
+      const fl = Math.hypot(a.forward[0], a.forward[2]) || 1;
+      const rl = Math.hypot(a.right[0], a.right[2]) || 1;
+      count += this.knockLampsInFootprint({
+        x: cx, y: t.y, z: cz,
+        forwardX: a.forward[0] / fl, forwardZ: a.forward[2] / fl,
+        rightX: a.right[0] / rl, rightZ: a.right[2] / rl,
+        halfWidth: hx, halfLength: hz,
+        vx: lv.x, vz: lv.z, speed,
+      });
+    }
+    return count;
+  }
+
+  private knockLamp(
+    lamp: LampRecord, dirX: number, dirZ: number, speed: number,
+  ): boolean {
+    if (lamp.knocked) return false;
+    const entry = this.chunks.get(lamp.chunkId);
+    if (!entry) return false;
+    this.world.removeRigidBody(lamp.body);
+    const yaw = (lamp.yawDeg * Math.PI) / 180;
+    const quat = { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) };
+    const centerY = lamp.y + lamp.height / 2;
+    const body = this.world.createRigidBody(
+      RAPIER.RigidBodyDesc.dynamic()
+        .setTranslation(lamp.x, centerY, lamp.z)
+        .setRotation(quat)
+        .setLinearDamping(0.1)
+        .setAngularDamping(0.3)
+        .setCanSleep(true)
+        .setCcdEnabled(true),
+    );
+    body.userData = {
+      kind: "prop", chunk: lamp.chunkId, name: "lamp_street", knocked: true,
+    };
+    this.world.createCollider(
+      RAPIER.ColliderDesc.cylinder(lamp.height / 2, LAMP_KNOCK_RADIUS)
+        .setMass(LAMP_KNOCK_MASS)
+        .setFriction(0.7)
+        .setRestitution(0.05)
+        .setCollisionGroups(this.groups),
+      body,
+    );
+    entry.bodies[lamp.bodyIndex] = body;
+    lamp.body = body;
+    lamp.knocked = true;
+    this.knockedLamps.add(lamp);
+    const impulse = Math.min(650, Math.max(90, LAMP_KNOCK_MASS * 0.5 * speed));
+    body.applyImpulseAtPoint(
+      { x: dirX * impulse, y: 0, z: dirZ * impulse },
+      { x: lamp.x, y: lamp.y + lamp.height * 0.9, z: lamp.z },
+      true,
+    );
+    return true;
+  }
+
+  /** Per-frame visual sync for toppled lamps. The callback receives the
+   * geometric ground origin (matching the original instance transform) and
+   * the body orientation. */
+  syncKnockedLamps(
+    cb: (
+      chunkId: string,
+      index: number,
+      pos: { x: number; y: number; z: number },
+      quat: { x: number; y: number; z: number; w: number },
+    ) => void,
+  ): void {
+    for (const lamp of this.knockedLamps) {
+      const t = lamp.body.translation();
+      const q = lamp.body.rotation();
+      const half = lamp.height / 2;
+      const rx = 2 * half * (q.x * q.y - q.w * q.z);
+      const ry = half * (1 - 2 * (q.x * q.x + q.z * q.z));
+      const rz = 2 * half * (q.w * q.x + q.y * q.z);
+      cb(
+        lamp.chunkId,
+        lamp.index,
+        { x: t.x - rx, y: t.y - ry, z: t.z - rz },
+        { x: q.x, y: q.y, z: q.z, w: q.w },
+      );
+    }
   }
 
   /** Bilinear terrain height under (x, z) from the nearest loaded chunk. */

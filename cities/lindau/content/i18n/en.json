@@ -51,5 +51,12 @@
   "hud.activity.restart": "Restart",
   "hud.activity.quit": "Quit",
   "hud.activity.kmh": "km/h",
-  "hud.activity.deliver": "Deliver"
+  "hud.activity.deliver": "Deliver",
+  "world.spawn.bayerischer_hof": "Bayerischer Hof – station",
+  "lm.lm_bayerischer_hof.blurb": "The Bayerischer Hof has welcomed guests on the harbourfront since the 19th century, with its cream facade, red tile roof and roof flags.",
+  "lm.lm_reutemann.blurb": "Hotel Reutemann and Seegarten form a salmon-coloured harbourfront ensemble with balconies over the lake promenade.",
+  "lm.lm_helvetia.blurb": "Hotel Helvetia is a tall yellow old-town house beside the harbour, with a balcony above the café terrace.",
+  "lm.lm_lindauer_hof.blurb": "The Lindauer Hof is the red-orange landmark hotel on Dammgasse, crowned by a steep tiled roof and flags.",
+  "lm.lm_inselhalle.blurb": "The Inselhalle is the island's large conference and events centre, distinguished by its folded copper roof, glazed ground-floor level and broad forecourt.",
+  "lm.lm_inselbahnhof.blurb": "The Inselbahnhof is the island's grand reception building, with long wings, steep tiled roofs and a tall glazed entrance hall facing Bahnhofplatz."
 }

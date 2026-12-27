@@ -96,6 +96,13 @@ def validate_city(city_dir: Path) -> tuple[list[Error], int]:
         ids = ids_from(data, "assets")
         check_duplicates(ids, path, "assets.id", errors)
         data_sets["asset"].update(ids)
+    # Engine-side assets (models/audio/textures shipped under engine/assets)
+    # are declared once in the engine ledger; city content may reference them.
+    engine_ledger = ROOT / "engine" / "assets" / "ledger.json"
+    if engine_ledger.is_file() and engine_ledger.resolve() != (city_dir / "ledger.json").resolve():
+        engine_data = load_data(engine_ledger, [])
+        if isinstance(engine_data, dict):
+            data_sets["asset"].update(ids_from(engine_data, "assets"))
     for path, data in by_schema("world"):
         if not isinstance(data, dict):
             continue
@@ -186,6 +193,11 @@ def validate_city(city_dir: Path) -> tuple[list[Error], int]:
                 if isinstance(node.get("district"), str):
                     check_id("district", node["district"], path, jp(node_path, "district"))
 
+        if schema_name == "world" and isinstance(data, dict):
+            if isinstance(data.get("default_spawn"), str):
+                check_id("spawn", data["default_spawn"], path, "default_spawn")
+            if isinstance(data.get("default_vehicle_spot"), str):
+                check_id("vehicle_spot", data["default_vehicle_spot"], path, "default_vehicle_spot")
         if schema_name == "city" and isinstance(data, dict):
             for wb_idx, water in enumerate(data.get("water_bodies", []) or []):
                 if not isinstance(water, dict):

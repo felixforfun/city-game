@@ -27,6 +27,8 @@ export class VehicleSystem {
   readonly cars: Car[] = [];
   readonly queue = new RAPIER.EventQueue(true);
   driven: Car | null = null;
+  /** Parking brake engaged on entry / spawn; released by throttle or brake. */
+  private parkingBrake = false;
   private readonly capsule = new RAPIER.Capsule(CAPSULE_HALF_HEIGHT, CAPSULE_RADIUS);
 
   constructor(
@@ -39,6 +41,16 @@ export class VehicleSystem {
   add(car: Car): Car {
     this.cars.push(car);
     return car;
+  }
+
+  /** Remove and dispose a car that is not being driven. */
+  remove(car: Car): boolean {
+    if (car === this.driven) return false;
+    const i = this.cars.indexOf(car);
+    if (i < 0) return false;
+    this.cars.splice(i, 1);
+    car.dispose();
+    return true;
   }
 
   nearest(p: { x: number; y: number; z: number }, maxDist = ENTER_RANGE_M): Car | null {
@@ -59,7 +71,8 @@ export class VehicleSystem {
     if (!car) return null;
     this.driven = car;
     this.player.body.setEnabled(false);
-    car.setInput({ throttle: 0, brake: 0, steer: 0, handbrake: false });
+    this.parkingBrake = true;
+    car.setInput({ throttle: 0, brake: 0, steer: 0, handbrake: true });
     return car;
   }
 
@@ -111,14 +124,23 @@ export class VehicleSystem {
     const at = spot ?? { x: seat.x, y: seat.y + 1.2, z: seat.z };
     this.player.body.setEnabled(true);
     this.player.spawn(at.x, at.y, at.z);
-    car.setInput({ throttle: 0, brake: 0, steer: 0, handbrake: false });
+    // Leaving a car parks it: keep the handbrake on so it stays put.
+    car.setInput({ throttle: 0, brake: 0, steer: 0, handbrake: true });
+    this.parkingBrake = false;
     this.driven = null;
     return true;
   }
 
   /** One fixed step: drive input → car forces → world step → damage. */
   step(dt: number, controls?: DriverControls): void {
-    if (this.driven && controls) this.driven.setInput(driverInput(controls));
+    if (this.driven && controls) {
+      const wantsDrive = Math.abs(controls.moveY) > 0.05;
+      if (this.parkingBrake && wantsDrive) this.parkingBrake = false;
+      this.driven.setInput({
+        ...driverInput(controls),
+        handbrake: controls.jump || this.parkingBrake,
+      });
+    }
     for (const c of this.cars) c.update(dt);
     this.world.step(this.queue);
     for (const c of this.cars) c.applyContactForces(this.queue, dt);

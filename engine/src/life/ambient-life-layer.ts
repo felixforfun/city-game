@@ -12,6 +12,7 @@ import {
   type PedCharacterRenderer,
 } from "./life-model-renderer";
 import type { LifeModels } from "./models";
+import type { LivelinessHotspot } from "./liveliness";
 import type { TrafficSim } from "./traffic-sim";
 import type { PedestrianSim } from "./pedestrian-sim";
 import {
@@ -54,9 +55,9 @@ const _part = new THREE.Matrix4();
 const _p = new THREE.Vector3();
 const _s = new THREE.Vector3();
 const _q = new THREE.Quaternion();
+const _e = new THREE.Euler();
 const _c = new THREE.Color();
 const X_AXIS = new THREE.Vector3(1, 0, 0);
-const Y_AXIS = new THREE.Vector3(0, 1, 0);
 
 function composePart(
   out: THREE.Matrix4,
@@ -77,9 +78,12 @@ function baseMatrix(
   x: number, y: number, z: number,
   heading: number,
   scale = 1,
+  roll = 0,
+  pitch = 0,
 ): THREE.Matrix4 {
   _p.set(x, y, z);
-  _q.setFromAxisAngle(Y_AXIS, heading);
+  _e.set(roll, heading, pitch, "YXZ");
+  _q.setFromEuler(_e);
   _s.set(scale, scale, scale);
   return out.compose(_p, _q, _s);
 }
@@ -121,6 +125,8 @@ export class AmbientLifeLayer {
     private readonly pedestrians: PedestrianSim,
     private readonly heightAt: (x: number, z: number) => number | null,
     models?: LifeModels,
+    readonly hotspots: readonly LivelinessHotspot[] = [],
+    seed?: number,
   ) {
     this.group.name = "ambient-life";
     this.material = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.78, metalness: 0.05 });
@@ -171,9 +177,9 @@ export class AmbientLifeLayer {
     }
 
     const pedCount = pedestrians.pedestrians.length;
-    if ((models?.characters.length ?? 0) > 0) {
+    if (models && ((models.characters.length ?? 0) > 0 || models.krampus)) {
       this.pedCharacterRenderer = createPedCharacterRenderer(
-        pedestrians.pedestrians, models!.characters,
+        pedestrians.pedestrians, models!.characters, models!.krampus, seed,
       );
       this.addModelGroup(this.pedCharacterRenderer.group);
     } else if (pedCount > 0) {
@@ -246,7 +252,9 @@ export class AmbientLifeLayer {
       const y = gy ?? 0;
       const show = gy !== null;
       if (show) visible++;
-      const base = baseMatrix(_base, car.x, y, car.z, car.heading);
+      const base = baseMatrix(
+        _base, car.x, y, car.z, car.heading, 1, car.roll ?? 0, car.pitch ?? 0,
+      );
       if (!show) base.makeScale(0, 0, 0);
       const bodyH = d.bodyH;
       const cabinBottom = d.bodyY + bodyH;
@@ -309,7 +317,10 @@ export class AmbientLifeLayer {
       const gy = this.heightAt(p.x, p.z);
       const show = gy !== null;
       if (show) visible++;
-      const base = baseMatrix(_base, p.x, gy ?? 0, p.z, p.heading, p.scale);
+      const base = baseMatrix(
+        _base, p.x, (gy ?? 0) + (p.yOffset ?? 0), p.z,
+        p.heading, p.scale, 0, p.lean ?? 0,
+      );
       if (!show) base.makeScale(0, 0, 0);
       const amp = p.moving ? Math.min(1, p.speed / 1.3) : 0;
       const swing = Math.sin(p.phase) * 0.55 * amp;

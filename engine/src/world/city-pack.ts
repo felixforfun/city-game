@@ -81,6 +81,8 @@ export async function loadCityPack(
 
   const contentFiles = opts.contentFiles ?? [
     "world.json",
+    "liveliness.json",
+    "harbor.json",
     "facts.json",
     "landmarks.json",
     "collectibles.json",

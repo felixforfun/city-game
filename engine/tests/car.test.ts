@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { VEHICLE_DEFS } from "../src/vehicles/vehicle-catalog";
 import { sampleCurve } from "../src/vehicles/vehicle-def";
 import { CAR, DT, KMH, makeRig, settle } from "./helpers/vehicle-rig";
 
@@ -14,6 +15,27 @@ describe("A3.4 car_compact — card test table", () => {
     rig.step(600);
     const p1 = rig.car.state().position;
     expect(Math.hypot(p1.x - p0.x, p1.z - p0.z)).toBeLessThan(0.05);
+  });
+
+  it("parking handbrake holds every vehicle on its suspension, not on its chassis floor", async () => {
+    for (const [id, def] of Object.entries(VEHICLE_DEFS)) {
+      const free = await makeRig({ def });
+      settle(free, 2);
+      const parked = await makeRig({ def });
+      parked.car.setInput({ handbrake: true });
+      settle(parked, 2);
+      const yFree = free.car.body.translation().y;
+      const yParked = parked.car.body.translation().y;
+      expect(yParked, id).toBeCloseTo(yFree, 3);
+      // Negative control: damping the pre-update linvel.y wiped the suspension
+      // impulse and left the chassis floor touching the ground (clearance ≈ 0).
+      const clearance = yParked + def.chassis.offset[1] - def.chassis.halfExtents[1];
+      expect(clearance, id).toBeGreaterThan(0.05);
+      for (const w of parked.car.wheels()) {
+        expect(w.inContact, id).toBe(true);
+        expect(w.suspensionLength, id).toBeGreaterThan(0.05);
+      }
+    }
   });
 
   it("full throttle 0 → 100 km/h in the target window", async () => {
@@ -143,6 +165,31 @@ describe("A3.4 car_compact — card test table", () => {
     expect(s.upsideDown).toBe(false);
     expect(Math.abs(s.rollDeg)).toBeLessThan(15);
     expect(dyaw).toBeLessThan(15);
+  });
+
+  it("rolling handbrake reports skid intensity; parked and normal braking stay silent", async () => {
+    const moving = await makeRig();
+    settle(moving, 1);
+    moving.launch(15);
+    moving.car.setInput({ handbrake: true });
+    moving.step(2);
+    expect(moving.car.handbrakeSkidLevel()).toBeGreaterThan(0.4);
+
+    // Negative control: service braking without the handbrake does not lock
+    // the rear tyres and must not trigger squeal/marks.
+    const braking = await makeRig();
+    settle(braking, 1);
+    braking.launch(15);
+    braking.car.setInput({ brake: 1 });
+    braking.step(2);
+    expect(braking.car.handbrakeSkidLevel()).toBe(0);
+
+    // Negative control: the parking handbrake at standstill is silent.
+    const parked = await makeRig();
+    settle(parked, 1);
+    parked.car.setInput({ handbrake: true });
+    parked.step(120);
+    expect(parked.car.handbrakeSkidLevel()).toBe(0);
   });
 
   it("handbrake on a 20 % slope: creep < 0.1 m in 5 s (and it slides without it)", async () => {
@@ -290,6 +337,59 @@ describe("A3.4 car — behaviours", () => {
     expect(rig.car.damageLevel()).toBe("heavy_smoke");
     rig.car.health = 60;
     expect(rig.car.damageLevel()).toBe("light_smoke");
+  });
+
+  it("collision damage scales with kinetic energy and uses the halved (8 J/kg) tuning", async () => {
+    const rig = await makeRig();
+    const mass = rig.car.def.mass;
+    const e100 = 0.5 * mass * (100 * KMH) ** 2;
+    const e25 = 0.5 * mass * (25 * KMH) ** 2;
+    // Tuning contract: every vehicle absorbs 8 J per kg per health point
+    // (double the original 4 J/kg), with the same mass-based threshold.
+    for (const def of Object.values(VEHICLE_DEFS)) {
+      expect(def.damage.joulesPerHealth).toBe(8 * def.mass);
+      expect(def.damage.minImpactEnergyJ).toBe(def.mass);
+    }
+    // Below the threshold: no damage, no crash cue.
+    expect(rig.car.impactEnergy(400)).toBe(0);
+    expect(rig.car.consumeCrashEvents()).toHaveLength(0);
+    // A 100 km/h full frontal stop costs about half health now; a 25 km/h
+    // bump stays light.
+    const lost100 = rig.car.impactEnergy(e100);
+    expect(lost100).toBeCloseTo((e100 - mass) / (8 * mass), 6);
+    expect(lost100).toBeGreaterThan(45);
+    expect(lost100).toBeLessThan(52);
+    expect(rig.car.state().health).toBeGreaterThan(45);
+    expect(rig.car.state().health).toBeLessThan(55);
+    const events = rig.car.consumeCrashEvents();
+    expect(events).toHaveLength(1);
+    expect(events[0]!.severity).toBeGreaterThan(0.9);
+    expect(rig.car.consumeCrashEvents()).toHaveLength(0);
+    rig.car.repair();
+    const lost25 = rig.car.impactEnergy(e25);
+    expect(lost25).toBeGreaterThan(2);
+    expect(lost25).toBeLessThan(4);
+    // 100 km/h does far more than 16x the 25 km/h damage (energy ~ v²).
+    expect(lost100 / lost25).toBeGreaterThan(10);
+    rig.car.repair();
+    // Negative control: energy must not produce NaN/negative health.
+    rig.car.impactEnergy(Number.NaN);
+    rig.car.impactEnergy(-100);
+    expect(rig.car.state().health).toBe(100);
+  });
+
+  it("a physical 100 km/h wall hit loses substantial but not most health", async () => {
+    const rig = await makeRig();
+    rig.addBox(10, 3, 0.5, [0, 3, -70]);
+    settle(rig, 1);
+    rig.launch(100 * KMH);
+    let minHealth = 100;
+    for (let i = 0; i < 60 * 4; i++) {
+      rig.step();
+      minHealth = Math.min(minHealth, rig.car.state().health);
+    }
+    expect(minHealth).toBeGreaterThan(40);
+    expect(minHealth).toBeLessThan(72);
   });
 
   it("auto-rights after 2 s upside down", async () => {

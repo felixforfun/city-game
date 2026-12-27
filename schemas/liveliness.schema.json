@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12",
+  "$id": "liveliness.schema.json",
+  "title": "content/liveliness.json",
+  "type": "object",
+  "required": ["hotspots"],
+  "additionalProperties": false,
+  "$defs": {
+    "pos": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "performer": {
+      "type": "object",
+      "required": ["id", "kind", "pos"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^perf_[a-z0-9_]+$"},
+        "kind": {
+          "enum": ["living_statue", "musician", "painter"]
+        },
+        "pos": {"$ref": "#/$defs/pos"},
+        "heading_deg": {"type": "number", "minimum": 0, "exclusiveMaximum": 360},
+        "prop": {
+          "enum": ["none", "plinth", "guitar", "easel", "violin"]
+        }
+      }
+    },
+    "hotspot": {
+      "type": "object",
+      "required": ["id", "pos", "radius_m", "crowd"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^live_[a-z0-9_]+$"},
+        "label": {"type": "string"},
+        "pos": {"$ref": "#/$defs/pos"},
+        "radius_m": {"type": "number", "exclusiveMinimum": 4, "maximum": 200},
+        "crowd": {"type": "integer", "minimum": 0, "maximum": 80},
+        "ambience": {"enum": ["harbor", "square", "park"]},
+        "performers": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/performer"}
+        }
+      }
+    }
+  },
+  "properties": {
+    "hotspots": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/hotspot"}
+    }
+  }
+}

@@ -8,8 +8,11 @@ import {
 } from "../src/world/roads-material";
 import {
   buildBenchGeometry,
+  buildFountainGeometry,
   buildLampGeometry,
   buildTreeGeometry,
+  buildUmbrellaGeometry,
+  buildWallGeometry,
   PropsLayer,
 } from "../src/world/props-layer";
 import { createWaterMaterial, WaterLayer } from "../src/world/water-layer";
@@ -58,7 +61,9 @@ describe("A2.5-thin road materials", () => {
     const mats = createRoadMaterials();
     expect(mats.asphalt.name).toBe("road-asphalt");
     expect(mats.cobble.name).toBe("road-cobble");
+    expect(mats.paint.name).toBe("road-marking");
     expect(mats.asphalt).not.toBe(mats.cobble);
+    expect(mats.paint).not.toBe(mats.asphalt);
     expect(typeof mats.asphalt.onBeforeCompile).toBe("function");
   });
 
@@ -68,6 +73,7 @@ describe("A2.5-thin road materials", () => {
     root.add(
       meshNamed("roads"),
       meshNamed("roads_3"),
+      meshNamed("road_markings"),
       meshNamed("bridges"),
       meshNamed("sidewalks"),
       meshNamed("plazas_1"),
@@ -76,11 +82,14 @@ describe("A2.5-thin road materials", () => {
       meshNamed("roofs"),
       meshNamed("unrelated"),
     );
-    expect(assignRoadMaterials(root, mats)).toBe(6);
+    expect(assignRoadMaterials(root, mats)).toBe(7);
     const byName = (n: string) =>
       (root.getObjectByName(n) as THREE.Mesh).material === mats.asphalt;
     expect(byName("roads")).toBe(true);
     expect(byName("bridges")).toBe(true);
+    expect((root.getObjectByName("road_markings") as THREE.Mesh).material).toBe(
+      mats.paint,
+    );
     expect((root.getObjectByName("sidewalks") as THREE.Mesh).material).toBe(
       mats.cobble,
     );
@@ -109,12 +118,30 @@ describe("A2.7-thin prop geometries", () => {
       buildTreeGeometry(),
       buildLampGeometry(),
       buildBenchGeometry(),
+      buildWallGeometry(),
+      buildFountainGeometry(),
+      buildUmbrellaGeometry(),
     ]) {
       expect(g).toBeInstanceOf(THREE.BufferGeometry);
       g.computeBoundingBox();
       expect(g.boundingBox!.min.y).toBeGreaterThanOrEqual(-0.01);
       expect(g.boundingBox!.max.y).toBeGreaterThan(0.3);
     }
+  });
+
+  it("wall has white plaster + terracotta coping and fountain is a wall stele", () => {
+    const wall = buildWallGeometry();
+    wall.computeBoundingBox();
+    const wc = wall.getAttribute("color");
+    expect(wc).toBeTruthy();
+    expect(wall.boundingBox!.max.z).toBeGreaterThan(0.19); // coping overhang
+    const fountain = buildFountainGeometry();
+    fountain.computeBoundingBox();
+    // Stele is tall and shallow; benches spread wider than the basin.
+    expect(fountain.boundingBox!.max.y).toBeGreaterThan(2.2);
+    expect(fountain.boundingBox!.max.x - fountain.boundingBox!.min.x).toBeGreaterThan(3.2);
+    expect(fountain.boundingBox!.max.z).toBeGreaterThan(0.6);
+    expect(fountain.boundingBox!.min.z).toBeLessThan(-0.7);
   });
 });
 
@@ -157,6 +184,9 @@ describe("A2.7-thin PropsLayer instancing", () => {
               tree: [[1, 2, 3, 90, 1.2]],
               lamp_street: [[5, 2, 7, 0]],
               bench: [[9, 2, 1, 45]],
+              wall: [[10, 2, 4, 30, 5.5, 2.5]],
+              fountain: [[1, 2, 8, 0, 1]],
+              cafe_umbrella: [[3, 2, 8, 12, 1]],
               car_parked: [[0, 2, 0, 0]], // A2.7 full card
               unknown_type: [[0, 0, 0, 0]], // negative control
             },
@@ -170,8 +200,18 @@ describe("A2.7-thin PropsLayer instancing", () => {
       const scene = new THREE.Scene();
       const layer = new PropsLayer(packWith({}), scene);
       const added = await layer.add("c_0_0");
-      expect(added).toBe(3); // tree, lamp, bench — not car, not unknown
-      expect(layer.meshCount).toBe(3);
+      expect(added).toBe(6); // tree, lamp, bench, wall, fountain, umbrella
+      expect(layer.meshCount).toBe(6);
+      const wallMesh = scene.children.find(
+        (c) => c instanceof THREE.InstancedMesh && c.name === "props:wall",
+      ) as THREE.InstancedMesh | undefined;
+      expect(wallMesh).toBeTruthy();
+      const mat4 = new THREE.Matrix4();
+      wallMesh!.getMatrixAt(0, mat4);
+      const wallScale = new THREE.Vector3();
+      mat4.decompose(new THREE.Vector3(), new THREE.Quaternion(), wallScale);
+      expect(wallScale.x).toBeCloseTo(5.5);
+      expect(wallScale.y).toBeCloseTo(2.5);
       const tree = scene.children.find(
         (c) => c instanceof THREE.InstancedMesh,
       ) as THREE.InstancedMesh;
@@ -180,6 +220,62 @@ describe("A2.7-thin PropsLayer instancing", () => {
       expect(await layer.add("c_0_0")).toBe(0);
       layer.remove("c_0_0");
       expect(layer.meshCount).toBe(0);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+
+  it("applies knocked lamp transforms before and after the props chunk resolves", async () => {
+    const realFetch = globalThis.fetch;
+    globalThis.fetch = ((url: string | URL) => {
+      if (String(url).endsWith("props.json")) {
+        return Promise.resolve(new Response(JSON.stringify({
+          instances: { lamp_street: [[5, 2, 7, 0, 1]] },
+        })));
+      }
+      return Promise.resolve(new Response("{}", { status: 404 }));
+    }) as typeof fetch;
+    try {
+      const scene = new THREE.Scene();
+      const layer = new PropsLayer(packWith({}), scene);
+      const q1 = new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(1, 0, 0), Math.PI / 2,
+      );
+      layer.updateLamp("c_0_0", 0, { x: 5, y: 2, z: 7 },
+        { x: q1.x, y: q1.y, z: q1.z, w: q1.w });
+      expect(await layer.add("c_0_0")).toBe(1);
+      const lamp = scene.children.find(
+        (c) => c instanceof THREE.InstancedMesh && c.name === "props:lamp_street",
+      ) as THREE.InstancedMesh;
+      expect(lamp.frustumCulled).toBe(false);
+      const m = new THREE.Matrix4();
+      const p = new THREE.Vector3();
+      const q = new THREE.Quaternion();
+      lamp.getMatrixAt(0, m);
+      m.decompose(p, q, new THREE.Vector3());
+      expect(p.x).toBeCloseTo(5);
+      expect(p.y).toBeCloseTo(2);
+      expect(p.z).toBeCloseTo(7);
+      expect(q.angleTo(q1)).toBeLessThan(1e-3);
+
+      const q2 = new THREE.Quaternion().setFromAxisAngle(
+        new THREE.Vector3(0, 0, 1), Math.PI / 2,
+      );
+      layer.updateLamp("c_0_0", 0, { x: 6, y: 1, z: 8 },
+        { x: q2.x, y: q2.y, z: q2.z, w: q2.w });
+      lamp.getMatrixAt(0, m);
+      m.decompose(p, q, new THREE.Vector3());
+      expect(p.x).toBeCloseTo(6);
+      expect(p.z).toBeCloseTo(8);
+      expect(q.angleTo(q2)).toBeLessThan(1e-3);
+
+      // Negative control: an unknown instance index is stored harmlessly.
+      layer.updateLamp("c_0_0", 5, { x: 0, y: 0, z: 0 },
+        { x: 0, y: 0, z: 0, w: 1 });
+      lamp.getMatrixAt(0, m);
+      m.decompose(p, q, new THREE.Vector3());
+      expect(p.x).toBeCloseTo(6);
+      layer.remove("c_0_0");
     } finally {
       globalThis.fetch = realFetch;
     }
@@ -204,6 +300,7 @@ describe("A2.6-thin water", () => {
     const mat = createWaterMaterial({ skyColor: 0x88aacc });
     expect(mat.transparent).toBe(true);
     expect(mat.opacity).toBeLessThan(1);
+    expect(mat.side).toBe(THREE.DoubleSide);
     expect(typeof mat.onBeforeCompile).toBe("function");
   });
 

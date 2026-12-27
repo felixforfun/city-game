@@ -51,5 +51,12 @@
   "hud.activity.restart": "Nochmal",
   "hud.activity.quit": "Beenden",
   "hud.activity.kmh": "km/h",
-  "hud.activity.deliver": "Abliefern"
+  "hud.activity.deliver": "Abliefern",
+  "world.spawn.bayerischer_hof": "Bayerischer Hof – Bahnhof",
+  "lm.lm_bayerischer_hof.blurb": "Der Bayerische Hof prägt seit dem 19. Jahrhundert die Hafenpromenade mit heller Fassade, rotem Ziegeldach und Dachflaggen.",
+  "lm.lm_reutemann.blurb": "Hotel Reutemann und Seegarten bilden ein lachsfarbenes Ensemble an der Seepromenade mit Balkonen über dem Wasser.",
+  "lm.lm_helvetia.blurb": "Das Hotel Helvetia ist ein hohes gelbes Altstadthaus am Hafen mit Balkon über der Café-Terrasse.",
+  "lm.lm_lindauer_hof.blurb": "Der Lindauer Hof ist das rot-orange Hotel an der Dammgasse mit steilem Ziegeldach und Flaggen.",
+  "lm.lm_inselhalle.blurb": "Die Inselhalle ist das große Kongress- und Veranstaltungszentrum an der Insel mit markantem gefaltetem Kupferdach, verglaster Erdgeschossebene und vorgelagertem Platz.",
+  "lm.lm_inselbahnhof.blurb": "Der Inselbahnhof ist das repräsentative Empfangsgebäude der Insel mit langen Flügeln, steilen Ziegeldächern und einer großen verglasten Eingangshalle zur Bahnhofplatz-Seite."
 }

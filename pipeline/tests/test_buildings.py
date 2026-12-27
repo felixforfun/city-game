@@ -195,3 +195,94 @@ def test_lod2_bridge_structure_filter() -> None:
     assert _mostly_on_bridge(beside, corridor) is False
     assert _mostly_on_bridge(bridge_footprint, None) is False
     assert _bridge_corridor(type("L", (), {"highways": [], "railways": []})()) is None
+
+
+def test_semantic_kind_attribute(built) -> None:
+    """kind0 is written per vertex so chunk export can split by surface
+    semantics even for steep roofs (0=ground, 1=wall, 2=roof)."""
+    _city, _qa, npz, index = built
+    assert "kind0" in npz.files
+    n = len(npz["verts0"])
+    assert npz["kind0"].shape == (n,)
+    assert set(np.unique(npz["kind0"])) >= {1.0, 2.0}
+    entry, l0 = _building(npz, index, "FIXTURE_LOD2_0002")
+    kinds = npz["kind0"][l0["i0"]:l0["i0"] + l0["nverts"]]
+    tris = npz["tris0"][l0["it0"]:l0["it0"] + l0["ntris"]] - l0["i0"]
+    tri_kind = kinds[tris[:, 0]]
+    # every roof surface still classified as roof, walls as wall
+    norm = npz["norm0"][tris[:, 0]]
+    steep = tri_kind == 2.0
+    assert steep.any()
+    walls = tri_kind == 1.0
+    assert walls.any()
+    assert not np.any(np.abs(norm[walls, 1]) > 0.5)
+
+
+def test_sanitize_replaces_malformed_roof_and_keeps_clean_roof() -> None:
+    fp = Polygon([(-5, -4), (5, -4), (5, 4), (-5, 4)])   # 10 x 8 = 80 m²
+    ground = buildings._roof_surface(
+        [np.array([[-5, 0, -4], [5, 0, -4], [5, 0, 4], [-5, 0, 4]],
+                  dtype=float)], fp, 0.0)
+    vertical = buildings.Surface(
+        "roof", np.array([[0, 0, 0], [2, 0, 0], [2, 10, 0], [0, 10, 0]],
+                         dtype=float),
+        np.array([[0, 1, 2], [0, 2, 3]], dtype=np.uint32),
+        np.array([0.0, 0.0, 1.0]), 0.0)
+    # ground-level RoofSurface duplicate (flat, at base_y)
+    base_dup = buildings._roof_surface(
+        [np.array([[-5, 0.01, -4], [5, 0.01, -4], [5, 0.01, 4],
+                   [-5, 0.01, 4]], dtype=float)], fp, 0.0)
+    out = buildings.sanitize_building_surfaces(
+        [ground, vertical, base_dup], fp, 10.0, {"roof:shape": "pyramidal"}, {})
+    roofs = [s for s in out if s.kind == "roof"]
+    assert roofs, "malformed roof must be replaced, not left roofless"
+    all_v = np.concatenate([s.verts[s.tris] for s in roofs]).reshape(-1, 3)
+    assert all_v[:, 1].max() == pytest.approx(10.0, abs=0.01)
+    assert all_v[:, 1].min() > 4.0                 # raised eave, not base dup
+    for s in roofs:
+        tv, nn, _area = buildings._tri_frames(s.verts, s.tris)
+        assert np.all(nn[:, 1] > 0.08)             # no vertical roof dupes
+        assert tv[:, :, 1].min() > 0.5
+    # negative control: an already clean gable roof is kept as-is
+    clean_roof = buildings._replacement_roof(fp, 7.0, 10.0, "gabled")
+    kept = buildings.sanitize_building_surfaces(
+        list(clean_roof), fp, 10.0, {}, {})
+    assert [id(s) for s in kept] == [id(s) for s in clean_roof]
+
+
+def test_landmark_replace_accepts_external_glb_and_ignores_other_strategies(tmp_path):
+    from types import SimpleNamespace
+    from citycompiler.process.buildings import _landmark_replace
+
+    content = tmp_path / "content"
+    content.mkdir()
+    (content / "landmarks.json").write_text(json.dumps({"landmarks": [
+        {
+            "id": "lm_external",
+            "ref": {"osm": "w/123"},
+            "lod2_ids": ["DEBY_LOD2_1"],
+            "replaced_osm_ids": ["w/124", "w/125"],
+            "model": {"strategy": "external_glb", "glb": "models/landmarks/x.glb"},
+        },
+        {
+            "id": "lm_ignored_extra",
+            "replaced_osm_ids": ["w/999"],
+            "model": {"strategy": "procedural"},
+        },
+        {
+            "id": "lm_kit",
+            "ref": {"osm": "w/456"},
+            "lod2_ids": ["DEBY_LOD2_2"],
+            "model": {"strategy": "kit_replace"},
+        },
+        {
+            "id": "lm_procedural",
+            "ref": {"osm": "w/789"},
+            "lod2_ids": ["DEBY_LOD2_3"],
+            "model": {"strategy": "procedural"},
+        },
+    ]}))
+    replace, osm_ids = _landmark_replace(SimpleNamespace(dir=tmp_path))
+    assert replace == {"DEBY_LOD2_1": "lm_external", "DEBY_LOD2_2": "lm_kit"}
+    assert osm_ids == {"w/123", "w/124", "w/125", "w/456"}
+    assert "DEBY_LOD2_3" not in replace

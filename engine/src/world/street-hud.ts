@@ -68,8 +68,9 @@ export function installStreetHud(
   el.id = "street-hud";
   el.textContent = "";
   el.style.cssText =
-    "position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));" +
-    "transform:translateX(-50%);max-width:72vw;padding:3px 11px;" +
+    "position:fixed;right:max(10px,env(safe-area-inset-right));" +
+    "top:max(10px,env(safe-area-inset-top));" +
+    "max-width:min(42vw,220px);padding:3px 11px;" +
     "border-radius:999px;background:rgba(16,22,28,0.55);color:#fff;" +
     "font:500 13px/1.35 system-ui,sans-serif;letter-spacing:0.01em;" +
     "white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" +

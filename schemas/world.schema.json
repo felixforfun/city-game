@@ -5,6 +5,14 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "default_spawn": {
+      "type": "string",
+      "pattern": "^sp_[a-z0-9_]+$"
+    },
+    "default_vehicle_spot": {
+      "type": "string",
+      "pattern": "^vs_[a-z0-9_]+$"
+    },
     "spawns": {
       "type": "array",
       "items": {
@@ -258,6 +266,52 @@
           }
         },
         "additionalProperties": false
+      }
+    },
+    "panorama": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ridges": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "center_deg",
+              "span_deg",
+              "height_deg"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "center_deg": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 360
+              },
+              "span_deg": {
+                "type": "number",
+                "minimum": 5,
+                "maximum": 240
+              },
+              "height_deg": {
+                "type": "number",
+                "minimum": 0.2,
+                "maximum": 30
+              },
+              "seed": {
+                "type": "number"
+              },
+              "snow": {
+                "type": "boolean"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            }
+          }
+        }
       }
     }
   },

@@ -1,0 +1,185 @@
+{
+  "id": "cybertruck",
+  "class": "car",
+  "model": "models/cars/player_cybertruck.glb",
+  "mass": 3100,
+  "chassis": {
+    "halfExtents": [
+      1.18,
+      0.78,
+      2.8
+    ],
+    "offset": [
+      0,
+      0.25,
+      0
+    ],
+    "centerOfMass": [
+      0,
+      -0.2,
+      0
+    ]
+  },
+  "wheels": {
+    "positions": [
+      [
+        -0.8947,
+        0,
+        -1.8077
+      ],
+      [
+        0.8947,
+        0,
+        -1.8077
+      ],
+      [
+        -0.8947,
+        0,
+        1.8077
+      ],
+      [
+        0.8947,
+        0,
+        1.8077
+      ]
+    ],
+    "front": [
+      0,
+      1
+    ],
+    "driven": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "radius": 0.4377,
+    "suspensionRestLength": 0.42,
+    "maxSuspensionTravel": 0.35,
+    "suspensionStiffness": 38,
+    "compressionDamping": 4.0,
+    "relaxationDamping": 5.4,
+    "maxSuspensionForce": 160000,
+    "frictionSlipFront": 1.4,
+    "frictionSlipRear": 1.35,
+    "sideFrictionStiffness": 1.0,
+    "staticSagM": 0.0581
+  },
+  "steering": {
+    "maxAngleRad": 0.54,
+    "rateRadPerS": 2.8,
+    "speedSensitivity": 0.55,
+    "fullSensitivitySpeed": 30
+  },
+  "engine": {
+    "coastDecelG": 0.16,
+    "forceCurve": [
+      [
+        0,
+        26000
+      ],
+      [
+        10,
+        25000
+      ],
+      [
+        20,
+        22000
+      ],
+      [
+        30,
+        17500
+      ],
+      [
+        40,
+        11500
+      ],
+      [
+        50,
+        5500
+      ],
+      [
+        54,
+        1500
+      ],
+      [
+        56,
+        0
+      ]
+    ],
+    "reverseForce": 5200,
+    "reverseMaxSpeed": 8,
+    "handbrakeRearGrip": 0.35,
+    "topSpeedCap": 52,
+    "brakeDecelG": 1.0,
+    "handbrakeDecelG": 1.0
+  },
+  "aero": {
+    "dragK": 0.75,
+    "rollingResistance": 180,
+    "downforceK": 1.8
+  },
+  "assists": {
+    "yawDamping": 2200,
+    "antiRoll": 9000,
+    "autoRightSeconds": 2.2
+  },
+  "damage": {
+    "thresholdN": 75000,
+    "impulsePerHealth": 900,
+    "joulesPerHealth": 24800,
+    "minImpactEnergyJ": 3100,
+    "lightSmokeAt": 70,
+    "heavySmokeAt": 30,
+    "heavyPowerScale": 0.5
+  },
+  "seat": [
+    -0.42,
+    0.72,
+    -0.1
+  ],
+  "chaseCamera": {
+    "distanceMin": 6.0,
+    "distanceMax": 9.2,
+    "fovMin": 66,
+    "fovMax": 80
+  },
+  "audio": {
+    "idleHz": 72,
+    "pitchPerMs": 5.2,
+    "maxHz": 420,
+    "gainBase": 0.004,
+    "gainPerMs": 0.0022,
+    "gainMax": 0.065,
+    "mainWave": "sine",
+    "subWave": "sine",
+    "mainGain": 1.0,
+    "subGain": 0.5,
+    "harmGain": 0.1,
+    "fifthGain": 0.05,
+    "filterBase": 420,
+    "filterPerMs": 28,
+    "filterMax": 3200,
+    "sample": "ev-whine",
+    "samplePitchHz": 180,
+    "sampleMix": 0.92,
+    "ev": true
+  },
+  "tests": {
+    "zeroTo100s": [
+      3.5,
+      5.5
+    ],
+    "topSpeedKmh": [
+      170,
+      195
+    ],
+    "brake100mMax": 46,
+    "turnCircleM": [
+      11,
+      18
+    ],
+    "rollMaxDeg": 16,
+    "settleS": 2.2
+  }
+}

@@ -5,6 +5,14 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "default_spawn": {
+      "type": "string",
+      "pattern": "^sp_[a-z0-9_]+$"
+    },
+    "default_vehicle_spot": {
+      "type": "string",
+      "pattern": "^vs_[a-z0-9_]+$"
+    },
     "spawns": {
       "type": "array",
       "items": {

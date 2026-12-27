@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12",
+  "$id": "harbor.schema.json",
+  "title": "content/harbor.json",
+  "type": "object",
+  "required": [
+    "vessels",
+    "jetties"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "water_body": {
+      "type": "string"
+    },
+    "vessels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/vessel"
+      }
+    },
+    "jetties": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/jetty"
+      }
+    },
+    "seagulls": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "center"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "center": {
+            "$ref": "#/$defs/pos"
+          },
+          "radius": {
+            "type": "number",
+            "minimum": 8,
+            "maximum": 240
+          },
+          "height": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 90
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          },
+          "speed": {
+            "type": "number",
+            "minimum": 0.03,
+            "maximum": 0.8
+          },
+          "seed": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "pos": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hull": {
+          "$ref": "#/$defs/hex"
+        },
+        "deck": {
+          "$ref": "#/$defs/hex"
+        },
+        "cabin": {
+          "$ref": "#/$defs/hex"
+        },
+        "trim": {
+          "$ref": "#/$defs/hex"
+        },
+        "windows": {
+          "$ref": "#/$defs/hex"
+        },
+        "funnel": {
+          "$ref": "#/$defs/hex"
+        },
+        "funnelBand": {
+          "$ref": "#/$defs/hex"
+        },
+        "sail": {
+          "$ref": "#/$defs/hex"
+        },
+        "accent": {
+          "$ref": "#/$defs/hex"
+        }
+      }
+    },
+    "vessel": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "pos",
+        "heading_deg",
+        "length_m",
+        "beam_m"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^vessel_[a-z0-9_]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 28
+        },
+        "kind": {
+          "enum": [
+            "ferry",
+            "steamboat",
+            "police",
+            "sailboat",
+            "motorboat"
+          ]
+        },
+        "pos": {
+          "$ref": "#/$defs/pos"
+        },
+        "heading_deg": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "length_m": {
+          "type": "number",
+          "minimum": 2.5,
+          "maximum": 60
+        },
+        "beam_m": {
+          "type": "number",
+          "minimum": 1.1,
+          "maximum": 14
+        },
+        "rig": {
+          "enum": [
+            "mast",
+            "sail"
+          ]
+        },
+        "model": {
+          "type": "string",
+          "pattern": "^models/vessels/[a-z0-9_]+\\.glb$"
+        },
+        "colors": {
+          "$ref": "#/$defs/colors"
+        },
+        "motion": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "static",
+                "loop"
+              ]
+            },
+            "path": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "$ref": "#/$defs/pos"
+              }
+            },
+            "speed_mps": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 12
+            },
+            "bob_m": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5
+            },
+            "period_s": {
+              "type": "number",
+              "exclusiveMinimum": 0.5,
+              "maximum": 20
+            },
+            "heel_deg": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 25
+            },
+            "phase": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "jetty": {
+      "type": "object",
+      "required": [
+        "id",
+        "from",
+        "to",
+        "width_m"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^jetty_[a-z0-9_]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/pos"
+        },
+        "to": {
+          "$ref": "#/$defs/pos"
+        },
+        "width_m": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 8
+        },
+        "piles": {
+          "type": "boolean"
+        },
+        "lamps": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

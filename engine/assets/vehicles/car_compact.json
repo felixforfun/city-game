@@ -1,46 +1,46 @@
 {
   "id": "car_compact",
   "class": "car",
-  "model": null,
-  "mass": 1100,
+  "model": "models/cars/compact_car.glb",
+  "mass": 1000,
   "chassis": {
     "halfExtents": [
-      0.9,
-      0.35,
-      2.0
+      0.86,
+      0.58,
+      1.8
     ],
     "offset": [
       0,
-      0.25,
+      0.18,
       0
     ],
     "centerOfMass": [
       0,
-      -0.15,
+      -0.16,
       0
     ]
   },
   "wheels": {
     "positions": [
       [
-        -0.8,
+        -0.68,
         0,
-        -1.25
+        -1.08
       ],
       [
-        0.8,
+        0.68,
         0,
-        -1.25
+        -1.08
       ],
       [
-        -0.8,
+        -0.68,
         0,
-        1.25
+        1.12
       ],
       [
-        0.8,
+        0.68,
         0,
-        1.25
+        1.12
       ]
     ],
     "front": [
@@ -53,107 +53,131 @@
       2,
       3
     ],
-    "radius": 0.32,
-    "suspensionRestLength": 0.35,
+    "radius": 0.29,
+    "suspensionRestLength": 0.33,
     "maxSuspensionTravel": 0.3,
-    "suspensionStiffness": 32,
+    "suspensionStiffness": 30,
     "compressionDamping": 3.2,
     "relaxationDamping": 4.4,
-    "maxSuspensionForce": 60000,
-    "frictionSlipFront": 1.5,
+    "maxSuspensionForce": 65000,
+    "frictionSlipFront": 1.45,
     "frictionSlipRear": 1.3,
-    "sideFrictionStiffness": 1.0
+    "sideFrictionStiffness": 1.0,
+    "staticSagM": 0.0752
   },
   "steering": {
-    "maxAngleRad": 0.45,
-    "rateRadPerS": 3.2,
+    "maxAngleRad": 0.52,
+    "rateRadPerS": 3.4,
     "speedSensitivity": 0.55,
-    "fullSensitivitySpeed": 30
+    "fullSensitivitySpeed": 28
   },
   "engine": {
     "coastDecelG": 0.12,
     "forceCurve": [
       [
         0,
-        5400
+        4200
       ],
       [
         10,
-        5200
+        4050
       ],
       [
         20,
-        4600
-      ],
-      [
-        30,
         3600
       ],
       [
-        38,
-        2300
+        30,
+        2900
       ],
       [
-        42,
-        1300
+        40,
+        1900
       ],
       [
-        45,
-        500
+        44,
+        1250
       ],
       [
         46,
+        700
+      ],
+      [
+        48,
         0
       ]
     ],
-    "reverseForce": 2200,
+    "reverseForce": 1800,
     "reverseMaxSpeed": 8,
     "handbrakeRearGrip": 0.35,
-    "topSpeedCap": 46,
-    "brakeDecelG": 1.15,
-    "handbrakeDecelG": 1.0
+    "topSpeedCap": 48,
+    "brakeDecelG": 1.0,
+    "handbrakeDecelG": 1.05
   },
   "aero": {
-    "dragK": 0.42,
-    "rollingResistance": 90,
-    "downforceK": 1.6
+    "dragK": 0.38,
+    "rollingResistance": 100,
+    "downforceK": 1.4
   },
   "assists": {
-    "yawDamping": 900,
-    "antiRoll": 3500,
+    "yawDamping": 880,
+    "antiRoll": 3400,
     "autoRightSeconds": 2.0
   },
   "damage": {
     "thresholdN": 30000,
     "impulsePerHealth": 800,
+    "joulesPerHealth": 8000,
+    "minImpactEnergyJ": 1000,
     "lightSmokeAt": 70,
     "heavySmokeAt": 30,
     "heavyPowerScale": 0.5
   },
   "seat": [
-    -0.35,
-    0.65,
-    0.2
+    -0.3,
+    0.62,
+    0.15
   ],
   "chaseCamera": {
-    "distanceMin": 5.5,
-    "distanceMax": 8,
+    "distanceMin": 5.2,
+    "distanceMax": 7.6,
     "fovMin": 70,
     "fovMax": 82
   },
+  "audio": {
+    "idleHz": 48,
+    "pitchPerMs": 2.6,
+    "maxHz": 240,
+    "gainBase": 0.028,
+    "gainPerMs": 0.0019,
+    "gainMax": 0.075,
+    "mainWave": "sawtooth",
+    "subWave": "triangle",
+    "mainGain": 1.0,
+    "subGain": 0.85,
+    "harmGain": 0.3,
+    "fifthGain": 0.16,
+    "filterBase": 330,
+    "filterPerMs": 24,
+    "filterMax": 1450,
+    "sample": "race-1",
+    "samplePitchHz": 60,
+    "sampleMix": 0.8,
+    "ev": false
+  },
   "tests": {
     "zeroTo100s": [
-      6,
-      9
+      7.8,
+      10.2
     ],
     "topSpeedKmh": [
       140,
-      170
+      165
     ],
-    "brake100mMax": 40,
+    "brake100mMax": 44,
     "turnCircleM": [
-      9,
-      13
+      8.5,
+      12.5
     ],
     "rollMaxDeg": 20,
     "settleS": 1.5,

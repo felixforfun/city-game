@@ -34,6 +34,17 @@ export const PARAM_KEYS = [
   "seed",
 ] as const;
 
+/** Session seed: an explicit `?seed=` keeps the world deterministic for tests
+ * and reproducible play; otherwise each load gets a fresh random seed so
+ * ambient traffic, pedestrians, Krampus and parked cars differ per visit. */
+export function resolveSessionSeed(
+  explicit: number | null,
+  random: () => number = Math.random,
+): number {
+  if (explicit !== null && Number.isFinite(explicit)) return explicit >>> 0;
+  return Math.floor(random() * 0x100000000) >>> 0;
+}
+
 export function parseParams(search: string): UrlParams {
   const query = new URLSearchParams(
     search.startsWith("?") ? search.slice(1) : search,

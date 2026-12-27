@@ -1,17 +1,17 @@
 {
   "id": "classic_car",
   "class": "car",
-  "model": null,
+  "model": "models/cars/player_vw_golf_gti.glb",
   "mass": 950,
   "chassis": {
     "halfExtents": [
-      0.85,
-      0.33,
-      1.95
+      0.86,
+      0.78,
+      1.99
     ],
     "offset": [
       0,
-      0.24,
+      0.38,
       0
     ],
     "centerOfMass": [
@@ -23,24 +23,24 @@
   "wheels": {
     "positions": [
       [
-        -0.74,
+        -0.712,
         0,
-        -1.2
+        -1.2353
       ],
       [
-        0.74,
+        0.712,
         0,
-        -1.2
+        -1.2353
       ],
       [
-        -0.74,
+        -0.7336,
         0,
-        1.2
+        1.2353
       ],
       [
-        0.74,
+        0.7336,
         0,
-        1.2
+        1.2353
       ]
     ],
     "front": [
@@ -53,7 +53,7 @@
       2,
       3
     ],
-    "radius": 0.31,
+    "radius": 0.2908,
     "suspensionRestLength": 0.35,
     "maxSuspensionTravel": 0.3,
     "suspensionStiffness": 22,
@@ -62,7 +62,8 @@
     "maxSuspensionForce": 50000,
     "frictionSlipFront": 1.3,
     "frictionSlipRear": 1.1,
-    "sideFrictionStiffness": 1.0
+    "sideFrictionStiffness": 1.0,
+    "staticSagM": 0.1048
   },
   "steering": {
     "maxAngleRad": 0.46,
@@ -122,14 +123,16 @@
   "damage": {
     "thresholdN": 25650,
     "impulsePerHealth": 800,
+    "joulesPerHealth": 7600,
+    "minImpactEnergyJ": 950,
     "lightSmokeAt": 70,
     "heavySmokeAt": 30,
     "heavyPowerScale": 0.5
   },
   "seat": [
     -0.33,
-    0.62,
-    0.2
+    0.55,
+    0.1
   ],
   "chaseCamera": {
     "distanceMin": 5.5,
@@ -156,5 +159,26 @@
     ],
     "rollMaxDeg": 22,
     "settleS": 1.8
+  },
+  "audio": {
+    "idleHz": 46,
+    "pitchPerMs": 2.7,
+    "maxHz": 250,
+    "gainBase": 0.03,
+    "gainPerMs": 0.002,
+    "gainMax": 0.08,
+    "mainWave": "sawtooth",
+    "subWave": "triangle",
+    "mainGain": 1.0,
+    "subGain": 0.85,
+    "harmGain": 0.34,
+    "fifthGain": 0.18,
+    "filterBase": 340,
+    "filterPerMs": 28,
+    "filterMax": 1550,
+    "sample": "race-4",
+    "samplePitchHz": 72.2,
+    "sampleMix": 0.8,
+    "ev": false
   }
 }

@@ -1,0 +1,188 @@
+{
+  "id": "minivan",
+  "class": "car",
+  "model": "models/cars/minivan.glb",
+  "mass": 1750,
+  "chassis": {
+    "halfExtents": [
+      0.97,
+      0.82,
+      2.25
+    ],
+    "offset": [
+      0,
+      0.4,
+      0
+    ],
+    "centerOfMass": [
+      0,
+      -0.24,
+      0
+    ]
+  },
+  "wheels": {
+    "positions": [
+      [
+        -0.78,
+        0,
+        -1.406
+      ],
+      [
+        0.78,
+        0,
+        -1.406
+      ],
+      [
+        -0.78,
+        0,
+        1.444
+      ],
+      [
+        0.78,
+        0,
+        1.444
+      ]
+    ],
+    "front": [
+      0,
+      1
+    ],
+    "driven": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "radius": 0.33,
+    "suspensionRestLength": 0.35,
+    "maxSuspensionTravel": 0.3,
+    "suspensionStiffness": 27,
+    "compressionDamping": 3.2,
+    "relaxationDamping": 4.4,
+    "maxSuspensionForce": 130000,
+    "frictionSlipFront": 1.35,
+    "frictionSlipRear": 1.2,
+    "sideFrictionStiffness": 1.0,
+    "staticSagM": 0.0836
+  },
+  "steering": {
+    "maxAngleRad": 0.5,
+    "rateRadPerS": 3.0,
+    "speedSensitivity": 0.6,
+    "fullSensitivitySpeed": 30
+  },
+  "engine": {
+    "coastDecelG": 0.12,
+    "forceCurve": [
+      [
+        0,
+        7800
+      ],
+      [
+        10,
+        7200
+      ],
+      [
+        20,
+        6200
+      ],
+      [
+        30,
+        4800
+      ],
+      [
+        40,
+        3300
+      ],
+      [
+        48,
+        2000
+      ],
+      [
+        52,
+        1100
+      ],
+      [
+        55,
+        0
+      ]
+    ],
+    "reverseForce": 2400,
+    "reverseMaxSpeed": 8,
+    "handbrakeRearGrip": 0.35,
+    "topSpeedCap": 55,
+    "brakeDecelG": 0.95,
+    "handbrakeDecelG": 0.95
+  },
+  "aero": {
+    "dragK": 0.48,
+    "rollingResistance": 170,
+    "downforceK": 1.2
+  },
+  "assists": {
+    "yawDamping": 1000,
+    "antiRoll": 4200,
+    "autoRightSeconds": 2.2
+  },
+  "damage": {
+    "thresholdN": 34000,
+    "impulsePerHealth": 900,
+    "joulesPerHealth": 14000,
+    "minImpactEnergyJ": 1750,
+    "lightSmokeAt": 70,
+    "heavySmokeAt": 30,
+    "heavyPowerScale": 0.5
+  },
+  "seat": [
+    -0.35,
+    0.95,
+    0.25
+  ],
+  "chaseCamera": {
+    "distanceMin": 5.8,
+    "distanceMax": 8.4,
+    "fovMin": 68,
+    "fovMax": 80
+  },
+  "audio": {
+    "idleHz": 38,
+    "pitchPerMs": 1.9,
+    "maxHz": 185,
+    "gainBase": 0.03,
+    "gainPerMs": 0.0016,
+    "gainMax": 0.07,
+    "mainWave": "triangle",
+    "subWave": "sine",
+    "mainGain": 1.0,
+    "subGain": 1.15,
+    "harmGain": 0.14,
+    "fifthGain": 0.06,
+    "filterBase": 260,
+    "filterPerMs": 16,
+    "filterMax": 1050,
+    "sample": "race-0",
+    "samplePitchHz": 42.8,
+    "sampleMix": 0.8,
+    "ev": false
+  },
+  "tests": {
+    "accelKmh": 100,
+    "accelS": [
+      7.5,
+      10.2
+    ],
+    "topSpeedKmh": [
+      145,
+      172
+    ],
+    "brakeFromKmh": 100,
+    "brakeMaxM": 48,
+    "turnAtKmh": 15,
+    "turnCircleM": [
+      11,
+      15.5
+    ],
+    "rollMaxDeg": 16,
+    "settleS": 1.8
+  }
+}

@@ -25,6 +25,9 @@ export interface FacadeOverride {
   cornice?: string;
   /** Joinery / ornament accent used by the patterns. */
   trim?: string;
+  /** Generic window grid; false suppresses windows (e.g. a stone tower
+   * whose openings are supplied as landmark decor). */
+  windows?: boolean;
 }
 
 export interface FacadeMaterialParams {
@@ -85,6 +88,7 @@ uniform vec3 uOverrideTrim[${MAX_FACADE_OVERRIDES}];
 uniform float uOverrideStyle[${MAX_FACADE_OVERRIDES}];
 uniform float uOverridePlinthH[${MAX_FACADE_OVERRIDES}];
 uniform float uOverridePattern[${MAX_FACADE_OVERRIDES}];
+uniform float uOverrideWindows[${MAX_FACADE_OVERRIDES}];
 varying vec2 vUvM;   // metres along/up the wall
 varying vec2 vWall;  // (wall length, wall height); roof when y == 0
 varying float vStyle;
@@ -130,7 +134,8 @@ if (vWall.y > 0.01) {
   float row = floorIdx < 0.5
     ? mix(2.0, 1.0, uShopfront[si])   // door or shopfront
     : 0.0;                            // window
-  if (inField) {
+  bool windowsOn = !(gOverride >= 0 && uOverrideWindows[gOverride] < 0.5);
+  if (inField && windowsOn) {
     float inset = 0.5 / 128.0;
     vec2 cell = vec2(
       (style + clamp(fu, inset, 1.0 - inset)) / 8.0,
@@ -199,6 +204,9 @@ export function createFacadeMaterial(
     shader.uniforms.uOverridePattern = {
       value: pad(ov.map((o) => patternId(o.pattern)), 0),
     };
+    shader.uniforms.uOverrideWindows = {
+      value: pad(ov.map((o) => (o.windows === false ? 0 : 1)), 1),
+    };
 
     shader.vertexShader =
       "attribute vec2 uv1;\n" +
@@ -262,6 +270,34 @@ export function createFacadeMaterial(
             "  }\n" +
             "  if (vUvM.y > vWall.y - 0.55) {\n" +
             "    wall = uOverrideCornice[gOverride];\n" +
+            "  }\n" +
+            "  diffuseColor.rgb = mix(wall, gFacadeColor, gFacadeMask);\n" +
+            "} else if (vWall.y > 0.01) {\n" +
+            "  vec3 wall = diffuseColor.rgb;\n" +
+            "  int si = int(clamp(floor(vStyle + 0.5), 0.0, 7.0));\n" +
+            "  float floorH = max(uStyleParams[si].x, 0.1);\n" +
+            "  float fy = fract(vUvM.y / floorH);\n" +
+            "  // subtle plaster/render mottling at building scale\n" +
+            "  float mott = hash13(floor(vWorldPos.x * 1.7), floor(vWorldPos.z * 1.7), vBid);\n" +
+            "  wall *= 0.94 + 0.12 * mott;\n" +
+            "  // stone plinth course at the base\n" +
+            "  if (vUvM.y < 0.85) {\n" +
+            "    float course = 0.9 + 0.1 * step(0.5, fract(vUvM.y / 0.28));\n" +
+            "    vec3 plinth = wall * 0.78 + vec3(0.22, 0.21, 0.19) * 0.22;\n" +
+            "    wall = mix(plinth, wall, 0.25) * course;\n" +
+            "  }\n" +
+            "  // thin string course at each floor line\n" +
+            "  float band = smoothstep(0.0, 0.035, fy) * (1.0 - smoothstep(0.035, 0.07, fy));\n" +
+            "  wall = mix(wall, wall * 0.84 + vec3(0.16, 0.15, 0.13) * 0.16, band * 0.7);\n" +
+            "  // half-timber posts and beams on the timber-frame style\n" +
+            "  if (si == 2) {\n" +
+            "    float hbeam = 1.0 - smoothstep(0.0, 0.05, min(fy, 1.0 - fy));\n" +
+            "    float vx = fract(vUvM.x / 2.4);\n" +
+            "    float vpost = 1.0 - smoothstep(0.0, 0.035, min(vx, 1.0 - vx));\n" +
+            "    wall = mix(wall, vec3(0.20, 0.13, 0.08), max(hbeam, vpost) * 0.75);\n" +
+            "  }\n" +
+            "  if (vUvM.y > vWall.y - 0.5) {\n" +
+            "    wall = wall * 1.05 + vec3(0.04, 0.035, 0.025);\n" +
             "  }\n" +
             "  diffuseColor.rgb = mix(wall, gFacadeColor, gFacadeMask);\n" +
             "} else {\n" +
