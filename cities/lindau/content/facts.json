@@ -634,6 +634,69 @@
       "notes": "Goodyear news 2020: Goodyear-branded Zeppelin NT operated by DZR, over 75 m long, brand ambassador in Europe. Commons 2024 photo shows D-LZFN with Goodyear lettering and blue/gold/white livery."
     },
     {
+      "id": "fact_alpine_panorama_lindau",
+      "category": "geography",
+      "claim_en": "The Alpine skyline seen from Lindau island runs from the Allgäu in the east to the Swiss Alps in the southwest: Hochgrat near 100° azimuth (about 2.7° high), Hoher Ifen and Widderstein near 123–130° (about 2.8°), Hoher Kasten near 207° (about 2.5°), Säntis near 218° (about 2.9°) and Glärnisch near 220° (about 1.8°), with the green Pfänder ridge closest at about 118° and 4.5°.",
+      "claim_local": "Die Alpenkulisse von der Lindauer Insel reicht vom Allgäu im Osten bis zu den Schweizer Alpen im Südwesten: Hochgrat bei rund 100° Azimut (etwa 2,7° hoch), Hoher Ifen und Widderstein bei 123–130° (etwa 2,8°), Hoher Kasten bei 207° (etwa 2,5°), Säntis bei 218° (etwa 2,9°) und Glärnisch bei 220° (etwa 1,8°); am nächsten liegt der grüne Pfänder bei rund 118° und 4,5°.",
+      "sources": [
+        {
+          "url": "https://de.wikipedia.org/wiki/Pf%C3%A4nder",
+          "title": "Pfänder",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/Hochgrat",
+          "title": "Hochgrat",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/Hoher_Ifen",
+          "title": "Hoher Ifen",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/Widderstein_(Allg%C3%A4uer_Alpen)",
+          "title": "Widderstein (Allgäuer Alpen)",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/Hoher_Kasten_(Appenzeller_Alpen)",
+          "title": "Hoher Kasten (Appenzeller Alpen)",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/S%C3%A4ntis",
+          "title": "Säntis",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://de.wikipedia.org/wiki/Gl%C3%A4rnisch",
+          "title": "Glärnisch",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none",
+      "used_in": [
+        "world.panorama"
+      ],
+      "notes": "Bearings/elevations computed from Wikipedia peak coordinates and summit heights relative to the default Lindau island spawn (-189,232) and the frozen frame origin (E 551500, N 5266100, lake level 395.29 m NHN); sky azimuth 0=-Z north, 90=+X east. Ridge height_deg is the shader amplitude, tuned so height_deg*jag(center) matches the computed peak elevation."
+    },
+    {
       "id": "fact_thierschbruecke_clearance",
       "category": "transport",
       "claim_en": "The Thierschbrücke carries Thierschstraße over the railway tracks north of Lindau Inselbahnhof. The 1901 bridge was replaced in 2017–2019 by a 47.5 m long, 13.6 m wide steel trough bridge; the deck was raised to 6.20 m for the railway electrification, and new railway bridges normally keep at least 4.50 m clearance above the tracks.",

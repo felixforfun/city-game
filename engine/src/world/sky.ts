@@ -22,7 +22,7 @@ export interface SkyPanorama {
   ridges: PanoramaRidge[];
 }
 
-const MAX_RIDGES = 4;
+const MAX_RIDGES = 8;
 const DEFAULT_RIDGE_COLORS = [0x7d93ab, 0x647b93, 0x4f665d, 0x3f564c];
 
 function parseHexColor(v: unknown, fallback: number): number {
@@ -124,9 +124,9 @@ uniform vec3 uHorizon;
 uniform vec3 uSnowColor;
 uniform float uRidgeLight;
 uniform int uRidgeCount;
-uniform vec4 uRidgeParams[4]; // center, span, height, seed
-uniform vec3 uRidgeColors[4];
-uniform float uRidgeSnow[4];
+uniform vec4 uRidgeParams[8]; // center, span, height, seed
+uniform vec3 uRidgeColors[8];
+uniform float uRidgeSnow[8];
 varying vec3 vDir;
 void main() {
   float t = clamp(vDir.y, 0.0, 1.0);
@@ -136,7 +136,7 @@ void main() {
   float az = degrees(atan(vDir.x, -vDir.z));
   if (az < 0.0) az += 360.0;
   if (elev > 0.02) {
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 8; i++) {
       if (i >= uRidgeCount) break;
       vec4 p = uRidgeParams[i];
       float d = abs(az - p.x);

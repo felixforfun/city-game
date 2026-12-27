@@ -274,7 +274,7 @@
       "properties": {
         "ridges": {
           "type": "array",
-          "maxItems": 4,
+          "maxItems": 8,
           "items": {
             "type": "object",
             "required": [

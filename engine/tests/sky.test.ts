@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import * as THREE from "three";
 
@@ -40,6 +42,36 @@ describe("sky panorama", () => {
     expect(ridgeElevationAt(ridge, 215 + 40)).toBeLessThan(peak * 0.6);
     // negative control: opposite azimuth is flat
     expect(ridgeElevationAt(ridge, 35)).toBe(0);
+  });
+
+
+  it("uses the real Lindau Alpine bearings and Pfänder ridge from content", () => {
+    const world = JSON.parse(readFileSync(
+      fileURLToPath(new URL("../../cities/lindau/content/world.json", import.meta.url)),
+      "utf8",
+    ));
+    const pano = parseSkyPanorama(world);
+    expect(pano.ridges).toHaveLength(5);
+    // Pfänder is the closest, green ridge at ~118° bearing, ~4.5° high.
+    const pfaender = pano.ridges.find((r) => !r.snow)!;
+    expect(pfaender.centerDeg).toBeCloseTo(118.4, 1);
+    expect(pfaender.heightDeg).toBeGreaterThan(6);
+    expect(ridgeElevationAt(pfaender, 118.4)).toBeCloseTo(4.52, 1);
+    expect(ridgeElevationAt(pfaender, 118.4 + 7.5)).toBe(0);
+    // Säntis/Alpstein sits around 218° and Hochgrat around 100°.
+    const east = pano.ridges.find((r) => Math.abs(r.centerDeg - 101.5) < 1)!;
+    expect(ridgeElevationAt(east, 99.6)).toBeGreaterThan(1.8);
+    const sw = pano.ridges.find((r) => Math.abs(r.centerDeg - 212) < 1)!;
+    expect(ridgeElevationAt(sw, 217.6)).toBeGreaterThan(1.9);
+    // negative control: open lake/west bearings stay below the skyline
+    expect(Math.max(...pano.ridges.map((r) => ridgeElevationAt(r, 300)))).toBe(0);
+    // more than eight ridges are truncated
+    const many = parseSkyPanorama({ panorama: { ridges:
+      Array.from({ length: 12 }, (_, i) => ({
+        center_deg: i * 30, span_deg: 20, height_deg: 4,
+      })),
+    } });
+    expect(many.ridges).toHaveLength(8);
   });
 
   it("keeps the gradient sky presets intact and wires ridge uniforms", () => {
