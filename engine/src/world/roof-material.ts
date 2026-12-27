@@ -97,6 +97,7 @@ export function createRoofMaterial(
     color: 0xffffff,
     roughness: 0.88,
     metalness: 0.0,
+    side: THREE.DoubleSide,
   });
   material.name = "roof";
   material.onBeforeCompile = (shader) => {

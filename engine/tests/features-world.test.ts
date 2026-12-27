@@ -6,6 +6,7 @@ import {
   createFacadeMaterial,
 } from "../src/world/facade-material";
 import { GroundLayer } from "../src/world/ground-layer";
+import { createRoofMaterial } from "../src/world/roof-material";
 import { createRoadMaterials } from "../src/world/roads-material";
 import { loadSurfaceTextures } from "../src/world/surface-textures";
 import {
@@ -79,6 +80,8 @@ describe("landmark visuals", () => {
       vertexShader: "void main() { #include <begin_vertex> }",
       fragmentShader: "void main() { void(); #include <map_fragment> #include <color_fragment> #include <emissivemap_fragment> }",
     };
+    expect(mat.side).toBe(THREE.DoubleSide);
+    expect(createRoofMaterial().side).toBe(THREE.DoubleSide);
     (mat.onBeforeCompile as unknown as (s: typeof shader) => void)(shader);
     expect(shader.uniforms.uOverrideCount!.value).toBe(1);
     expect((shader.uniforms.uOverrideBid!.value as number[]).length).toBe(MAX_FACADE_OVERRIDES);

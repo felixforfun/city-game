@@ -383,7 +383,6 @@ def _prism(footprint: Polygon, base_y: float, top_y: float) -> tuple:
     geoms = simple.geoms if isinstance(simple, MultiPolygon) else [simple]
     verts: list[list[float]] = []
     tris: list[np.ndarray] = []
-    cx0, cz0 = simple.centroid.x, simple.centroid.y
     for g in geoms:
         base = len(verts)
         n_r = 0
@@ -406,17 +405,26 @@ def _prism(footprint: Polygon, base_y: float, top_y: float) -> tuple:
                 ny = float(np.cross(p[1] - p[0], p[2] - p[0])[1])
                 tris.append(cap[:, ::-1] if (ny > 0) == want_up else cap)
         start = base
-        for ring in (g.exterior, *g.interiors):
+        for ri, ring in enumerate((g.exterior, *g.interiors)):
             pts = np.asarray(ring.coords)[:-1]
             n = len(pts)
+            # Outward from the solid: for a CCW ring the solid is to the
+            # left of the edge, so outward is right (dz, -dx); for a CW
+            # ring it is the opposite. Hole rings are the reverse of the
+            # ring interior, so they flip the sign again. Using the
+            # centroid instead misoriented concave walls and courtyard
+            # holes (the see-through facade bug).
+            area2 = float(np.sum(pts[:, 0] * np.roll(pts[:, 1], -1)
+                                 - np.roll(pts[:, 0], -1) * pts[:, 1]))
+            sign = (1.0 if area2 > 0 else -1.0) * (1.0 if ri == 0 else -1.0)
             for k in range(n):
                 a = start + 2 * k
                 b = start + 2 * ((k + 1) % n)
                 p0, p1, p2 = (np.array(verts[a]), np.array(verts[b]),
                               np.array(verts[b + 1]))
                 nrm = np.cross(p1 - p0, p2 - p0)
-                out = np.array([(p0[0] + p1[0]) / 2 - cx0, 0.0,
-                                (p0[2] + p1[2]) / 2 - cz0])
+                out = np.array([sign * (p1[2] - p0[2]), 0.0,
+                                -sign * (p1[0] - p0[0])])
                 if float(np.dot(nrm, out)) < 0:
                     tris.append(np.array([[a, b + 1, b], [a, a + 1, b + 1]],
                                          dtype=np.int64))

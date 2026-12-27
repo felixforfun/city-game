@@ -161,7 +161,7 @@ diffuseColor.rgb *= gRoofShade;
 export function createFacadeMaterial(
   params: FacadeMaterialParams,
 ): THREE.MeshStandardMaterial {
-  const material = new THREE.MeshStandardMaterial({ color: 0xffffff });
+  const material = new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.DoubleSide });
   material.vertexColors = true; // GLB COLOR_0 wall tints
   material.onBeforeCompile = (shader) => {
     shader.uniforms.uFacadeAtlas = { value: params.atlas };

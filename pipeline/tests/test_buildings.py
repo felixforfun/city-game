@@ -155,6 +155,39 @@ def test_l2_prism_simplified_and_valid(built) -> None:
     assert abs(v[:, 1].max() - entry["roof_y"]) < 0.01
 
 
+def test_l2_prism_walls_outward_concave_and_courtyard() -> None:
+    """Wall winding must be outward for concave footprints and holes.
+
+    The old centroid-dot orientation flipped walls on L-shaped footprints
+    and on courtyard (interior ring) walls, showing buildings see-through
+    with FrontSide facade materials.
+    """
+    from shapely.geometry import Point
+
+    concave = Polygon([(0, 0), (10, 0), (10, 4), (4, 4), (4, 10), (0, 10)])
+    courtyard = Polygon([(0, 0), (10, 0), (10, 10), (0, 10)],
+                        [[(3, 3), (3, 7), (7, 7), (7, 3)]])
+    for fp in (concave, courtyard):
+        verts, tris = buildings._prism(fp, 0.0, 8.0)
+        tv = verts[tris].astype(np.float64)
+        n = np.cross(tv[:, 1] - tv[:, 0], tv[:, 2] - tv[:, 0])
+        walls = np.abs(n[:, 1]) < 1e-6
+        assert walls.sum() > 0
+        for tri, nrm in zip(tris[walls], n[walls]):
+            c = verts[tri].astype(np.float64).mean(axis=0)
+            h = np.array([nrm[0], 0.0, nrm[2]])
+            h /= np.linalg.norm(h)
+            out = fp.covers(Point(float(c[0] + h[0] * 1e-3),
+                                  float(c[2] + h[2] * 1e-3)))
+            inn = fp.covers(Point(float(c[0] - h[0] * 1e-3),
+                                  float(c[2] - h[2] * 1e-3)))
+            assert not out and inn, (tri, c, h)
+        tv = verts[tris].astype(np.float64)
+        vol = float(np.einsum("ij,ij->i", tv[:, 0],
+                              np.cross(tv[:, 1], tv[:, 2])).sum() / 6.0)
+        assert vol > 0
+
+
 def test_attributes_present(built) -> None:
     _city, _qa, npz, index = built
     n = len(npz["verts0"])
