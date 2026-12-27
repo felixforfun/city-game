@@ -216,6 +216,53 @@ def test_osm_pass_suppresses_contained_outline_and_part(tmp_path: Path) -> None:
     assert by_id["w/outside_part"]["bid"] == 3
 
 
+def test_osm_pass_skips_replaced_ids_and_keeps_unlisted_negative_control(
+        tmp_path: Path) -> None:
+    """replaced_osm_ids suppress every listed outline/part, nothing else."""
+    city = config.load("_fixture")
+    frame = Frame(city["frame"])
+
+    def square(x: float) -> list[tuple[float, float]]:
+        return [(x, 10), (x + 6, 10), (x + 6, 16), (x, 16)]
+
+    layers = Layers()
+    for wid, x in (("w/replace_a", 10), ("w/replace_b", 20), ("w/keep", 60)):
+        layers.buildings.append({
+            "id": wid, "tags": {"building": "yes", "building:levels": "1"},
+            "points": square(x),
+        })
+    for wid, x in (("w/replace_part", 30), ("w/keep_part", 70)):
+        layers.building_parts.append({
+            "id": wid,
+            "tags": {"building:part": "yes", "building:levels": "2"},
+            "points": square(x),
+        })
+
+    skip = {"w/replace_a", "w/replace_b", "w/replace_part"}
+    work = tmp_path / "skip"
+    qa = run_osm_pass(city, frame, layers, work, skip, 2, {}, [])
+    index = json.loads((work / "buildings" / "index_osm.json").read_text())
+    by_id = {e["id"]: e for e in index}
+    assert qa["osm_buildings"] == 2
+    for wid in skip:
+        assert by_id[wid]["bid"] is None
+        assert by_id[wid]["skipped"] == "landmark"
+    assert by_id["w/keep"]["bid"] == 2
+    assert by_id["w/keep_part"]["bid"] == 3
+    assert "skipped" not in by_id["w/keep"]
+    assert set(np.unique(np.load(work / "buildings" / "buildings_osm.npz")["bid0"])) == {2.0, 3.0}
+
+    # Negative control: without skip_ids the same inputs all emit geometry.
+    work2 = tmp_path / "keep"
+    qa2 = run_osm_pass(city, frame, layers, work2, set(), 2, {}, [])
+    index2 = json.loads((work2 / "buildings" / "index_osm.json").read_text())
+    assert qa2["osm_buildings"] == 5
+    assert not any("skipped" in e for e in index2)
+    assert set(np.unique(np.load(work2 / "buildings" / "buildings_osm.npz")["bid0"])) == {
+        2.0, 3.0, 4.0, 5.0, 6.0,
+    }
+
+
 def test_semantic_kinds_in_osm_buildings(built) -> None:
     """OSM buildings must distinguish ground cap (0), walls (1), roof (2).
     Mapping ground to walls rendered roof/ground caps as facade geometry."""

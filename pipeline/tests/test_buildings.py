@@ -261,7 +261,7 @@ def test_landmark_replace_accepts_external_glb_and_ignores_other_strategies(tmp_
             "id": "lm_external",
             "ref": {"osm": "w/123"},
             "lod2_ids": ["DEBY_LOD2_1"],
-            "replaced_osm_ids": ["w/124", "w/125"],
+            "replaced_osm_ids": ["w/124", "w/125", "r/1607046", 42],
             "model": {"strategy": "external_glb", "glb": "models/landmarks/x.glb"},
         },
         {
@@ -284,5 +284,5 @@ def test_landmark_replace_accepts_external_glb_and_ignores_other_strategies(tmp_
     ]}))
     replace, osm_ids = _landmark_replace(SimpleNamespace(dir=tmp_path))
     assert replace == {"DEBY_LOD2_1": "lm_external", "DEBY_LOD2_2": "lm_kit"}
-    assert osm_ids == {"w/123", "w/124", "w/125", "w/456"}
+    assert osm_ids == {"w/123", "w/124", "w/125", "r/1607046", "w/456"}
     assert "DEBY_LOD2_3" not in replace

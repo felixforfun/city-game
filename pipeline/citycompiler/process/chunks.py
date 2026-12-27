@@ -404,6 +404,8 @@ def run_chunks(city, area, work_dir: Path) -> dict:
             files[lod] = rel
         large_entries.append({"id": f"b_{e['bid']}", "bbox": e["bbox"],
                               "files": files})
+    _prune_stale_large(
+        build, {rel for e in large_entries for rel in e["files"].values()})
 
     # ---- water meshes (already written by the water stage) ----------------------
     water = []
@@ -456,6 +458,16 @@ def run_chunks(city, area, work_dir: Path) -> dict:
     out_qa.mkdir(parents=True, exist_ok=True)
     (out_qa / "size.json").write_text(json.dumps(qa, indent=1))
     return qa
+
+
+def _prune_stale_large(build: Path, keep: set[str]) -> None:
+    """Drop large-building GLBs left behind by earlier builds/areas."""
+    root = build / "large"
+    if not root.is_dir():
+        return
+    for p in root.glob("*.glb"):
+        if f"large/{p.name}" not in keep:
+            p.unlink()
 
 
 def shp_box_safe(x0: float, z0: float, x1: float, z1: float):

@@ -821,19 +821,20 @@
         "w/433833863",
         "w/433833864",
         "w/433833865",
-        "w/433833866"
+        "w/433833866",
+        "r/1607046"
       ],
       "model": {
         "strategy": "external_glb",
         "glb": "models/landmarks/rail_station.glb",
         "placement": {
           "position": [
-            -238.62,
-            199.22
+            -239.73,
+            197.88
           ],
           "y": 4.0,
-          "yaw_deg": 100.08,
-          "scale": 0.66
+          "yaw_deg": 102.0,
+          "scale": 0.72
         }
       },
       "discovery": {
@@ -841,7 +842,7 @@
         "blurb_key": "lm.lm_inselbahnhof.blurb"
       },
       "status": "candidate",
-      "notes": "External GLB landmark replacing LoD2 building DEBY_LOD2_343984 and the OSM station building/building-part footprints (ways w/51808512, w/137729371, w/929724717 and associated parts) during the pipeline build. Placement measured from an oriented footprint fit to the OSM station-building union (60 x 22 m, centroid -241.62,199.22, yaw 100.08 deg) at scale 0.66, giving a roughly 56 x 24 m footprint centred at -238.62,199.22; base y 4.0 m sampled from the compiled terrain at the entrance frontage. City-side main entrance faces east toward Bahnhofplatz. Tracks, platforms and canopies are separate and remain in place. CC0-1.0 original by Felix Motzko with declared ChatGPT assistance, no third-party textures or fonts.",
+      "notes": "External GLB landmark replacing LoD2 building DEBY_LOD2_343984 and the OSM station building/building-part footprints (w/51808512, w/137729371, w/929724717 and 14 associated indoor/corridor parts and room outlines) during the pipeline build; r/1607046 (building=transportation station hall, net 3118.8 m2) is listed because it is merged into DEBY_LOD2_343984 and removed with that record, not represented by the GLB. Placement measured by oriented body-footprint IoU fit of rail_station.glb (plaster+roof body 83 x 30 m, excluding front stairs/terraces) against the three-way OSM reception-building union (area 1075.8 m2, centroid -241.62,199.22, MRR 60.04 x 21.85 m at yaw 100.08 deg): yaw 102.0 deg, scale 0.72, origin -239.73,197.88 (body IoU 0.756, 0.001 m2 overlap with adjacent Insel Kebab w/54607512); base y 4.0 m from compiled terrain at the outer entrance steps (4.02 m) and the footprint median (4.09 m). City-side main entrance faces east toward Bahnhofplatz. Tracks, platforms and canopies are separate and remain in place. CC0-1.0 original by Felix Motzko with declared ChatGPT assistance, no third-party textures or fonts.",
       "measured": {
         "w": 84.18,
         "d": 35.9,

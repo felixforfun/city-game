@@ -160,6 +160,17 @@ def test_large_filtered_to_area_with_bbox() -> None:
     assert [e["bid"] for e in kept] == [1, 2]   # negative control: 3 excluded
 
 
+def test_stale_large_glbs_pruned(tmp_path) -> None:
+    """Chunk rebuilds remove old large-building GLBs (e.g. replaced landmarks)."""
+    root = tmp_path / "large"
+    root.mkdir()
+    for name in ("b_1_l0.glb", "b_1_l2.glb", "b_2_l0.glb", "b_2_l2.glb"):
+        (root / name).write_bytes(b"x")
+    chunks_mod._prune_stale_large(
+        tmp_path, {"large/b_1_l0.glb", "large/b_1_l2.glb"})
+    assert sorted(p.name for p in root.iterdir()) == ["b_1_l0.glb", "b_1_l2.glb"]
+
+
 def test_size_report_and_licence(built) -> None:
     _city, qa, m = built
     assert qa["chunks"] == 16
