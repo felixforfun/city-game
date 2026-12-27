@@ -28,6 +28,18 @@ export const HARBOR_MODEL_URLS: Readonly<Record<string, string>> = {
 };
 
 const PADDLE_WHEEL_RAD_PER_S = 0.8;
+const PADDLE_WHEEL_NODE_NAMES = [
+  "paddle-wheel:port",
+  "paddle-wheel:starboard",
+] as const;
+
+/** GLTFLoader sanitizes node names via PropertyBinding.sanitizeNodeName,
+ * stripping reserved characters such as ':'. Match both the authored name
+ * and its loaded form so real GLBs animate like synthetic test scenes. */
+function findNodeByName(root: THREE.Object3D, name: string): THREE.Object3D | undefined {
+  return root.getObjectByName(name) ??
+    root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(name));
+}
 
 export interface HarborLayerOptions {
   spec: HarborSpec;
@@ -137,8 +149,8 @@ export class HarborLayer {
       });
       vesselRoot.add(sceneRoot);
       this.loaded.push(sceneRoot);
-      for (const name of ["paddle-wheel:port", "paddle-wheel:starboard"]) {
-        const node = sceneRoot.getObjectByName(name);
+      for (const name of PADDLE_WHEEL_NODE_NAMES) {
+        const node = findNodeByName(sceneRoot, name);
         if (node) this.wheels.push({ node, baseX: node.rotation.x });
       }
     } catch {
