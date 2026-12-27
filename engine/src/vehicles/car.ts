@@ -366,7 +366,7 @@ export class Car implements VehicleController {
    * Contact force × dt badly under-counted short, hard impacts (a 100 km/h
    * frontal hit only cost ~3 health); kinetic energy scales with v², matching
    * how crashes actually feel. */
-  applyContactForces(queue: RAPIER.EventQueue, _dt: number): void {
+  applyContactForces(queue: RAPIER.EventQueue): void {
     const handle = this.chassis.handle;
     queue.drainContactForceEvents((ev) => {
       if (ev.collider1() !== handle && ev.collider2() !== handle) return;

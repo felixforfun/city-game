@@ -709,7 +709,7 @@ export function createDrivingAudio(opts: DrivingAudioOptions = {}): DrivingAudio
         lp.connect(master);
         bus = lp;
       } catch {
-        bus = master;
+        /* keep the master bus fallback */
       }
       const thumpDur = 0.24 + 0.14 * s;
       try {

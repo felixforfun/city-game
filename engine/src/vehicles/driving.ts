@@ -13,7 +13,7 @@ import { VehicleSystem } from "./vehicle-system";
 import { VehicleCamera } from "./vehicle-camera";
 import { SkidMarkLayer } from "./skid-marks";
 import { DEFAULT_VEHICLE_ID, getVehicleDef } from "./vehicle-catalog";
-import { vehicleModelDropY, type VehicleDef } from "./vehicle-def";
+import { vehicleModelDropY } from "./vehicle-def";
 
 /** Vite-visible URLs for the drivable car models. Keys match
  * `VehicleDef.model` strings in assets/vehicles/*.json. */

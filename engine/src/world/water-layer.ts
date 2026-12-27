@@ -89,9 +89,9 @@ export function buildShorelineStripGeometry(
       const ia = index ? index.getX(t * 3) : t * 3;
       const ib = index ? index.getX(t * 3 + 1) : t * 3 + 1;
       const ic = index ? index.getX(t * 3 + 2) : t * 3 + 2;
-      const ax = pos.getX(ia), ay = pos.getY(ia), az = pos.getZ(ia);
-      const bx = pos.getX(ib), by = pos.getY(ib), bz = pos.getZ(ib);
-      const cx = pos.getX(ic), cy = pos.getY(ic), cz = pos.getZ(ic);
+      const ax = pos.getX(ia), az = pos.getZ(ia);
+      const bx = pos.getX(ib), bz = pos.getZ(ib);
+      const cx = pos.getX(ic), cz = pos.getZ(ic);
       const tri: Array<[number, number, number, number, number]> = [
         [ia, ib, ic, cx, cz], [ib, ic, ia, ax, az], [ic, ia, ib, bx, bz],
       ];

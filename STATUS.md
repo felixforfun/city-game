@@ -4,25 +4,23 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**Backlog audit + fixes (2026-12-27): Phase 0 audit of 11 backlog items against main @ fe68f1f; implement only genuinely missing/broken parts, verify tests + live, commit locally (no push).**
+**Backlog audit + fixes (2026-12-27): Phase 0 audit of 11 backlog items against main @ fe68f1f; implemented missing/broken parts, verified tests + live, committed locally (no push).**
 
-Phase 0 audit (2026-12-27, main @ fe68f1f; evidence under /tmp/opencode/audit_before* + build inspection):
+Phase 0 audit (2026-12-27, main @ fe68f1f; evidence under /tmp/opencode/audit_before* + build inspection; final state after fixes):
 
 | # | Item | Status | Evidence |
 |---|---|---|---|
-| 1 | Two Zeppelin airships + ZF/sponsor livery | OPEN | scene `zeppelins: 0`; no content/assets/code; facts only `fact_pfaender_panorama` |
-| 2 | Pfänder + Alpine panorama | OPEN | `world.json` 4 generic ridges (215/148/126/170°, heights 6.4/5/5.6/2.5°); real bearings 100–220°; sky/schema max 4 |
+| 1 | Two Zeppelin airships + ZF/sponsor livery | DONE | `world.json.zeppelins` 2 (`zeppelin_zf` D-LZNT, `zeppelin_goodyear` D-LZFN) + facts; `zeppelin-meshes.ts`/`zeppelins.ts` procedural 75×14.16 m + 1024×512 liveries; live `__zeppelins` count 2, maps 1024×512, bbox 14.16×14.16×75; 7 tests (`038aebb`) |
+| 2 | Pfänder + Alpine panorama | DONE | 5 real ridges (Pfänder 118.4° green 7.23°; snow ridges 101.5/126.5/212/220.2°), `MAX_RIDGES` 8 + fact; live sky uniforms count 5 exact; 4 tests (`2f3b682`) |
 | 3 | Pedestrians walking into water | DONE | `pedestrian-sim.ts` dry-edge/hotspot/isWater filters; live 30 samples 3120/3120 dry; tests in `features-life.test.ts` |
-| 4 | Rüberplatz wall/fountain/orientation | DONE | wall rows `c_0_0/props.json` z 167.3, fountain `[35,2.65,168.18]` rot -2.6°; wall behind, +Z basin faces plaza z 185; colliders in `chunk-colliders.ts` (wall cuboid, fountain cylinder); live shot `audit_before_rueber.png`; OSM node unnamed -> no invented name |
-| 5 | Plaza-over-road subtraction/drape | OPEN | `roads_mesh.write_meshes` plazas raw `terrain_at` drape, no road subtraction; `flatten_specs` roads only; no plaza flatten |
-| 6 | See-through buildings | OPEN | wall winding scan 58,060/819,067 m² (7.1%) inward; 8 L2 buildings >50%; facade/roof `MeshStandardMaterial` default FrontSide; DoubleSide diff 261,607 px |
-| 7 | 0.05 m terrain seam QA | OPEN | `c_0_-5` stale: edge (0,-1080) built 11.23 vs 11.18; current `terrain_final` gives 11.1774 on both; rebuild terrain_final + QA |
-| 8 | Bumpy/back-and-forth driving | PARTIAL | prior fix dropped >0.08 m 346->44; residual 54,938 samples: 723 >0.04, 158 >0.08, 43 >0.15, worst +0.511 m at (403,-121.6) service road |
-| 9 | Crashed ambient cars remain solid | OPEN | `TrafficSim` visual-only; `ChunkColliders` no ambient bodies; `physics-world.ts` comment claims kinematic colliders that do not exist |
-| 10 | Thierschbrücke geometry/clearance/colliders | OPEN | built deck 1/23 top y 4.51–4.99, terrain 3.57–5.08 (terrain pokes above deck -0.17 m), rail 3.6–3.9 (~0.6–1.1 m clearance); sidewalk/railing `collider: False`; mesh index entries 1/23 |
-| 11 | Cybertruck + VW Golf GTI traffic/parked | OPEN | player defs/GLBs exist; `CAR_MODEL_URLS` 7 entries (no cyber/golf); `TRAFFIC_MODEL_COUNT=7`; `PARKED_CAR_MIX` 5 types excludes both; tests assert 7 |
-
-Plan: fix in independent small commits: (a) terrain seam rebuild, (b) see-through material/winding, (c) plaza subtraction/drape, (d) Thiersch clearance/colliders, (e) ambient car colliders, (f) Cybertruck/Golf ambient+parked, (g) zeppelins + facts, (h) panorama, (i) residual bumps; verify each, final full check + live.
+| 4 | Rüberplatz wall/fountain/orientation | DONE | wall rows `c_0_0/props.json` z 167.3, fountain `[35,2.65,168.18]` rot -2.6°; +Z basin faces plaza z 185; wall/fountain colliders; live shot `audit_before_rueber.png`; OSM node unnamed -> no invented name |
+| 5 | Plaza-over-road subtraction/drape | DONE | `roads_mesh._plaza_cover` subtracts ground road/sidewalk polygons; `_flatten_drape` matches `terrain_final`; regression test; rebuilt 27 plazas (5124 tris), overlap >0.01 m² = 0.0101 m² (1 bridge sidewalk pair) |
+| 6 | See-through buildings | DONE | signed-area wall winding + DoubleSide facade/roof; Lindau `outward_ratio 1.0`, `osm_outward_ratio 1.0`; pipeline + engine tests (`3050235`) |
+| 7 | 0.05 m terrain seam QA | DONE | stale chunk prune + hero buffer 0.01; rebuild 640→49 chunk dirs; QA errors 0, seam 0.01 m; `test_stale_chunk_dirs_pruned` (`e6f0fe6`) |
+| 8 | Bumpy/back-and-forth driving | DONE | sidewalk bands subtract all ground carriageways + global ground drape ownership; tests incl. negative controls; live fixed-step drive max Δy 0.0172 m/0.05 s, Δpitch 0.52°, 0 lost-contact samples; jump clusters 15→6; residual DEM cliffs/caps documented |
+| 9 | Crashed ambient cars remain solid | DONE | `AmbientCarColliders` kinematic Rapier cuboid in `vehicles` on crashed wrecks only, synced/removed on recovery; tests incl. projectile blocked vs free (`de418bc`) |
+| 10 | Thierschbrücke geometry/clearance/colliders | DONE | rail-clearance raise + 8 % approach ramps; rebuilt deck top 8.856 m, rail top ≤3.97 m (~4.49 m clearance); live raycasts 8.856 m at 3 bridge points; `bridges` collider; test + fact |
+| 11 | Cybertruck + VW Golf GTI traffic/parked | DONE | ambient GLBs 3,245/3,168 tris + ledger; `CAR_MODEL_URLS` 9; `PARKED_CAR_MIX` 7 incl. classic_car 9/cybertruck 4; tests (`d013885`) |
 
 ## Waiting
 - WAITING FOR HUMAN DECISION: (1) lake expansion beyond the slice box — user directed keeping the slice box unchanged (2026-12-26); water rebuilt in place (27 bodies, QA 0 errors). (2) Groundtruth asset/licence choice (`docs/groundtruth-evaluation.md`). (3) road-ribbon burial fix belongs to A1.5 full (do not compensate with z-offset).
@@ -34,6 +32,13 @@ Plan: fix in independent small commits: (a) terrain seam rebuild, (b) see-throug
 - G0 lindau decisions given 2026-12-24 (island, desktop, stylized_real, on_foot+car+boat, de+en); frame FROZEN 2026-12-25. Bodensee level now gauge-sourced (fact_lindau_water_mean 395.29 m NHN).
 
 ## Done (newest first)
+- DONE backlog #10 Thierschbrücke clearance/colliders — `roads._raise_bridges_over_rails` raises bridge deck to rail_top+0.2+4.5+0.4 m with 8 % approach ramps; rebuilt deck top 8.856 m vs rail top ≤3.97 m (~4.49 m clearance), live raycasts 8.856 m at (-277,-170)/(-290,-172)/(-265,-168), `bridges` collider; test + fact.
+- DONE backlog #8 bumpy-driving residual diagnosis/fix — `roads.group_polygons` subtracts all ground carriageways from every ground sidewalk; `roads_mesh.write_meshes` uses one global `_group_drape` for all ground ways; 2 regression tests incl. negative controls; rebuild jump clusters >0.08 m 15→6; live fixed-step drive max Δy 0.0172 m, Δpitch 0.52°, 0 lost contact; residual DEM cliffs/caps in DECISIONS/PLAYBOOK.
+- DONE backlog #5 plaza-over-road subtraction/drape — `roads_mesh._plaza_cover` cuts ground road/sidewalk polygons from plazas, `_flatten_drape` matches `terrain_final` flatten specs; regression test; Lindau 27 plazas/5124 tris, plaza-ground overlap >0.01 m² only 0.0101 m² (1 bridge sidewalk pair).
+- DONE backlog #7 terrain seam QA — `chunks._prune_stale_chunks` + `area.hero.buffer(0.01)` in `run_chunks`/`run_terrain_final`; Lindau 640→49 chunk dirs; fresh QA errors 0, warnings 40, seam 0.01 m (`terrain_step_ok`), terrain spikes 822 land/285 water-carve; test `test_stale_chunk_dirs_pruned`.
+- DONE backlog #2 real Alpine panorama/Pfänder — 5 real ridges (101.5°/126.5°/220.2°/212°/118.4° Pfänder green) in `world.json` + `fact_alpine_panorama_lindau`; `MAX_RIDGES` 8 + schema; live sky uniforms count 5 exact; `sky.test.ts` 4 passed.
+- DONE backlog #1 two Zeppelin NT airships — `world.json.zeppelins` (D-LZNT ZF, D-LZFN Goodyear) + facts; `zeppelin-meshes.ts`/`zeppelins.ts` 75×14.16 m hull, fins/gondola/props, 1024×512 canvas liveries; live `__zeppelins` count 2, maps 1024×512, bbox 14.16×14.16×75; 7 tests.
+- DONE engine lint cleanup — cleared 9 pre-existing lint errors in untouched files (unused vars/imports/param, master-bus fallback); `npm --prefix engine run lint` + typecheck green; `task.py check` all green.
 - DONE backlog #9 crashed ambient cars solid — `engine/src/life/ambient-car-colliders.ts` adds kinematic Rapier cuboid per crashed ambient car in `vehicles` group, synced to slide/heading and removed on 14 s recovery; wired via `AmbientLife.physics` + `main.ts` (`__ambientCarColliders` debug hook), `physics-world.ts` comment corrected; new `ambient-car-colliders.test.ts` 3 tests incl. projectile blocked vs free negative control; `features-life`/`physics-world` 36 passed, typecheck green.
 - DONE backlog #11 Cybertruck + VW Golf GTI ambient/parked — built `cybertruck_ambient.glb` (3,245 tris) + `vw_golf_gti_ambient.glb` (3,168 tris), ledger updated; `CAR_MODEL_URLS`/`TRAFFIC_MODEL_COUNT` 9, `PARKED_CAR_MIX` 7 types (classic_car 9, cybertruck 4); `features-life`/`features-world` 38 passed, `car.test.ts` 26 passed, typecheck green (full vitest one timeout under parallel load, passes alone).
 - DONE Inselbahnhof external landmark (2026-12-27): `lm_inselbahnhof` placement updated to tool-fit yaw 102.0°/scale 0.72/origin -239.73,197.88/y 4.0 (body IoU 0.756 vs OSM reception union), `replaced_osm_ids` includes `r/1607046`; rebuilt Lindau `buildings`+`chunks` only (49 chunks, 48.97 MB): `DEBY_LOD2_343984` recorded `replaced_by: lm_inselbahnhof` with no mesh, 17 OSM station ways `skipped: landmark`; `run_chunks` now prunes stale `large/*.glb` (b_34 removed, 1,742 orphans cleaned, manifest 98/98 files). Live CDP at `172.19.0.40:5173`: model 9 meshes/7,508 tris at `[-239.73,4,197.88]`, yaw 102°, scale 0.72, bbox `[-258.02,167.19,-224.38,228.60]` y 4–18.08; GLB HTTP 200. Tests 254 pytest + 361 vitest + typecheck + guard + validate green; engine lint has 9 pre-existing errors in untouched files. Details in DECISIONS/PLAYBOOK_FEEDBACK.

@@ -11,8 +11,6 @@ import { interactionGroups } from "../src/world/physics-world";
 
 const WORLD_G = interactionGroups(["world"], ["world", "player", "vehicles", "cargo"]);
 const VEH_G = interactionGroups(["vehicles"], ["world", "cargo", "vehicles"]);
-const DT = 1 / 60;
-
 function lampTerrain(lamps: number[][]): TerrainColliderData {
   return {
     heights: new Float32Array(9), // n = 2 → 3×3 flat grid at y = 0

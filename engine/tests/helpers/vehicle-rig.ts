@@ -50,7 +50,7 @@ export async function makeRig(opts: {
     for (let i = 0; i < n; i++) {
       rig.car.update(DT);
       world.step(queue);
-      rig.car.applyContactForces(queue, DT);
+      rig.car.applyContactForces(queue);
       rig.t += DT;
     }
   };

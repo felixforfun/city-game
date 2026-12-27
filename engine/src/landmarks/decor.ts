@@ -228,12 +228,6 @@ export function parseLandmarkDecor(raw: unknown): DecorSpec[] {
   return out;
 }
 
-interface Match {
-  x: number;
-  z: number;
-  footprint?: string;
-}
-
 /** Yaw aligning local +x with the longest footprint edge (square decor is
  * then aligned with the building rather than the world axes). */
 export function footprintRotation(wkt: string | undefined): number {

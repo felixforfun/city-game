@@ -143,6 +143,6 @@ export class VehicleSystem {
     }
     for (const c of this.cars) c.update(dt);
     this.world.step(this.queue);
-    for (const c of this.cars) c.applyContactForces(this.queue, dt);
+    for (const c of this.cars) c.applyContactForces(this.queue);
   }
 }

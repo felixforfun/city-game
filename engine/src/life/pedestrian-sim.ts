@@ -596,7 +596,6 @@ export class PedestrianSim {
         const lanes = this.laneChoices(path);
         if (!lanes.length) continue;
         const lane = lanes[Math.floor(this.rng() * lanes.length)]!;
-        const s = samplePath(path, along, dir);
         const f = samplePath(path, along, 1);
         const x = f.x - f.tz * lane;
         const z = f.z + f.tx * lane;
