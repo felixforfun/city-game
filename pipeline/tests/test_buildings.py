@@ -283,6 +283,51 @@ def test_sanitize_replaces_malformed_roof_and_keeps_clean_roof() -> None:
     assert [id(s) for s in kept] == [id(s) for s in clean_roof]
 
 
+def test_vertical_roof_surface_on_boundary_becomes_wall() -> None:
+    """Mislabelled exterior walls stored as RoofSurface (Mangturm quirk)."""
+    fp = Polygon([(-5, -4), (5, -4), (5, 4), (-5, 4)])
+
+    def ground() -> buildings.Surface:
+        return buildings._roof_surface(
+            [np.array([[-5, 0, -4], [5, 0, -4], [5, 0, 4], [-5, 0, 4]],
+                      dtype=float)], fp, 0.0)
+
+    def vertical_roof(verts: list[list[float]]) -> buildings.Surface:
+        s = buildings.Surface(
+            "roof", np.array(verts, dtype=float),
+            np.array([[0, 1, 2], [0, 2, 3]], dtype=np.uint32),
+            np.array([-1.0, 0.0, 0.0]), 0.0)
+        s.uv0 = np.zeros((len(verts), 2), np.float32)
+        s.uv1 = np.ones((len(verts), 2), np.float32)
+        return s
+
+    west = [[-5, 0, -4], [-5, 0, 4], [-5, 10, 4], [-5, 10, -4]]
+    out = buildings.sanitize_building_surfaces(
+        [ground(), vertical_roof(west)], fp, 10.0, {"roof:shape": "flat"}, {})
+    walls = [s for s in out if s.kind == "wall"]
+    assert len(walls) == 1
+    _tv, nn, _area = buildings._tri_frames(walls[0].verts, walls[0].tris)
+    assert np.all(np.abs(nn[:, 1]) < 1e-6)       # vertical wall, not roof
+    assert np.all(nn[:, 0] < -0.9)               # outward west
+    assert walls[0].verts[:, 1].min() == pytest.approx(-1.5, abs=1e-6)
+
+    # Negative control 1: an interior vertical RoofSurface is still dropped.
+    inner = [[0, 0, 0], [2, 0, 0], [2, 10, 0], [0, 10, 0]]
+    out2 = buildings.sanitize_building_surfaces(
+        [ground(), vertical_roof(inner)], fp, 10.0, {"roof:shape": "flat"}, {})
+    assert not any(s.kind == "wall" for s in out2)
+
+    # Negative control 2: a boundary duplicate of an existing wall is dropped.
+    existing = vertical_roof(west)
+    existing.kind = "wall"
+    existing.normal = np.array([-1.0, 0.0, 0.0])
+    out3 = buildings.sanitize_building_surfaces(
+        [ground(), existing, vertical_roof(west)], fp, 10.0,
+        {"roof:shape": "flat"}, {})
+    walls3 = [s for s in out3 if s.kind == "wall"]
+    assert len(walls3) == 1 and walls3[0] is existing
+
+
 def test_landmark_replace_accepts_external_glb_and_ignores_other_strategies(tmp_path):
     from types import SimpleNamespace
     from citycompiler.process.buildings import _landmark_replace

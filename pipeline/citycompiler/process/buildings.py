@@ -219,6 +219,8 @@ ROOF_MIN_COVER = 0.70     # projected roof area / footprint area needed to keep
 ROOF_MIN_NY = 0.08        # roof triangles flatter than this are vertical dupes
 ROOF_BASE_TOL = 0.5       # flat roof dupes sit on the ground cap height
 WALL_MAX_NY = 0.15        # non-vertical "wall" triangles are mislabelled roofs
+BOUNDARY_TOL = 0.20       # vertical RoofSurface this close to footprint edge = wall
+WALL_DUP_TOL = 0.05       # ... and this close to an existing wall = duplicate
 ROOF_SHAPE_ALIAS = {"gambrel": "gabled", "double_saltbox": "gabled",
                     "saltbox": "gabled", "mansard": "hipped",
                     "gable": "gabled", "hip": "hipped"}
@@ -304,6 +306,32 @@ def _replacement_roof(footprint: Polygon, eave_y: float, ridge_y: float,
             if (s := _roof_surface([f], footprint, eave_y)) is not None]
 
 
+def _vertical_roof_is_wall(surface: Surface, footprint: Polygon,
+                           wall_edges) -> bool:
+    """True for a fully vertical RoofSurface that is really an exterior wall.
+
+    Bavarian LoD2 mislabels some exterior walls as RoofSurface (for example
+    the Mangturm west wall). Keep them only when they lie on the footprint
+    boundary and existing walls do not already cover the same edge
+    (duplicate RoofSurface artifacts stay dropped).
+    """
+    _tv, nn, area = _tri_frames(surface.verts, surface.tris)
+    if not len(area) or np.any(np.abs(nn[:, 1]) > WALL_MAX_NY):
+        return False
+    if np.all(area <= 1e-4):
+        return False
+    boundary = footprint.boundary
+    pts = surface.verts[:, [0, 2]]
+    if any(boundary.distance(Point(float(x), float(z))) > BOUNDARY_TOL
+           for x, z in pts):
+        return False
+    if wall_edges is not None:
+        if all(wall_edges.distance(Point(float(x), float(z))) <= WALL_DUP_TOL
+               for x, z in pts):
+            return False
+    return True
+
+
 def sanitize_building_surfaces(surfaces: list[Surface], footprint: Polygon,
                                top_y: float, tags: dict,
                                defaults: dict) -> list[Surface]:
@@ -314,10 +342,29 @@ def sanitize_building_surfaces(surfaces: list[Surface], footprint: Polygon,
     a fraction of the footprint. Ground caps stay (kind 0; chunks drops
     them from render output) but malformed roofs become clean procedural
     gable/hip/pyramid roofs so no building renders roofless or with thin
-    diagonal sheets.
+    diagonal sheets. Vertical RoofSurfaces on the footprint boundary are
+    mislabelled walls, not roof artifacts: convert them back to walls.
     """
     if not surfaces:
         return surfaces
+    walls = [s for s in surfaces if s.kind == "wall"]
+    wall_segments = []
+    for s in walls:
+        tv, nn, area = _tri_frames(s.verts, s.tris)
+        for tri, nrm, a in zip(tv, nn, area):
+            # only real vertical walls count; sloped mislabelled wall
+            # surfaces (pyramid roof faces) must not mask missing walls
+            if abs(float(nrm[1])) > WALL_MAX_NY or a <= 1e-4:
+                continue
+            ring = tri[:, [0, 2]]
+            wall_segments.append(LineString(np.vstack([ring, ring[:1]])))
+    wall_edges = unary_union(wall_segments) if wall_segments else None
+    for s in surfaces:
+        if s.kind == "roof" and _vertical_roof_is_wall(s, footprint, wall_edges):
+            s.kind = "wall"
+            _orient(s, footprint)
+            _skirt(s)
+            _uv_wall(s)
     grounds = [s for s in surfaces if s.kind == "ground"]
     base_y = min((float(s.verts[:, 1].min()) for s in grounds),
                  default=min(float(s.verts[:, 1].min()) for s in surfaces))
