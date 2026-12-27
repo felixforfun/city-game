@@ -438,8 +438,82 @@ def _marking_mesh(sink: MeshSink, key, members, drape, ids: list[str]) -> None:
                  np.concatenate(verts_all), np.concatenate(tris_all), ids)
 
 
+def _flatten_drape(flatten: dict | None, terrain_at):
+    """Point drape matching terrain_final._apply_flatten's final terrain.
+
+    Plazas are emitted before terrain_final runs, so draping them on the raw
+    DEM left them floating/cut where the road flatten shoulder had already
+    changed the final terrain. This evaluates the same specs and ownership
+    rule (carriageway > sidewalk, nearest centreline) at one point.
+    """
+    if not flatten or not flatten.get("specs"):
+        return terrain_at
+    from shapely import STRtree, distance as shp_distance, prepare
+    from shapely import points as shp_points, wkt as shp_wkt
+    from shapely.geometry import Point
+    from .terrain_final import _profile_sample
+
+    xs, zs, ys = flatten["xs"], flatten["zs"], flatten["ys"]
+    polys, specs, arrays, max_blend = [], [], [], 0.0
+    for spec in flatten["specs"]:
+        poly = shp_wkt.loads(spec["poly"]).buffer(0)
+        if poly.is_empty:
+            continue
+        prepare(poly)
+        polys.append(poly)
+        i0, n = spec["i0"], spec["n"]
+        arrays.append((xs[i0:i0 + n], zs[i0:i0 + n], ys[i0:i0 + n]))
+        specs.append(spec)
+        max_blend = max(max_blend, float(spec["blend"]))
+    if not polys:
+        return terrain_at
+    tree = STRtree(polys)
+
+    def drape(x, z):
+        base = terrain_at(x, z)
+        p = Point(x, z)
+        pt = np.array([[x, z]], dtype=np.float64)
+        best_key, best = None, base
+        for i in tree.query(p, predicate="dwithin", distance=max_blend + 1e-6):
+            spec = specs[i]
+            blend = float(spec["blend"])
+            d_poly = float(shp_distance(polys[i], shp_points(pt))[0])
+            if d_poly > blend:
+                continue
+            sx, sz, sy = arrays[i]
+            prof_at, line_d = _profile_sample(pt, sx, sz, sy)
+            prof = float(prof_at[0]) + float(spec["offset"])
+            weight = float(np.clip(1.0 - d_poly / blend, 0.0, 1.0))
+            mixed = base + (prof - base) * weight
+            cover = 2 if weight >= 1.0 - 1e-9 else 1
+            is_road = spec.get("part", "carriageway") == "carriageway"
+            prio = (1.0 if is_road else 0.0) if cover == 2 else weight
+            near = -float(line_d[0])
+            key = (cover, prio, near)
+            if best_key is None or key > best_key:
+                best_key, best = key, mixed
+        return best
+
+    return drape
+
+
+def _plaza_cover(polygons: dict):
+    """Ground-level carriageway + sidewalk surfaces plazas must not cover."""
+    parts = []
+    for key, group in polygons.items():
+        if key[2] != "ground":
+            continue
+        road = group.get("roads")
+        if road is not None and not road.is_empty:
+            parts.append(road)
+        walks = group.get("walks")
+        if walks is not None and not walks.is_empty:
+            parts.append(walks)
+    return unary_union(parts) if parts else None
+
+
 def write_meshes(out_dir: Path, frame, ways, polygons: dict, sampler,
-                 water_polys: list[tuple]) -> dict:
+                 water_polys: list[tuple], flatten: dict | None = None) -> dict:
     sink = MeshSink()
     plazas = [w for w in ways if w.kind == "plaza"]
     piers = [w for w in ways if w.kind in ("pier", "quay")]
@@ -450,6 +524,18 @@ def write_meshes(out_dir: Path, frame, ways, polygons: dict, sampler,
         h = sampler.sample(x, z)
         return 0.0 if not np.isfinite(h) else float(h)
 
+    plaza_drape = _flatten_drape(flatten, terrain_at)
+    plaza_cover = _plaza_cover(polygons)
+    # Ground road/sidewalk ribbons must share one global ownership rule
+    # (carriageway beats sidewalk, then nearest centreline), matching
+    # terrain_final._apply_flatten. Using each surface group's own ways left
+    # a junction cap or parallel street of another surface group at its own
+    # profile, a 0.1-0.4 m collider step in the neighbouring carriageway.
+    ground_members = [w for k, g in polygons.items() if k[2] == "ground"
+                      for w in g["ways"]]
+    ground_drape = (_group_drape(ground_members, terrain_at)
+                    if ground_members else None)
+
     for key, group in polygons.items():
         members = group["ways"]
         if all(w.elev == "tunnel" for w in members):
@@ -459,7 +545,8 @@ def write_meshes(out_dir: Path, frame, ways, polygons: dict, sampler,
         if key[2] == "bridge":
             _bridge_mesh(sink, key, members, road_poly, group.get("walks"), ids, sampler=sampler)
             continue
-        drape = _group_drape(members, terrain_at)
+        drape = (ground_drape if key[2] == "ground" and ground_drape is not None
+                 else _group_drape(members, terrain_at))
         verts, tris = _surface_tris(road_poly, drape)
         sink.add(f"road/{key[0]}/{key[1]}", "road", verts, tris, ids)
         _marking_mesh(sink, key, members, drape, ids)
@@ -472,7 +559,11 @@ def write_meshes(out_dir: Path, frame, ways, polygons: dict, sampler,
         poly = Polygon(way.points)
         if not poly.is_valid:
             poly = poly.buffer(0)
-        verts, tris = _surface_tris(poly, terrain_at)
+        if plaza_cover is not None and not plaza_cover.is_empty:
+            poly = poly.difference(plaza_cover)
+        if poly.is_empty:
+            continue
+        verts, tris = _surface_tris(poly, plaza_drape)
         sink.add(f"plaza/{way.id}", "plaza", verts, tris, [way.id])
 
     for way in platforms:

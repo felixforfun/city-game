@@ -135,6 +135,143 @@ def test_rail_meta_and_mesh(built) -> None:
         assert len(rails) > 10
 
 
+
+def test_ground_sidewalk_does_not_overlap_other_road_groups() -> None:
+    """R16 regression: a junction sidewalk band from one way group must not
+    sit on a neighbouring carriageway of another surface group at its own
+    profile height (0.2-0.5 m collider step)."""
+    from shapely.geometry import LineString, Point
+    from shapely.ops import unary_union
+
+    a = _strip_way("w/a", 0.0, 2.0, 6.0, sw=(2.0, 2.0))   # asphalt, x [-3, 3]
+    a.surface = "asphalt"
+    b = _strip_way("w/b", 6.0, 1.0, 6.0, sw=(2.0, 2.0))   # sett, x [3, 9], walk [1, 11]
+    b.surface = "sett"
+    polygons = roads.group_polygons([a, b])
+    walks = polygons[("sett", 0, "ground")]["walks"]
+    assert walks is not None
+    assert not walks.contains(Point(6.0, 10.0))       # own carriageway cut
+    assert not walks.contains(Point(2.0, 10.0))       # a carriageway cut
+    assert walks.contains(Point(10.0, 10.0))
+    # Negative control: subtracting only own roads leaves the overlap area
+    # (x 1..5) covered by b's sidewalk.
+    own_only = unary_union([
+        LineString([[6.0, 0.0], [6.0, 20.0]]).buffer(5.0, cap_style=2),
+    ]).difference(polygons[("sett", 0, "ground")]["roads"])
+    assert own_only.contains(Point(2.0, 10.0))
+
+def test_ground_road_groups_share_global_drape_ownership(tmp_path) -> None:
+    """R16 regression: overlapping ground carriageways of different surface
+    groups must use the same global ownership rule as terrain_final, not each
+    group's own profile (0.1-0.4 m steps at junction caps)."""
+    from citycompiler.process import roads_mesh
+
+    a = roads.Way(
+        id="w/a", tags={}, points=[[0.0, 0.0], [20.0, 0.0]], nodes=[1, 2],
+        cls="residential", surface="asphalt", elev="ground", layer=0,
+        width=8.0, sw=(0.0, 0.0),
+    )
+    a.profile = np.array([5.0, 5.0]); a.xy = [(0.0, 0.0), (20.0, 0.0)]
+    b = roads.Way(
+        id="w/b", tags={}, points=[[11.0, -0.5], [11.0, 0.5]], nodes=[3, 4],
+        cls="residential", surface="sett", elev="ground", layer=0,
+        width=6.0, sw=(0.0, 0.0),
+    )
+    b.profile = np.array([6.0, 6.0]); b.xy = [(11.0, -0.5), (11.0, 0.5)]
+    ways = [a, b]
+    flat = roads.flatten_specs(ways)
+    polygons = roads.group_polygons(ways)
+
+    class Sampler:
+        def sample(self, x, z):
+            return 4.0
+
+    roads_mesh.write_meshes(tmp_path, None, ways, polygons, Sampler(), [],
+                            flatten=flat)
+    idx = json.loads((tmp_path / "index.json").read_text())
+    npz = np.load(tmp_path / "meshes.npz")
+    entry = next(e for e in idx if e["key"] == "road/sett/0")
+    v = npz["verts"][entry["i0"]:entry["i0"] + entry["nverts"]]
+    # B's edge vertex at (8, 0.5) lies inside both carriageways; A's
+    # centreline is 0.5 m away, B's 3 m away -> A wins globally, so that B
+    # vertex must sit at 5.0 (old per-group drape gave 6.0, a 1 m step).
+    near = v[(np.abs(v[:, 0] - 8.0) < 0.05) & (np.abs(v[:, 2] - 0.5) < 0.05)]
+    assert len(near) == 1
+    assert near[0, 1] == pytest.approx(5.0, abs=1e-4)
+    # B's own centreline vertex still takes B's profile 6.0.
+    assert np.any(np.abs(v[:, 1] - 6.0) < 1e-4)
+    # Negative control: B's own group drape alone still returns its 6.0 at
+    # the same edge point.
+    own = roads_mesh._group_drape([b], Sampler().sample)
+    assert own(8.0, 0.5) == pytest.approx(6.0)
+
+
+def test_plaza_subtracts_roads_and_drapes_flattened_terrain(tmp_path) -> None:
+    """Plazas must not cover carriageways/sidewalks and must follow the
+    flattened terrain (profile - 0.05) near road shoulders, not the raw DEM."""
+    from shapely.geometry import Point, Polygon
+    from citycompiler.process import roads_mesh
+
+    road = roads.Way(
+        id="w/road", tags={}, points=[[0.0, 0.0], [20.0, 0.0]], nodes=[1, 2],
+        cls="residential", surface="asphalt", elev="ground", layer=0,
+        width=6.0, sw=(2.0, 0.0),
+    )
+    road.profile = np.array([5.0, 5.0])
+    road.xy = [(0.0, 0.0), (20.0, 0.0)]
+    road.spacing = 2.0
+    plaza = roads.Way(
+        id="w/plaza", tags={},
+        points=[[-12.0, -10.0], [32.0, -10.0], [32.0, 10.0], [-12.0, 10.0]],
+        nodes=[], cls="plaza", surface="paving_stones", elev="ground",
+        layer=0, width=0.0, sw=(0.0, 0.0), kind="plaza",
+    )
+    ways = [road, plaza]
+    flat = roads.flatten_specs(ways)
+    polygons = roads.group_polygons([road])
+
+    class Sampler:
+        def sample(self, x, z):
+            return 4.0 + 0.05 * x
+
+    roads_mesh.write_meshes(tmp_path, None, ways, polygons, Sampler(), [],
+                            flatten=flat)
+    idx = json.loads((tmp_path / "index.json").read_text())
+    npz = np.load(tmp_path / "meshes.npz")
+    entry = next(e for e in idx if e["key"] == "plaza/w/plaza")
+    v = npz["verts"][entry["i0"]:entry["i0"] + entry["nverts"]]
+    t = npz["tris"][entry["it0"]:entry["it0"] + entry["tris"]] - entry["i0"]
+
+    # The road + sidewalk envelope (x 0..20, z -5..5) is cut out of the
+    # plaza: no triangle centroid may fall inside it.
+    outer = Polygon([(0, -5), (20, -5), (20, 5), (0, 5)])
+    centroids = v[t].mean(axis=1)
+    for x, _y, z in centroids:
+        assert not outer.contains(Point(float(x), float(z)))
+    assert len(v) > 8
+
+    def y_near(x0, z0):
+        d = np.hypot(v[:, 0] - x0, v[:, 2] - z0)
+        i = int(np.argmin(d))
+        return float(v[i, 1]), float(d[i])
+
+    # Mesh vertices use the flatten-aware drape: on the road/sidewalk
+    # boundary the flatten target is 5.0 - 0.05 = 4.95, far outside the 2 m
+    # shoulder it follows raw terrain (4.5).
+    drape = roads_mesh._flatten_drape(flat, Sampler().sample)
+    assert drape(10.0, 5.0) == pytest.approx(4.95, abs=1e-6)
+    assert drape(10.0, 10.0) == pytest.approx(4.5, abs=1e-6)
+    assert all(abs(float(y) - drape(float(x), float(z))) < 1e-5
+               for x, y, z in v)
+    # A vertex on the cut-out boundary carries the flattened 4.95 height.
+    y_edge, d_edge = y_near(0.0, 5.0)
+    assert d_edge < 0.2
+    assert y_edge == pytest.approx(4.95, abs=0.02)
+    # Negative control: without flatten specs the edge would be raw 4.0.
+    raw = roads_mesh._flatten_drape(None, Sampler().sample)
+    assert raw(10.0, 5.0) == pytest.approx(4.5, abs=1e-6)
+
+
 def test_triangulation_respects_holes() -> None:
     from shapely.geometry import Polygon
 

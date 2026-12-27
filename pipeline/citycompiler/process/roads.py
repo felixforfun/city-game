@@ -193,8 +193,9 @@ def group_polygons(ways: list[Way]) -> dict[tuple, dict]:
             continue
         groups.setdefault(group_key(way), []).append(way)
     out: dict[tuple, dict] = {}
+    walk_parts: dict[tuple, list] = {}
     for key, members in groups.items():
-        road_parts, walk_parts = [], []
+        road_parts, walks = [], []
         for way in members:
             line = LineString(way.points)
             road_parts.append(line.buffer(way.width / 2, cap_style=FLAT_CAPS,
@@ -202,15 +203,28 @@ def group_polygons(ways: list[Way]) -> dict[tuple, dict]:
             for side, sw in zip(("left", "right"), way.sw):
                 if sw <= 0:
                     continue
-                walk_parts.append(line.buffer(way.width / 2 + sw,
-                                              cap_style=FLAT_CAPS,
-                                              join_style=ROUND_JOINS))
+                walks.append(line.buffer(way.width / 2 + sw,
+                                         cap_style=FLAT_CAPS,
+                                         join_style=ROUND_JOINS))
         roads = unary_union(road_parts)
-        if walk_parts:
-            walks = unary_union(walk_parts).difference(roads)
+        out[key] = {"roads": roads, "walks": None, "ways": members}
+        walk_parts[key] = walks
+    # Ground sidewalks must not overlap ANY ground carriageway: a junction
+    # corner or parallel street's sidewalk band sat on its own higher profile
+    # and became a 0.2-0.5 m collider step in the neighbouring road.
+    ground_roads = [g["roads"] for k, g in out.items()
+                    if k[2] == "ground" and g["roads"] is not None
+                    and not g["roads"].is_empty]
+    all_ground_roads = unary_union(ground_roads) if ground_roads else None
+    for key, group in out.items():
+        if not walk_parts[key]:
+            continue
+        walks = unary_union(walk_parts[key])
+        if key[2] == "ground" and all_ground_roads is not None:
+            walks = walks.difference(all_ground_roads)
         else:
-            walks = None
-        out[key] = {"roads": roads, "walks": walks, "ways": members}
+            walks = walks.difference(group["roads"])
+        group["walks"] = walks if not walks.is_empty else None
     return out
 
 
@@ -382,9 +396,10 @@ def run_roads(city, area, work_dir: Path) -> dict:
     levels = {wid: lvl for _p, lvl, wid in water_polys}
 
     polygons = group_polygons([w for w in ways if w.kind != "plaza"])
-    meta = write_meshes(out_dir, frame, ways, polygons, sampler, water_polys)
-
     flat = flatten_specs(ways)
+    meta = write_meshes(out_dir, frame, ways, polygons, sampler, water_polys,
+                        flatten=flat)
+
     np.savez_compressed(out_dir / "flatten.npz", xs=flat["xs"], zs=flat["zs"],
                         ys=flat["ys"])
     (out_dir / "flatten.json").write_text(json.dumps(flat["specs"]))
