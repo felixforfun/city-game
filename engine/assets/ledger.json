@@ -563,7 +563,7 @@
         "models/vessels/paddle_steamer.glb"
       ],
       "retrieved": "2026-12-27",
-      "notes": "AI-assisted original model; no third-party photo textures, fonts, logos, meshes or artwork. glTF 2.0 binary, Y-up, metres 1:1, identity transforms; 563,208 bytes, 21,146 triangles, 23 nodes, 22 mesh primitives, 16 PBR materials (glass and port glazing use BLEND alpha). Origin at the design waterline, bow along +Z; bounds 13.0 x 15.802 x 56.84 m with 1.60 m draft. Paddle wheels are separate named nodes with axle-centre pivots for runtime rotation. Supplied by the user as an asset package, then rebuilt to correct mirrored starboard name lettering and restore repeated glyphs omitted by duplicate mesh names."
+      "notes": "AI-assisted original model; no third-party photo textures, fonts, logos, meshes or artwork. glTF 2.0 binary, Y-up, metres 1:1, identity transforms; 572,452 bytes, 21,470 triangles, 23 nodes, 22 mesh primitives, 16 PBR materials (glass and port glazing use BLEND alpha). Origin at the design waterline, bow along +Z; bounds 13.0 x 15.802 x 56.84 m with 1.60 m draft. Paddle wheels are separate named nodes with axle-centre pivots for runtime rotation. Supplied by the user as an asset package, then rebuilt to correct mirrored starboard name lettering, restore repeated glyphs omitted by duplicate mesh names, add the aft wheelhouse deckhouse down to the main deck and shorten the forward promenade deck/canopy overhang so the superstructure is fully supported."
     },
     {
       "id": "asset_landmark_rail_station",
