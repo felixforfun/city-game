@@ -1,11 +1,11 @@
 {
  "city": "lindau",
- "version": "fcbb7b8-2026-12-26",
- "generated": "2026-12-26T23:53:33+00:00",
+ "version": "2f3b682-2026-12-27",
+ "generated": "2026-12-27T13:50:30+00:00",
  "area": "box:slice",
  "metrics": {
-  "building_coverage": 0.6302,
-  "footprint_area_m2": 1418050.7,
+  "building_coverage": 0.6284,
+  "footprint_area_m2": 1413787.5,
   "hero_area_m2": 2250000.0,
   "road_emitted": 0.993,
   "graph_lcc": 0.939,
@@ -14,11 +14,11 @@
   "terrain": {
    "min": -11.71,
    "max": 17.28,
-   "spikes_gt_2m": 1071,
-   "spikes_land": 786,
-   "spikes_water_carve": 9106,
-   "spikes_gt_2m_all_chunks": 40576,
-   "max_jump_m": 9.07
+   "spikes_gt_2m": 1107,
+   "spikes_land": 822,
+   "spikes_water_carve": 285,
+   "spikes_gt_2m_all_chunks": 1148,
+   "max_jump_m": 5.85
   },
   "water_depth_ok": 1.0,
   "props": 23738,
@@ -37,16 +37,16 @@
    "waste_basket": 345
   },
   "buildings": {
-   "lod2": 6130,
+   "lod2": 6127,
    "osm": 3660,
    "outward_ratio": 1.0,
-   "volume_ok": 5667
+   "volume_ok": 5664
   },
   "chunk_sizes": {
-   "total_bytes": 49027986,
+   "total_bytes": 48948830,
    "largest": {
     "id": "c_0_-1",
-    "bytes": 4333659
+    "bytes": 4313211
    },
    "chunks": 49
   },
@@ -67,8 +67,8 @@
   }
  },
  "seams": {
-  "terrain_step_shared_edges_max_m": 0.05,
-  "terrain_step_ok": false,
+  "terrain_step_shared_edges_max_m": 0.01,
+  "terrain_step_ok": true,
   "duplicate_buildings": [],
   "neighbouring_areas": []
  },
@@ -112,9 +112,7 @@
   "w/1245003305: lake level from DEM median 4.59 m (QA warning per card)",
   "w/1309216281: lake level from DEM median 4.51 m (QA warning per card)",
   "road graph largest component only 0.939",
-  "786 terrain spikes > 2 m on land (9106 more at water-carve shorelines)"
+  "822 terrain spikes > 2 m on land (285 more at water-carve shorelines)"
  ],
- "errors": [
-  "terrain step at shared edges 0.05 m"
- ]
+ "errors": []
 }

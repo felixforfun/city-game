@@ -1,12 +1,12 @@
 {
  "city": "_fixture",
- "version": "3050235-2026-12-27",
- "generated": "2026-12-27T13:05:36+00:00",
- "area": "all",
+ "version": "2f3b682-2026-12-27",
+ "generated": "2026-12-27T14:01:33+00:00",
+ "area": "box:test",
  "metrics": {
   "building_coverage": 0.0105,
   "footprint_area_m2": 3763.4,
-  "hero_area_m2": 359998.9,
+  "hero_area_m2": 360000.0,
   "road_emitted": 1.0,
   "graph_lcc": 1.0,
   "layer_merges": 0,

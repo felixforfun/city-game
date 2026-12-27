@@ -17,11 +17,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
-from shapely.geometry import LineString, MultiPolygon, Polygon
+from shapely.geometry import LineString, MultiPolygon, Point, Polygon
 from shapely.ops import unary_union
 
 from . import widths as W
 from .inputs import load_layers
+from .roads_mesh import DECK_THICKNESS, RAIL_HEIGHT
 from .terrain import TerrainSampler
 
 SPACING = 2.0            # profile sample every 2 m
@@ -29,6 +30,8 @@ FLAT_CAPS, ROUND_JOINS = 2, 1
 PIER_DEFAULT_WIDTH = 3.0
 PIER_FREEBOARD = 1.0     # deck at water level + 1.0 unless tagged
 BUILTUP_BUFFER = 30.0    # buildings buffered this far count as built-up
+RAIL_CLEARANCE = 4.5     # min vertical clearance over rail tracks (Thierschbrücke)
+BRIDGE_RAMP_GRADE = 0.08 # max approach ramp grade to a raised bridge deck
 
 
 @dataclass
@@ -115,7 +118,13 @@ def collect_ways(layers, built_up: Polygon) -> list[Way]:
 
 
 def _profiles(ways: list[Way], sampler: TerrainSampler) -> None:
-    """Fill way.profile: 2 m spacing, 10 m moving average; bridges lerp."""
+    """Fill way.profile: 2 m spacing, 10 m moving average; bridges lerp.
+
+    A bridge crossing railway tracks must clear them (Thierschbrücke spans
+    the rail yard, where the DEM shows the cutting and the OSM bridge
+    ends sit low on the slope). Raise such decks to RAIL_CLEARANCE over the
+    rail top and ramp the connecting ground approaches up to the deck.
+    """
     for way in ways:
         line = LineString(way.points)
         n = max(2, int(math.ceil(line.length / way.spacing)))
@@ -131,6 +140,66 @@ def _profiles(ways: list[Way], sampler: TerrainSampler) -> None:
         if len(h) >= 3 and way.elev != "bridge":
             h = sampler.moving_average(h, way.spacing, 10.0)
         way.profile = h
+    _raise_bridges_over_rails(ways)
+
+
+def _rail_clearance_height(bridge: Way, rails: list[Way]) -> float | None:
+    """Deck-top height needed to clear rail tracks crossing under `bridge`."""
+    if not len(bridge.profile) or not bridge.points:
+        return None
+    corridor = LineString(bridge.points).buffer(
+        max(bridge.width, 2.0) / 2.0 + 1.5)
+    required = None
+    for rail in rails:
+        if not len(rail.profile) or not rail.xy:
+            continue
+        if not LineString(rail.points).intersects(corridor):
+            continue
+        for (x, z), y in zip(rail.xy, rail.profile):
+            if not math.isfinite(y):
+                continue
+            if corridor.distance(Point(x, z)) <= 0.5:
+                top = float(y) + RAIL_HEIGHT + RAIL_CLEARANCE + DECK_THICKNESS
+                required = top if required is None else max(required, top)
+    return required
+
+
+def _ramp_approach(way: Way, node_id: int, target: float) -> None:
+    """Lift a ground way's profile near `node_id` to meet a raised deck."""
+    if node_id not in way.nodes or len(way.profile) < 2 or len(way.xy) != len(way.profile):
+        return
+    pi = _node_profile_index(way, way.nodes.index(node_id))
+    cum = [0.0]
+    for (ax, az), (bx, bz) in zip(way.xy, way.xy[1:]):
+        cum.append(cum[-1] + math.hypot(bx - ax, bz - az))
+    for k in range(len(way.profile)):
+        dist = abs(cum[k] - cum[pi])
+        need = target - BRIDGE_RAMP_GRADE * dist
+        if need > way.profile[k]:
+            way.profile[k] = need
+
+
+def _raise_bridges_over_rails(ways: list[Way]) -> None:
+    rails = [w for w in ways if w.kind == "rail"]
+    ramps: list[tuple[int, float]] = []
+    for way in ways:
+        if way.elev != "bridge" or way.kind != "road":
+            continue
+        required = _rail_clearance_height(way, rails)
+        if required is None:
+            continue
+        old_ends = (float(way.profile[0]), float(way.profile[-1]))
+        way.profile = np.maximum(way.profile, required)
+        if not way.nodes:
+            continue
+        for idx, nid in ((0, way.nodes[0]), (-1, way.nodes[-1])):
+            if way.profile[idx] > old_ends[idx] + 0.05:
+                ramps.append((nid, float(way.profile[idx])))
+    for way in ways:
+        if way.elev != "ground" or way.kind != "road":
+            continue
+        for nid, target in ramps:
+            _ramp_approach(way, nid, target)
 
 
 def _node_profile_index(way: Way, node_i: int) -> int:

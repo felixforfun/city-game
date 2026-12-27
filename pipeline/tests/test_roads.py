@@ -615,3 +615,49 @@ def test_one_way_cycle_lane_and_side_specific_sidewalks() -> None:
     # class default stays untouched when lanes is absent
     assert W.car_width({"highway": "tertiary",
                         "cycleway:both": "lane"}) == 7.5
+
+
+def test_bridge_over_rail_raised_to_clearance_and_approaches_ramped() -> None:
+    """R16 regression (Thierschbrücke): a bridge crossing a rail line must
+    clear the rail by RAIL_CLEARANCE; its ground approaches ramp up to meet
+    the raised deck instead of dipping into the DEM cutting."""
+    def way(wid, pts, nodes, elev, kind="road", cls="residential"):
+        w = roads.Way(
+            id=wid, tags={}, points=pts, nodes=nodes, cls=cls,
+            surface="asphalt", elev=elev, layer=1 if elev == "bridge" else 0,
+            width=6.0 if kind == "road" else 4.0, sw=(0.0, 0.0), kind=kind,
+        )
+        return w
+
+    def terrain(x, z):
+        return 3.0 if abs(x - 10.0) < 3.0 else 4.0
+
+    class Sampler:
+        def sample_profile(self, xy):
+            return np.array([terrain(x, z) for x, z in xy], dtype=float)
+
+        def moving_average(self, h, spacing, window):
+            return np.asarray(h, dtype=float)
+
+    rail = way("w/rail", [[10.0, -20.0], [10.0, 20.0]], [100, 101],
+               "ground", kind="rail", cls="rail")
+    bridge = way("w/bridge", [[0.0, 0.0], [20.0, 0.0]], [1, 2], "bridge")
+    west = way("w/west", [[-100.0, 0.0], [0.0, 0.0]], [10, 1], "ground")
+    east = way("w/east", [[20.0, 0.0], [120.0, 0.0]], [2, 20], "ground")
+    # negative control: another bridge nowhere near the rail keeps its DEM
+    # endpoint lerp (would stay at 4.0 even without the clearance rule)
+    other = way("w/other", [[0.0, 60.0], [20.0, 60.0]], [30, 31], "bridge")
+    ways = [rail, bridge, west, east, other]
+    roads._profiles(ways, Sampler())
+
+    rail_top = float(rail.profile.max()) + roads.RAIL_HEIGHT
+    required = rail_top + roads.RAIL_CLEARANCE + roads.DECK_THICKNESS
+    assert required == pytest.approx(3.0 + 0.2 + 4.5 + 0.4)
+    assert float(bridge.profile.min()) >= required - 1e-6
+    # both approaches meet the deck at the shared nodes and ramp down
+    assert float(west.profile[-1]) == pytest.approx(float(bridge.profile[0]))
+    assert float(east.profile[0]) == pytest.approx(float(bridge.profile[-1]))
+    assert float(west.profile[-1]) > float(west.profile[0])
+    assert float(east.profile[0]) > float(east.profile[-1])
+    # negative control: bridge not over the rail stays at ground 4.0
+    assert float(other.profile.max()) == pytest.approx(4.0)

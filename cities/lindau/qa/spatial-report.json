@@ -5,20 +5,20 @@
   "city": "lindau",
   "pass": true,
   "bounds": [
-    -289.996,
-    -256.935,
-    210.004,
-    243.065
+    -789.996,
+    -756.935,
+    710.004,
+    743.065
   ],
   "snap_tolerance_m": 60.0,
   "summary": {
     "activities": 1,
     "requirements": 6,
     "failures": 0,
-    "warnings": 10,
-    "buildings": 770,
-    "road_edges": 282,
-    "water_triangles": 16473
+    "warnings": 13,
+    "buildings": 1486,
+    "road_edges": 1165,
+    "water_triangles": 8624
   },
   "activities": [
     {
@@ -52,7 +52,7 @@
           "ref": "ent_osm_n687322729",
           "source": "entrance",
           "x": 167.94,
-          "y": 6.15,
+          "y": 6.16,
           "z": -103.28,
           "inside_water": false,
           "problems": []
@@ -62,7 +62,7 @@
           "ref": "poi_osm_n1379353272",
           "source": "poi",
           "x": 181.19,
-          "y": 5.9,
+          "y": 5.8,
           "z": -90.52,
           "inside_water": false,
           "problems": []
@@ -86,12 +86,12 @@
           "from": "poi_osm_n10227748885",
           "to": "ent_osm_n687322729",
           "ok": true,
-          "length": 53.84,
+          "length": 103.48,
           "snap": [
-            39.78,
+            16.29,
             14.06
           ],
-          "graph": 0.0
+          "graph": 73.13
         },
         {
           "check": "requirement:route",
@@ -130,12 +130,12 @@
           "from_ref": "poi_osm_n10227748885",
           "to_ref": "ent_osm_n687322729",
           "ok": true,
-          "length": 53.84,
+          "length": 103.48,
           "snap": [
-            39.78,
+            16.29,
             14.06
           ],
-          "graph": 0.0
+          "graph": 73.13
         },
         {
           "check": "chain_route",
@@ -170,22 +170,34 @@
       ],
       "failures": [],
       "warnings": [],
-      "chain_length_m": 502.8,
-      "required_route_length_m": 483.8
+      "chain_length_m": 552.4,
+      "required_route_length_m": 533.4
     }
   ],
   "advisory": {
     "status": "advisory",
     "spawns": [
       {
-        "id": "sp_harbour_prom",
+        "id": "sp_bayerischer_hof",
         "problems": [],
+        "resolved": {
+          "x": -189.2,
+          "z": 232.0,
+          "source": "pos"
+        },
+        "ok": true
+      },
+      {
+        "id": "sp_harbour_prom",
+        "problems": [
+          "on_foot: inside building 14"
+        ],
         "resolved": {
           "x": -70.49,
           "z": 205.68,
           "source": "poi"
         },
-        "ok": true
+        "ok": false
       },
       {
         "id": "sp_market_square",
@@ -219,6 +231,17 @@
       }
     ],
     "vehicle_spots": [
+      {
+        "id": "vs_bayerischer_hof",
+        "vehicle": "porsche_911",
+        "problems": [],
+        "resolved": {
+          "x": -191.0,
+          "z": 233.2,
+          "source": "pos"
+        },
+        "ok": true
+      },
       {
         "id": "vs_harbour_car",
         "vehicle": "car_compact",
@@ -258,7 +281,7 @@
         "id": "col_linden_square",
         "set": "cs_linden_island",
         "problems": [
-          "inside building 706"
+          "inside building 907"
         ],
         "resolved": {
           "x": -43.71,
@@ -271,7 +294,7 @@
         "id": "col_linden_cavazzen",
         "set": "cs_linden_island",
         "problems": [
-          "inside building 433"
+          "inside building 634"
         ],
         "resolved": {
           "x": 163.39,
@@ -292,7 +315,7 @@
         "id": "col_linden_diebsturm",
         "set": "cs_linden_island",
         "problems": [
-          "inside building 668"
+          "inside building 869"
         ],
         "resolved": {
           "x": -208.61,
@@ -304,13 +327,15 @@
       {
         "id": "col_harbour_mangturm",
         "set": "cs_harbour_walk",
-        "problems": [],
+        "problems": [
+          "inside building 14"
+        ],
         "resolved": {
           "x": -70.49,
           "z": 205.68,
           "source": "landmark"
         },
-        "ok": true
+        "ok": false
       },
       {
         "id": "col_harbour_lighthouse",
@@ -324,8 +349,13 @@
         "id": "col_harbour_lion",
         "set": "cs_harbour_walk",
         "problems": [
-          "landmark 'lm_bavarian_lion' reference 'w/969599437' is not in the build"
+          "inside building 71"
         ],
+        "resolved": {
+          "x": -33.86,
+          "z": 336.48,
+          "source": "landmark"
+        },
         "ok": false
       },
       {
@@ -343,7 +373,7 @@
         "id": "col_harbour_rathaus",
         "set": "cs_harbour_walk",
         "problems": [
-          "inside building 706"
+          "inside building 907"
         ],
         "resolved": {
           "x": -43.71,
@@ -356,7 +386,7 @@
         "id": "col_tower_diebsturm",
         "set": "cs_old_towers",
         "problems": [
-          "inside building 668"
+          "inside building 869"
         ],
         "resolved": {
           "x": -208.61,
@@ -369,7 +399,7 @@
         "id": "col_tower_zeughaus",
         "set": "cs_old_towers",
         "problems": [
-          "inside building 635"
+          "inside building 836"
         ],
         "resolved": {
           "x": -177.13,
@@ -393,7 +423,7 @@
         "id": "col_tower_storchen",
         "set": "cs_old_towers",
         "problems": [
-          "inside building 623"
+          "inside building 824"
         ],
         "resolved": {
           "x": -75.39,
@@ -405,13 +435,15 @@
       {
         "id": "col_tower_mangturm",
         "set": "cs_old_towers",
-        "problems": [],
+        "problems": [
+          "inside building 14"
+        ],
         "resolved": {
           "x": -70.49,
           "z": 205.68,
           "source": "landmark"
         },
-        "ok": true
+        "ok": false
       }
     ],
     "landmarks": [
@@ -424,8 +456,14 @@
       {
         "id": "lm_bavarian_lion",
         "osm": "w/969599437",
-        "ok": false,
-        "note": "reference not present in slice build metadata"
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_bayerischer_hof",
+        "osm": "n/3608856414",
+        "ok": true,
+        "note": ""
       },
       {
         "id": "lm_cavazzen",
@@ -444,6 +482,30 @@
         "osm": "n/8621432119",
         "ok": true,
         "note": ""
+      },
+      {
+        "id": "lm_helvetia",
+        "osm": "n/659261817",
+        "ok": true,
+        "note": ""
+      },
+      {
+        "id": "lm_inselbahnhof",
+        "osm": "w/51808512",
+        "ok": false,
+        "note": "reference not present in slice build metadata"
+      },
+      {
+        "id": "lm_inselhalle",
+        "osm": "w/54601492",
+        "ok": false,
+        "note": "reference not present in slice build metadata"
+      },
+      {
+        "id": "lm_lindauer_hof",
+        "osm": "w/54522785",
+        "ok": false,
+        "note": "reference not present in slice build metadata"
       },
       {
         "id": "lm_linggbrunnen",
@@ -476,6 +538,12 @@
         "note": "reference not present in slice build metadata"
       },
       {
+        "id": "lm_reutemann",
+        "osm": "n/659261813",
+        "ok": true,
+        "note": ""
+      },
+      {
         "id": "lm_st_stephan",
         "osm": "w/54588494",
         "ok": false,
@@ -491,15 +559,18 @@
   },
   "failures": [],
   "warnings": [
-    "advisory collectibles col_linden_square: inside building 706",
-    "advisory collectibles col_linden_cavazzen: inside building 433",
+    "advisory spawns sp_harbour_prom: on_foot: inside building 14",
+    "advisory collectibles col_linden_square: inside building 907",
+    "advisory collectibles col_linden_cavazzen: inside building 634",
     "advisory collectibles col_linden_stephan: landmark 'lm_st_stephan' reference 'w/54588494' is not in the build",
-    "advisory collectibles col_linden_diebsturm: inside building 668",
+    "advisory collectibles col_linden_diebsturm: inside building 869",
+    "advisory collectibles col_harbour_mangturm: inside building 14",
     "advisory collectibles col_harbour_lighthouse: landmark 'lm_new_lighthouse' reference 'w/1159465811' is not in the build",
-    "advisory collectibles col_harbour_lion: landmark 'lm_bavarian_lion' reference 'w/969599437' is not in the build",
-    "advisory collectibles col_harbour_rathaus: inside building 706",
-    "advisory collectibles col_tower_diebsturm: inside building 668",
-    "advisory collectibles col_tower_zeughaus: inside building 635",
-    "advisory collectibles col_tower_storchen: inside building 623"
+    "advisory collectibles col_harbour_lion: inside building 71",
+    "advisory collectibles col_harbour_rathaus: inside building 907",
+    "advisory collectibles col_tower_diebsturm: inside building 869",
+    "advisory collectibles col_tower_zeughaus: inside building 836",
+    "advisory collectibles col_tower_storchen: inside building 824",
+    "advisory collectibles col_tower_mangturm: inside building 14"
   ]
 }

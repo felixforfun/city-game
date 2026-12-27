@@ -1,27 +1,24 @@
 # geodata QA report — lindau
 
-version `fcbb7b8-2026-12-26`, generated 2026-12-26T23:53:33+00:00, area `box:slice`
+version `2f3b682-2026-12-27`, generated 2026-12-27T13:50:30+00:00, area `box:slice`
 
 ## Metrics
 
 | metric | value |
 |---|---|
-| building_coverage | 0.6302 |
+| building_coverage | 0.6284 |
 | road_emitted (roads qa) | 0.993 |
 | graph_lcc | 0.939 |
 | layer_merges | 0 |
 | ramp_steps | 0 |
 | terrain min/max (m) | -11.71 / 17.28 |
-| terrain spikes > 2 m (land / water-carve) | 786 / 9106 |
+| terrain spikes > 2 m (land / water-carve) | 822 / 285 |
 | water_depth_ok | 1.0 |
 | props | 23738 |
-| chunks total (MB) | 49.0 |
-| largest chunk | c_0_-1 (4334 kB) |
-| terrain seam step (m) | 0.05 |
+| chunks total (MB) | 48.9 |
+| largest chunk | c_0_-1 (4313 kB) |
+| terrain seam step (m) | 0.01 |
 | duplicate buildings | 0 |
-
-## Errors
-- terrain step at shared edges 0.05 m
 
 ## Warnings
 - r/2777385: lake level from DEM median 3.80 m (QA warning per card)
@@ -63,6 +60,6 @@ version `fcbb7b8-2026-12-26`, generated 2026-12-26T23:53:33+00:00, area `box:sli
 - w/1245003305: lake level from DEM median 4.59 m (QA warning per card)
 - w/1309216281: lake level from DEM median 4.51 m (QA warning per card)
 - road graph largest component only 0.939
-- 786 terrain spikes > 2 m on land (9106 more at water-carve shorelines)
+- 822 terrain spikes > 2 m on land (285 more at water-carve shorelines)
 
-Verdict: 1 ERRORS, 40 warnings.
+Verdict: no errors, 40 warnings.
