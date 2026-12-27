@@ -534,6 +534,146 @@
       "verified": true,
       "sensitivity": "none",
       "notes": "Datum: NHN, DHHN2016. Gauge: Lindau / Bodensee, Messstellen-Nr. 20001001; gauge zero is 391.84 m NHN (DHHN2016). 395.29 m NHN is the annual MW (arithmetic mean of daily values) for the published 1871–2025 statistical period, not a current reading. MW definition and period are on the statistics page."
+    },
+    {
+      "id": "fact_zeppelin_nt",
+      "category": "transport",
+      "claim_en": "The Zeppelin NT is a 75 m long semi-rigid airship built by Zeppelin Luftschifftechnik in Friedrichshafen on Lake Constance; three swivelling engines give it manoeuvrability and the standard N07 model carries up to 12 passengers.",
+      "claim_local": "Der Zeppelin NT ist ein rund 75 m langes Halbstarres Luftschiff der Zeppelin Luftschifftechnik aus Friedrichshafen am Bodensee; drei schwenkbare Triebwerke machen ihn wendig, die N07-Basisversion befördert bis zu 12 Passagiere.",
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Zeppelin_NT",
+          "title": "Zeppelin NT",
+          "publisher": "Wikipedia",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Friedrichshafen,_Zeppelin_--_2026_--_2573.jpg",
+          "title": "Friedrichshafen, Zeppelin -- 2026 -- 2573.jpg",
+          "publisher": "Wikimedia Commons (Dietmar Rabich, CC BY-SA 4.0)",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none",
+      "used_in": [
+        "world.zeppelins"
+      ],
+      "notes": "Length 75.00 m, diameter 14.16 m, three 147 kW engines, 12 passengers (N07-101: 14). Sources agree on ~75 m length and three engines."
+    },
+    {
+      "id": "fact_zeppelin_zf_dlznt",
+      "category": "transport",
+      "claim_en": "The ZF Zeppelin registered D-LZNT flies in ZF's livery: a blue nose with white ZF roundel, the white slogan 'Next Generation Mobility' on the blue upper hull and a red 'NOW.' badge, matching ZF's 'Next Generation Mobility. NOW.' corporate campaign.",
+      "claim_local": "Der ZF-Zeppelin mit dem Kennzeichen D-LZNT fliegt in ZF-Lackierung: blaue Nase mit weißem ZF-Rundlogo, weißer Schriftzug „Next Generation Mobility“ auf dem blauen Rücken und rotes „NOW.“-Feld, passend zur ZF-Kampagne „Next Generation Mobility. NOW.“.",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Friedrichshafen,_Zeppelin_--_2026_--_2573.jpg",
+          "title": "Friedrichshafen, Zeppelin -- 2026 -- 2573.jpg (D-LZNT livery)",
+          "publisher": "Wikimedia Commons (Dietmar Rabich, CC BY-SA 4.0)",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://www.zf.com/mobile/en/technologies/next_generation_mobility_now/next_generation_mobility_now.html",
+          "title": "Next Generation Mobility. NOW.",
+          "publisher": "ZF Friedrichshafen AG",
+          "accessed": "2026-12-27",
+          "quality": "A"
+        },
+        {
+          "url": "https://zeppelinflug.de/en/zeppelin-flights/our-flights-today",
+          "title": "Our flights today (fleet registration D-LZNT as ZF Zeppelin)",
+          "publisher": "Deutsche Zeppelin-Reederei",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none",
+      "used_in": [
+        "world.zeppelins"
+      ],
+      "notes": "Commons file description lists the hull texts D-LZNT / ZEPPELIN NT / Die schönste Art zu fliegen / Next Generation Mobility. / NOW. / ZF; photo shows blue nose, white ZF roundel and red NOW. badge. D-LZZF carried the same ZF campaign earlier; D-LZNT is the current ZF Zeppelin in the DZR fleet."
+    },
+    {
+      "id": "fact_zeppelin_goodyear_dlzfn",
+      "category": "transport",
+      "claim_en": "The Goodyear Zeppelin registered D-LZFN is a Goodyear-branded Zeppelin NT operated by Deutsche Zeppelin-Reederei; it carries gold Goodyear lettering with the wing-foot emblem on a blue upper hull with gold trim over a white lower hull.",
+      "claim_local": "Der Goodyear-Zeppelin mit dem Kennzeichen D-LZFN ist ein Goodyear-Zeppelin NT der Deutschen Zeppelin-Reederei; er trägt goldene Goodyear-Schrift mit Wingfoot-Emblem auf blauem Oberrumpf mit Goldkante und weißem Unterrumpf.",
+      "sources": [
+        {
+          "url": "https://news.goodyear.eu/the-goodyear-blimp-returns-to-europe",
+          "title": "The Goodyear Blimp Returns To Europe",
+          "publisher": "Goodyear Europe",
+          "accessed": "2026-12-27",
+          "quality": "A"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Zeppelin-D-LZFN-Goodyear-2024.jpg",
+          "title": "Zeppelin-D-LZFN-Goodyear-2024.jpg",
+          "publisher": "Wikimedia Commons (Tuxyso, CC BY-SA 4.0)",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://zeppelinflug.de/en/zeppelin-flights/our-flights-today",
+          "title": "Our flights today (fleet registration D-LZFN as Goodyear Zeppelin)",
+          "publisher": "Deutsche Zeppelin-Reederei",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none",
+      "used_in": [
+        "world.zeppelins"
+      ],
+      "notes": "Goodyear news 2020: Goodyear-branded Zeppelin NT operated by DZR, over 75 m long, brand ambassador in Europe. Commons 2024 photo shows D-LZFN with Goodyear lettering and blue/gold/white livery."
+    },
+    {
+      "id": "fact_thierschbruecke_clearance",
+      "category": "transport",
+      "claim_en": "The Thierschbrücke carries Thierschstraße over the railway tracks north of Lindau Inselbahnhof. The 1901 bridge was replaced in 2017–2019 by a 47.5 m long, 13.6 m wide steel trough bridge; the deck was raised to 6.20 m for the railway electrification, and new railway bridges normally keep at least 4.50 m clearance above the tracks.",
+      "claim_local": "Die Thierschbrücke führt die Thierschstraße über die Gleise nördlich des Lindauer Inselbahnhofs. Die Brücke von 1901 wurde 2017–2019 durch eine 47,5 m lange und 13,6 m breite Stahl-Trogbrücke ersetzt; im Zuge der Bahnelektrifizierung wurde sie auf 6,20 m Höhe angepasst, und neue Eisenbahnbrücken halten in der Regel mindestens 4,50 m lichte Höhe über den Gleisen.",
+      "sources": [
+        {
+          "url": "https://gtl-lindau.de/leistungen/projekte/strassen",
+          "title": "Straßen und Verkehrswege GTL Lindau",
+          "publisher": "GTL Lindau",
+          "accessed": "2026-12-27",
+          "quality": "A"
+        },
+        {
+          "url": "https://drschuetz-ingenieure.de/projekte/thierschbruecke-lindau-am-bodensee",
+          "title": "Erneuerung der Thierschbrücke Lindau am Bodensee",
+          "publisher": "Dr. Schütz Ingenieure",
+          "accessed": "2026-12-27",
+          "quality": "A"
+        },
+        {
+          "url": "https://www.schwaebische.de/sonderthemen/lindau/bruecke-erinnert-an-friedrich-von-thiersch-71701",
+          "title": "Thierschbrücke in Erinnerung an Friedrich von Thiersch",
+          "publisher": "Schwäbische Zeitung",
+          "accessed": "2026-12-27",
+          "quality": "B"
+        },
+        {
+          "url": "https://www.regierung.schwaben.bayern.de/mam/service/planfestst/eb/bahnuebergang-hasenweidweg/u_01_03__g1_erl%C3%A4uterungsbericht.pdf",
+          "title": "Erläuterungsbericht Bahnübergang Hasenweidweg (4,50 m lichte Höhe)",
+          "publisher": "Regierung von Schwaben",
+          "accessed": "2026-12-27",
+          "quality": "A"
+        }
+      ],
+      "verified": true,
+      "sensitivity": "none",
+      "used_in": [
+        "world.roads"
+      ],
+      "notes": "Pipeline uses RAIL_CLEARANCE 4.5 m above the rail top (rail profile + RAIL_HEIGHT 0.2 m) plus DECK_THICKNESS 0.4 m for OSM bridge ways crossing rails (w/641648249). GTL and Dr. Schütz: 47.5 x 13.6 m steel trough bridge; Schwäbische: raised to 6.20 m for electrification. Regierung Schwaben Erläuterungsbericht cites 4.50 m lichte Höhe as the standard minimum for a rail bridge."
     }
   ]
 }

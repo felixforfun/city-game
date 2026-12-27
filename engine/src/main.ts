@@ -23,6 +23,7 @@ import { nearestNamedStreet } from "./world/street-hud";
 import { installMinimap } from "./world/minimap";
 import { parseHarbor } from "./world/harbor";
 import { parseSeagullFlocks, SeagullLayer } from "./world/seagulls";
+import { parseZeppelins, ZeppelinLayer } from "./world/zeppelins";
 import { HarborLayer } from "./world/harbor-layer";
 import { assignFacadeMaterials, createFacadeMaterial } from "./world/facade-material";
 import { createRoofMaterial } from "./world/roof-material";
@@ -209,6 +210,10 @@ void (async () => {
       scene,
       parseSeagullFlocks(pack.content.harbor),
       harborWater?.level ?? 0,
+    );
+    const zeppelinLayer = new ZeppelinLayer(
+      scene,
+      parseZeppelins(pack.content.world),
     );
 
     // Unobtrusive minimap from the build's raster tiles (top-left).
@@ -860,6 +865,7 @@ void (async () => {
       minimap.update();
       harborLayer.update(dt);
       seagullLayer.update(dt);
+      zeppelinLayer.update(dt);
       decorLayer.sync((x, z) => colliders.terrainHeight(x, z));
       colliders.syncKnockedLamps((chunkId, index, pos, quat) => {
         propsLayer.updateLamp(chunkId, index, pos, quat);
@@ -933,6 +939,7 @@ void (async () => {
       window.__driving = driving ?? undefined;
       window.__audio = drivingAudio;
       window.__seagulls = () => ({ count: seagullLayer.count, baseY: seagullLayer.baseY });
+      window.__zeppelins = () => ({ count: zeppelinLayer.count, ships: zeppelinLayer.snapshot() });
       window.__waterAt = (x: number, z: number) => waterLayer.isWaterAt(x, z);
       window.__pedestrians = () => ambientLife?.pedestrians.snapshotPedestrians() ?? [];
       window.__ambientCarColliders = () => ambientLife?.crashedCarColliderCount() ?? 0;

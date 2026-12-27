@@ -13,6 +13,10 @@ declare global {
     __driving?: import("../vehicles/driving").Driving;
     __audio?: import("../audio/driving-audio").DrivingAudio;
     __seagulls?: () => { count: number; baseY: number };
+    __zeppelins?: () => {
+      count: number;
+      ships: Array<import("../world/zeppelins").ZeppelinSnapshot>;
+    };
     __waterAt?: (x: number, z: number) => boolean;
     __pedestrians?: () => Array<{ x: number; z: number; role?: string; speed: number }>;
     __ambientCarColliders?: () => number;

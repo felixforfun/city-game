@@ -145,5 +145,47 @@
         "color": "#5b7668"
       }
     ]
-  }
+  },
+  "zeppelins": [
+    {
+      "id": "zeppelin_zf",
+      "name": "ZF Zeppelin",
+      "registration": "D-LZNT",
+      "livery": "zf",
+      "center": [
+        -60.0,
+        120.0
+      ],
+      "rx": 360.0,
+      "rz": 260.0,
+      "rotation_deg": 20.0,
+      "altitude_m": 140.0,
+      "speed_mps": 22.0,
+      "direction": 1,
+      "phase": 0.3,
+      "bob_m": 2.5,
+      "bob_period_s": 38.0,
+      "seed": 3
+    },
+    {
+      "id": "zeppelin_goodyear",
+      "name": "Goodyear Zeppelin",
+      "registration": "D-LZFN",
+      "livery": "goodyear",
+      "center": [
+        120.0,
+        -30.0
+      ],
+      "rx": 440.0,
+      "rz": 310.0,
+      "rotation_deg": -25.0,
+      "altitude_m": 175.0,
+      "speed_mps": 19.0,
+      "direction": 1,
+      "phase": 3.6,
+      "bob_m": 3.0,
+      "bob_period_s": 44.0,
+      "seed": 11
+    }
+  ]
 }
