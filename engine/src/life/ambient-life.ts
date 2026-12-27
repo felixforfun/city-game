@@ -1,7 +1,9 @@
 /** City life bundle: ambient traffic + pedestrians over the road graph. */
 
+import type { World as RapierWorld } from "@dimforge/rapier3d-compat";
 import type * as THREE from "three";
 
+import { AmbientCarColliders } from "./ambient-car-colliders";
 import { AmbientLifeLayer } from "./ambient-life-layer";
 import { PedestrianSim } from "./pedestrian-sim";
 import type { LifeHazard } from "./avoidance";
@@ -29,6 +31,8 @@ export interface AmbientLifeOptions {
   hotspots?: readonly LivelinessHotspot[];
   /** Optional point-in-water predicate; pedestrians/crowds stay on land. */
   isWater?: (x: number, z: number) => boolean;
+  /** Optional physics world: crashed ambient cars get kinematic colliders. */
+  physics?: { world: RapierWorld; vehicleGroups: number };
 }
 
 export interface AmbientLifeStats {
@@ -45,6 +49,7 @@ export class AmbientLife {
   private readonly hotspots: readonly LivelinessHotspot[];
   private readonly props: LivelinessProps;
   private readonly heightAt: (x: number, z: number) => number | null;
+  private readonly carColliders: AmbientCarColliders | null;
 
   constructor(opts: AmbientLifeOptions) {
     this.hotspots = opts.hotspots ?? [];
@@ -70,6 +75,9 @@ export class AmbientLife {
     this.props = new LivelinessProps(this.hotspots);
     opts.scene.add(this.props.group);
     this.props.sync(this.heightAt);
+    this.carColliders = opts.physics
+      ? new AmbientCarColliders(opts.physics.world, opts.physics.vehicleGroups)
+      : null;
   }
 
   /** 0..1 proximity to lively hotspots, used to fade harbor ambience. */
@@ -93,6 +101,12 @@ export class AmbientLife {
   sync(): void {
     this.layer.sync();
     this.props.sync(this.heightAt);
+    this.carColliders?.sync(this.traffic.cars, this.heightAt);
+  }
+
+  /** Number of crashed ambient cars that currently carry a solid collider. */
+  crashedCarColliderCount(): number {
+    return this.carColliders?.count ?? 0;
   }
 
   stats(): AmbientLifeStats {
@@ -105,6 +119,7 @@ export class AmbientLife {
   }
 
   dispose(): void {
+    this.carColliders?.clear();
     this.layer.dispose();
     this.props.dispose();
   }

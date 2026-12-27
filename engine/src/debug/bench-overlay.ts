@@ -15,6 +15,7 @@ declare global {
     __seagulls?: () => { count: number; baseY: number };
     __waterAt?: (x: number, z: number) => boolean;
     __pedestrians?: () => Array<{ x: number; z: number; role?: string; speed: number }>;
+    __ambientCarColliders?: () => number;
     __v3?: (x: number, y: number, z: number) => import("three").Vector3;
     __world?: import("@dimforge/rapier3d-compat").World;
     __rapier?: unknown;

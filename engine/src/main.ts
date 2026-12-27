@@ -368,6 +368,10 @@ void (async () => {
           hotspots,
           seed: sessionSeed,
           isWater: (x, z) => waterLayer.isWaterNear(x, z, 0.35),
+          physics: {
+            world: physicsWorld.world,
+            vehicleGroups: physicsWorld.vehicleGroups,
+          },
         });
       }
     });
@@ -931,6 +935,7 @@ void (async () => {
       window.__seagulls = () => ({ count: seagullLayer.count, baseY: seagullLayer.baseY });
       window.__waterAt = (x: number, z: number) => waterLayer.isWaterAt(x, z);
       window.__pedestrians = () => ambientLife?.pedestrians.snapshotPedestrians() ?? [];
+      window.__ambientCarColliders = () => ambientLife?.crashedCarColliderCount() ?? 0;
       window.__v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
       // A2.12-thin: game test API + click position picker.

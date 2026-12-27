@@ -46,10 +46,10 @@ export async function createPhysicsWorld(): Promise<PhysicsWorld> {
   await RAPIER.init();
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
   // Solid interactions: world geometry collides with the player and cars,
-  // cars collide with each other (ambient traffic carries kinematic colliders
-  // in the "vehicles" group), while triggers stay query-only. The player
-  // capsule itself only collides with the world; the character controller
-  // queries vehicles as obstacles but never pushes them.
+  // cars collide with each other (crashed ambient cars carry kinematic
+  // colliders in the "vehicles" group), while triggers stay query-only. The
+  // player capsule itself only collides with the world; the character
+  // controller queries vehicles as obstacles but never pushes them.
   return {
     world,
     worldGroups: interactionGroups(["world"], ["world", "player", "vehicles", "cargo"]),
