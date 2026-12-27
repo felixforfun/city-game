@@ -42,11 +42,13 @@ export function getVehicleDef(id?: string | null): VehicleDef {
 
 /** Car types that can be parked at kerbs, weighted for a natural mix. */
 export const PARKED_CAR_MIX: ReadonlyArray<{ id: string; weight: number }> = [
-  { id: "car_compact", weight: 28 },
-  { id: "sedan", weight: 27 },
-  { id: "minivan", weight: 16 },
-  { id: "porsche_911", weight: 14 },
-  { id: "camper_van", weight: 15 },
+  { id: "car_compact", weight: 24 },
+  { id: "sedan", weight: 24 },
+  { id: "minivan", weight: 14 },
+  { id: "porsche_911", weight: 12 },
+  { id: "camper_van", weight: 13 },
+  { id: "classic_car", weight: 9 },
+  { id: "cybertruck", weight: 4 },
 ];
 
 export function pickParkedCarType(seed: number): string {

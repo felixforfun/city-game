@@ -121,6 +121,19 @@ describe("player avatar", () => {
       .not.toBe(parkedSpotHash(13.3, -45.6, 2, 7, 1));
   });
 
+  it("includes Cybertruck and Golf GTI in the parked-car mix", () => {
+    const ids = PARKED_CAR_MIX.map((e) => e.id);
+    expect(ids).toContain("cybertruck");
+    expect(ids).toContain("classic_car");
+    for (const entry of PARKED_CAR_MIX) {
+      expect(entry.weight).toBeGreaterThan(0);
+      expect(getVehicleDef(entry.id).model).toBeTruthy();
+    }
+    const seen = new Set<string>();
+    for (let seed = 1; seed <= 400; seed++) seen.add(pickParkedCarType(seed * 7919));
+    for (const id of ids) expect(seen.has(id)).toBe(true);
+  });
+
   it("seats car visuals and parked spawns on their suspension sag", () => {
     for (const { id } of PARKED_CAR_MIX) {
       const def = getVehicleDef(id);
@@ -250,11 +263,13 @@ describe("CC0 model loaders", () => {
         return { scene, animations: [] };
       },
     } as unknown as Parameters<typeof loadCarGeometries>[1];
-    expect(CAR_MODEL_URLS).toHaveLength(7);
+    expect(CAR_MODEL_URLS).toHaveLength(9);
+    expect(CAR_MODEL_URLS.some((u) => u.endsWith("cybertruck_ambient.glb"))).toBe(true);
+    expect(CAR_MODEL_URLS.some((u) => u.endsWith("vw_golf_gti_ambient.glb"))).toBe(true);
     expect(CHARACTER_URLS).toHaveLength(6);
     expect(CHARACTER_SCALE).toBe(1);
     const cars = await loadCarGeometries(CAR_MODEL_URLS, loader);
-    expect(cars).toHaveLength(6);
+    expect(cars).toHaveLength(8);
     const chars = await loadCharacterTemplates(CHARACTER_URLS, loader);
     expect(chars).toHaveLength(5);
   });

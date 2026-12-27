@@ -23,6 +23,12 @@ export interface LifeModels {
 const AMBIENT_PORSCHE_911_URL = new URL(
   "../../assets/models/cars/porsche_911_ambient.glb", import.meta.url,
 ).href;
+const AMBIENT_CYBERTRUCK_URL = new URL(
+  "../../assets/models/cars/cybertruck_ambient.glb", import.meta.url,
+).href;
+const AMBIENT_GOLF_GTI_URL = new URL(
+  "../../assets/models/cars/vw_golf_gti_ambient.glb", import.meta.url,
+).href;
 
 export const CAR_MODEL_URLS = [
   new URL("../../assets/models/cars/cop.glb", import.meta.url).href,
@@ -32,6 +38,8 @@ export const CAR_MODEL_URLS = [
   AMBIENT_PORSCHE_911_URL,
   AMBIENT_PORSCHE_911_URL,
   new URL("../../assets/models/cars/taxi.glb", import.meta.url).href,
+  AMBIENT_CYBERTRUCK_URL,
+  AMBIENT_GOLF_GTI_URL,
 ];
 
 export const CHARACTER_URLS = [

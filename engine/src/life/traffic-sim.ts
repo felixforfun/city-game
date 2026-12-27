@@ -20,7 +20,7 @@ import {
 import type { LifeHazard } from "./avoidance";
 
 export const TRAFFIC_COLOR_COUNT = 8;
-export const TRAFFIC_MODEL_COUNT = 7;
+export const TRAFFIC_MODEL_COUNT = 9;
 
 export interface TrafficCarState {
   x: number;

@@ -374,7 +374,7 @@
     {
       "id": "asset_player_car_vw_golf_gti",
       "kind": "model",
-      "title": "1992 Volkswagen Golf GTI (optimised, classic car)",
+      "title": "1992 Volkswagen Golf GTI (optimised: classic car and ambient traffic)",
       "author": "OUTPISTON",
       "url": "https://sketchfab.com/3d-models/1992-volkswagen-golf-gti-b16328e6147a4d54ab2a548b89ae00d6",
       "licence": "CC-BY-NC-SA-4.0",
@@ -383,15 +383,16 @@
       "modified": true,
       "usage": "model",
       "files": [
-        "models/cars/player_vw_golf_gti.glb"
+        "models/cars/player_vw_golf_gti.glb",
+        "models/cars/vw_golf_gti_ambient.glb"
       ],
       "retrieved": "2026-12-26",
-      "notes": "Replacement model for the classic_car role. Non-commercial and share-alike licence: this adapted model may not be used commercially and derivatives must keep CC BY-NC-SA 4.0. Source GLB: 33,818 triangles; merged body/glass onto a shared 512 px base-colour / 256 px metallic-roughness atlas, split four centred wheel nodes, simplified with meshoptimizer to 17,791 triangles / 0.83 MB (1.77 x 1.76 x 3.99 m, wheels touching y=0)."
+      "notes": "Replacement model for the classic_car role. Non-commercial and share-alike licence: this adapted model may not be used commercially and derivatives must keep CC BY-NC-SA 4.0. Source GLB: 33,818 triangles; merged body/glass onto a shared 512 px base-colour / 256 px metallic-roughness atlas, split four centred wheel nodes, simplified with meshoptimizer to 17,791 triangles / 0.83 MB (1.77 x 1.76 x 3.99 m, wheels touching y=0). Ambient traffic variant (vw_golf_gti_ambient.glb): baked 512 px base-colour atlas samples into per-vertex linear COLOR_0, flat dark glass, welded and simplified to 3,168 triangles / 0.10 MB, front +X, 3.98 x 1.75 x 1.40 m, ground at y=0."
     },
     {
       "id": "asset_player_car_cybertruck",
       "kind": "model",
-      "title": "Tesla Cybertruck Foundation Series (2024) (optimised, drivable car)",
+      "title": "Tesla Cybertruck Foundation Series (2024) (optimised: player car and ambient traffic)",
       "author": "geyges",
       "url": "https://sketchfab.com/3d-models/tesla-cybertruck-foundation-series-2024-b33f210c060d4bb1bdc73512e84c722e",
       "licence": "Sketchfab Free Standard",
@@ -400,10 +401,11 @@
       "modified": true,
       "usage": "model",
       "files": [
-        "models/cars/player_cybertruck.glb"
+        "models/cars/player_cybertruck.glb",
+        "models/cars/cybertruck_ambient.glb"
       ],
       "retrieved": "2026-12-26",
-      "notes": "Non-CC Sketchfab Free Standard asset: not for standalone redistribution or commercial use; kept for private testing only and must be replaced before any public release. Tesla name/design trademarks remain with their owners. Source GLB: 172,222 triangles, 1 animation (discarded); merged body/glass onto a shared 1024 px base-colour / 256 px metallic-roughness / 256 px emissive atlas, split four centred wheel nodes, simplified with meshoptimizer to 31,129 triangles / 1.84 MB (2.43 x 1.80 x 5.68 m, wheels touching y=0)."
+      "notes": "Non-CC Sketchfab Free Standard asset: not for standalone redistribution or commercial use; kept for private testing only and must be replaced before any public release. Tesla name/design trademarks remain with their owners. Source GLB: 172,222 triangles, 1 animation (discarded); merged body/glass onto a shared 1024 px base-colour / 256 px metallic-roughness / 256 px emissive atlas, split four centred wheel nodes, simplified with meshoptimizer to 31,129 triangles / 1.84 MB (2.43 x 1.80 x 5.68 m, wheels touching y=0). Ambient traffic variant (cybertruck_ambient.glb): baked 1024 px base-colour atlas samples into per-vertex linear COLOR_0, flat dark glass, welded and simplified to 3,245 triangles / 0.12 MB, front +X, 5.68 x 2.39 x 1.79 m, ground at y=0."
     },
     {
       "id": "asset_engine_race_loops",
