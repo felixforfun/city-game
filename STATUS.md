@@ -4,7 +4,7 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**Backlog audit + fixes (2026-12-27): Phase 0 audit of 11 backlog items against main @ fe68f1f; implemented missing/broken parts, verified tests + live, committed locally (no push).**
+**Visual QA fixes (2026-12-27): Mangturm wall crevice, Zeppelin lower-flank livery, Hohentwiel superstructure support; verified tests + live, committed locally (no push).**
 
 Phase 0 audit (2026-12-27, main @ fe68f1f; evidence under /tmp/opencode/audit_before* + build inspection; final state after fixes):
 
@@ -32,6 +32,7 @@ Phase 0 audit (2026-12-27, main @ fe68f1f; evidence under /tmp/opencode/audit_be
 - G0 lindau decisions given 2026-12-24 (island, desktop, stylized_real, on_foot+car+boat, de+en); frame FROZEN 2026-12-25. Bodensee level now gauge-sourced (fact_lindau_water_mean 395.29 m NHN).
 
 ## Done (newest first)
+- DONE visual QA fixes (2026-12-27) — Mangturm LoD2 vertical boundary RoofSurfaces reclassified as walls (wall boundary coverage 0.748→0.985; 16 pipeline tests; live south/west/east/north shots); Zeppelin lower-flank livery rows in `zeppelin-liveries.ts` (both ships readable from ground, 8 tests); Hohentwiel promenade/canopy shortened + wheelhouse deckhouse (GLB 21,470 tris/572,452 B, validation PASS; live bow/wheelhouse shots). Details in DECISIONS.
 - DONE backlog #10 Thierschbrücke clearance/colliders — `roads._raise_bridges_over_rails` raises bridge deck to rail_top+0.2+4.5+0.4 m with 8 % approach ramps; rebuilt deck top 8.856 m vs rail top ≤3.97 m (~4.49 m clearance), live raycasts 8.856 m at (-277,-170)/(-290,-172)/(-265,-168), `bridges` collider; test + fact.
 - DONE backlog #8 bumpy-driving residual diagnosis/fix — `roads.group_polygons` subtracts all ground carriageways from every ground sidewalk; `roads_mesh.write_meshes` uses one global `_group_drape` for all ground ways; 2 regression tests incl. negative controls; rebuild jump clusters >0.08 m 15→6; live fixed-step drive max Δy 0.0172 m, Δpitch 0.52°, 0 lost contact; residual DEM cliffs/caps in DECISIONS/PLAYBOOK.
 - DONE backlog #5 plaza-over-road subtraction/drape — `roads_mesh._plaza_cover` cuts ground road/sidewalk polygons from plazas, `_flatten_drape` matches `terrain_final` flatten specs; regression test; Lindau 27 plazas/5124 tris, plaza-ground overlap >0.01 m² only 0.0101 m² (1 bridge sidewalk pair).
