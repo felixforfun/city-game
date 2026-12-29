@@ -1,5 +1,5 @@
 """Rasterise the head UV islands into 3D position/normal maps, repaint them
-at 1024 px via avatar_paint, dilate seams and keep the body atlas upscaled."""
+at 2048 px via avatar_paint, dilate seams and keep the body atlas upscaled."""
 from __future__ import annotations
 
 import numpy as np
@@ -10,8 +10,8 @@ from avatar_paint import paint_texels
 
 
 def tex_paint(p, nrm, uv, tri, joints, weights, names, orig_tex):
-    """Return a 1024x1024 float RGB atlas with the head/neck redrawn in 3D."""
-    S = 1024
+    """Return a 2048x2048 float RGB atlas with the head/neck redrawn in 3D."""
+    S = 2048
     base = np.asarray(Image.fromarray((orig_tex * 255).astype(np.uint8)).resize((S, S), Image.LANCZOS),
                       dtype=np.float64) / 255.0
 

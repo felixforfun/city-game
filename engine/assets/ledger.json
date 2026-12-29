@@ -123,7 +123,7 @@
         "models/characters/player_me.glb"
       ],
       "retrieved": "2026-12-29",
-      "notes": "Reproducible build via tools/build_player_avatar.py + avatar_*.py helpers from man_tshirt.glb (source file unchanged): athletic body shaping, broader face/jaw, fuller swept-back hair and short full beard, 1024px repainted head/neck atlas. No reference photos are read or embedded; same rig, 24 joints, 12,000 triangles, Walk/Run/Idle clips; 0.89 MB."
+      "notes": "Reproducible build via tools/build_player_avatar.py + avatar_*.py helpers from man_tshirt.glb (source file unchanged): lean swimmer body shaping, longer oval face, swept-back wavy medium-brown hair from a high hairline, short full stubble beard, hazel-brown eyes, 2048px repainted head/neck atlas. No reference photos are read or embedded; same rig, 24 joints, 12,000 triangles, Walk/Run/Idle clips; 1.27 MB."
     },
     {
       "id": "asset_character_woman_sweater",

@@ -32,30 +32,29 @@ def build_geometry(doc, blob):
     head_soft = np.clip(w_head, 0.0, 1.0)
     body = 1.0 - smooth(y, 1.45, 1.53) * head_soft
 
-    # --- torso: wider chest/shoulders/back, slight waist taper ----------------
-    m_chest = smooth(y, 1.10, 1.30) * (1.0 - smooth(y, 1.46, 1.55)) * body
-    m_depth = smooth(y, 1.16, 1.29) * (1.0 - smooth(y, 1.45, 1.54)) * body
-    m_waist = smooth(y, 0.98, 1.07) * (1.0 - smooth(y, 1.18, 1.27)) * body
+    # --- torso: lean swimmer build, broad chest tapering to the waist --------
+    m_chest = smooth(y, 1.08, 1.26) * (1.0 - smooth(y, 1.46, 1.55)) * body
+    m_depth = smooth(y, 1.12, 1.28) * (1.0 - smooth(y, 1.45, 1.54)) * body
+    m_waist = smooth(y, 0.96, 1.06) * (1.0 - smooth(y, 1.18, 1.28)) * body
+    m_lat = smooth(y, 1.18, 1.30) * (1.0 - smooth(y, 1.38, 1.46)) * body
 
-    x = x * (1.0 + 0.100 * m_chest - 0.035 * m_waist)
+    x = x * (1.0 + 0.080 * m_chest + 0.022 * m_lat - 0.022 * m_waist)
     zc = -0.025
-    z = zc + (z - zc) * (1.0 + 0.150 * m_depth - 0.015 * m_waist)
+    z = zc + (z - zc) * (1.0 + 0.105 * m_depth - 0.012 * m_waist)
+    # chest/pecs project forward slightly, upper back thicker
+    frontc = smooth(z, 0.020, 0.085)
+    z = z + 0.006 * frontc * gauss(y, 1.315, 0.055) * smooth(ax, 0.0, 0.10) * body
+    z = z - 0.004 * (1.0 - frontc) * gauss(y, 1.315, 0.060) * body
 
-    # Deltoid caps: push the shoulder corners outward/up a little.
-    m_delt = (smooth(y, 1.35, 1.42) * (1.0 - smooth(y, 1.47, 1.52))
-              * smooth(ax, 0.15, 0.22) * (1.0 - smooth(ax, 0.30, 0.37)))
-    x = x + np.sign(x) * 0.013 * m_delt
-    y = y + 0.005 * m_delt
-
-    # Neck slightly thicker so it carries the broader head.
+    # Neck a touch thicker.
     m_neck = (smooth(y, 1.43, 1.465) * (1.0 - smooth(y, 1.50, 1.54))
               * np.clip(w_of("neck") + w_of("Head"), 0.0, 1.0))
-    x = x * (1.0 + 0.065 * m_neck)
-    z = -0.055 + (z + 0.055) * (1.0 + 0.065 * m_neck)
+    x = x * (1.0 + 0.050 * m_neck)
+    z = -0.055 + (z + 0.055) * (1.0 + 0.050 * m_neck)
 
     p = np.stack([x, y, z], axis=1)
 
-    # --- arms: thicker biceps/triceps and forearms about the bone axes -------
+    # --- arms: a little more biceps/triceps and forearm ------------------------
     # Joint rest positions in mesh space (metres), derived from the rig.
     arm_axes = {
         "Left": (np.array([0.196, 1.378, -0.060]), np.array([0.311, 1.151, -0.072]),
@@ -65,8 +64,8 @@ def build_geometry(doc, blob):
     }
     for side, (shoulder, elbow, wrist) in arm_axes.items():
         for bone, a, b, amount in (
-            (f"{side}Arm", shoulder, elbow, 0.155),
-            (f"{side}ForeArm", elbow, wrist, 0.090),
+            (f"{side}Arm", shoulder, elbow, 0.115),
+            (f"{side}ForeArm", elbow, wrist, 0.070),
         ):
             w = w_of(bone)
             axis = b - a
@@ -74,69 +73,95 @@ def build_geometry(doc, blob):
             u = np.clip(((p0 - a) @ axis) / length2, 0.0, 1.0)
             # Skipping vertices that the bone barely moves keeps elbow blends soft.
             bell = np.clip(np.sin(np.pi * u), 0.0, 1.0) ** 0.8
-            f = (amount + 0.015) * bell * np.clip(w * 1.25, 0.0, 1.0)
+            f = (amount + 0.008) * bell * np.clip(w * 1.25, 0.0, 1.0)
             center = a + u[:, None] * axis
             radial = p - center
             p = center + radial * (1.0 + f)[:, None]
 
-    # --- head: broader face, stronger jaw, straighter/broader nose ------------
-    hw = smooth(y, 1.49, 1.52) * (1.0 - smooth(y, 1.775, 1.80))
+    # --- head: longer oval face, broad forehead, defined but not blocky jaw ----
+    hm = smooth(y, 1.47, 1.505) * (1.0 - smooth(y, 1.79, 1.82))
+    hm = hm * np.clip(w_of("Head") + w_of("neck"), 0.0, 1.0)
     x = p[:, 0]
     y = p[:, 1]
     z = p[:, 2]
     ax = np.abs(x)
-    front = smooth(z, 0.015, 0.055)
+    front = smooth(z, 0.015, 0.060)
+    sidefront = smooth(z, -0.085, -0.015)
 
-    jaw = gauss(y, 1.565, 0.050)
-    forehead = gauss(y, 1.705, 0.045)
-    face_w = 0.060 + 0.030 * jaw + 0.005 * forehead
-    x = x * (1.0 + face_w * hw)
-    # fuller cheeks / jaw and a touch more forward chin
-    cheek = np.exp(-((ax - 0.052) / 0.028) ** 2) * gauss(y, 1.600, 0.030) * front
-    chin = np.exp(-(x / 0.036) ** 2) * gauss(y, 1.512, 0.032) * front
-    z = z + (0.0035 * cheek + 0.0045 * chin) * hw
-    # nose: broaden the bridge/tip and pull the hooked tip back slightly
-    nose = np.exp(-(x / 0.030) ** 2) * smooth(y, 1.565, 1.585) * (1.0 - smooth(y, 1.635, 1.655)) * front
-    x = x + x * 0.105 * nose
-    nose_tip = np.exp(-(x / 0.024) ** 2) * gauss(y, 1.602, 0.026) * front
-    z = z - 0.0085 * nose_tip
+    # Ears keep their size; the face inside them widens moderately.
+    ear = (smooth(ax, 0.074, 0.084) * smooth(y, 1.585, 1.605)
+           * (1.0 - smooth(y, 1.665, 1.682)) * smooth(z, -0.050, -0.032)
+           * (1.0 - smooth(z, 0.040, 0.058)))
+    jaw = gauss(y, 1.568, 0.046)
+    cheek_w = gauss(y, 1.625, 0.048)
+    forehead = gauss(y, 1.705, 0.048)
+    width = (0.048 * jaw + 0.028 * cheek_w + 0.038 * forehead) * sidefront * hm
+    width = width * (1.0 - 0.82 * ear)
+    x = x * (1.0 + width)
+
+    # Gentle chin projection and a straight, moderately broad nose. Keep the
+    # offsets broad and soft so the low-poly cheeks do not crease.
+    chin = np.exp(-(x / 0.050) ** 2) * gauss(y, 1.515, 0.040) * front * hm
+    z = z + 0.0040 * chin
+    x = x * (1.0 - 0.06 * ear)
+    nose = (np.exp(-(x / 0.036) ** 2) * smooth(y, 1.570, 1.590)
+            * (1.0 - smooth(y, 1.632, 1.652)) * front * hm)
+    x = x * (1.0 + 0.050 * nose)
+    nose_tip = np.exp(-(x / 0.032) ** 2) * gauss(y, 1.603, 0.032) * front * hm
+    z = z - 0.0055 * nose_tip
     # brow ridge slightly forward
-    brow = np.exp(-(x / 0.060) ** 2) * gauss(y, 1.676, 0.018) * front
-    z = z + 0.0020 * brow
-    # tiny closed-mouth smile: lift the mouth corners
-    corner = np.exp(-((ax - 0.029) / 0.010) ** 2) * gauss(y, 1.557, 0.014) * front
-    y = y + 0.0030 * corner
-    z = z + 0.0015 * corner
+    brow = np.exp(-(x / 0.068) ** 2) * gauss(y, 1.670, 0.020) * front * hm
+    z = z + 0.0012 * brow
+    # broad closed-mouth smile: corners lift a little
+    corner = (np.exp(-((ax - 0.033) / 0.012) ** 2) * gauss(y, 1.564, 0.016)
+              * front * hm)
+    y = y + 0.0032 * corner
+    z = z + 0.0010 * corner
     p = np.stack([x, y, z], axis=1)
 
-    # --- hair: fuller swept-back volume around the hair cap ------------------
+    # --- hair: swept-back wavy brown volume, high hairline, short sides --------
     x, y, z = p[:, 0], p[:, 1], p[:, 2]
     ax = np.abs(x)
-    front = smooth(z, 0.005, 0.05)
+    front = smooth(z, 0.000, 0.050)
     back = 1.0 - front
-    # old/new hairline (slightly lower than the painted hair edge on top)
-    y_front = 1.733 - 0.012 * smooth(ax, 0.020, 0.042) - 0.020 * smooth(ax, 0.042, 0.070)
-    y_back = 1.655 - 0.060 * smooth(-z, 0.010, 0.100)
+    # high forehead; temples recede slightly upward, sideburns drop in front of ears
+    y_front = (1.737 + 0.012 * smooth(ax, 0.028, 0.062)
+               - 0.030 * smooth(ax, 0.062, 0.088))
+    y_back = 1.662 - 0.052 * smooth(-z, 0.015, 0.105)
     y_line = y_front * front + y_back * back
-    ear = ((smooth(ax, 0.080, 0.088) * smooth(y, 1.596, 1.610) * (1.0 - smooth(y, 1.660, 1.675))
-            * smooth(z, -0.038, -0.026) * (1.0 - smooth(z, 0.035, 0.050))))
-    hair = smooth(y, y_line - 0.006, y_line + 0.012) * (1.0 - ear)
-    hair = hair * smooth(y, 1.58, 1.61) * np.clip(w_head * 2.0, 0.0, 1.0)
-    c = np.array([0.0, 1.675, -0.015])
+    ear_h = (smooth(ax, 0.079, 0.088) * smooth(y, 1.590, 1.606)
+             * (1.0 - smooth(y, 1.660, 1.678)) * smooth(z, -0.038, -0.026)
+             * (1.0 - smooth(z, 0.035, 0.052)))
+    hair = smooth(y, y_line - 0.010, y_line + 0.010) * (1.0 - ear_h)
+    hair = hair * smooth(y, 1.575, 1.605) * np.clip(w_head * 2.0, 0.0, 1.0)
+    # volume grows out of the scalp: nearly zero at the hairline so the hair
+    # meets the forehead without a hat-like brim
+    grow = 0.22 + 0.78 * smooth(y, y_line + 0.002, y_line + 0.030)
+    # subtle deterministic waves in the shell silhouette
+    wave = (1.0 + 0.07 * np.sin(x * 88.0 + 1.4 * np.sin((y - 1.66) * 38.0) + z * 44.0)
+            + 0.04 * np.sin(x * 175.0 - y * 34.0 + 0.7))
+    c = np.array([0.0, 1.680, -0.012])
     d = p - c
     d = d / np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-9)
-    # taper the sides, add the volume on top for a swept-back shape
-    p = p + d * ((0.0035 + 0.0040 * smooth(y, 1.715, 1.765)) * hair)[:, None]
-    # quiff: top/front lifts and sweeps backwards
-    top = hair * smooth(y, 1.700, 1.755) * smooth(z, -0.055, 0.045)
-    p[:, 1] += 0.0145 * top
-    p[:, 2] -= 0.0060 * top
-    # a little extra side fullness just above the ears, not at the cheeks
-    side = hair * smooth(ax, 0.070, 0.092) * smooth(y, 1.675, 1.720)
-    p[:, 0] += np.sign(p[:, 0]) * 0.0020 * side
-    # back of head: slightly fuller
-    backmask = hair * smooth(-z, 0.03, 0.09) * smooth(y, 1.64, 1.70)
-    p[:, 2] -= 0.005 * backmask
+    # rounded volume: fuller on top/back, shorter on the sides
+    topv = smooth(y, 1.690, 1.760)
+    sidev = smooth(ax, 0.055, 0.090)
+    base_vol = (0.0052 + 0.0068 * topv * (1.0 - 0.50 * sidev)) * hair * grow
+    p = p + d * (base_vol * wave)[:, None]
+    # gentle swept-back lift, slightly asymmetric so the top is tousled
+    lift = (hair * grow * topv * smooth(z, -0.075, 0.020)
+            * (1.0 + 0.28 * np.sin(x * 48.0 + 1.6) + 0.14 * np.sin(x * 105.0 - 0.4)))
+    p[:, 1] += 0.0065 * lift
+    p[:, 2] -= 0.0030 * lift
+    # front rolls up off the forehead instead of sitting flat
+    fr = (hair * grow * smooth(y, 1.720, 1.760) * (1.0 - smooth(y, 1.770, 1.795))
+          * smooth(z, 0.000, 0.055))
+    p[:, 2] += 0.0035 * fr
+    p[:, 1] += 0.0025 * fr
+    # fuller back of the head, slight wave
+    backmask = hair * smooth(-z, 0.025, 0.090) * smooth(y, 1.620, 1.690)
+    p[:, 2] -= 0.0030 * backmask
+    p[:, 0] += 0.0022 * hair * topv * np.sin(z * 46.0 + 0.5)
 
     # --- recompute smooth normals for the moved vertices ----------------------
     moved = np.linalg.norm(p - p0, axis=1) > 1e-7

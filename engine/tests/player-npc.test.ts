@@ -44,7 +44,7 @@ describe("player avatar model and NPC placement", () => {
     expect(CHARACTER_URLS).not.toContain(PLAYER_CHARACTER_URL);
   });
 
-  it("ships a valid derived GLB with rig, clips and a baked 1024 atlas", () => {
+  it("ships a valid derived GLB with rig, clips and a baked 2048 atlas", () => {
     const { json, bin } = readGlb(
       new URL("../assets/models/characters/player_me.glb", import.meta.url),
     );

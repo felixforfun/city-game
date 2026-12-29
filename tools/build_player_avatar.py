@@ -2,7 +2,7 @@
 """Build the personalised player avatar (player_me.glb) from the CC0 Grab3D
 man_tshirt.glb base. The base file is never modified: the script edits only
 the bind-pose geometry, recomputes normals, repaints the head/neck area of the
-texture atlas at 1024 px and appends that texture into a fresh GLB.
+texture atlas at 2048 px and appends that texture into a fresh GLB.
 
 Usage:
     python3 tools/build_player_avatar.py [source.glb] [output.glb]
