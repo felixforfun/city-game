@@ -3,32 +3,33 @@
   "palettes": {
     "walls": {
       "colors": [
-        "#efe7d6",
-        "#e8d8b8",
-        "#f2efe8",
-        "#d9c7a7",
-        "#e7c9a9",
-        "#c9d6d2",
-        "#d8b6a0",
-        "#f0e2c8",
-        "#d6c4b0",
-        "#b98f74"
+        "#7f91b8",
+        "#d9a94e",
+        "#c9796f",
+        "#d5a3a0",
+        "#e6c577",
+        "#d98b62",
+        "#e9ddc2",
+        "#a9b8c6",
+        "#efe9dc",
+        "#cfae8d",
+        "#b8bfae",
+        "#b56650"
       ],
-      "weights": [1.2, 1.1, 1.0, 1.0, 0.9, 0.6, 0.7, 0.8, 0.7, 0.4]
+      "weights": [1.4, 1.2, 1.0, 0.8, 1.2, 0.8, 1.0, 0.6, 0.8, 0.5, 0.4, 0.4]
     },
     "roofs": {
-      "colors": ["#7a4a3a", "#6a5148", "#8a5a44", "#55504c", "#a06a50"]
+      "colors": ["#4d5663", "#3f4650", "#6f6a64", "#8a4f3f", "#9c5a45", "#5a514c"]
     }
   },
   "styleMix": [
-    { "style": "plaster_old_town", "weight": 0.34 },
-    { "style": "gruenderzeit_stone", "weight": 0.20 },
-    { "style": "timber_frame", "weight": 0.08 },
-    { "style": "modern_render", "weight": 0.14 },
-    { "style": "postwar_block", "weight": 0.12 },
-    { "style": "brick_industrial", "weight": 0.05 },
-    { "style": "villa", "weight": 0.03 },
-    { "style": "glass_office", "weight": 0.04 }
+    { "style": "plaster_old_town", "weight": 0.60 },
+    { "style": "gruenderzeit_stone", "weight": 0.22 },
+    { "style": "timber_frame", "weight": 0.02 },
+    { "style": "modern_render", "weight": 0.06 },
+    { "style": "postwar_block", "weight": 0.03 },
+    { "style": "brick_industrial", "weight": 0.01 },
+    { "style": "villa", "weight": 0.06 }
   ],
   "roofs": {},
   "variants": {
@@ -42,5 +43,5 @@
     "house": "door",
     "apartments": "door"
   },
-  "notes": "Pilot slice placeholder identity: pastel old-town walls and varied generic facade styles; refine from B4 street-level palette research at G3."
+  "notes": "Wall and roof palette plus old-town plaster/stone style mix tuned from Mapillary and Panoramax street photos of Maximilianstraße (research/refs/maximilianstrasse): ochre/mustard, cream, apricot/salmon, slate blue, dusty rose and brick; slate/grey and clay roofs."
 }

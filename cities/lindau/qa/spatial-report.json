@@ -15,8 +15,8 @@
     "activities": 1,
     "requirements": 6,
     "failures": 0,
-    "warnings": 13,
-    "buildings": 1486,
+    "warnings": 12,
+    "buildings": 1483,
     "road_edges": 1165,
     "water_triangles": 8624
   },
@@ -281,7 +281,7 @@
         "id": "col_linden_square",
         "set": "cs_linden_island",
         "problems": [
-          "inside building 907"
+          "inside building 904"
         ],
         "resolved": {
           "x": -43.71,
@@ -294,7 +294,7 @@
         "id": "col_linden_cavazzen",
         "set": "cs_linden_island",
         "problems": [
-          "inside building 634"
+          "inside building 631"
         ],
         "resolved": {
           "x": 163.39,
@@ -315,7 +315,7 @@
         "id": "col_linden_diebsturm",
         "set": "cs_linden_island",
         "problems": [
-          "inside building 869"
+          "inside building 866"
         ],
         "resolved": {
           "x": -208.61,
@@ -348,15 +348,13 @@
       {
         "id": "col_harbour_lion",
         "set": "cs_harbour_walk",
-        "problems": [
-          "inside building 71"
-        ],
+        "problems": [],
         "resolved": {
           "x": -33.86,
           "z": 336.48,
           "source": "landmark"
         },
-        "ok": false
+        "ok": true
       },
       {
         "id": "col_harbour_stube",
@@ -373,7 +371,7 @@
         "id": "col_harbour_rathaus",
         "set": "cs_harbour_walk",
         "problems": [
-          "inside building 907"
+          "inside building 904"
         ],
         "resolved": {
           "x": -43.71,
@@ -386,7 +384,7 @@
         "id": "col_tower_diebsturm",
         "set": "cs_old_towers",
         "problems": [
-          "inside building 869"
+          "inside building 866"
         ],
         "resolved": {
           "x": -208.61,
@@ -399,7 +397,7 @@
         "id": "col_tower_zeughaus",
         "set": "cs_old_towers",
         "problems": [
-          "inside building 836"
+          "inside building 833"
         ],
         "resolved": {
           "x": -177.13,
@@ -423,7 +421,7 @@
         "id": "col_tower_storchen",
         "set": "cs_old_towers",
         "problems": [
-          "inside building 824"
+          "inside building 821"
         ],
         "resolved": {
           "x": -75.39,
@@ -560,17 +558,16 @@
   "failures": [],
   "warnings": [
     "advisory spawns sp_harbour_prom: on_foot: inside building 14",
-    "advisory collectibles col_linden_square: inside building 907",
-    "advisory collectibles col_linden_cavazzen: inside building 634",
+    "advisory collectibles col_linden_square: inside building 904",
+    "advisory collectibles col_linden_cavazzen: inside building 631",
     "advisory collectibles col_linden_stephan: landmark 'lm_st_stephan' reference 'w/54588494' is not in the build",
-    "advisory collectibles col_linden_diebsturm: inside building 869",
+    "advisory collectibles col_linden_diebsturm: inside building 866",
     "advisory collectibles col_harbour_mangturm: inside building 14",
     "advisory collectibles col_harbour_lighthouse: landmark 'lm_new_lighthouse' reference 'w/1159465811' is not in the build",
-    "advisory collectibles col_harbour_lion: inside building 71",
-    "advisory collectibles col_harbour_rathaus: inside building 907",
-    "advisory collectibles col_tower_diebsturm: inside building 869",
-    "advisory collectibles col_tower_zeughaus: inside building 836",
-    "advisory collectibles col_tower_storchen: inside building 824",
+    "advisory collectibles col_harbour_rathaus: inside building 904",
+    "advisory collectibles col_tower_diebsturm: inside building 866",
+    "advisory collectibles col_tower_zeughaus: inside building 833",
+    "advisory collectibles col_tower_storchen: inside building 821",
     "advisory collectibles col_tower_mangturm: inside building 14"
   ]
 }

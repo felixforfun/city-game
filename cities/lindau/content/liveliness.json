@@ -189,6 +189,17 @@
           "prop": "plinth"
         }
       ]
+    },
+    {
+      "id": "live_maximilianstrasse_west",
+      "label": "Maximilianstraße west pedestrian stretch",
+      "pos": [
+        -151.0,
+        44.0
+      ],
+      "radius_m": 34,
+      "crowd": 6,
+      "ambience": "square"
     }
   ]
 }

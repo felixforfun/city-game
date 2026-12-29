@@ -1,7 +1,7 @@
 {
  "city": "_fixture",
- "version": "343e5d8-2026-12-27",
- "generated": "2026-12-27T15:37:27+00:00",
+ "version": "337a358-2026-12-29",
+ "generated": "2026-12-29T23:07:37+00:00",
  "area": "box:test",
  "metrics": {
   "building_coverage": 0.0105,
@@ -37,7 +37,7 @@
    "volume_ok": 2
   },
   "chunk_sizes": {
-   "total_bytes": 3506775,
+   "total_bytes": 3695367,
    "largest": {
     "id": "c_0_-1",
     "bytes": 514463
@@ -46,7 +46,7 @@
   },
   "minimap_tiles": 78,
   "ground_classes": {
-   "0": 877454,
+   "0": 971204,
    "1": 10000,
    "7": 4900,
    "9": 13896

@@ -2,10 +2,10 @@
 
 Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md R5). Keep proposals generic: no city names.
 
-## ER-001 <title>
+## ER-001 Pedestrian-zone street dressing: paving, shopfronts, street furniture
 - status: open   <!-- open | accepted | done | rejected -->
-- from: <city> <task id>
-- problem: <what fails, with evidence: qa/… paths, shot ids, metrics>
-- proposal: <what the engine should support, generically>
-- acceptance: <test or check that proves it, ideally on the fixture city>
-- workaround meanwhile: <content/config workaround, or none>
+- from: lindau (direct-request Maximilianstraße before/after comparison)
+- problem: A content-only upgrade of a pedestrian shop street can change wall/roof palettes, facade style mix, fictional shop signs and crowd hotspots, but the street still reads as generic compared with real photos: (1) ground uses the same grey cracked/stone paving across carriageway and sidewalk, with no fan-cobble or paving-band class; (2) ground-floor shopfronts are uniform dark openings in the facade atlas, with no awnings, wide display glazing, or projecting sign brackets (business signs float near the wall at ~3.45 m); (3) props exist for benches/trees/umbrellas/machines but there is no visible planter/flower-box variant, bike-rack rendering, or tree-pit surround using the existing `bicycle_parking`/`tree` OSM data. Evidence: `cities/lindau/qa/maximilianstrasse/comparison.png` (reference vs after) and reference metadata in `cities/lindau/research/refs/maximilianstrasse/metadata.json`.
+- proposal: Add data-driven dressing hooks, no city-specific code: (a) a ground/footway surface attribute (e.g. `paving: cobble | slab | asphalt` from OSM `surface`/`highway=pedestrian/plaza`) selecting a paving atlas row/texture and optional border band in the road/ground mesh; (b) optional facade-atlas shopfront variants (awning strip, transom, display window) selected per building from an OSM shop/amenity tag or an optional identity variant id, with awnings driven by a small palette; (c) prop layer renders `amenity=bicycle_parking` racks and a `planter` prop type (from OSM `barrier=planter` or a content list) plus optional tree-pit surround. Keep deterministic placement and keep the facade atlas budget bounded.
+- acceptance: Fixture-city hermetic tests for each selector (negative control: a street without the tag keeps the current surface/shopfront/prop output), plus one live screenshot pair on the fixture showing a cobble pedestrian street with an awning shopfront and a visible bike rack/planter; no change to existing city content schemas unless documented in `schemas/`.
+- workaround meanwhile: content-only palette/styleMix/signs/liveliness tuning (as done for the lindau comparison); no paving/shophouse geometry change without engine edits (R5).

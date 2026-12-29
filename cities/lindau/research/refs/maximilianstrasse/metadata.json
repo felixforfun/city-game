@@ -1,0 +1,196 @@
+{
+  "stretch": {
+    "name": "Maximilianstraße west pedestrian stretch",
+    "city": "lindau",
+    "street": "Maximilianstraße",
+    "frame_s_m": [
+      35,
+      115
+    ],
+    "built_chunks": [
+      "c_-1_0"
+    ],
+    "note": "Reference-only photos collected 2026-12-29 from Panoramax and Mapillary for visual comparison against the built world. Not for use as textures or in-game assets; real brand names/logos/persons visible in the photos are not reproduced in-game."
+  },
+  "references": [
+    {
+      "id": "ref_01_panoramax_c8022312",
+      "file": "research/refs/maximilianstrasse/ref_01_panoramax_c8022312.jpg",
+      "source": "Panoramax",
+      "source_id": "c8022312-ff8b-4acb-91f9-7fa83fd39ec5",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=c8022312-ff8b-4acb-91f9-7fa83fd39ec5",
+      "author": "Britzz",
+      "author_id": null,
+      "captured_at": "2024-08-14T17:12:46.249170+00:00",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "heading_deg": 64,
+      "lonlat": [
+        9.682239,
+        47.545885
+      ],
+      "frame_xz": [
+        -163.1,
+        45.3
+      ],
+      "station_s_m": 63.8,
+      "distance_to_street_m": 5.1,
+      "modified": true,
+      "original_sha_note": "Panoramax SD rendition resized to max 1024 px, JPEG q82",
+      "notes": "East view along the pedestrian street: cobbles, trees in planters, awnings, colourful rows."
+    },
+    {
+      "id": "ref_02_panoramax_fd8a5158",
+      "file": "research/refs/maximilianstrasse/ref_02_panoramax_fd8a5158.jpg",
+      "source": "Panoramax",
+      "source_id": "fd8a5158-350a-443f-8a4d-18a91eebb5f7",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=fd8a5158-350a-443f-8a4d-18a91eebb5f7",
+      "author": "Britzz",
+      "author_id": null,
+      "captured_at": "2024-08-14T17:12:41.198209+00:00",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "heading_deg": 236,
+      "lonlat": [
+        9.682207,
+        47.545891
+      ],
+      "frame_xz": [
+        -165.5,
+        44.6
+      ],
+      "station_s_m": 61.9,
+      "distance_to_street_m": 6.7,
+      "modified": true,
+      "original_sha_note": "Panoramax SD rendition resized to max 1024 px, JPEG q82",
+      "notes": "West junction: ochre corner building with stone base, street sign, zebra crossing."
+    },
+    {
+      "id": "ref_03_panoramax_0078d5ee",
+      "file": "research/refs/maximilianstrasse/ref_03_panoramax_0078d5ee.jpg",
+      "source": "Panoramax",
+      "source_id": "0078d5ee-d710-4822-8583-a1238a28d5f5",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=0078d5ee-d710-4822-8583-a1238a28d5f5",
+      "author": "Moosh",
+      "author_id": null,
+      "captured_at": "2026-05-01T10:44:21.741000+00:00",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "heading_deg": 126,
+      "lonlat": [
+        9.682319,
+        47.545898
+      ],
+      "frame_xz": [
+        -157.1,
+        43.8
+      ],
+      "station_s_m": 70.2,
+      "distance_to_street_m": 3.6,
+      "modified": true,
+      "original_sha_note": "Panoramax SD rendition resized to max 1024 px, JPEG q82",
+      "notes": "Slate-blue corner facade with ground-floor shop awning beside ochre/orange neighbours; fan-pattern cobbles."
+    },
+    {
+      "id": "ref_04_panoramax_b99848b0",
+      "file": "research/refs/maximilianstrasse/ref_04_panoramax_b99848b0.jpg",
+      "source": "Panoramax",
+      "source_id": "b99848b0-d584-4f81-8f6b-7fa9d6ad3a9e",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=b99848b0-d584-4f81-8f6b-7fa9d6ad3a9e",
+      "author": "Britzz",
+      "author_id": null,
+      "captured_at": "2024-08-14T17:12:36.435239+00:00",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "heading_deg": 144,
+      "lonlat": [
+        9.682157,
+        47.545902
+      ],
+      "frame_xz": [
+        -169.3,
+        43.4
+      ],
+      "station_s_m": 58.9,
+      "distance_to_street_m": 9.3,
+      "modified": true,
+      "original_sha_note": "Panoramax SD rendition resized to max 1024 px, JPEG q82",
+      "notes": "Salmon facade with arched ground-floor shopfront, bike racks and flower planter (street phone box in foreground)."
+    },
+    {
+      "id": "ref_05_mapillary_142640907824813",
+      "file": "research/refs/maximilianstrasse/ref_05_mapillary_142640907824813.jpg",
+      "source": "Mapillary",
+      "source_id": "142640907824813",
+      "url": "https://www.mapillary.com/app/?focus=photo&pKey=142640907824813",
+      "author": "aceini",
+      "author_id": "109816094581163",
+      "captured_at": "2018-10-26T15:19:36.280000+00:00",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "heading_deg": 224.7,
+      "lonlat": [
+        47.545938425168,
+        9.6825190385425
+      ],
+      "frame_xz": [
+        -142.1,
+        39.1
+      ],
+      "station_s_m": 85.6,
+      "distance_to_street_m": 0.0,
+      "modified": false,
+      "notes": "Pedestrian street looking west: crowd, shopfronts with striped awnings, mixed yellow/red/blue facades."
+    },
+    {
+      "id": "ref_06_mapillary_1629504927438104",
+      "file": "research/refs/maximilianstrasse/ref_06_mapillary_1629504927438104.jpg",
+      "source": "Mapillary",
+      "source_id": "1629504927438104",
+      "url": "https://www.mapillary.com/app/?focus=photo&pKey=1629504927438104",
+      "author": "aceini",
+      "author_id": "109816094581163",
+      "captured_at": "2018-10-26T15:19:39.418000+00:00",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "heading_deg": 233.9,
+      "lonlat": [
+        47.545907245142,
+        9.6824702712165
+      ],
+      "frame_xz": [
+        -145.8,
+        42.6
+      ],
+      "station_s_m": 80.7,
+      "distance_to_street_m": 1.2,
+      "modified": false,
+      "notes": "Street view west with benches, trees and historic facades; cobble paving."
+    },
+    {
+      "id": "ref_07_mapillary_484700686179489",
+      "file": "research/refs/maximilianstrasse/ref_07_mapillary_484700686179489.jpg",
+      "source": "Mapillary",
+      "source_id": "484700686179489",
+      "url": "https://www.mapillary.com/app/?focus=photo&pKey=484700686179489",
+      "author": "maturion",
+      "author_id": "105653215003066",
+      "captured_at": "2017-03-03T15:04:34.421000+00:00",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "heading_deg": 82.2,
+      "lonlat": [
+        47.5459178,
+        9.6824927
+      ],
+      "frame_xz": [
+        -144.1,
+        41.4
+      ],
+      "station_s_m": 82.7,
+      "distance_to_street_m": 1.0,
+      "modified": false,
+      "notes": "East view of the pedestrian street: red and cream facades, shop awnings, trees, benches and cobbles."
+    }
+  ]
+}

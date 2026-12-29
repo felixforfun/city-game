@@ -1,6 +1,6 @@
 # geodata QA report — lindau
 
-version `343e5d8-2026-12-27`, generated 2026-12-27T15:26:37+00:00, area `box:slice`
+version `337a358-2026-12-29`, generated 2026-12-29T22:52:14+00:00, area `box:slice`
 
 ## Metrics
 
@@ -14,8 +14,8 @@ version `343e5d8-2026-12-27`, generated 2026-12-27T15:26:37+00:00, area `box:sli
 | terrain min/max (m) | -11.71 / 17.28 |
 | terrain spikes > 2 m (land / water-carve) | 822 / 285 |
 | water_depth_ok | 1.0 |
-| props | 23738 |
-| chunks total (MB) | 49.0 |
+| props | 23748 |
+| chunks total (MB) | 48.9 |
 | largest chunk | c_0_-1 (4313 kB) |
 | terrain seam step (m) | 0.01 |
 | duplicate buildings | 0 |

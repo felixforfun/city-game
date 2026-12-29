@@ -295,6 +295,46 @@
       "sign_style": "painted_board",
       "fictional": true,
       "notes": "Fictional sign on OSM n/829903750 (photo, real name 'Photo Video Schiffer') at frame [-44.0, -49.2]."
+    },
+    {
+      "poi": "poi_osm_n11465367744",
+      "name": "Alpenrose Trachten",
+      "category": "clothes",
+      "sign_style": "hanging_shingle",
+      "fictional": true,
+      "notes": "Fictional shop sign on Maximilianstraße west stretch (photo ref P_s63.8 c8022312); replaces real OSM clothes shop name."
+    },
+    {
+      "poi": "poi_osm_n476091592",
+      "name": "Apotheke am Leuchtturm",
+      "category": "chemist",
+      "sign_style": "lit_box",
+      "fictional": true,
+      "notes": "Fictional pharmacy sign on Maximilianstraße west stretch (photo ref P_s70.2 0078d5ee); replaces real OSM pharmacy name."
+    },
+    {
+      "poi": "poi_osm_n3664807592",
+      "name": "Kaffeestube Seehas",
+      "category": "cafe",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional cafe sign at the west approach (photo ref M_s58 18831521); replaces real OSM cafe name."
+    },
+    {
+      "poi": "poi_osm_n476091584",
+      "name": "Inselbank Lindau",
+      "category": "bank",
+      "sign_style": "painted_board",
+      "fictional": true,
+      "notes": "Fictional bank sign on Maximilianstraße west stretch; replaces real OSM bank name."
+    },
+    {
+      "poi": "poi_osm_n7931177475",
+      "name": "Wohnkultur Insel",
+      "category": "interior_decoration",
+      "sign_style": "lit_box",
+      "fictional": true,
+      "notes": "Fictional home-decor shop sign near Maximilianstraße east end (photo ref P_s63.8 c8022312); replaces real OSM shop name."
     }
   ]
 }

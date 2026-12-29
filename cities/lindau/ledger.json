@@ -1,3 +1,123 @@
 {
-  "assets": []
+  "assets": [
+    {
+      "id": "asset_ref_maximilianstrasse_01",
+      "kind": "photo",
+      "title": "Reference photo — Maximilianstraße west stretch (Panoramax c8022312-ff8b-4acb-91f9-7fa83fd39ec5)",
+      "author": "Britzz (Panoramax)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=c8022312-ff8b-4acb-91f9-7fa83fd39ec5",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© Britzz / Panoramax, CC BY-SA 4.0; resized for reference comparison (adapted)",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "research/refs/maximilianstrasse/ref_01_panoramax_c8022312.jpg"
+      ],
+      "retrieved": "2026-12-29",
+      "notes": "Street-level reference for palette/facade/shopfront comparison only; not a texture or in-game asset. East view along the pedestrian street: cobbles, trees in planters, awnings, colourful rows."
+    },
+    {
+      "id": "asset_ref_maximilianstrasse_02",
+      "kind": "photo",
+      "title": "Reference photo — Maximilianstraße west stretch (Panoramax fd8a5158-350a-443f-8a4d-18a91eebb5f7)",
+      "author": "Britzz (Panoramax)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=fd8a5158-350a-443f-8a4d-18a91eebb5f7",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© Britzz / Panoramax, CC BY-SA 4.0; resized for reference comparison (adapted)",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "research/refs/maximilianstrasse/ref_02_panoramax_fd8a5158.jpg"
+      ],
+      "retrieved": "2026-12-29",
+      "notes": "Street-level reference for palette/facade/shopfront comparison only; not a texture or in-game asset. West junction: ochre corner building with stone base, street sign, zebra crossing."
+    },
+    {
+      "id": "asset_ref_maximilianstrasse_03",
+      "kind": "photo",
+      "title": "Reference photo — Maximilianstraße west stretch (Panoramax 0078d5ee-d710-4822-8583-a1238a28d5f5)",
+      "author": "Moosh (Panoramax)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=0078d5ee-d710-4822-8583-a1238a28d5f5",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© Moosh / Panoramax, CC BY-SA 4.0; resized for reference comparison (adapted)",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "research/refs/maximilianstrasse/ref_03_panoramax_0078d5ee.jpg"
+      ],
+      "retrieved": "2026-12-29",
+      "notes": "Street-level reference for palette/facade/shopfront comparison only; not a texture or in-game asset. Slate-blue corner facade with ground-floor shop awning beside ochre/orange neighbours; fan-pattern cobbles."
+    },
+    {
+      "id": "asset_ref_maximilianstrasse_04",
+      "kind": "photo",
+      "title": "Reference photo — Maximilianstraße west stretch (Panoramax b99848b0-d584-4f81-8f6b-7fa9d6ad3a9e)",
+      "author": "Britzz (Panoramax)",
+      "url": "https://api.panoramax.xyz/#focus=pic&pic=b99848b0-d584-4f81-8f6b-7fa9d6ad3a9e",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© Britzz / Panoramax, CC BY-SA 4.0; resized for reference comparison (adapted)",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "research/refs/maximilianstrasse/ref_04_panoramax_b99848b0.jpg"
+      ],
+      "retrieved": "2026-12-29",
+      "notes": "Street-level reference for palette/facade/shopfront comparison only; not a texture or in-game asset. Salmon facade with arched ground-floor shopfront, bike racks and flower planter (street phone box in foreground)."
+    },
+    {
+      "id": "asset_ref_maximilianstrasse_05",
+      "kind": "photo",
+      "title": "Reference photo — Maximilianstraße west stretch (Mapillary 142640907824813)",
+      "author": "aceini (Mapillary)",
+      "url": "https://www.mapillary.com/app/?focus=photo&pKey=142640907824813",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© aceini / Mapillary, CC BY-SA 4.0",
+      "modified": false,
+      "usage": "reference_only",
+      "files": [
+        "research/refs/maximilianstrasse/ref_05_mapillary_142640907824813.jpg"
+      ],
+      "retrieved": "2026-12-29",
+      "notes": "Street-level reference for palette/facade/shopfront comparison only; not a texture or in-game asset. Pedestrian street looking west: crowd, shopfronts with striped awnings, mixed yellow/red/blue facades."
+    },
+    {
+      "id": "asset_ref_maximilianstrasse_06",
+      "kind": "photo",
+      "title": "Reference photo — Maximilianstraße west stretch (Mapillary 1629504927438104)",
+      "author": "aceini (Mapillary)",
+      "url": "https://www.mapillary.com/app/?focus=photo&pKey=1629504927438104",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© aceini / Mapillary, CC BY-SA 4.0",
+      "modified": false,
+      "usage": "reference_only",
+      "files": [
+        "research/refs/maximilianstrasse/ref_06_mapillary_1629504927438104.jpg"
+      ],
+      "retrieved": "2026-12-29",
+      "notes": "Street-level reference for palette/facade/shopfront comparison only; not a texture or in-game asset. Street view west with benches, trees and historic facades; cobble paving."
+    },
+    {
+      "id": "asset_ref_maximilianstrasse_07",
+      "kind": "photo",
+      "title": "Reference photo — Maximilianstraße west stretch (Mapillary 484700686179489)",
+      "author": "maturion (Mapillary)",
+      "url": "https://www.mapillary.com/app/?focus=photo&pKey=484700686179489",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© maturion / Mapillary, CC BY-SA 4.0",
+      "modified": false,
+      "usage": "reference_only",
+      "files": [
+        "research/refs/maximilianstrasse/ref_07_mapillary_484700686179489.jpg"
+      ],
+      "retrieved": "2026-12-29",
+      "notes": "Street-level reference for palette/facade/shopfront comparison only; not a texture or in-game asset. East view of the pedestrian street: red and cream facades, shop awnings, trees, benches and cobbles."
+    }
+  ]
 }
