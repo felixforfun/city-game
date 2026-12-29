@@ -109,6 +109,23 @@
       "notes": "AI-assisted source mesh disclosed by Grab3D; simplified with meshoptimizer, textures resized (base 512, normal 256, ORM 128), Walk/Run clips kept, one-frame Idle pose synthesised from Walk frame 0. 12,000 triangles; 0.68 MB."
     },
     {
+      "id": "asset_character_player_me",
+      "kind": "model",
+      "title": "Personalised player avatar (derived from Man in T-Shirt and Jeans)",
+      "author": "city-game project; derived from Grab3D CC0 source mesh",
+      "url": "own:tools/build_player_avatar.py",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Derived from Grab3D 'Man in T-Shirt and Jeans' (CC0-1.0); reshaped and repainted by tools/build_player_avatar.py.",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/characters/player_me.glb"
+      ],
+      "retrieved": "2026-12-29",
+      "notes": "Reproducible build via tools/build_player_avatar.py + avatar_*.py helpers from man_tshirt.glb (source file unchanged): athletic body shaping, broader face/jaw, fuller swept-back hair and short full beard, 1024px repainted head/neck atlas. No reference photos are read or embedded; same rig, 24 joints, 12,000 triangles, Walk/Run/Idle clips; 0.89 MB."
+    },
+    {
       "id": "asset_character_woman_sweater",
       "kind": "model",
       "title": "Woman in Knit Sweater and Jeans (rigged, optimised)",
