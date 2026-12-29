@@ -110,6 +110,17 @@
   },
   "default_spawn": "sp_bayerischer_hof",
   "default_vehicle_spot": "vs_bayerischer_hof",
+  "player_npc": {
+    "id": "npc_original_player",
+    "place": {
+      "pos": [
+        -191.19,
+        230.48
+      ],
+      "src": "tool:spawn-clear-offset"
+    },
+    "heading_deg": 127.4
+  },
   "panorama": {
     "ridges": [
       {

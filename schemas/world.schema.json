@@ -13,6 +13,29 @@
       "type": "string",
       "pattern": "^vs_[a-z0-9_]+$"
     },
+    "player_npc": {
+      "type": "object",
+      "required": [
+        "id",
+        "place",
+        "heading_deg"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^npc_[a-z0-9_]+$"
+        },
+        "place": {
+          "$ref": "#/$defs/place"
+        },
+        "heading_deg": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        }
+      },
+      "additionalProperties": false
+    },
     "spawns": {
       "type": "array",
       "items": {

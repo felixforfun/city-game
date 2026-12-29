@@ -44,6 +44,7 @@ import { installDrivingHud } from "./vehicles/driving-hud";
 import { AmbientLife } from "./life/ambient-life";
 import type { LifeHazard } from "./life/avoidance";
 import { loadLifeModels } from "./life/models";
+import { createPlayerNpc, parsePlayerNpc, type PlayerNpc } from "./life/player-npc";
 import { parseLiveliness } from "./life/liveliness";
 import { PlayerAvatar } from "./player/avatar";
 import { loadLandmarkOverrides } from "./landmarks/visuals";
@@ -328,6 +329,16 @@ void (async () => {
     void offColl;
     void offCollUn;
     window.__colliders = () => colliders.size;
+
+    // Dedicated original-player NPC near spawn, from content/world.json.
+    // It is not part of the ambient crowd or the crowd template pool.
+    const npcSpec = parsePlayerNpc(pack.content.world);
+    let playerNpc: PlayerNpc | null = null;
+    void modelsPromise.then((models) => {
+      if (!npcSpec || !models.playerNpc) return;
+      playerNpc = createPlayerNpc(models.playerNpc, npcSpec);
+      scene.add(playerNpc.root);
+    });
 
     // Street-name HUD (optional) and ambient city life (optional): both
     // derive from the road graph; failures are silent.
@@ -867,6 +878,7 @@ void (async () => {
       seagullLayer.update(dt);
       zeppelinLayer.update(dt);
       decorLayer.sync((x, z) => colliders.terrainHeight(x, z));
+      playerNpc?.update(dt, (x, z) => colliders.terrainHeight(x, z));
       colliders.syncKnockedLamps((chunkId, index, pos, quat) => {
         propsLayer.updateLamp(chunkId, index, pos, quat);
       });
@@ -932,6 +944,7 @@ void (async () => {
       window.__scene = scene;
       window.__player = player;
       window.__playerAvatar = playerAvatar;
+      window.__playerNpc = () => playerNpc;
       window.__input = input.state;
       window.__world = physicsWorld.world;
       window.__rapier = RAPIER;

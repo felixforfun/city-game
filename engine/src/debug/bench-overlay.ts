@@ -8,6 +8,7 @@ declare global {
     __colliders?: () => number;
     __player?: import("../world/character-controller").OnFootController;
     __playerAvatar?: import("../player/avatar").PlayerAvatar;
+    __playerNpc?: () => import("../life/player-npc").PlayerNpc | null;
     __input?: { moveX: number; moveY: number; run: boolean; jump: boolean };
     __followCam?: import("../world/spring-arm").FollowCamera;
     __driving?: import("../vehicles/driving").Driving;

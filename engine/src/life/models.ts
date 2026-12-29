@@ -18,6 +18,8 @@ export interface LifeModels {
   characters: CharacterTemplate[];
   /** Single special wandering character kept outside the crowd pool. */
   krampus?: CharacterTemplate | null;
+  /** Dedicated original-player NPC near spawn, loaded outside the crowd pool. */
+  playerNpc?: CharacterTemplate | null;
 }
 
 const AMBIENT_PORSCHE_911_URL = new URL(
@@ -55,7 +57,11 @@ export const KRAMPUS_URL = new URL(
   "../../assets/models/characters/krampus.glb", import.meta.url,
 ).href;
 
-export const PLAYER_CHARACTER_URL = CHARACTER_URLS[0]!;
+export const PLAYER_ME_URL = new URL(
+  "../../assets/models/characters/player_me.glb", import.meta.url,
+).href;
+export const ORIGINAL_PLAYER_URL = CHARACTER_URLS[0]!;
+export const PLAYER_CHARACTER_URL = PLAYER_ME_URL;
 /** Source models are authored at real-world height (1.65-1.78 m). */
 export const CHARACTER_SCALE = 1;
 
@@ -190,13 +196,17 @@ export async function loadCarGeometries(
 }
 
 export async function loadLifeModels(): Promise<LifeModels> {
-  const [carGeometries, characters, krampus] = await Promise.all([
+  const [carGeometries, characters, krampus, playerNpc] = await Promise.all([
     loadCarGeometries(),
     loadCharacterTemplates(),
     loadCharacterTemplate(KRAMPUS_URL).catch((err) => {
       console.warn("special character model failed:", err);
       return null;
     }),
+    loadCharacterTemplate(ORIGINAL_PLAYER_URL).catch((err) => {
+      console.warn("player NPC model failed:", err);
+      return null;
+    }),
   ]);
-  return { carGeometries, characters, krampus };
+  return { carGeometries, characters, krampus, playerNpc };
 }

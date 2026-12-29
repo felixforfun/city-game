@@ -4,23 +4,12 @@ track: A (engine) + first-city intake      phase file: playbook/track-a-engine/A
 Read `HANDOVER.md` first (position, environment quirks, what is verified). Full verbose log of the first agent: `docs/archive/STATUS-agent-log-2026-12-24.md`.
 
 ## Current task
-**Visual QA fixes (2026-12-27): Mangturm wall crevice, Zeppelin lower-flank livery, Hohentwiel superstructure support; verified tests + live, committed locally (no push).**
+**Personalised player avatar + original-player NPC (2026-12-29): `player_me.glb` built reproducibly from the unchanged CC0 `man_tshirt.glb`; old player kept as a dedicated idle/look-around NPC near the Lindau spawn; check green.**
 
-Phase 0 audit (2026-12-27, main @ fe68f1f; evidence under /tmp/opencode/audit_before* + build inspection; final state after fixes):
-
-| # | Item | Status | Evidence |
-|---|---|---|---|
-| 1 | Two Zeppelin airships + ZF/sponsor livery | DONE | `world.json.zeppelins` 2 (`zeppelin_zf` D-LZNT, `zeppelin_goodyear` D-LZFN) + facts; `zeppelin-meshes.ts`/`zeppelins.ts` procedural 75×14.16 m + 1024×512 liveries; live `__zeppelins` count 2, maps 1024×512, bbox 14.16×14.16×75; 7 tests (`038aebb`) |
-| 2 | Pfänder + Alpine panorama | DONE | 5 real ridges (Pfänder 118.4° green 7.23°; snow ridges 101.5/126.5/212/220.2°), `MAX_RIDGES` 8 + fact; live sky uniforms count 5 exact; 4 tests (`2f3b682`) |
-| 3 | Pedestrians walking into water | DONE | `pedestrian-sim.ts` dry-edge/hotspot/isWater filters; live 30 samples 3120/3120 dry; tests in `features-life.test.ts` |
-| 4 | Rüberplatz wall/fountain/orientation | DONE | wall rows `c_0_0/props.json` z 167.3, fountain `[35,2.65,168.18]` rot -2.6°; +Z basin faces plaza z 185; wall/fountain colliders; live shot `audit_before_rueber.png`; OSM node unnamed -> no invented name |
-| 5 | Plaza-over-road subtraction/drape | DONE | `roads_mesh._plaza_cover` subtracts ground road/sidewalk polygons; `_flatten_drape` matches `terrain_final`; regression test; rebuilt 27 plazas (5124 tris), overlap >0.01 m² = 0.0101 m² (1 bridge sidewalk pair) |
-| 6 | See-through buildings | DONE | signed-area wall winding + DoubleSide facade/roof; Lindau `outward_ratio 1.0`, `osm_outward_ratio 1.0`; pipeline + engine tests (`3050235`) |
-| 7 | 0.05 m terrain seam QA | DONE | stale chunk prune + hero buffer 0.01; rebuild 640→49 chunk dirs; QA errors 0, seam 0.01 m; `test_stale_chunk_dirs_pruned` (`e6f0fe6`) |
-| 8 | Bumpy/back-and-forth driving | DONE | sidewalk bands subtract all ground carriageways + global ground drape ownership; tests incl. negative controls; live fixed-step drive max Δy 0.0172 m/0.05 s, Δpitch 0.52°, 0 lost-contact samples; jump clusters 15→6; residual DEM cliffs/caps documented |
-| 9 | Crashed ambient cars remain solid | DONE | `AmbientCarColliders` kinematic Rapier cuboid in `vehicles` on crashed wrecks only, synced/removed on recovery; tests incl. projectile blocked vs free (`de418bc`) |
-| 10 | Thierschbrücke geometry/clearance/colliders | DONE | rail-clearance raise + 8 % approach ramps; rebuilt deck top 8.856 m, rail top ≤3.97 m (~4.49 m clearance); live raycasts 8.856 m at 3 bridge points; `bridges` collider; test + fact |
-| 11 | Cybertruck + VW Golf GTI traffic/parked | DONE | ambient GLBs 3,245/3,168 tris + ledger; `CAR_MODEL_URLS` 9; `PARKED_CAR_MIX` 7 incl. classic_car 9/cybertruck 4; tests (`d013885`) |
+- New `/player_me.glb`: derived bind-pose geometry (athletic torso/arms, broader jaw/face, fuller swept-back hair) + 1024 px repainted head/neck atlas; same rig, weights, UVs, 12,000 tris, Walk/Run/Idle clips; no photo pixels embedded. Source `man_tshirt.glb` untouched (sha256 ca47e0c3…); build `python3 tools/build_player_avatar.py` (helpers `tools/avatar_*.py`).
+- `PLAYER_CHARACTER_URL` now `player_me.glb`; `ORIGINAL_PLAYER_URL` (`man_tshirt.glb`, still in `CHARACTER_URLS`) loads a separate template for the NPC. `content/world.json.player_npc` (schema `world.schema.json`) places `npc_original_player` at (-191.19, 230.48), heading 127.4°, 2.5 m ahead of the default spawn, facing the player; terrain/road graph/building-footprint checked. Browser picker/CDP unavailable this session (Alpine musl); see DECISIONS.
+- `engine/src/life/player-npc.ts`: SkeletonUtils clone, Idle mixer + gentle deterministic head look/body sway, height from terrain, hidden until terrain exists; no dialogue/collision/crowd-pool change. Debug hook `window.__playerNpc()`.
+- Evidence: `engine/tests/player-npc.test.ts` 4 tests; `python3 tools/task.py check` green (261 pytest + 378 vitest, typecheck/lint/validate); comparison sheet `cities/lindau/qa/plots/player_me_compare.png` (old/new 4 views + head close-ups); ledger `asset_character_player_me`.
 
 ## Waiting
 - WAITING FOR HUMAN DECISION: (1) lake expansion beyond the slice box — user directed keeping the slice box unchanged (2026-12-26); water rebuilt in place (27 bodies, QA 0 errors). (2) Groundtruth asset/licence choice (`docs/groundtruth-evaluation.md`). (3) road-ribbon burial fix belongs to A1.5 full (do not compensate with z-offset).
@@ -32,6 +21,7 @@ Phase 0 audit (2026-12-27, main @ fe68f1f; evidence under /tmp/opencode/audit_be
 - G0 lindau decisions given 2026-12-24 (island, desktop, stylized_real, on_foot+car+boat, de+en); frame FROZEN 2026-12-25. Bodensee level now gauge-sourced (fact_lindau_water_mean 395.29 m NHN).
 
 ## Done (newest first)
+- DONE personalised player avatar + original-player NPC (2026-12-29) — `player_me.glb` derived from untouched `man_tshirt.glb` (same rig/weights/UVs, 12,000 tris, Walk/Run/Idle; 1024 head/neck repaint + body shaping) via `tools/build_player_avatar.py` + `avatar_*.py`; ledger `asset_character_player_me`. Player URL switched; original loaded separately as idle/look-around `playerNpc` from `world.json.player_npc` in `life/player-npc.ts`, no collision/dialogue, crowd pool unchanged. `player-npc.test.ts` 4 tests; `task.py check` green (261 pytest, 378 vitest); compare `cities/lindau/qa/plots/player_me_compare.png`. Details in DECISIONS.
 - DONE visual QA fixes (2026-12-27) — Mangturm LoD2 vertical boundary RoofSurfaces reclassified as walls (wall boundary coverage 0.748→0.985; 16 pipeline tests; live south/west/east/north shots); Zeppelin lower-flank livery rows in `zeppelin-liveries.ts` (both ships readable from ground, 8 tests); Hohentwiel promenade/canopy shortened + wheelhouse deckhouse (GLB 21,470 tris/572,452 B, validation PASS; live bow/wheelhouse shots). Details in DECISIONS.
 - DONE backlog #10 Thierschbrücke clearance/colliders — `roads._raise_bridges_over_rails` raises bridge deck to rail_top+0.2+4.5+0.4 m with 8 % approach ramps; rebuilt deck top 8.856 m vs rail top ≤3.97 m (~4.49 m clearance), live raycasts 8.856 m at (-277,-170)/(-290,-172)/(-265,-168), `bridges` collider; test + fact.
 - DONE backlog #8 bumpy-driving residual diagnosis/fix — `roads.group_polygons` subtracts all ground carriageways from every ground sidewalk; `roads_mesh.write_meshes` uses one global `_group_drape` for all ground ways; 2 regression tests incl. negative controls; rebuild jump clusters >0.08 m 15→6; live fixed-step drive max Δy 0.0172 m, Δpitch 0.52°, 0 lost contact; residual DEM cliffs/caps in DECISIONS/PLAYBOOK.
