@@ -11,7 +11,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: content-only palette/styleMix/signs/liveliness tuning (as done for the lindau comparison); no paving/shophouse geometry change without engine edits (R5).
 
 ## ER-002 Café terrace tables and chairs (with existing outdoor-seating parasols)
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P0   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: OSM `outdoor_seating=yes` eateries already generate 76 `cafe_umbrella` props in the built chunks, but the prop layer renders only the parasol and base; reference photos show every café/restaurant terrace furnished with tables and chairs, so terraces currently read as empty parasols. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #1 / `research/poi-review/metadata.json` (photos refs [1, 7, 17, 22, 23, 28, 32, 33, 37]).
@@ -20,7 +20,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None: placement data is engine/pipeline side.
 
 ## ER-003 Ground-floor shop fascia sign bands
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P0   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Business signs are floating flat boards at ~3.45 m with a visible gap to the facade. Reference photos show shop names on wide horizontal fascia/sign bands fixed directly above shopfronts (black, red, cream), often spanning the full bay. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #2 / `research/poi-review/metadata.json` (photos refs [6, 10, 18, 22, 23, 32, 35]).
@@ -29,7 +29,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: Existing painted_board/hanging_shingle/lit_box styles plus per-sign colours (see real-branding demo support).
 
 ## ER-004 A-frame sandwich boards / chalk menu stands
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P0   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Almost every café, ice-cream shop and boutique in the references places a folding A-frame board or chalk menu on the pavement; no such prop type exists in the prop pipeline or renderer. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #3 / `research/poi-review/metadata.json` (photos refs [1, 6, 7, 22, 23, 33]).
@@ -45,9 +45,10 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - proposal: Generate a shopfront awning mesh (projecting 0.8-1.5 m from the wall at 2.6-3.2 m, slight slope, valance strip) per linked ground-floor shop POI or by seeded chance; colour palette of solid/striped fabrics; deterministic; optional open/closed state via content override; add collider-free or thin collider. Keep facade batchable/instanced where possible.
 - acceptance: Hermetic fixture test toggling a shop POI produces awning mesh only on linked facade and leaves residential facades unchanged; screenshot pair on fixture.
 - workaround meanwhile: Upgrade existing sign styles/colours; no awning geometry without engine support.
+- implementation note: core awnings implemented (procedural variants, POI-scoped content, 19d9940); optional open/closed state and per-awning override remain unimplemented.
 
 ## ER-006 Planter boxes, troughs and topiary tubs
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P0   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Reference cafés and squares define their edges with rectangular flower troughs along facades, square tree planters and oversized round stone tubs with clipped topiary; the prop layer has no planter/flower-box type (ER-001 notes this gap but lists no dimensions/variants). Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #5 / `research/poi-review/metadata.json` (photos refs [1, 18, 19, 28, 32, 35]).
@@ -56,7 +57,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None (no prop type); ER-001 also requests a planter hook.
 
 ## ER-007 Café parasol variants: colours and open/closed states
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: `cafe_umbrella` currently renders one cream 8-sided open parasol; references show large cream, dark-green, beige and burgundy parasols, and many are folded/closed outside service hours. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #6 / `research/poi-review/metadata.json` (photos refs [1, 2, 6, 17, 28, 30, 31, 37]).
@@ -65,7 +66,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: Current single cream parasol only.
 
 ## ER-008 Outdoor display racks: clothes rails, postcard spinners, bucket stands
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Shop streets in the references use the pavement as display space: free-standing clothing rails with garments, postcard/ souvenir spinners and plant/bucket stands outside doorways; none exist in the prop catalogue. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #7 / `research/poi-review/metadata.json` (photos refs [3, 17, 22, 30, 33]).
@@ -74,7 +75,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None (no prop type).
 
 ## ER-009 Display shop windows with mullions, lit interior and posters
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Ground-floor shopfronts are dark uniform openings in the facade atlas. Reference shops have wide glazed display windows with frames/transoms, warm interior light and posters/mannequin silhouettes that make the street feel active. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #8 / `research/poi-review/metadata.json` (photos refs [1, 22, 24, 28, 30, 32, 35]).
@@ -83,7 +84,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: Content palette/styleMix only; no shopfront textures (R13 no hand-editing).
 
 ## ER-010 Pedestrian paving classes: fan cobble, small setts, slabs and asphalt
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: The ground mesh uses one grey paving material; references clearly distinguish fan-pattern cobbles on old-town squares, small rectangular setts in lanes, larger slabs/pavement and asphalt carriageways, plus colour variation. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #9 / `research/poi-review/metadata.json` (photos refs [1, 6, 7, 18, 22, 24, 25, 36]).
@@ -92,7 +93,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None; ER-001(a) already asks for a coarser version.
 
 ## ER-011 Paving details: manhole covers, drain grates and stone gutter bands
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Reference ground close-ups show round manhole/utility covers and stone gutter or border bands breaking up the paving; the present ground is a flat repeating texture with no covers or gutter strips. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #10 / `research/poi-review/metadata.json` (photos refs [16, 22, 24, 36]).
@@ -101,7 +102,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-012 Projecting hanging shop signs on wall brackets
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Beside fascia signs, the references show small perpendicular hanging signs and bracket signs (pharmacy, guild/inn signs) projecting from the wall; current signs are coplanar with facades and cannot face along the street. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #11 / `research/poi-review/metadata.json` (photos refs [3, 6, 27, 32, 35]).
@@ -110,7 +111,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None (existing hanging_shingle style still lies flat on the wall).
 
 ## ER-013 Bicycle racks and parked bicycles (use existing OSM bicycle_parking)
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Built chunks already contain 43 `bicycle_parking` prop rows, but the renderer omits the type entirely; reference photos show bikes leaning at walls, rack stands and parked bicycles around shops and squares. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #12 / `research/poi-review/metadata.json` (photos refs [1, 17, 27, 35, 37, 38]).
@@ -119,7 +120,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None (props are generated but not drawn).
 
 ## ER-014 Render existing OSM waste_basket props
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Props data contains 231 `waste_basket` instances across built chunks, but `RENDERED` in the prop layer excludes the type, so mapped bins are invisible. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #13 / `research/poi-review/metadata.json` (photos refs [8, 16, 24]).
@@ -128,7 +129,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None (data present, renderer missing).
 
 ## ER-015 Render existing OSM bollards with old-town variants
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Built props contain 48 `bollard` rows, but the renderer excludes them; references show stone/iron bollards and posts at pedestrian-zone edges and street corners. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #14 / `research/poi-review/metadata.json` (photos refs [8, 19, 24, 28]).
@@ -137,7 +138,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-016 Render existing vending_machine and post_box props
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P2   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Props data also includes 30 `vending_machine` and 5 `post_box` rows that the renderer drops, so mapped street furniture is missing. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #15 / `research/poi-review/metadata.json` (built props data).
@@ -146,7 +147,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-017 Beer-garden long tables with benches
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: The existing `bench` prop is a single park bench; reference beer gardens and squares use long wooden tables flanked by benches under trees. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #16 / `research/poi-review/metadata.json` (photos refs [14, 23, 33]).
@@ -155,7 +156,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None (could use many bench instances but no table).
 
 ## ER-018 Outdoor café/bar stall canopy with bar tables and stools
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Square-side café stalls in the references are timber-framed canopies with striped fabric awning, counter and tall bar stools; the prop set lacks any canopy/kiosk structure. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #17 / `research/poi-review/metadata.json` (photos refs [28, 37]).
@@ -164,7 +165,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-019 Street and pedestrian-zone sign posts
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P1   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Reference streets show sign posts for pedestrian zones, no-entry, parking and direction arrows; the world renders no street signs except road geometry, leaving junctions visually bare. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #18 / `research/poi-review/metadata.json` (photos refs [6, 18, 19, 23, 25, 35]).
@@ -173,7 +174,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-020 Multi-tenant directory pylon / shop totem sign
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P2   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: A commercial-centre entrance in the references is marked by a tall multi-panel directory totem with arrow rows; current signs only sit on buildings so off-street/shopping entrances are unmarked. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #19 / `research/poi-review/metadata.json` (photos refs [25]).
@@ -182,7 +183,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-021 Old-town wall lanterns and decorative lamp-head variants
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P2   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Historic lanes show bracket-mounted wall lanterns and decorative lamp heads; the renderer has one generic street-lamp mesh placed from roads, with no wall-lantern option for narrow pedestrian lanes. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #20 / `research/poi-review/metadata.json` (photos refs [15, 16, 17]).
@@ -191,7 +192,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-022 Tree-pit surrounds and tree guards on paved ground
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P2   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Street trees already render (841 instances), but on cobbled/slab squares and lanes they stand directly in paving without a pit ring, grate or guard, unlike the references. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #21 / `research/poi-review/metadata.json` (photos refs [1, 16, 28, 36]).
@@ -200,7 +201,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-023 Facade window flower boxes and hanging baskets
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P2   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Reference facades and street photos show flower boxes under windows and planters/hanging baskets adding colour on upper floors; facade atlases/building meshes currently have no facade-mounted planting. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #22 / `research/poi-review/metadata.json` (photos refs [1, 18, 28]).
@@ -209,7 +210,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-024 Café terrace barriers / planter windbreak screens
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P2   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Terrace areas in the references are bounded by low planter troughs, wooden/glass screens or railings (and a stone planter/stall edge), while current parasol clusters have no footprint boundary. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #23 / `research/poi-review/metadata.json` (photos refs [1, 28]).
@@ -218,7 +219,7 @@ Filed by city work (Track B) when the engine or pipeline must change (AGENTS.md 
 - workaround meanwhile: None.
 
 ## ER-025 Wall-mounted menu display cases
-- status: open   <!-- open | accepted | done | rejected -->
+- status: done   <!-- open | accepted | done | rejected -->
 - priority: P2   <!-- P0 high impact/quick win | P1 | P2 nice-to-have -->
 - from: lindau (direct-request POI streetscape review, 2026-12-30)
 - problem: Cafés/restaurants in the references mount small glass menu boxes or frames beside entrances; current sign layer only offers large name boards. Evidence: `cities/lindau/qa/poi-review/REPORT.md` prop #24 / `research/poi-review/metadata.json` (photos refs [32]).

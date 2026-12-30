@@ -5,13 +5,14 @@ import os as _os
 ROOT = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))))
 QA = f"{ROOT}/cities/lindau/qa/maximilianstrasse"
 SHOTS = _os.environ.get("CAPTURE_DIR", "/tmp/opencode/shots")
-os.makedirs(f"{QA}/before", exist_ok=True)
-os.makedirs(f"{QA}/after", exist_ok=True)
+PHASES = ("before", "after", "current", "furniture")
+for phase in PHASES:
+    os.makedirs(f"{QA}/{phase}", exist_ok=True)
 shots = json.load(open(f"{QA}/shots.json"))["shots"]
 refs = json.load(open(f"{ROOT}/cities/lindau/research/refs/maximilianstrasse/metadata.json"))["references"]
 ref_by_id = {r["id"]: r for r in refs}
 
-for phase in ("before", "after"):
+for phase in PHASES:
     for s in shots:
         raw = f"{SHOTS}/{phase}/{s['id']}.png"
         dst = f"{QA}/{phase}/{s['id']}.jpg"
@@ -44,7 +45,7 @@ def fit(im, w, h):
     bg.paste(out, ((w - out.width) // 2, (h - out.height) // 2))
     return bg
 
-# 3-column comparison: reference | before | after
+# 3-column comparison: reference | current (pre-furniture) | with furniture
 TW, TH, LH = 440, 248, 42
 sheet = Image.new("RGB", (3 * TW, len(pairs) * (TH + LH)), "#20242b")
 d = ImageDraw.Draw(sheet)
@@ -52,12 +53,12 @@ for row, (sid, rid) in enumerate(pairs):
     y0 = row * (TH + LH)
     ref = ref_by_id[rid]
     ref_im = Image.open(f"{ROOT}/cities/lindau/{ref['file']}")
-    before = Image.open(f"{QA}/before/{sid}.jpg")
-    after = Image.open(f"{QA}/after/{sid}.jpg")
+    current = Image.open(f"{QA}/current/{sid}.jpg")
+    furniture = Image.open(f"{QA}/furniture/{sid}.jpg")
     for col, (im, title) in enumerate((
         (ref_im, f"REFERENCE  {ref['source']} / {ref['author']} ({ref['captured_at'][:10]}, CC BY-SA 4.0)"),
-        (before, f"BEFORE  {sid} (built world before edits)"),
-        (after, f"AFTER  {sid} (after identity + businesses + liveliness)"),
+        (current, f"CURRENT  {sid} (built world before streetscape pass)"),
+        (furniture, f"WITH FURNITURE  {sid} (streetscape + GLB fixes)"),
     )):
         tile = fit(im, TW, TH)
         x = col * TW
@@ -65,20 +66,34 @@ for row, (sid, rid) in enumerate(pairs):
         d.text((x + 10, y0 + TH + 11), title, fill="white", font=small)
 sheet.save(f"{QA}/comparison.png", optimize=True)
 
-# 2-column before/after of all six shots
+# 2-column current/furniture with camera poses
 TW2, TH2, LH2 = 640, 360, 30
 sheet2 = Image.new("RGB", (2 * TW2, len(shots) * (TH2 + LH2)), "#20242b")
 d2 = ImageDraw.Draw(sheet2)
 for row, s in enumerate(shots):
     y0 = row * (TH2 + LH2)
-    for col, phase in enumerate(("before", "after")):
+    for col, phase in enumerate(("current", "furniture")):
         im = Image.open(f"{QA}/{phase}/{s['id']}.jpg")
         tile = fit(im, TW2, TH2)
         x = col * TW2
         sheet2.paste(tile, (x, y0))
         label = f"{phase.upper()}  {s['id']}  pos={s['pos']} target={s['target']}"
         d2.text((x + 10, y0 + TH2 + 7), label, fill="white", font=small)
-sheet2.save(f"{QA}/before-after.png", optimize=True)
+sheet2.save(f"{QA}/current-furniture.png", optimize=True)
+
+# 2-column earlier before/after pass (kept for the prior comparison)
+sheet2b = Image.new("RGB", (2 * TW2, len(shots) * (TH2 + LH2)), "#20242b")
+d2b = ImageDraw.Draw(sheet2b)
+for row, s in enumerate(shots):
+    y0 = row * (TH2 + LH2)
+    for col, phase in enumerate(("before", "after")):
+        im = Image.open(f"{QA}/{phase}/{s['id']}.jpg")
+        tile = fit(im, TW2, TH2)
+        x = col * TW2
+        sheet2b.paste(tile, (x, y0))
+        label = f"{phase.upper()}  {s['id']}  pos={s['pos']} target={s['target']}"
+        d2b.text((x + 10, y0 + TH2 + 7), label, fill="white", font=small)
+sheet2b.save(f"{QA}/before-after.png", optimize=True)
 
 # contact sheet of all seven reference photos
 cols = 3
@@ -92,4 +107,4 @@ for i, ref in enumerate(refs):
     d3.text((x + 10, y + TH + 5), os.path.basename(ref["file"]), fill="white", font=small)
     d3.text((x + 10, y + TH + 21), f"{ref['source']} / {ref['author']} / CC BY-SA 4.0", fill="#b9c2cf", font=small)
 sheet3.save(f"{QA}/references.png", optimize=True)
-print("wrote comparison.png, before-after.png and references.png")
+print("wrote comparison.png, current-furniture.png, before-after.png and references.png")

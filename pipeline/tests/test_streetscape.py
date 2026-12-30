@@ -166,6 +166,7 @@ def test_schema_and_content_loader(tmp_path) -> None:
         "menu_cases": [{"poi": "poi_osm_n1", "text": "Tageskarte"}],
         "terrace_barriers": {"enabled": True, "style": "glass"},
         "ground_details": {"manholes": True},
+        "awnings": {"enabled": True, "pois": ["poi_osm_n1"]},
     }))
     assert validate_streetscape(city) == []
     city_obj = SimpleNamespace(dir=city)
@@ -471,6 +472,47 @@ def test_er021_er023_er025_facade_props_gating_and_boundaries() -> None:
                         "wall_lanterns": {"enabled": False},
                         "flower_boxes": {"enabled": False},
                         "hanging_baskets": {"enabled": False}}, add) == 0
+
+
+def test_facade_poi_scope_limits_to_listed_buildings() -> None:
+    env = make_env()
+    scoped = {
+        "awnings": {"enabled": True, "chance": 1.0, "pois": ["poi_shop"]},
+        "wall_lanterns": {"enabled": True, "chance": 1.0,
+                          "pois": ["poi_shop"]},
+        "flower_boxes": {"enabled": True, "chance": 1.0,
+                         "pois": ["poi_shop"]},
+        "hanging_baskets": {"enabled": True, "chance": 1.0,
+                            "pois": ["poi_shop"]},
+    }
+    shop = env.buildings[0]
+    placed, add = make_add(env)
+    assert add_awnings(env, scoped, add) == 1
+    assert all(_near_boundary(shop, p["x"], p["z"]) for p in placed)
+    placed.clear()
+    assert add_wall_lanterns(env, scoped, add) > 0
+    assert all(_near_boundary(shop, p["x"], p["z"]) for p in placed)
+    placed.clear()
+    assert add_flower_boxes(env, scoped, add) == 4
+    for p in placed:
+        assert shop.footprint.exterior.distance(Point(p["x"], p["z"])) <= 0.2
+        for other in env.buildings[1:]:
+            assert other.footprint.exterior.distance(
+                Point(p["x"], p["z"])) > 0.2
+    placed.clear()
+    assert add_hanging_baskets(env, scoped, add) == 1
+    assert all(_near_boundary(shop, p["x"], p["z"]) for p in placed)
+
+    # Negative: a scope that matches no POI/building places nothing.
+    missing = {
+        key: {**value, "pois": ["poi_missing"]}
+        for key, value in scoped.items()
+    }
+    placed, add = make_add(env)
+    for fn in (add_awnings, add_wall_lanterns, add_flower_boxes,
+               add_hanging_baskets):
+        assert fn(env, missing, add) == 0
+    assert placed == []
 
 
 def test_er022_tree_pits_only_on_paved_and_out_of_water() -> None:

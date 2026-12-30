@@ -70,7 +70,8 @@ import { loadSurfaceTextures } from "../src/world/surface-textures";
 import {
   MODEL_BY_TYPE,
   PROP_MODEL_SPECS,
-  loadPropModelGeometry,
+  PROP_MODEL_URLS,
+  loadPropModel,
   modelKeyFor,
 } from "../src/world/prop-model-catalog";
 import type { CityPack, Manifest } from "../src/world/city-pack";
@@ -415,6 +416,33 @@ describe("ER-002..ER-025 PropsLayer rendering", () => {
     }
   }, 20000);
 
+  it("uses selected model materials and shared resources in PropsLayer", async () => {
+    const restore = withFetch(async (url) => url.endsWith("props.json")
+      ? new Response(JSON.stringify({ instances: { planter: [[1, 0, 2, 0, 1, 0]] } }))
+      : new Response("{}", { status: 404 }));
+    const matA = new THREE.MeshStandardMaterial({ color: 0xaa3322 });
+    const matB = new THREE.MeshStandardMaterial({ color: 0x2233aa });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 0, 1, 0], 3));
+    geo.addGroup(0, 3, 0);
+    const model = { geometry: geo, materials: [matA, matB] };
+    geo.userData.propModelShared = true;
+    matA.userData.propModelShared = true;
+    matB.userData.propModelShared = true;
+    try {
+      const scene = new THREE.Scene();
+      const layer = new PropsLayer(packWith(), scene, async () => model);
+      expect(await layer.add("c_0_0")).toBe(1);
+      const inst = scene.children[0] as THREE.InstancedMesh;
+      expect(inst.material).toEqual([matA, matB]);
+      expect(inst.geometry).toBe(geo);
+      // Negative control: shared model materials are not disposed on unload.
+      layer.remove("c_0_0");
+      expect(matA.userData.propModelShared).toBe(true);
+      expect(scene.children).toHaveLength(0);
+    } finally { restore(); }
+  });
+
   it("renders optional label boards for labelled cafe canopy stalls", async () => {
     const restore = withFetch(async (url) => url.endsWith("props.json")
       ? new Response(JSON.stringify({ instances: {
@@ -666,13 +694,20 @@ describe("ER-009 facade atlas and ER-010 paving materials", () => {
 });
 
 describe("ER-002..ER-025 selected GLB catalogue", () => {
-  it("maps variants to committed model files and normalizes geometry", async () => {
+  it("maps variants to committed model files with joined per-file URLs", () => {
     const dir = new URL("../assets/models/props/", import.meta.url);
     for (const [key, spec] of Object.entries(PROP_MODEL_SPECS)) {
       const file = fileURLToPath(new URL(spec.file, dir));
       expect(fs.existsSync(file), `${key}: ${spec.file}`).toBe(true);
       expect(fs.statSync(file).size).toBeGreaterThan(1000);
+      const url = PROP_MODEL_URLS[key];
+      expect(url, key).toBeTruthy();
+      expect(url, key).toMatch(new RegExp(`/assets/models/props/${spec.file.replace(/[.]/g, "\\.")}$`));
+      // Negative control for the Vite trailing-slash rewrite: a directory
+      // base without the slash would produce `/assets/models/props<file>`.
+      expect(url, key).not.toContain(`/assets/models/props${spec.file}`);
     }
+    expect(Object.keys(PROP_MODEL_URLS).sort()).toEqual(Object.keys(PROP_MODEL_SPECS).sort());
     expect(modelKeyFor("planter", 0)).toBe("planter_box_02");
     expect(modelKeyFor("planter", 3)).toBe("planter_box_01");
     expect(modelKeyFor("planter", 4)).toBe("potted_plant_04");
@@ -681,30 +716,72 @@ describe("ER-002..ER-025 selected GLB catalogue", () => {
     expect(modelKeyFor("wall_lantern", 0)).toBeUndefined();
     expect(Object.values(MODEL_BY_TYPE).every((m) =>
       Object.values(m).every((k) => k in PROP_MODEL_SPECS))).toBe(true);
+  });
 
+  it("normalizes geometry and preserves GLB materials and texture maps", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     try {
-      const raw = new THREE.Mesh(new THREE.BoxGeometry(18.2, 46.03, 21.77));
+      const raw = new THREE.Mesh(
+        new THREE.BoxGeometry(18.2, 46.03, 21.77),
+        new THREE.MeshStandardMaterial({ color: 0xd7a514, roughness: 0.8 }),
+      );
       const root = new THREE.Group();
       root.add(raw);
+      const seen: string[] = [];
       const loader = {
-        loadAsync: async () => ({ scene: root }),
+        loadAsync: async (url: string) => {
+          seen.push(url);
+          return { scene: root };
+        },
       } as unknown as import("three/examples/jsm/loaders/GLTFLoader.js").GLTFLoader;
-      const geo = await loadPropModelGeometry("german_post_box", loader);
-      expect(geo).toBeTruthy();
-      const b = bounds(geo!);
+      const model = await loadPropModel("german_post_box", loader);
+      expect(seen).toEqual([PROP_MODEL_URLS.german_post_box]);
+      expect(model).toBeTruthy();
+      const geo = model!.geometry;
+      const b = bounds(geo);
       expect(b.min.y).toBeCloseTo(0, 3);
       expect(b.max.y).toBeCloseTo(1.38, 2);
       expect(b.min.x + b.max.x).toBeCloseTo(0, 3);
       expect(b.min.z + b.max.z).toBeCloseTo(0, 3);
-      expect(geo!.getAttribute("uv")).toBeTruthy();
-      expect(geo!.getAttribute("normal")).toBeTruthy();
+      expect(geo.getAttribute("uv")).toBeTruthy();
+      expect(geo.getAttribute("normal")).toBeTruthy();
+      expect(model!.materials).toHaveLength(1);
+      expect(model!.materials[0]).toBeInstanceOf(THREE.MeshStandardMaterial);
+      expect((model!.materials[0] as THREE.MeshStandardMaterial).color.getHex())
+        .toBe(0xd7a514);
+      expect(model!.materials[0]!.userData.propModelShared).toBe(true);
+      expect(geo.userData.propModelShared).toBe(true);
+
+      // Multi-material model: groups index the preserved materials in order.
+      const red = new THREE.MeshStandardMaterial({ color: 0xaa3322 });
+      const texture = new THREE.Texture();
+      const blue = new THREE.MeshStandardMaterial({ color: 0x3344aa, map: texture });
+      const a = new THREE.Mesh(new THREE.BoxGeometry(1, 2, 1), red);
+      const bmesh = new THREE.Mesh(new THREE.SphereGeometry(0.5, 6, 4), blue);
+      bmesh.position.set(2, 0, -1);
+      const multiRoot = new THREE.Group();
+      multiRoot.add(a, bmesh);
+      const multiLoader = {
+        loadAsync: async () => ({ scene: multiRoot }),
+      } as unknown as import("three/examples/jsm/loaders/GLTFLoader.js").GLTFLoader;
+      const multi = await loadPropModel("planter_box_02", multiLoader);
+      expect(multi).toBeTruthy();
+      expect(multi!.materials).toEqual([red, blue]);
+      expect(multi!.materials[1]).toBe(blue);
+      expect((multi!.materials[1] as THREE.MeshStandardMaterial).map).toBe(texture);
+      expect(multi!.geometry.groups.map((g) => g.materialIndex)).toEqual([0, 1]);
+      expect(multi!.geometry.groups[0]!.start).toBe(0);
+      expect(multi!.geometry.groups[1]!.start)
+        .toBe(multi!.geometry.groups[0]!.count);
+      expect(multi!.geometry.groups.reduce((n, g) => n + g.count, 0))
+        .toBe(multi!.geometry.getAttribute("position").count);
+
       // Negative controls: unknown key and failed load fall back.
-      expect(await loadPropModelGeometry("missing_key", loader)).toBeNull();
+      expect(await loadPropModel("missing_key", loader)).toBeNull();
       const failing = {
         loadAsync: async () => { throw new Error("offline"); },
       } as unknown as import("three/examples/jsm/loaders/GLTFLoader.js").GLTFLoader;
-      expect(await loadPropModelGeometry("planter_box_02", failing)).toBeNull();
+      expect(await loadPropModel("planter_box_02", failing)).toBeNull();
     } finally {
       warn.mockRestore();
     }

@@ -279,6 +279,13 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        },
+        "pois": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          }
         }
       }
     },
@@ -303,6 +310,13 @@
           },
           "minItems": 1,
           "maxItems": 4
+        },
+        "pois": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          }
         }
       }
     },
@@ -317,6 +331,13 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        },
+        "pois": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          }
         }
       }
     },
@@ -331,6 +352,13 @@
           "type": "number",
           "minimum": 0,
           "maximum": 1
+        },
+        "pois": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          }
         }
       }
     },

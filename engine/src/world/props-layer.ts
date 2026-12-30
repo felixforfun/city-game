@@ -25,8 +25,9 @@ import { menuCaseTexture } from "./sign-paint";
 import { addStallLabel } from "./prop-label-mesh";
 import {
   MODEL_BY_TYPE,
-  loadPropModelGeometry,
+  loadPropModel,
   modelKeyFor,
+  type PropModel,
 } from "./prop-model-catalog";
 import {
   buildPropGeometries,
@@ -47,7 +48,6 @@ export {
 };
 export { UMBRELLA_VARIANTS, PLANTER_KINDS, BOLLARD_VARIANTS } from "./street-prop-geometry";
 export { RENDERED_PROP_TYPES, buildPropGeometries } from "./prop-registry";
-
 export const TREE_VARIANTS = TREE_MODEL_URLS.length;
 
 type Geoms = Record<string, THREE.BufferGeometry>;
@@ -55,7 +55,7 @@ type Geoms = Record<string, THREE.BufferGeometry>;
 export class PropsLayer {
   private readonly geoms: Geoms;
   private readonly treeModelsPromise: Promise<THREE.BufferGeometry[]>;
-  private readonly modelPromises = new Map<string, Promise<THREE.BufferGeometry | null>>();
+  private readonly modelPromises = new Map<string, Promise<PropModel | null>>();
   private readonly meshes = new Map<string, THREE.Object3D[]>();
   private readonly lampChunks = new Map<
     string,
@@ -72,17 +72,18 @@ export class PropsLayer {
   constructor(
     private readonly pack: CityPack,
     private readonly scene: THREE.Scene,
+    private readonly loadModel: (key: string) => Promise<PropModel | null> = loadPropModel,
   ) {
     this.geoms = buildPropGeometries();
     this.treeModelsPromise = loadTreeGeometries().catch(() => []);
   }
 
-  private modelGeometry(type: string, variant: number): Promise<THREE.BufferGeometry | null> {
+  private modelFor(type: string, variant: number): Promise<PropModel | null> {
     const key = modelKeyFor(type, variant);
     if (!key || !MODEL_BY_TYPE[type]) return Promise.resolve(null);
     let pending = this.modelPromises.get(key);
     if (!pending) {
-      pending = loadPropModelGeometry(key);
+      pending = this.loadModel(key);
       this.modelPromises.set(key, pending);
     }
     return pending;
@@ -117,7 +118,10 @@ export class PropsLayer {
     const quat = new THREE.Quaternion();
     const scale = new THREE.Vector3();
     const up = new THREE.Vector3(0, 1, 0);
-
+    const pending = Object.entries(instances).flatMap(([type, rows]) =>
+      RENDERED_PROP_SET.has(type) && Array.isArray(rows) && rows.length
+        ? this.groupByVariant(type, rows).map(([v]) => this.modelFor(type, v)) : []);
+    await Promise.all(pending);
     for (const [type, rows] of Object.entries(instances)) {
       if (!RENDERED_PROP_SET.has(type) || !Array.isArray(rows) || !rows.length) continue;
       if (type === "tree") {
@@ -146,9 +150,11 @@ export class PropsLayer {
       }
       const grouped = this.groupByVariant(type, rows);
       for (const [variant, group] of grouped) {
-        const model = await this.modelGeometry(type, variant);
-        const geom = this.buildGeometry(type, variant, model);
-        const mat = materialFor(type, !!geom.getAttribute("color"));
+        const model = await this.modelFor(type, variant);
+        const geom = this.buildGeometry(type, variant, model?.geometry ?? null);
+        const mat = model
+          ? (model.materials.length === 1 ? model.materials[0]! : model.materials)
+          : materialFor(type, !!geom.getAttribute("color"));
         const inst = this.addInstanced(
           out, geom, mat, group, chunkId,
           grouped.length > 1 ? `props:${type}:${variant}` : `props:${type}`,
@@ -190,7 +196,7 @@ export class PropsLayer {
   private addInstanced(
     out: THREE.Object3D[],
     geom: THREE.BufferGeometry,
-    mat: THREE.Material,
+    mat: THREE.Material | THREE.Material[],
     group: { rows: number[][]; count: number },
     chunkId: string,
     name: string,
@@ -248,7 +254,8 @@ export class PropsLayer {
   }
 
   private async addLabeledBoard(out: THREE.Object3D[], row: number[]): Promise<void> {
-    const geom = this.buildGeometry("sandwich_board", 0, await this.modelGeometry("sandwich_board", 0));
+    const model = await this.modelFor("sandwich_board", 0);
+    const geom = this.buildGeometry("sandwich_board", 0, model?.geometry ?? null);
     const label = (row as unknown[])[6];
     const tex = typeof label === "string" ? sandwichBoardTexture(label) : null;
     const mat = new THREE.MeshStandardMaterial({
@@ -295,19 +302,30 @@ export class PropsLayer {
   }
 
   remove(chunkId: string): void {
+    const disposeMaterial = (
+      mat: THREE.Material | THREE.Material[] | undefined,
+    ): void => {
+      if (!mat) return;
+      if (Array.isArray(mat)) {
+        for (const item of mat) disposeMaterial(item);
+        return;
+      }
+      if (mat.userData?.propModelShared) return;
+      const map = (mat as THREE.MeshStandardMaterial).map;
+      if (map && !map.userData?.propModelShared) map.dispose();
+      mat.dispose?.();
+    };
     const disposeObject = (node: THREE.Object3D): void => {
       const inst = node as THREE.InstancedMesh;
       if (inst.isInstancedMesh) {
         inst.dispose();
-        (inst.material as THREE.Material).dispose?.();
+        disposeMaterial(inst.material);
         return;
       }
       const m = node as THREE.Mesh;
       if (m.isMesh) {
-        m.geometry?.dispose?.();
-        const mat = m.material as THREE.MeshStandardMaterial | undefined;
-        if (mat?.map) mat.map.dispose();
-        mat?.dispose?.();
+        if (!m.geometry?.userData?.propModelShared) m.geometry?.dispose?.();
+        disposeMaterial(m.material);
       }
       for (const child of node.children) disposeObject(child);
     };

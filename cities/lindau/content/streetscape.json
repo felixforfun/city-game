@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "notes": "Maximilianstraße west stretch (frame s 45-105), furniture keyed to mapped OSM POIs and matched to the reference photos in research/refs/maximilianstrasse/: striped shop awnings, flower/tree planters, a clothes rail, a restaurant menu case and A-board, and an advertising column at the mapped information point. All positions are deterministic placements derived from the POI coordinates; no raw coordinates are set here.",
+  "cafe_terraces": {
+    "barriers": false
+  },
+  "sandwich_boards": [
+    {
+      "poi": "poi_osm_n12320231383",
+      "label": "Tageskarte"
+    }
+  ],
+  "planters": [
+    {
+      "poi": "poi_osm_n476091592",
+      "kind": "trough",
+      "seed": 1,
+      "count": 1
+    },
+    {
+      "poi": "poi_osm_n476091584",
+      "kind": "tree_box",
+      "seed": 1,
+      "count": 1
+    }
+  ],
+  "display_racks": [
+    {
+      "poi": "poi_osm_n11465341635",
+      "kind": "rail",
+      "seed": 1,
+      "count": 1
+    }
+  ],
+  "menu_cases": [
+    {
+      "poi": "poi_osm_n12320231383",
+      "text": "Tageskarte"
+    }
+  ],
+  "advertising_columns": [
+    {
+      "poi": "poi_osm_n13116301764"
+    }
+  ],
+  "awnings": {
+    "enabled": true,
+    "chance": 1.0,
+    "variants": [
+      2,
+      3
+    ],
+    "pois": [
+      "poi_osm_n11465367744",
+      "poi_osm_n12320231383",
+      "poi_osm_n12977386880",
+      "poi_osm_n476091584"
+    ]
+  }
+}

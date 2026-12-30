@@ -1,7 +1,7 @@
 {
  "city": "lindau",
- "version": "337a358-2026-12-29",
- "generated": "2026-12-29T22:52:14+00:00",
+ "version": "19d9940-2026-12-30",
+ "generated": "2026-12-30T14:14:49+00:00",
  "area": "box:slice",
  "metrics": {
   "building_coverage": 0.6284,
@@ -21,17 +21,30 @@
    "max_jump_m": 5.85
   },
   "water_depth_ok": 1.0,
-  "props": 23748,
+  "props": 36552,
   "prop_counts": {
+   "advertising_column": 1,
+   "awning": 4,
+   "beer_table_set": 32,
    "bench": 265,
+   "bicycle": 171,
    "bicycle_parking": 55,
    "bollard": 90,
-   "cafe_umbrella": 83,
+   "cafe_chair": 347,
+   "cafe_table": 127,
+   "cafe_umbrella": 127,
    "car_parked": 4285,
+   "display_rack": 1,
    "fountain": 21,
    "lamp_street": 3216,
+   "manhole_cover": 1318,
+   "menu_case": 1,
+   "planter": 2,
    "post_box": 24,
+   "sandwich_board": 1,
+   "storm_drain": 10309,
    "tree": 14505,
+   "tree_grate": 446,
    "vending_machine": 68,
    "wall": 788,
    "waste_basket": 348
@@ -43,10 +56,10 @@
    "volume_ok": 5666
   },
   "chunk_sizes": {
-   "total_bytes": 48934619,
+   "total_bytes": 49062124,
    "largest": {
     "id": "c_0_-1",
-    "bytes": 4313210
+    "bytes": 4324640
    },
    "chunks": 49
   },

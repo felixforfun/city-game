@@ -5,10 +5,11 @@ import { fileURLToPath } from "node:url";
 
 // Requires a Vite dev server reachable by a Chrome/Chromium sidecar with CDP.
 // Env: CITY (lindau), APP_URL, CDP_URL, CAPTURE_DIR (default /tmp/opencode/shots).
+// The sidecar IP changes between environments; override CDP_URL when needed.
 const here = path.dirname(fileURLToPath(import.meta.url));
 const CITY = process.env.CITY ?? "lindau";
 const APP_URL = process.env.APP_URL ?? "http://172.19.0.29:5173";
-const CDP_URL = process.env.CDP_URL ?? "http://172.19.0.9:9222";
+const CDP_URL = process.env.CDP_URL ?? "http://172.19.0.10:9222";
 const SHOTS = process.env.CAPTURE_DIR ?? "/tmp/opencode/shots";
 
 const [, , set, only = ""] = process.argv;
@@ -26,11 +27,31 @@ const url = `${APP_URL}/?city=${CITY}&debug=1&seed=12345&time=day`;
 await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
 await page.waitForFunction(
   () => window.__game && window.__game.stats().chunks.visible > 0 && !document.getElementById("loading-overlay"),
-  null, { timeout: 120000 },
+  null, { timeout: 240000 },
 );
 await page.waitForTimeout(4000);
 const stats = await page.evaluate(() => window.__game.stats());
 console.log("loaded", JSON.stringify(stats.chunks), "fps", stats.fps);
+// GLB models parse asynchronously and can lag the chunk build on a software-GL
+// renderer; wait for the authored prop groups before framing (max 5 min).
+if (set === "furniture") {
+  const t0 = Date.now();
+  await page.waitForFunction(
+    () => {
+      const need = [
+        "props:awning", "props:planter", "props:display_rack",
+        "props:advertising_column", "props:menu_case", "props:sandwich_board",
+      ];
+      const seen = new Set();
+      window.__scene?.traverse((o) => {
+        if (o.name?.startsWith("props:")) seen.add(o.name);
+      });
+      return need.every((n) => [...seen].some((s) => s === n || s.startsWith(n + ":")));
+    },
+    null, { timeout: 300000, polling: 1000 },
+  );
+  console.log("furniture props ready", Math.round((Date.now() - t0) / 1000) + "s");
+}
 // Freeze the follow camera (shot-mode equivalent through the debug API; the
 // engine's own ?shot= mode leaves shotActive false while waiting and is
 // overwritten by the player camera, so we pin it ourselves).

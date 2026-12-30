@@ -14,7 +14,7 @@ from .facade_geometry import (
     wall_anchor,
 )
 from .street_context import StreetEnv
-from .streetscape_content import chance, flag, items, section
+from .streetscape_content import chance, flag, items, poi_scope, section
 
 FLOWER_FLOOR_HEIGHT = 3.0
 FLOWER_MOUNT_OFFSET = 0.82
@@ -30,6 +30,27 @@ def _hkey(a: float, b: float, c: float) -> str:
 
 def _poi_xy(poi: dict) -> tuple[float, float]:
     return float(poi["x"]), float(poi["z"])
+
+
+def _scope_ok(st: dict, key: str, pid: str) -> bool:
+    scope = poi_scope(st, key)
+    return scope is None or pid in scope
+
+
+def _scoped_building_ids(env: StreetEnv, st: dict, key: str) -> set[int] | None:
+    scope = poi_scope(st, key)
+    if scope is None:
+        return None
+    ids: set[int] = set()
+    for pid in scope:
+        poi = env.pois.get(pid)
+        if poi is None:
+            continue
+        x, z = _poi_xy(poi)
+        building = linked_building(env.buildings, pid, x, z)
+        if building is not None:
+            ids.add(building.bid)
+    return ids
 
 
 def shop_links(env: StreetEnv) -> list[tuple[str, dict, Building, object, float]]:
@@ -69,6 +90,8 @@ def add_awnings(env: StreetEnv, st: dict, add) -> int:
     placed = 0
     seen_wall: set[tuple[int, int]] = set()
     for pid, _poi, building, wall, along in shop_links(env):
+        if not _scope_ok(st, "awnings", pid):
+            continue
         if wall.length < 1.4:
             continue
         key = f"awning_{building.bid}_{pid}"
@@ -104,8 +127,11 @@ def add_wall_lanterns(env: StreetEnv, st: dict, add) -> int:
     ped = _lantern_areas(env)
     if ped is None:
         return 0
+    scoped = _scoped_building_ids(env, st, "wall_lanterns")
     placed = 0
     for building in sorted(env.buildings, key=lambda b: b.bid):
+        if scoped is not None and building.bid not in scoped:
+            continue
         if not building.windows:
             continue
         for wi, wall in enumerate(building.walls):
@@ -136,8 +162,11 @@ def add_flower_boxes(env: StreetEnv, st: dict, add) -> int:
     if not flag(st, "flower_boxes", False):
         return 0
     p = chance(st, "flower_boxes", 0.35)
+    scoped = _scoped_building_ids(env, st, "flower_boxes")
     placed = 0
     for building in sorted(env.buildings, key=lambda b: b.bid):
+        if scoped is not None and building.bid not in scoped:
+            continue
         if not _residential_windows(building):
             continue
         # Deterministic candidate windows on upper-floor walls; the content
@@ -179,6 +208,8 @@ def add_hanging_baskets(env: StreetEnv, st: dict, add) -> int:
     p = chance(st, "hanging_baskets", 0.3)
     placed = 0
     for pid, _poi, building, wall, along in shop_links(env):
+        if not _scope_ok(st, "hanging_baskets", pid):
+            continue
         if wall.length < 1.2:
             continue
         key = f"basket_{pid}"

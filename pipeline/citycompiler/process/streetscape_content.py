@@ -40,6 +40,18 @@ def flag(st: dict, key: str, default: bool) -> bool:
     return default if not isinstance(value, bool) else value
 
 
+def poi_scope(st: dict, key: str) -> set[str] | None:
+    """Optional POI allowlist for a global or facade section.
+
+    Absent ``pois`` means no restriction; an explicit list (including an
+    empty one) limits the section to those POI ids.
+    """
+    raw = section(st, key).get("pois")
+    if not isinstance(raw, list):
+        return None
+    return {v for v in raw if isinstance(v, str) and v.startswith("poi_")}
+
+
 def chance(st: dict, key: str, default: float) -> float:
     value = section(st, key).get("chance")
     if isinstance(value, (int, float)) and not isinstance(value, bool):
