@@ -118,6 +118,108 @@
       ],
       "retrieved": "2026-12-29",
       "notes": "Street-level reference for palette/facade/shopfront comparison only; not a texture or in-game asset. East view of the pedestrian street: red and cream facades, shop awnings, trees, benches and cobbles."
+    },
+    {
+      "id": "asset_ref_poi_sheet_01",
+      "kind": "photo",
+      "title": "POI reference contact sheet 1 (Mapillary/Panoramax, 12 photos)",
+      "author": "Moosh, VIA_KK, aceini, elch, maturion, meskalin (compilation)",
+      "url": "own:cities/lindau/research/poi-review/metadata.json",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© Moosh, VIA_KK, aceini, elch, maturion, meskalin / Mapillary & Panoramax contributors, CC BY-SA 4.0; resized and compiled for reference review (adapted). Per-photo credits in research/poi-review/metadata.json.",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "qa/poi-review/contact-sheet-1.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "Streetscape/prop references for sampled POIs [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13]; not an in-game asset. Photos show real brand names/logos and people as context only."
+    },
+    {
+      "id": "asset_ref_poi_sheet_02",
+      "kind": "photo",
+      "title": "POI reference contact sheet 2 (Mapillary/Panoramax, 12 photos)",
+      "author": "VIA_KK, aceini, elch, maturion, meskalin, rouelibre1, thmunichways (compilation)",
+      "url": "own:cities/lindau/research/poi-review/metadata.json",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© VIA_KK, aceini, elch, maturion, meskalin, rouelibre1, thmunichways / Mapillary & Panoramax contributors, CC BY-SA 4.0; resized and compiled for reference review (adapted). Per-photo credits in research/poi-review/metadata.json.",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "qa/poi-review/contact-sheet-2.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "Streetscape/prop references for sampled POIs [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]; not an in-game asset. Photos show real brand names/logos and people as context only."
+    },
+    {
+      "id": "asset_ref_poi_sheet_03",
+      "kind": "photo",
+      "title": "POI reference contact sheet 3 (Mapillary/Panoramax, 12 photos)",
+      "author": "Moosh, VIA_KK, maturion, thmunichways (compilation)",
+      "url": "own:cities/lindau/research/poi-review/metadata.json",
+      "licence": "CC-BY-SA-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "© Moosh, VIA_KK, maturion, thmunichways / Mapillary & Panoramax contributors, CC BY-SA 4.0; resized and compiled for reference review (adapted). Per-photo credits in research/poi-review/metadata.json.",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "qa/poi-review/contact-sheet-3.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "Streetscape/prop references for sampled POIs [26, 27, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38]; not an in-game asset. Photos show real brand names/logos and people as context only."
+    },
+    {
+      "id": "asset_ref_poi_web_01",
+      "kind": "photo",
+      "title": "Web reference — File:Lindau, Marktplatz 4-001.jpg (Wikimedia Commons)",
+      "author": "Tilman2007",
+      "url": "https://commons.wikimedia.org/wiki/File:Lindau,_Marktplatz_4-001.jpg",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attribution": "© Tilman2007 / Wikimedia Commons, CC BY-SA 3.0; resized to <=1024 px for reference review (adapted).",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "research/poi-review/photos/web_marktplatz_1.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "Web reference for Marktplatz/old-town square context only; not a texture or in-game asset."
+    },
+    {
+      "id": "asset_ref_poi_web_02",
+      "kind": "photo",
+      "title": "Web reference — File:Lindau, Marktplatz 7-001.jpg (Wikimedia Commons)",
+      "author": "Tilman2007",
+      "url": "https://commons.wikimedia.org/wiki/File:Lindau,_Marktplatz_7-001.jpg",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attribution": "© Tilman2007 / Wikimedia Commons, CC BY-SA 3.0; resized to <=1024 px for reference review (adapted).",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "research/poi-review/photos/web_marktplatz_2.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "Web reference for Marktplatz/old-town square context only; not a texture or in-game asset."
+    },
+    {
+      "id": "asset_ref_poi_web_03",
+      "kind": "photo",
+      "title": "Web reference — File:Lindau, Marktplatz mit Hotel und Gasthof Stift.jpg (Wikimedia Commons)",
+      "author": "Dguendel",
+      "url": "https://commons.wikimedia.org/wiki/File:Lindau,_Marktplatz_mit_Hotel_und_Gasthof_Stift.jpg",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "attribution": "© Dguendel / Wikimedia Commons, CC BY 3.0; resized to <=1024 px for reference review (adapted).",
+      "modified": true,
+      "usage": "reference_only",
+      "files": [
+        "research/poi-review/photos/web_marktplatz_3.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "Web reference for Marktplatz/old-town square context only; not a texture or in-game asset."
     }
   ]
 }

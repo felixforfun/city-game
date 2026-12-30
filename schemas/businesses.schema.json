@@ -1,12 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "businesses.schema.json",
-  "title": "content/businesses.json (invented shop names, AGENTS.md R3)",
+  "title": "content/businesses.json (invented shop names by default; opt-in demo real branding)",
   "type": "object",
   "required": [
     "businesses"
   ],
   "properties": {
+    "demo_real_branding": {
+      "type": "boolean",
+      "description": "DEMO ONLY. When true, entries with fictional=false and real brand names/colours are accepted. Must be removed/false again before any public release (AGENTS.md R3)."
+    },
+    "demo_real_branding_notice": {
+      "type": "string",
+      "maxLength": 400
+    },
     "businesses": {
       "type": "array",
       "items": {
@@ -33,8 +41,22 @@
           "sign_style": {
             "type": "string"
           },
+          "sign_bg": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "sign_fg": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "sign_font": {
+            "enum": [
+              "serif",
+              "sans"
+            ]
+          },
           "fictional": {
-            "const": true
+            "type": "boolean"
           },
           "notes": {
             "type": "string"

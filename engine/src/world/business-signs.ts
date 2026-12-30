@@ -1,6 +1,8 @@
-/** Fictional shop signs painted onto building facades from
- * content/businesses.json and chunk metadata. All names and styles are
- * content-driven; nothing here knows city names or real brands. */
+/** Shop signs painted onto building facades from content/businesses.json and
+ * chunk metadata. All names, colours and styles are content-driven; nothing
+ * here knows city names or real brands. Real-brand entries are accepted only
+ * when the content explicitly opts into demo_real_branding (demo use only;
+ * must be replaced before public release). */
 
 import * as THREE from "three";
 
@@ -10,7 +12,10 @@ export interface BusinessEntry {
   name: string;
   category: string;
   sign_style?: string;
-  fictional: true;
+  fictional: boolean;
+  sign_bg?: string;
+  sign_fg?: string;
+  sign_font?: "serif" | "sans";
 }
 
 interface MetaWall {
@@ -47,29 +52,46 @@ export interface SignPlacement {
   yaw: number;
   width: number;
   height: number;
+  sign_bg?: string;
+  sign_fg?: string;
+  sign_font?: "serif" | "sans";
 }
 
 const STYLE_IDS = new Set(["painted_board", "hanging_shingle", "lit_box"]);
+const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 
-/** Parse businesses.json, dropping malformed or non-fictional entries. */
+function colour(value: unknown): string | undefined {
+  return typeof value === "string" && HEX_RE.test(value) ? value : undefined;
+}
+
+/** Parse businesses.json. Fictional entries are always accepted; entries with
+ * fictional=false need the top-level demo_real_branding opt-in. */
 export function parseBusinesses(raw: unknown): BusinessEntry[] {
-  const list = (raw as { businesses?: unknown } | null)?.businesses;
+  const root = raw as { businesses?: unknown; demo_real_branding?: unknown } | null;
+  const demoReal = root?.demo_real_branding === true;
+  const list = root?.businesses;
   if (!Array.isArray(list)) return [];
   const out: BusinessEntry[] = [];
   for (const item of list) {
     if (!item || typeof item !== "object") continue;
     const b = item as Record<string, unknown>;
     if (typeof b.poi !== "string" || typeof b.name !== "string") continue;
-    if (b.name.trim().length < 2 || b.fictional !== true) continue;
+    if (b.name.trim().length < 2) continue;
+    if (typeof b.fictional !== "boolean") continue;
+    if (b.fictional !== true && !(b.fictional === false && demoReal)) continue;
     const style = typeof b.sign_style === "string" && STYLE_IDS.has(b.sign_style)
       ? b.sign_style
       : "painted_board";
+    const font = b.sign_font === "serif" || b.sign_font === "sans" ? b.sign_font : undefined;
     out.push({
       poi: b.poi,
       name: b.name.trim().slice(0, 40),
       category: typeof b.category === "string" ? b.category.slice(0, 32) : "",
       sign_style: style,
-      fictional: true,
+      fictional: b.fictional,
+      sign_bg: colour(b.sign_bg),
+      sign_fg: colour(b.sign_fg),
+      sign_font: font,
     });
   }
   return out;
@@ -163,6 +185,9 @@ export function placeBusinessSigns(
       yaw: p.yaw,
       width,
       height: 0.58,
+      sign_bg: biz.sign_bg,
+      sign_fg: biz.sign_fg,
+      sign_font: biz.sign_font,
     });
   }
   return out;
@@ -189,28 +214,42 @@ const CATEGORY_TINT: Record<string, string> = {
   chemist: "#4d6e59",
 };
 
-function boardTexture(name: string, category: string, style: string): THREE.CanvasTexture | null {
+interface BoardColours {
+  bg?: string;
+  fg?: string;
+  font?: "serif" | "sans";
+}
+
+function boardTexture(
+  name: string, category: string, style: string, colours: BoardColours = {},
+): THREE.CanvasTexture | null {
   if (typeof document === "undefined") return null;
   const canvas = document.createElement("canvas");
   canvas.width = 512;
   canvas.height = 128;
   const g = canvas.getContext("2d");
   if (!g) return null;
-  const dark = style === "lit_box" ? "#201d19" : "#3b2b1d";
-  const paper = style === "lit_box" ? "#f3ead6" : "#efe2c8";
+  const dark = colours.fg ?? (style === "lit_box" ? "#181512" : "#3b2b1d");
+  const paper = colours.bg ?? (style === "lit_box" ? "#f3ead6" : "#efe2c8");
+  // Per-brand colours (demo branding) use the foreground for the accent bar;
+  // otherwise keep the category accent stripe.
+  const accent = colours.bg || colours.fg ? dark : (CATEGORY_TINT[category] ?? "#7a5a3a");
   g.fillStyle = paper;
   g.fillRect(0, 0, canvas.width, canvas.height);
   g.strokeStyle = dark;
   g.lineWidth = 12;
   g.strokeRect(6, 6, canvas.width - 12, canvas.height - 12);
-  g.fillStyle = CATEGORY_TINT[category] ?? "#7a5a3a";
+  g.fillStyle = accent;
   g.fillRect(16, 16, 14, canvas.height - 32);
-  g.fillStyle = style === "lit_box" ? "#181512" : dark;
+  g.fillStyle = dark;
   g.textAlign = "center";
   g.textBaseline = "middle";
+  const family = colours.font === "sans"
+    ? 'Arial, Helvetica, sans-serif'
+    : 'Georgia, "Times New Roman", serif';
   let size = 62;
   do {
-    g.font = `700 ${size}px Georgia, "Times New Roman", serif`;
+    g.font = `700 ${size}px ${family}`;
     size -= 2;
   } while (size > 26 && g.measureText(name).width > canvas.width - 64);
   g.fillText(name, canvas.width / 2 + 6, canvas.height / 2 + 3);
@@ -229,6 +268,11 @@ export class BusinessSignLayer {
   constructor(scene: THREE.Scene, rawBusinesses: unknown) {
     this.group.name = "business-signs";
     this.entries = parseBusinesses(rawBusinesses);
+    if ((rawBusinesses as { demo_real_branding?: unknown } | null)?.demo_real_branding === true) {
+      console.warn(
+        "[business-signs] DEMO real names/branding active — replace with fictional names/colours before public release",
+      );
+    }
     scene.add(this.group);
   }
 
@@ -244,7 +288,11 @@ export class BusinessSignLayer {
     const root = new THREE.Group();
     root.name = `business-signs:${chunkId}`;
     for (const p of placements) {
-      const tex = boardTexture(p.name, p.category, p.style);
+      const tex = boardTexture(p.name, p.category, p.style, {
+        bg: p.sign_bg,
+        fg: p.sign_fg,
+        font: p.sign_font,
+      });
       const mat = new THREE.MeshStandardMaterial({
         color: tex ? "#ffffff" : "#efe2c8",
         map: tex ?? null,

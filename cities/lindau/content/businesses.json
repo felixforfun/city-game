@@ -1,340 +1,699 @@
 {
+  "demo_real_branding": true,
+  "demo_real_branding_notice": "DEMO ONLY — real OSM business names and brand trade-dress wordmark colours are shown for streetscape evaluation only. Replace with fictional names/colours and set demo_real_branding to false before any public release (AGENTS.md R3). No third-party logo files are used; only text and colours.",
   "businesses": [
     {
       "poi": "poi_osm_n5139073922",
-      "name": "Backhus Sunnegassa",
+      "name": "Mayer",
       "category": "bakery",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/5139073922 (bakery, real name 'Mayer') at frame [-231.8, -80.1]."
+      "sign_bg": "#3b2a1c",
+      "sign_fg": "#f4e7c8",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/5139073922. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n687476611",
-      "name": "Kornkammer am Marktplatz",
+      "name": "Holderied",
       "category": "bakery",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/687476611 (bakery, real name 'Holderied') at frame [-65.8, -76.3]."
+      "sign_bg": "#4a3320",
+      "sign_fg": "#f8edd3",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/687476611. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n687476732",
-      "name": "Breznwinkl",
+      "name": "Fidelis 1505",
       "category": "bakery",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/687476732 (bakery, real name 'Fidelis 1505') at frame [192.2, -131.4]."
+      "sign_bg": "#6b1f1f",
+      "sign_fg": "#f6ead2",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/687476732. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n9893703214",
-      "name": "Studenmühler Backstube",
+      "name": "Bäckerei & Konditorei Hamma",
       "category": "bakery",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/9893703214 (bakery, real name 'Bäckerei & Konditorei Hamma') at frame [-4.4, -10.3]."
+      "sign_bg": "#8a2b20",
+      "sign_fg": "#fbf2dc",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/9893703214. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11465526139",
-      "name": "Café Rainleite",
+      "name": "Die Schokoladenflüsterin",
       "category": "cafe",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/11465526139 (cafe, real name 'Die Schokoladenflüsterin') at frame [-11.2, -104.6]."
+      "sign_bg": "#4b2a1e",
+      "sign_fg": "#f7e6cb",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465526139. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n12247858101",
-      "name": "Kaffeemühle am Schrannenplatz",
+      "name": "Kaffee Laden",
       "category": "cafe",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/12247858101 (cafe, real name 'Kaffee Laden') at frame [65.7, -42.9]."
+      "sign_bg": "#2f3e2e",
+      "sign_fg": "#f2e6cc",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/12247858101. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n12977370991",
-      "name": "Espresso Bar Lindenhof",
+      "name": "Werkraum, Himmel&Erde",
       "category": "cafe",
-      "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/12977370991 (cafe, real name 'Werkraum, Himmel&Erde / Keramikstudio Henn') at frame [-12.3, 12.9]."
+      "sign_style": "lit_box",
+      "sign_bg": "#233b5a",
+      "sign_fg": "#f4f1e8",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/12977370991 (OSM name truncated to the 40-char sign limit). DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n13294629328",
-      "name": "Café Segelwind",
+      "name": "Hermannos",
       "category": "cafe",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/13294629328 (cafe, real name 'Hermannos') at frame [-37.7, -90.3]."
+      "sign_bg": "#345a45",
+      "sign_fg": "#f6ecd7",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/13294629328. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n13355307375",
-      "name": "Mokkastüberle",
+      "name": "Khaledos",
       "category": "cafe",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/13355307375 (cafe, real name 'Khaledos') at frame [-76.8, 92.4]."
+      "sign_bg": "#1f4e79",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/13355307375. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n12308402559",
-      "name": "Wirtshaus Zum Fischersteig",
+      "name": "Engelstube",
       "category": "restaurant",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/12308402559 (restaurant, real name 'Engelstube') at frame [-96.3, -25.4]."
+      "sign_bg": "#5a1e24",
+      "sign_fg": "#f4e3c2",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/12308402559. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n12320231383",
-      "name": "Gasthaus Rebleuten",
+      "name": "Boto Sushi",
       "category": "restaurant",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/12320231383 (restaurant, real name 'Boto Sushi') at frame [-139.0, 29.0]."
+      "sign_bg": "#171717",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/12320231383. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n12996879872",
-      "name": "Stube am Hegeschow",
+      "name": "Biero",
       "category": "restaurant",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/12996879872 (restaurant, real name 'Biero') at frame [-69.2, -85.2]."
+      "sign_bg": "#2a4a32",
+      "sign_fg": "#f5ecd8",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/12996879872. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n1379352637",
-      "name": "Wirtshaus Inselwirt",
+      "name": "Gambrinus Haus",
       "category": "restaurant",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/1379352637 (restaurant, real name 'Gambrinus Haus') at frame [-45.4, -100.8]."
+      "sign_bg": "#4b3521",
+      "sign_fg": "#f4d684",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/1379352637. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n1379352638",
-      "name": "Gasthof Zur Alten Zollhaus",
+      "name": "Khana Khazana",
       "category": "restaurant",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/1379352638 (restaurant, real name 'Khana Khazana') at frame [-3.2, -119.0]."
+      "sign_bg": "#6d1b2e",
+      "sign_fg": "#f5d68a",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/1379352638. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11465328782",
-      "name": "Trachtenmode Angermarre",
+      "name": "engbers",
       "category": "clothes",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/11465328782 (clothes, real name 'engbers') at frame [-0.9, -10.5]."
+      "sign_bg": "#20324d",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465328782. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11465331254",
-      "name": "Stoff & Schnitt",
+      "name": "Street One",
       "category": "clothes",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/11465331254 (clothes, real name 'Street One') at frame [-118.7, 14.7]."
+      "sign_bg": "#111111",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465331254. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11465334296",
-      "name": "Lodenlädel",
+      "name": "BONITA",
       "category": "clothes",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/11465334296 (clothes, real name 'BONITA') at frame [61.5, -20.3]."
+      "sign_bg": "#7b1e3a",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465334296. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11465341635",
-      "name": "Modehaus Schanzengasse",
+      "name": "s.Oliver",
       "category": "clothes",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/11465341635 (clothes, real name 's.Oliver') at frame [-168.8, 60.5]."
+      "sign_bg": "#101010",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465341635. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n1379340392",
-      "name": "Buchladen zur Alten Bank",
+      "name": "Osiander",
       "category": "books",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/1379340392 (books, real name 'Osiander') at frame [-54.9, -16.9]."
+      "sign_bg": "#1c3f6e",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/1379340392. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n14206238602",
-      "name": "Seitenwind Buchhandlung",
+      "name": "Die kleine Buchhandlung No. 1",
       "category": "books",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/14206238602 (books, real name 'Die kleine Buchhandlung No. 1') at frame [88.3, -11.0]."
+      "sign_bg": "#284734",
+      "sign_fg": "#f5ecd7",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/14206238602. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11465559037",
-      "name": "Schnick Schnack Ladenle",
+      "name": "Taschenzeit",
       "category": "gift",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/11465559037 (gift, real name 'Taschenzeit') at frame [65.1, -113.9]."
+      "sign_bg": "#232323",
+      "sign_fg": "#f4ead4",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465559037. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n12977400257",
-      "name": "Andenkewinkl",
+      "name": "Geschenke & Souvenirs",
       "category": "gift",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/12977400257 (gift, real name 'Geschenke & Souvenirs') at frame [-125.9, 18.9]."
+      "sign_bg": "#1f5d63",
+      "sign_fg": "#f7efe0",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/12977400257. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11792879250",
-      "name": "Gelateria Lagune",
+      "name": "Jean & Jacques Lindau",
       "category": "ice_cream",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/11792879250 (ice_cream, real name 'Jean & Jacques Lindau') at frame [-72.4, 175.5]."
+      "sign_bg": "#6a2736",
+      "sign_fg": "#f7e9d8",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11792879250. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n13233366946",
-      "name": "Eisvogel am Hafen",
+      "name": "Dolce Vita",
       "category": "ice_cream",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/13233366946 (ice_cream, real name 'Dolce Vita') at frame [-104.4, 26.4]."
+      "sign_bg": "#b5442c",
+      "sign_fg": "#fff5e0",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/13233366946. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n2442745771",
-      "name": "Wirtshaus Zum Durstigen Schwalbe",
+      "name": "Milchpilz Lindau",
       "category": "pub",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/2442745771 (pub, real name 'Milchpilz Lindau') at frame [-134.6, -184.0]."
+      "sign_bg": "#e9dfc8",
+      "sign_fg": "#4a3a2a",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/2442745771. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n601669400",
-      "name": "Bräustüberl Unterm Turm",
+      "name": "Galerie und Weinstube Zur Fischerin",
       "category": "pub",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/601669400 (pub, real name 'Galerie und Weinstube Zur Fischerin') at frame [-157.1, 167.1]."
+      "sign_bg": "#4a2233",
+      "sign_fg": "#f2e2c2",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/601669400. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11465466227",
-      "name": "Wurschtbaron",
+      "name": "TKS",
       "category": "fast_food",
-      "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/11465466227 (fast_food, real name 'TKS') at frame [-176.5, 31.6]."
+      "sign_style": "lit_box",
+      "sign_bg": "#b52025",
+      "sign_fg": "#ffe9b0",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465466227. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11465517919",
-      "name": "Fischbrötchen-Stüble",
+      "name": "Helin Döner & Pizza",
       "category": "fast_food",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/11465517919 (fast_food, real name 'Helin Döner & Pizza') at frame [-98.8, -41.3]."
+      "sign_bg": "#b32821",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465517919. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n13355284084",
-      "name": "Schuhhaus Wandelbar",
+      "name": "Ober Orthopädie Schuh & Technik",
       "category": "shoes",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/13355284084 (shoes, real name 'Ober Orthopädie Schuh & Technik') at frame [-66.5, 54.4]."
+      "sign_bg": "#17395c",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/13355284084. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n4621313060",
-      "name": "Dorfladen Inselkorb",
+      "name": "REWE City",
       "category": "supermarket",
-      "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/4621313060 (supermarket, real name 'REWE City') at frame [-239.8, -85.2]."
+      "sign_style": "lit_box",
+      "sign_bg": "#cc071e",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/4621313060. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n7931106168",
-      "name": "Teehaus Blütenstaub",
+      "name": "Tee-Shop",
       "category": "tea",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/7931106168 (tea, real name 'Tee-Shop') at frame [138.7, -99.9]."
+      "sign_bg": "#35583d",
+      "sign_fg": "#f4ecd8",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/7931106168. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n4155291094",
-      "name": "Salon Scherenschnitt",
+      "name": "Seehaarfee",
       "category": "hairdresser",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/4155291094 (hairdresser, real name 'Seehaarfee') at frame [-18.6, 114.0]."
+      "sign_bg": "#2a6f77",
+      "sign_fg": "#f4f2e8",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/4155291094. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n12606432438",
-      "name": "Antike & Kuriositätenkammer",
+      "name": "Antiquitäten Uhsemann",
       "category": "antiques",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/12606432438 (antiques, real name 'Antiquitäten Uhsemann') at frame [122.4, 53.0]."
+      "sign_bg": "#4a3826",
+      "sign_fg": "#f4e4c8",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/12606432438. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n13231476597",
-      "name": "Goldanker",
+      "name": "Goldschmiede in der Salzgasse",
       "category": "jewelry",
-      "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/13231476597 (jewelry, real name 'Goldschmiede in der Salzgasse') at frame [26.7, 12.4]."
+      "sign_style": "lit_box",
+      "sign_bg": "#1f1f24",
+      "sign_fg": "#e9cf8a",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/13231476597. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n13233356992",
-      "name": "Apothekenladen St. Georg",
+      "name": "Gradmann",
       "category": "chemist",
-      "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/13233356992 (chemist, real name 'Gradmann') at frame [-97.2, 5.4]."
+      "sign_style": "lit_box",
+      "sign_bg": "#1f6b4a",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/13233356992. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n5634184893",
-      "name": "Radlwerkstatt",
+      "name": "Radinsel Lindau",
       "category": "bicycle",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/5634184893 (bicycle, real name 'Radinsel Lindau') at frame [-228.8, 12.3]."
+      "sign_bg": "#c41e2a",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/5634184893. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n829903750",
-      "name": "Blende 8",
+      "name": "Photo Video Schiffer",
       "category": "photo",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional sign on OSM n/829903750 (photo, real name 'Photo Video Schiffer') at frame [-44.0, -49.2]."
+      "sign_bg": "#262626",
+      "sign_fg": "#f2f2ee",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/829903750. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n11465367744",
-      "name": "Alpenrose Trachten",
+      "name": "Cecil",
       "category": "clothes",
       "sign_style": "hanging_shingle",
-      "fictional": true,
-      "notes": "Fictional shop sign on Maximilianstraße west stretch (photo ref P_s63.8 c8022312); replaces real OSM clothes shop name."
+      "sign_bg": "#1a1a1a",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465367744. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n476091592",
-      "name": "Apotheke am Leuchtturm",
+      "name": "Insel Apotheke",
       "category": "chemist",
       "sign_style": "lit_box",
-      "fictional": true,
-      "notes": "Fictional pharmacy sign on Maximilianstraße west stretch (photo ref P_s70.2 0078d5ee); replaces real OSM pharmacy name."
+      "sign_bg": "#1e7a45",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/476091592. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n3664807592",
-      "name": "Kaffeestube Seehas",
+      "name": "Kunst Café",
       "category": "cafe",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional cafe sign at the west approach (photo ref M_s58 18831521); replaces real OSM cafe name."
+      "sign_bg": "#2e2a25",
+      "sign_fg": "#f5e6c8",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/3664807592. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n476091584",
-      "name": "Inselbank Lindau",
+      "name": "BodenseeBank Lindau-Insel",
       "category": "bank",
       "sign_style": "painted_board",
-      "fictional": true,
-      "notes": "Fictional bank sign on Maximilianstraße west stretch; replaces real OSM bank name."
+      "sign_bg": "#004b87",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/476091584. DEMO ONLY — replace with fictional name/colours before public release."
     },
     {
       "poi": "poi_osm_n7931177475",
-      "name": "Wohnkultur Insel",
+      "name": "Ambiente",
       "category": "interior_decoration",
       "sign_style": "lit_box",
-      "fictional": true,
-      "notes": "Fictional home-decor shop sign near Maximilianstraße east end (photo ref P_s63.8 c8022312); replaces real OSM shop name."
+      "sign_bg": "#36322e",
+      "sign_fg": "#f2efe8",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/7931177475. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n1379342093",
+      "name": "Café Mokka",
+      "category": "cafe",
+      "sign_style": "painted_board",
+      "sign_bg": "#3e2b22",
+      "sign_fg": "#f5e8cf",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/1379342093. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n829907418",
+      "name": "Sünfzen",
+      "category": "restaurant",
+      "sign_style": "painted_board",
+      "sign_bg": "#6b4a1f",
+      "sign_fg": "#f6ecd2",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/829907418. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n5604940563",
+      "name": "Zum Alten Rathaus",
+      "category": "restaurant",
+      "sign_style": "painted_board",
+      "sign_bg": "#4f2e1d",
+      "sign_fg": "#f4e4c4",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/5604940563. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n687510480",
+      "name": "Nordsee",
+      "category": "fast_food",
+      "sign_style": "lit_box",
+      "sign_bg": "#005a9c",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/687510480. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n9643740417",
+      "name": "Lindauer Bräustube",
+      "category": "restaurant",
+      "sign_style": "painted_board",
+      "sign_bg": "#4b2b1a",
+      "sign_fg": "#f5e5c4",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/9643740417. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n659261825",
+      "name": "Lindauer Hof",
+      "category": "restaurant",
+      "sign_style": "lit_box",
+      "sign_bg": "#7a1f24",
+      "sign_fg": "#f7ead0",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/659261825. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n659261819",
+      "name": "Seehafen Café Graf",
+      "category": "cafe",
+      "sign_style": "painted_board",
+      "sign_bg": "#1f4e6b",
+      "sign_fg": "#f7efe0",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/659261819. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n3608856414",
+      "name": "Bayerischer Hof",
+      "category": "hotel",
+      "sign_style": "lit_box",
+      "sign_bg": "#1f3d2b",
+      "sign_fg": "#f2e6c8",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/3608856414. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n683852532",
+      "name": "Alte Werft",
+      "category": "restaurant",
+      "sign_style": "painted_board",
+      "sign_bg": "#324a52",
+      "sign_fg": "#f5efe0",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/683852532. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_w51558158",
+      "name": "Biergarten \"Zur Alten Werft\"",
+      "category": "biergarten",
+      "sign_style": "painted_board",
+      "sign_bg": "#3d5a2a",
+      "sign_fg": "#f5efdc",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM w/51558158. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n829957539",
+      "name": "Matze's Hafenkiosk",
+      "category": "fast_food",
+      "sign_style": "painted_board",
+      "sign_bg": "#1f5f7a",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/829957539. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n13231435877",
+      "name": "Seaside Bar",
+      "category": "bar",
+      "sign_style": "lit_box",
+      "sign_bg": "#17324d",
+      "sign_fg": "#f4ead2",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/13231435877. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n2411653486",
+      "name": "Hamma Schmiedgasse",
+      "category": "bakery",
+      "sign_style": "painted_board",
+      "sign_bg": "#8a2b20",
+      "sign_fg": "#fbf2dc",
+      "sign_font": "serif",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/2411653486. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n7931283580",
+      "name": "Eiscafé Cristallo",
+      "category": "ice_cream",
+      "sign_style": "painted_board",
+      "sign_bg": "#1e3a5f",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/7931283580. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n3699903275",
+      "name": "Cafe/Bar/Restaurant Großstadt",
+      "category": "restaurant",
+      "sign_style": "lit_box",
+      "sign_bg": "#171717",
+      "sign_fg": "#f5f0e6",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/3699903275. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n4151549032",
+      "name": "NKD",
+      "category": "clothes",
+      "sign_style": "lit_box",
+      "sign_bg": "#d71920",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/4151549032. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n11465562132",
+      "name": "Schiesser Outlet Store",
+      "category": "clothes",
+      "sign_style": "painted_board",
+      "sign_bg": "#1b2a41",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/11465562132. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n12977387131",
+      "name": "Tom Tailor",
+      "category": "clothes",
+      "sign_style": "painted_board",
+      "sign_bg": "#111111",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/12977387131. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n4838769046",
+      "name": "Telekom Shop",
+      "category": "mobile_phone",
+      "sign_style": "lit_box",
+      "sign_bg": "#e20074",
+      "sign_fg": "#ffffff",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/4838769046. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n2601630624",
+      "name": "TINTO Kaffeeröster",
+      "category": "coffee",
+      "sign_style": "painted_board",
+      "sign_bg": "#171513",
+      "sign_fg": "#f4ead6",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/2601630624. DEMO ONLY — replace with fictional name/colours before public release."
+    },
+    {
+      "poi": "poi_osm_n922433250",
+      "name": "Netto City",
+      "category": "supermarket",
+      "sign_style": "lit_box",
+      "sign_bg": "#ffd800",
+      "sign_fg": "#c8102e",
+      "sign_font": "sans",
+      "fictional": false,
+      "notes": "Demo real name from OSM n/922433250. DEMO ONLY — replace with fictional name/colours before public release."
     }
   ]
 }

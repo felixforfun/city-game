@@ -1,0 +1,4400 @@
+{
+  "sample": [
+    {
+      "pid": "poi_osm_n3664807592",
+      "osm": "n/3664807592",
+      "name": "Kunst Café",
+      "category": "cafe",
+      "pos": [
+        -197.17,
+        5.52,
+        46.37
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "amenity": "cafe",
+        "name": "Kunst Café",
+        "opening_hours": "Tu-Sa 10:00-18:00; Su 11:00-18:00; Mo off",
+        "outdoor_seating": "yes",
+        "phone": "+49 8382 9432204",
+        "shop": "antiques",
+        "website": "https://kunst-cafe.info/"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "298416765056551",
+          "dist": 12.6,
+          "heading": 295.0,
+          "bearing_to_poi": 288.0,
+          "aim_diff": 7.0,
+          "xz": [
+            -185.2,
+            50.2
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "920583775449015",
+          "dist": 13.5,
+          "heading": 265.0,
+          "bearing_to_poi": 287.0,
+          "aim_diff": 22.0,
+          "xz": [
+            -184.3,
+            50.3
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "271283914725972",
+          "dist": 14.5,
+          "heading": 263.0,
+          "bearing_to_poi": 285.0,
+          "aim_diff": 22.0,
+          "xz": [
+            -183.2,
+            50.2
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "167106225322202",
+          "dist": 20.1,
+          "heading": 285.0,
+          "bearing_to_poi": 278.0,
+          "aim_diff": 7.0,
+          "xz": [
+            -177.3,
+            49.3
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "156583169645615",
+          "dist": 19.0,
+          "heading": 268.0,
+          "bearing_to_poi": 278.0,
+          "aim_diff": 11.0,
+          "xz": [
+            -178.4,
+            49.1
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "494435851749148",
+          "dist": 11.7,
+          "heading": 327.0,
+          "bearing_to_poi": 286.0,
+          "aim_diff": 41.0,
+          "xz": [
+            -185.9,
+            49.7
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "490665885462765",
+          "dist": 17.8,
+          "heading": 258.0,
+          "bearing_to_poi": 279.0,
+          "aim_diff": 21.0,
+          "xz": [
+            -179.6,
+            49.2
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1916648861845188",
+          "dist": 15.6,
+          "heading": 252.0,
+          "bearing_to_poi": 283.0,
+          "aim_diff": 31.0,
+          "xz": [
+            -182.0,
+            49.9
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 148,
+      "n_panoramax": 6
+    },
+    {
+      "pid": "poi_osm_n1379342093",
+      "osm": "n/1379342093",
+      "name": "Café Mokka",
+      "category": "cafe",
+      "pos": [
+        -78.72,
+        5.73,
+        -9.08
+      ],
+      "chunk": "c_-1_-1",
+      "osm_tags": {
+        "amenity": "cafe",
+        "name": "Café Mokka",
+        "opening_hours": "Mo-Su 08:15-18:00",
+        "outdoor_seating": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "fdbc5578-a6cf-4286-a154-d16fc2816b61",
+          "dist": 14.6,
+          "heading": 133,
+          "bearing_to_poi": 13.0,
+          "aim_diff": 120.0,
+          "xz": [
+            -81.9,
+            5.2
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/fd/bc/55/78/a6cf-4286-a154-d16fc2816b61/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "42692808-1a7f-444f-995d-89bd8dfe2014",
+          "dist": 53.2,
+          "heading": 93,
+          "bearing_to_poi": 160.0,
+          "aim_diff": 67.0,
+          "xz": [
+            -97.0,
+            -59.0
+          ],
+          "date": "2025-05-09",
+          "author": "rouelibre1",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/42/69/28/08/1a7f-444f-995d-89bd8dfe2014/thumb.jpg"
+        }
+      ],
+      "n_mapillary": 0,
+      "n_panoramax": 2
+    },
+    {
+      "pid": "poi_osm_n829907418",
+      "osm": "n/829907418",
+      "name": "Sünfzen",
+      "category": "restaurant",
+      "pos": [
+        70.33,
+        5.89,
+        -28.4
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "amenity": "restaurant",
+        "cuisine": "regional",
+        "name": "Sünfzen",
+        "opening_hours": "Mo-Su 11:30-22:00",
+        "outdoor_seating": "pedestrian_zone",
+        "phone": "+49 8382 5865",
+        "website": "https://suenfzen.de/",
+        "wheelchair": "no"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "921083145392068",
+          "dist": 21.7,
+          "heading": 352.0,
+          "bearing_to_poi": 304.0,
+          "aim_diff": 48.0,
+          "xz": [
+            88.4,
+            -16.4
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "160050959279343",
+          "dist": 22.6,
+          "heading": 352.0,
+          "bearing_to_poi": 306.0,
+          "aim_diff": 46.0,
+          "xz": [
+            88.6,
+            -15.1
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "363651811731575",
+          "dist": 23.5,
+          "heading": 353.0,
+          "bearing_to_poi": 308.0,
+          "aim_diff": 45.0,
+          "xz": [
+            88.8,
+            -13.8
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "c9ff523e-5246-473c-b165-db7917756fc2",
+          "dist": 10.1,
+          "heading": 296,
+          "bearing_to_poi": 206.0,
+          "aim_diff": 90.0,
+          "xz": [
+            74.8,
+            -37.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/c9/ff/52/3e/5246-473c-b165-db7917756fc2/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "347400976716058",
+          "dist": 24.6,
+          "heading": 352.0,
+          "bearing_to_poi": 311.0,
+          "aim_diff": 42.0,
+          "xz": [
+            89.0,
+            -12.4
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2955536651391677",
+          "dist": 20.9,
+          "heading": 357.0,
+          "bearing_to_poi": 301.0,
+          "aim_diff": 56.0,
+          "xz": [
+            88.3,
+            -17.8
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "798618781057874",
+          "dist": 25.7,
+          "heading": 353.0,
+          "bearing_to_poi": 313.0,
+          "aim_diff": 40.0,
+          "xz": [
+            89.2,
+            -10.9
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2950083121898163",
+          "dist": 26.8,
+          "heading": 353.0,
+          "bearing_to_poi": 315.0,
+          "aim_diff": 38.0,
+          "xz": [
+            89.4,
+            -9.5
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 47,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n5604940563",
+      "osm": "n/5604940563",
+      "name": "Zum Alten Rathaus",
+      "category": "restaurant",
+      "pos": [
+        13.19,
+        5.08,
+        -14.55
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "amenity": "restaurant",
+        "cuisine": "bavarian;german",
+        "name": "Zum Alten Rathaus",
+        "opening_hours": "Mo-Su 10:00-23:00",
+        "operator": "Michael Kulenovic",
+        "outdoor_seating": "yes",
+        "phone": "+49 8382 21939",
+        "website": "https://www.restaurant-zum-alten-rathaus-lindau.de/",
+        "wheelchair": "limited"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "2008255722646156",
+          "dist": 63.3,
+          "heading": 2.0,
+          "bearing_to_poi": 345.0,
+          "aim_diff": 17.0,
+          "xz": [
+            29.5,
+            46.6
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "937625433658094",
+          "dist": 63.3,
+          "heading": 2.0,
+          "bearing_to_poi": 345.0,
+          "aim_diff": 17.0,
+          "xz": [
+            29.5,
+            46.6
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "391175076600563",
+          "dist": 57.6,
+          "heading": 69.0,
+          "bearing_to_poi": 21.0,
+          "aim_diff": 48.0,
+          "xz": [
+            -7.1,
+            39.4
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "c9ff523e-5246-473c-b165-db7917756fc2",
+          "dist": 65.7,
+          "heading": 296,
+          "bearing_to_poi": 250.0,
+          "aim_diff": 46.0,
+          "xz": [
+            74.8,
+            -37.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/c9/ff/52/3e/5246-473c-b165-db7917756fc2/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "190589452891375",
+          "dist": 69.0,
+          "heading": 312.0,
+          "bearing_to_poi": 14.0,
+          "aim_diff": 62.0,
+          "xz": [
+            -3.1,
+            52.5
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "165699538792222",
+          "dist": 68.5,
+          "heading": 297.0,
+          "bearing_to_poi": 16.0,
+          "aim_diff": 79.0,
+          "xz": [
+            -5.8,
+            51.3
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1800033020468050",
+          "dist": 57.3,
+          "heading": 98.0,
+          "bearing_to_poi": 325.0,
+          "aim_diff": 133.0,
+          "xz": [
+            45.7,
+            32.6
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "471548114112264",
+          "dist": 68.9,
+          "heading": 120.0,
+          "bearing_to_poi": 15.0,
+          "aim_diff": 105.0,
+          "xz": [
+            -4.1,
+            52.2
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 23,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n12308402559",
+      "osm": "n/12308402559",
+      "name": "Engelstube",
+      "category": "restaurant",
+      "pos": [
+        -96.34,
+        6.06,
+        -25.4
+      ],
+      "chunk": "c_-1_-1",
+      "osm_tags": {
+        "amenity": "restaurant",
+        "cuisine": "regional",
+        "delivery": "no",
+        "name": "Engelstube",
+        "opening_hours": "Tu-Sa 11:00-14:30,17:00-22:00",
+        "outdoor_seating": "pedestrian_zone",
+        "wheelchair": "limited"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "42692808-1a7f-444f-995d-89bd8dfe2014",
+          "dist": 33.6,
+          "heading": 93,
+          "bearing_to_poi": 179.0,
+          "aim_diff": 86.0,
+          "xz": [
+            -97.0,
+            -59.0
+          ],
+          "date": "2025-05-09",
+          "author": "rouelibre1",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/42/69/28/08/1a7f-444f-995d-89bd8dfe2014/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "fdbc5578-a6cf-4286-a154-d16fc2816b61",
+          "dist": 33.8,
+          "heading": 133,
+          "bearing_to_poi": 335.0,
+          "aim_diff": 158.0,
+          "xz": [
+            -81.9,
+            5.2
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/fd/bc/55/78/a6cf-4286-a154-d16fc2816b61/thumb.jpg"
+        }
+      ],
+      "n_mapillary": 0,
+      "n_panoramax": 2
+    },
+    {
+      "pid": "poi_osm_n12320231383",
+      "osm": "n/12320231383",
+      "name": "Boto Sushi",
+      "category": "restaurant",
+      "pos": [
+        -138.97,
+        6.31,
+        29.0
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "amenity": "restaurant",
+        "cuisine": "sushi",
+        "name": "Boto Sushi",
+        "opening_hours": "Tu-Su 13:30-22:00",
+        "outdoor_seating": "pedestrian_zone"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "485217056055399",
+          "dist": 16.0,
+          "heading": 32.0,
+          "bearing_to_poi": 37.0,
+          "aim_diff": 5.0,
+          "xz": [
+            -148.6,
+            41.8
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "368190797905751",
+          "dist": 19.3,
+          "heading": 30.0,
+          "bearing_to_poi": 32.0,
+          "aim_diff": 2.0,
+          "xz": [
+            -149.1,
+            45.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2756962647949948",
+          "dist": 14.4,
+          "heading": 58.0,
+          "bearing_to_poi": 35.0,
+          "aim_diff": 23.0,
+          "xz": [
+            -147.2,
+            40.9
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "3919041198210059",
+          "dist": 21.3,
+          "heading": 48.0,
+          "bearing_to_poi": 53.0,
+          "aim_diff": 5.0,
+          "xz": [
+            -156.0,
+            41.8
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "130367382446986",
+          "dist": 16.9,
+          "heading": 66.0,
+          "bearing_to_poi": 36.0,
+          "aim_diff": 30.0,
+          "xz": [
+            -149.0,
+            42.6
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1960889040725896",
+          "dist": 17.7,
+          "heading": 76.0,
+          "bearing_to_poi": 41.0,
+          "aim_diff": 35.0,
+          "xz": [
+            -150.6,
+            42.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "484700686179489",
+          "dist": 13.4,
+          "heading": 82.0,
+          "bearing_to_poi": 22.0,
+          "aim_diff": 60.0,
+          "xz": [
+            -144.1,
+            41.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "c8022312-ff8b-4acb-91f9-7fa83fd39ec5",
+          "dist": 29.1,
+          "heading": 64,
+          "bearing_to_poi": 56.0,
+          "aim_diff": 8.0,
+          "xz": [
+            -163.1,
+            45.3
+          ],
+          "date": "2024-08-14",
+          "author": "Britzz",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/c8/02/23/12/ff8b-4acb-91f9-7fa83fd39ec5/thumb.jpg"
+        }
+      ],
+      "n_mapillary": 144,
+      "n_panoramax": 5
+    },
+    {
+      "pid": "poi_osm_n13233366946",
+      "osm": "n/13233366946",
+      "name": "Dolce Vita",
+      "category": "ice_cream",
+      "pos": [
+        -104.39,
+        5.85,
+        26.44
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "amenity": "ice_cream",
+        "description": "Bei gutem Wetter täglich geöffnet",
+        "name": "Dolce Vita",
+        "outdoor_seating": "yes",
+        "website": "https://www.dolcevita.at/filialen/lindau"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "484700686179489",
+          "dist": 42.4,
+          "heading": 82.0,
+          "bearing_to_poi": 69.0,
+          "aim_diff": 13.0,
+          "xz": [
+            -144.1,
+            41.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "130367382446986",
+          "dist": 47.4,
+          "heading": 66.0,
+          "bearing_to_poi": 70.0,
+          "aim_diff": 4.0,
+          "xz": [
+            -149.0,
+            42.6
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2756962647949948",
+          "dist": 45.2,
+          "heading": 58.0,
+          "bearing_to_poi": 71.0,
+          "aim_diff": 13.0,
+          "xz": [
+            -147.2,
+            40.9
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1960889040725896",
+          "dist": 48.9,
+          "heading": 76.0,
+          "bearing_to_poi": 71.0,
+          "aim_diff": 5.0,
+          "xz": [
+            -150.6,
+            42.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "485217056055399",
+          "dist": 46.8,
+          "heading": 32.0,
+          "bearing_to_poi": 71.0,
+          "aim_diff": 39.0,
+          "xz": [
+            -148.6,
+            41.8
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "fdbc5578-a6cf-4286-a154-d16fc2816b61",
+          "dist": 31.0,
+          "heading": 133,
+          "bearing_to_poi": 227.0,
+          "aim_diff": 94.0,
+          "xz": [
+            -81.9,
+            5.2
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/fd/bc/55/78/a6cf-4286-a154-d16fc2816b61/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "368190797905751",
+          "dist": 48.6,
+          "heading": 30.0,
+          "bearing_to_poi": 67.0,
+          "aim_diff": 37.0,
+          "xz": [
+            -149.1,
+            45.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "136824021699428",
+          "dist": 58.8,
+          "heading": 63.0,
+          "bearing_to_poi": 69.0,
+          "aim_diff": 6.0,
+          "xz": [
+            -159.3,
+            47.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 70,
+      "n_panoramax": 5
+    },
+    {
+      "pid": "poi_osm_n687510480",
+      "osm": "n/687510480",
+      "name": "Nordsee",
+      "category": "fast_food",
+      "pos": [
+        -44.74,
+        5.62,
+        -16.6
+      ],
+      "chunk": "c_-1_-1",
+      "osm_tags": {
+        "amenity": "fast_food",
+        "brand": "Nordsee",
+        "cuisine": "seafood",
+        "delivery": "no",
+        "name": "Nordsee",
+        "opening_hours": "Mo-Sa 11:00-17:00; Su,PH 11:00-17:00",
+        "outdoor_seating": "yes",
+        "takeaway": "yes",
+        "wheelchair": "limited"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "fdbc5578-a6cf-4286-a154-d16fc2816b61",
+          "dist": 43.1,
+          "heading": 133,
+          "bearing_to_poi": 60.0,
+          "aim_diff": 73.0,
+          "xz": [
+            -81.9,
+            5.2
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/fd/bc/55/78/a6cf-4286-a154-d16fc2816b61/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "42692808-1a7f-444f-995d-89bd8dfe2014",
+          "dist": 67.4,
+          "heading": 93,
+          "bearing_to_poi": 129.0,
+          "aim_diff": 36.0,
+          "xz": [
+            -97.0,
+            -59.0
+          ],
+          "date": "2025-05-09",
+          "author": "rouelibre1",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/42/69/28/08/1a7f-444f-995d-89bd8dfe2014/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "391175076600563",
+          "dist": 67.5,
+          "heading": 69.0,
+          "bearing_to_poi": 326.0,
+          "aim_diff": 103.0,
+          "xz": [
+            -7.1,
+            39.4
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 1,
+      "n_panoramax": 2
+    },
+    {
+      "pid": "poi_osm_n9643740417",
+      "osm": "n/9643740417",
+      "name": "Lindauer Bräustube",
+      "category": "restaurant",
+      "pos": [
+        206.35,
+        6.31,
+        -90.03
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "amenity": "restaurant",
+        "name": "Lindauer Bräustube",
+        "outdoor_seating": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "3039909f-976c-4213-ad40-b63e2896dbfb",
+          "dist": 19.9,
+          "heading": 296,
+          "bearing_to_poi": 322.0,
+          "aim_diff": 26.0,
+          "xz": [
+            218.6,
+            -74.3
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/30/39/90/9f/976c-4213-ad40-b63e2896dbfb/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "94666157-b01d-4917-a48e-896ce9194366",
+          "dist": 37.8,
+          "heading": 342,
+          "bearing_to_poi": 7.0,
+          "aim_diff": 25.0,
+          "xz": [
+            202.0,
+            -52.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/94/66/61/57/b01d-4917-a48e-896ce9194366/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "516394699526847",
+          "dist": 35.1,
+          "heading": -1,
+          "bearing_to_poi": 267.0,
+          "aim_diff": 92.0,
+          "xz": [
+            241.4,
+            -91.8
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "864167824132727",
+          "dist": 36.7,
+          "heading": -1,
+          "bearing_to_poi": 270.0,
+          "aim_diff": 89.0,
+          "xz": [
+            243.1,
+            -90.3
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1053793601813335",
+          "dist": 44.0,
+          "heading": -1,
+          "bearing_to_poi": 283.0,
+          "aim_diff": 76.0,
+          "xz": [
+            249.2,
+            -80.2
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "843081949749878",
+          "dist": 40.3,
+          "heading": -1,
+          "bearing_to_poi": 268.0,
+          "aim_diff": 91.0,
+          "xz": [
+            246.6,
+            -91.2
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "137909175014577",
+          "dist": 53.2,
+          "heading": -1,
+          "bearing_to_poi": 281.0,
+          "aim_diff": 78.0,
+          "xz": [
+            258.6,
+            -80.2
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "99aaedd6-cae8-4142-a0c9-11b59266e2ce",
+          "dist": 31.4,
+          "heading": 296,
+          "bearing_to_poi": 145.0,
+          "aim_diff": 151.0,
+          "xz": [
+            188.3,
+            -115.7
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/99/aa/ed/d6/cae8-4142-a0c9-11b59266e2ce/thumb.jpg"
+        }
+      ],
+      "n_mapillary": 17,
+      "n_panoramax": 3
+    },
+    {
+      "pid": "poi_osm_n659261825",
+      "osm": "n/659261825",
+      "name": "Lindauer Hof",
+      "category": "restaurant",
+      "pos": [
+        -16.39,
+        2.75,
+        132.64
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "amenity": "restaurant",
+        "name": "Lindauer Hof",
+        "outdoor_seating": "yes",
+        "phone": "+49 8382 4064",
+        "tourism": "hotel",
+        "website": "https://www.lindauerhof.de/",
+        "wheelchair": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "510266453679743",
+          "dist": 45.8,
+          "heading": 158.0,
+          "bearing_to_poi": 200.0,
+          "aim_diff": 42.0,
+          "xz": [
+            -0.9,
+            89.5
+          ],
+          "date": "2016-03-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "311139117185690",
+          "dist": 58.0,
+          "heading": 181.0,
+          "bearing_to_poi": 188.0,
+          "aim_diff": 6.0,
+          "xz": [
+            -8.8,
+            75.2
+          ],
+          "date": "2016-03-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "191966772764565",
+          "dist": 58.0,
+          "heading": 164.0,
+          "bearing_to_poi": 188.0,
+          "aim_diff": 23.0,
+          "xz": [
+            -8.8,
+            75.2
+          ],
+          "date": "2016-03-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "3871911582927947",
+          "dist": 60.0,
+          "heading": 205.0,
+          "bearing_to_poi": 188.0,
+          "aim_diff": 17.0,
+          "xz": [
+            -7.8,
+            73.2
+          ],
+          "date": "2016-03-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "498727191491200",
+          "dist": 57.6,
+          "heading": 168.0,
+          "bearing_to_poi": 202.0,
+          "aim_diff": 34.0,
+          "xz": [
+            5.5,
+            79.3
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "295412478841767",
+          "dist": 58.0,
+          "heading": 152.0,
+          "bearing_to_poi": 188.0,
+          "aim_diff": 35.0,
+          "xz": [
+            -8.8,
+            75.2
+          ],
+          "date": "2016-03-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "152065366859822",
+          "dist": 58.0,
+          "heading": 139.0,
+          "bearing_to_poi": 188.0,
+          "aim_diff": 49.0,
+          "xz": [
+            -8.8,
+            75.2
+          ],
+          "date": "2016-03-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "314408473640293",
+          "dist": 59.9,
+          "heading": 231.0,
+          "bearing_to_poi": 187.0,
+          "aim_diff": 45.0,
+          "xz": [
+            -9.4,
+            73.1
+          ],
+          "date": "2016-03-26",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 25,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n659261819",
+      "osm": "n/659261819",
+      "name": "Seehafen Café Graf",
+      "category": "cafe",
+      "pos": [
+        -22.94,
+        2.57,
+        161.07
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "amenity": "cafe",
+        "cuisine": "ice_cream",
+        "name": "Seehafen Café Graf",
+        "outdoor_seating": "yes",
+        "wheelchair": "limited"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "1310964307135639",
+          "dist": 59.6,
+          "heading": 32,
+          "bearing_to_poi": 236.0,
+          "aim_diff": 156.0,
+          "xz": [
+            26.7,
+            128.1
+          ],
+          "date": "2025-08-26",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 1,
+      "n_panoramax": 0
+    },
+    {
+      "pid": "poi_osm_n3608856414",
+      "osm": "n/3608856414",
+      "name": "Bayerischer Hof",
+      "category": "hotel",
+      "pos": [
+        -175.39,
+        3.62,
+        230.88
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "name": "Bayerischer Hof",
+        "operator": "Stolze-Speath KG",
+        "tourism": "hotel",
+        "wheelchair": "no"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "3cf5feff-d9ab-40c7-9a12-635766087720",
+          "dist": 20.4,
+          "heading": 67,
+          "bearing_to_poi": 78.0,
+          "aim_diff": 11.0,
+          "xz": [
+            -195.3,
+            234.9
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/3c/f5/fe/ff/d9ab-40c7-9a12-635766087720/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "a585f495-81ba-4fa8-9255-011ddf83bc23",
+          "dist": 44.1,
+          "heading": 65,
+          "bearing_to_poi": 87.0,
+          "aim_diff": 22.0,
+          "xz": [
+            -219.4,
+            233.0
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/a5/85/f4/95/81ba-4fa8-9255-011ddf83bc23/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "6bdff395-97f3-4545-9d8e-fa9137f7a555",
+          "dist": 48.9,
+          "heading": 286,
+          "bearing_to_poi": 354.0,
+          "aim_diff": 68.0,
+          "xz": [
+            -170.7,
+            279.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/6b/df/f3/95/97f3-4545-9d8e-fa9137f7a555/thumb.jpg"
+        }
+      ],
+      "n_mapillary": 0,
+      "n_panoramax": 3
+    },
+    {
+      "pid": "poi_osm_n683852532",
+      "osm": "n/683852532",
+      "name": "Alte Werft",
+      "category": "restaurant",
+      "pos": [
+        102.04,
+        2.78,
+        124.01
+      ],
+      "chunk": "c_0_0",
+      "osm_tags": {
+        "amenity": "restaurant",
+        "name": "Alte Werft",
+        "opening_hours": "Mo-Su 10:00-22:00",
+        "outdoor_seating": "yes",
+        "wheelchair": "limited"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "503699367406549",
+          "dist": 53.2,
+          "heading": 66.0,
+          "bearing_to_poi": 55.0,
+          "aim_diff": 10.0,
+          "xz": [
+            58.3,
+            154.2
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "132681218895716",
+          "dist": 54.2,
+          "heading": 66.0,
+          "bearing_to_poi": 56.0,
+          "aim_diff": 11.0,
+          "xz": [
+            57.3,
+            154.6
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "395896634768415",
+          "dist": 55.4,
+          "heading": 64.0,
+          "bearing_to_poi": 56.0,
+          "aim_diff": 8.0,
+          "xz": [
+            56.2,
+            155.1
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "529304498475934",
+          "dist": 50.8,
+          "heading": 33.0,
+          "bearing_to_poi": 61.0,
+          "aim_diff": 28.0,
+          "xz": [
+            57.7,
+            148.8
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "249863373495987",
+          "dist": 50.3,
+          "heading": 99.0,
+          "bearing_to_poi": 61.0,
+          "aim_diff": 38.0,
+          "xz": [
+            58.1,
+            148.5
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "217482343514571",
+          "dist": 55.5,
+          "heading": 34.0,
+          "bearing_to_poi": 56.0,
+          "aim_diff": 22.0,
+          "xz": [
+            56.1,
+            155.2
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2835360720015090",
+          "dist": 55.6,
+          "heading": 34.0,
+          "bearing_to_poi": 56.0,
+          "aim_diff": 22.0,
+          "xz": [
+            56.1,
+            155.2
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "514552863011673",
+          "dist": 51.5,
+          "heading": 11.0,
+          "bearing_to_poi": 60.0,
+          "aim_diff": 50.0,
+          "xz": [
+            57.3,
+            149.5
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 60,
+      "n_panoramax": 0
+    },
+    {
+      "pid": "poi_osm_w51558158",
+      "osm": "w/51558158",
+      "name": "Biergarten \"Zur Alten Werft\"",
+      "category": "biergarten",
+      "pos": [
+        79.29,
+        2.91,
+        148.96
+      ],
+      "chunk": "c_0_0",
+      "osm_tags": {
+        "amenity": "biergarten",
+        "name": "Biergarten \"Zur Alten Werft\"",
+        "opening_hours": "Mo-Su,PH 11:00-20:00",
+        "wheelchair": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "249863373495987",
+          "dist": 21.2,
+          "heading": 99.0,
+          "bearing_to_poi": 91.0,
+          "aim_diff": 8.0,
+          "xz": [
+            58.1,
+            148.5
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "503699367406549",
+          "dist": 21.7,
+          "heading": 66.0,
+          "bearing_to_poi": 76.0,
+          "aim_diff": 10.0,
+          "xz": [
+            58.3,
+            154.2
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "132681218895716",
+          "dist": 22.7,
+          "heading": 66.0,
+          "bearing_to_poi": 76.0,
+          "aim_diff": 9.0,
+          "xz": [
+            57.3,
+            154.6
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "395896634768415",
+          "dist": 23.9,
+          "heading": 64.0,
+          "bearing_to_poi": 75.0,
+          "aim_diff": 11.0,
+          "xz": [
+            56.2,
+            155.1
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "3740256429431183",
+          "dist": 26.0,
+          "heading": 90,
+          "bearing_to_poi": 69.0,
+          "aim_diff": 21.0,
+          "xz": [
+            55.0,
+            158.2
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "131233832381636",
+          "dist": 27.0,
+          "heading": 91.0,
+          "bearing_to_poi": 70.0,
+          "aim_diff": 21.0,
+          "xz": [
+            54.0,
+            158.2
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "217482343514571",
+          "dist": 24.0,
+          "heading": 34.0,
+          "bearing_to_poi": 75.0,
+          "aim_diff": 41.0,
+          "xz": [
+            56.1,
+            155.2
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2835360720015090",
+          "dist": 24.1,
+          "heading": 34.0,
+          "bearing_to_poi": 75.0,
+          "aim_diff": 41.0,
+          "xz": [
+            56.1,
+            155.2
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 60,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n829957539",
+      "osm": "n/829957539",
+      "name": "Matze's Hafenkiosk",
+      "category": "fast_food",
+      "pos": [
+        60.31,
+        2.79,
+        243.3
+      ],
+      "chunk": "c_0_0",
+      "osm_tags": {
+        "amenity": "fast_food",
+        "name": "Matze's Hafenkiosk",
+        "outdoor_seating": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "6b9c5bb0-6004-43b2-ba3b-3663a2f994db",
+          "dist": 24.7,
+          "heading": 295,
+          "bearing_to_poi": 20.0,
+          "aim_diff": 85.0,
+          "xz": [
+            52.0,
+            266.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/6b/9c/5b/b0/6004-43b2-ba3b-3663a2f994db/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "1535738413442007",
+          "dist": 62.6,
+          "heading": 182.0,
+          "bearing_to_poi": 178.0,
+          "aim_diff": 4.0,
+          "xz": [
+            58.6,
+            180.8
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "505800247530952",
+          "dist": 60.7,
+          "heading": 193.0,
+          "bearing_to_poi": 178.0,
+          "aim_diff": 15.0,
+          "xz": [
+            58.3,
+            182.7
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "73a3ade6-3b32-4c5d-ab32-5dcc457311b1",
+          "dist": 44.7,
+          "heading": 27,
+          "bearing_to_poi": 316.0,
+          "aim_diff": 71.0,
+          "xz": [
+            91.3,
+            275.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/73/a3/ad/e6/3b32-4c5d-ab32-5dcc457311b1/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "311317730370800",
+          "dist": 63.7,
+          "heading": 167.0,
+          "bearing_to_poi": 178.0,
+          "aim_diff": 11.0,
+          "xz": [
+            58.5,
+            179.6
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1848177192028428",
+          "dist": 66.6,
+          "heading": 190.0,
+          "bearing_to_poi": 178.0,
+          "aim_diff": 12.0,
+          "xz": [
+            57.6,
+            176.7
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "470013330746407",
+          "dist": 65.2,
+          "heading": 155.0,
+          "bearing_to_poi": 178.0,
+          "aim_diff": 23.0,
+          "xz": [
+            58.0,
+            178.2
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "497227374955741",
+          "dist": 69.6,
+          "heading": 190.0,
+          "bearing_to_poi": 178.0,
+          "aim_diff": 12.0,
+          "xz": [
+            58.2,
+            173.8
+          ],
+          "date": "2019-05-28",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 12,
+      "n_panoramax": 3
+    },
+    {
+      "pid": "poi_osm_n13231435877",
+      "osm": "n/13231435877",
+      "name": "Seaside Bar",
+      "category": "bar",
+      "pos": [
+        25.52,
+        4.28,
+        4.69
+      ],
+      "chunk": "c_0_0",
+      "osm_tags": {
+        "amenity": "bar",
+        "name": "Seaside Bar",
+        "opening_hours": "Su-Th 19:30-02:00, Fr,Sa 19:30-04:00"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "2008255722646156",
+          "dist": 42.1,
+          "heading": 2.0,
+          "bearing_to_poi": 355.0,
+          "aim_diff": 8.0,
+          "xz": [
+            29.5,
+            46.6
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "937625433658094",
+          "dist": 42.1,
+          "heading": 2.0,
+          "bearing_to_poi": 355.0,
+          "aim_diff": 8.0,
+          "xz": [
+            29.5,
+            46.6
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "391175076600563",
+          "dist": 47.6,
+          "heading": 69.0,
+          "bearing_to_poi": 43.0,
+          "aim_diff": 26.0,
+          "xz": [
+            -7.1,
+            39.4
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "859149794686474",
+          "dist": 51.2,
+          "heading": 2.0,
+          "bearing_to_poi": 330.0,
+          "aim_diff": 32.0,
+          "xz": [
+            50.9,
+            49.1
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "903914233785304",
+          "dist": 51.2,
+          "heading": 2.0,
+          "bearing_to_poi": 330.0,
+          "aim_diff": 32.0,
+          "xz": [
+            50.9,
+            49.1
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "506716710690899",
+          "dist": 51.2,
+          "heading": 2.0,
+          "bearing_to_poi": 330.0,
+          "aim_diff": 32.0,
+          "xz": [
+            50.9,
+            49.1
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2899701393641219",
+          "dist": 59.1,
+          "heading": 2.0,
+          "bearing_to_poi": 27.0,
+          "aim_diff": 25.0,
+          "xz": [
+            -1.7,
+            57.1
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1800033020468050",
+          "dist": 34.5,
+          "heading": 98.0,
+          "bearing_to_poi": 324.0,
+          "aim_diff": 134.0,
+          "xz": [
+            45.7,
+            32.6
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 92,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n12247858101",
+      "osm": "n/12247858101",
+      "name": "Kaffee Laden",
+      "category": "cafe",
+      "pos": [
+        65.74,
+        6.19,
+        -42.91
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "amenity": "cafe",
+        "name": "Kaffee Laden",
+        "outdoor_seating": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "c9ff523e-5246-473c-b165-db7917756fc2",
+          "dist": 10.6,
+          "heading": 296,
+          "bearing_to_poi": 301.0,
+          "aim_diff": 5.0,
+          "xz": [
+            74.8,
+            -37.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/c9/ff/52/3e/5246-473c-b165-db7917756fc2/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "921083145392068",
+          "dist": 34.9,
+          "heading": 352.0,
+          "bearing_to_poi": 319.0,
+          "aim_diff": 33.0,
+          "xz": [
+            88.4,
+            -16.4
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "3018507268386243",
+          "dist": 32.6,
+          "heading": 358.0,
+          "bearing_to_poi": 316.0,
+          "aim_diff": 42.0,
+          "xz": [
+            88.2,
+            -19.4
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "160050959279343",
+          "dist": 36.0,
+          "heading": 352.0,
+          "bearing_to_poi": 321.0,
+          "aim_diff": 31.0,
+          "xz": [
+            88.6,
+            -15.1
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2955536651391677",
+          "dist": 33.8,
+          "heading": 357.0,
+          "bearing_to_poi": 318.0,
+          "aim_diff": 39.0,
+          "xz": [
+            88.3,
+            -17.8
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "363651811731575",
+          "dist": 37.1,
+          "heading": 353.0,
+          "bearing_to_poi": 322.0,
+          "aim_diff": 31.0,
+          "xz": [
+            88.8,
+            -13.8
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "347400976716058",
+          "dist": 38.3,
+          "heading": 352.0,
+          "bearing_to_poi": 323.0,
+          "aim_diff": 30.0,
+          "xz": [
+            89.0,
+            -12.4
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "798618781057874",
+          "dist": 39.7,
+          "heading": 353.0,
+          "bearing_to_poi": 324.0,
+          "aim_diff": 29.0,
+          "xz": [
+            89.2,
+            -10.9
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 30,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n2411653486",
+      "osm": "n/2411653486",
+      "name": "Hamma Schmiedgasse",
+      "category": "bakery",
+      "pos": [
+        319.79,
+        3.3,
+        -147.78
+      ],
+      "chunk": "c_1_-1",
+      "osm_tags": {
+        "brand": "Hamma",
+        "name": "Hamma Schmiedgasse",
+        "opening_hours": "Mo-Sa 07:00-18:00; Su,PH 09:00-12:00",
+        "operator": "Hamma",
+        "outdoor_seating": "yes",
+        "phone": "+49 8382 2770893",
+        "shop": "bakery",
+        "website": "https://hamma.de/",
+        "wheelchair": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "3357354524491276",
+          "dist": 7.8,
+          "heading": 239.0,
+          "bearing_to_poi": 224.0,
+          "aim_diff": 15.0,
+          "xz": [
+            325.2,
+            -153.4
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1996874117136881",
+          "dist": 23.7,
+          "heading": 211.0,
+          "bearing_to_poi": 223.0,
+          "aim_diff": 13.0,
+          "xz": [
+            336.1,
+            -165.0
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1113145620129165",
+          "dist": 27.0,
+          "heading": 4.0,
+          "bearing_to_poi": 345.0,
+          "aim_diff": 19.0,
+          "xz": [
+            326.7,
+            -121.6
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1412765049670546",
+          "dist": 10.0,
+          "heading": 23.0,
+          "bearing_to_poi": 306.0,
+          "aim_diff": 77.0,
+          "xz": [
+            327.8,
+            -141.9
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "827451518188027",
+          "dist": 6.8,
+          "heading": 12.0,
+          "bearing_to_poi": 259.0,
+          "aim_diff": 113.0,
+          "xz": [
+            326.5,
+            -149.1
+          ],
+          "date": "2016-04-11",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "367337631737939",
+          "dist": 41.0,
+          "heading": 210.0,
+          "bearing_to_poi": 220.0,
+          "aim_diff": 9.0,
+          "xz": [
+            345.9,
+            -179.4
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "570863217216198",
+          "dist": 41.9,
+          "heading": 21.0,
+          "bearing_to_poi": 0.0,
+          "aim_diff": 21.0,
+          "xz": [
+            319.4,
+            -105.9
+          ],
+          "date": "2016-04-11",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "284278943336158",
+          "dist": 9.6,
+          "heading": 359.0,
+          "bearing_to_poi": 221.0,
+          "aim_diff": 138.0,
+          "xz": [
+            326.1,
+            -155.1
+          ],
+          "date": "2016-04-11",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 92,
+      "n_panoramax": 0
+    },
+    {
+      "pid": "poi_osm_n7931283580",
+      "osm": "n/7931283580",
+      "name": "Eiscafé Cristallo",
+      "category": "ice_cream",
+      "pos": [
+        339.84,
+        3.41,
+        -152.21
+      ],
+      "chunk": "c_1_-1",
+      "osm_tags": {
+        "amenity": "ice_cream",
+        "name": "Eiscafé Cristallo",
+        "outdoor_seating": "no",
+        "takeaway": "only"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "1412765049670546",
+          "dist": 15.8,
+          "heading": 23.0,
+          "bearing_to_poi": 49.0,
+          "aim_diff": 26.0,
+          "xz": [
+            327.8,
+            -141.9
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1996874117136881",
+          "dist": 13.3,
+          "heading": 211.0,
+          "bearing_to_poi": 164.0,
+          "aim_diff": 47.0,
+          "xz": [
+            336.1,
+            -165.0
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "827451518188027",
+          "dist": 13.7,
+          "heading": 12.0,
+          "bearing_to_poi": 77.0,
+          "aim_diff": 65.0,
+          "xz": [
+            326.5,
+            -149.1
+          ],
+          "date": "2016-04-11",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "367337631737939",
+          "dist": 27.9,
+          "heading": 210.0,
+          "bearing_to_poi": 193.0,
+          "aim_diff": 18.0,
+          "xz": [
+            345.9,
+            -179.4
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "771530336888160",
+          "dist": 29.0,
+          "heading": 159.0,
+          "bearing_to_poi": 179.0,
+          "aim_diff": 20.0,
+          "xz": [
+            339.2,
+            -181.3
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "898267880896610",
+          "dist": 36.8,
+          "heading": 188.0,
+          "bearing_to_poi": 193.0,
+          "aim_diff": 5.0,
+          "xz": [
+            348.3,
+            -188.1
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1113145620129165",
+          "dist": 33.3,
+          "heading": 4.0,
+          "bearing_to_poi": 23.0,
+          "aim_diff": 20.0,
+          "xz": [
+            326.7,
+            -121.6
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "498470431580867",
+          "dist": 13.7,
+          "heading": 30.0,
+          "bearing_to_poi": 125.0,
+          "aim_diff": 94.0,
+          "xz": [
+            328.6,
+            -160.0
+          ],
+          "date": "2016-04-11",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 108,
+      "n_panoramax": 0
+    },
+    {
+      "pid": "poi_osm_n3699903275",
+      "osm": "n/3699903275",
+      "name": "Cafe/Bar/Restaurant Großstadt",
+      "category": "restaurant",
+      "pos": [
+        -98.87,
+        3.11,
+        -64.71
+      ],
+      "chunk": "c_-1_-1",
+      "osm_tags": {
+        "amenity": "restaurant",
+        "name": "Cafe/Bar/Restaurant Großstadt",
+        "opening_hours": "We-Sa 11:30-22:00; Su 11:30-21:00",
+        "outdoor_seating": "yes",
+        "phone": "+49 8382 5042998",
+        "takeaway": "yes",
+        "website": "https://grossstadt-lindau.de/"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "42692808-1a7f-444f-995d-89bd8dfe2014",
+          "dist": 6.0,
+          "heading": 93,
+          "bearing_to_poi": 342.0,
+          "aim_diff": 111.0,
+          "xz": [
+            -97.0,
+            -59.0
+          ],
+          "date": "2025-05-09",
+          "author": "rouelibre1",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/42/69/28/08/1a7f-444f-995d-89bd8dfe2014/thumb.jpg"
+        }
+      ],
+      "n_mapillary": 0,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n11465341635",
+      "osm": "n/11465341635",
+      "name": "s.Oliver",
+      "category": "clothes",
+      "pos": [
+        -168.84,
+        5.69,
+        60.47
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "brand": "s.Oliver",
+        "name": "s.Oliver",
+        "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-17:00",
+        "shop": "clothes"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "3652956094949237",
+          "dist": 10.7,
+          "heading": 150.0,
+          "bearing_to_poi": 158.0,
+          "aim_diff": 8.0,
+          "xz": [
+            -172.9,
+            50.6
+          ],
+          "date": "2017-02-07",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "579774963417367",
+          "dist": 10.8,
+          "heading": 160.0,
+          "bearing_to_poi": 195.0,
+          "aim_diff": 34.0,
+          "xz": [
+            -166.1,
+            50.0
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "261419212343820",
+          "dist": 23.7,
+          "heading": 233.0,
+          "bearing_to_poi": 233.0,
+          "aim_diff": 0.0,
+          "xz": [
+            -150.0,
+            46.1
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "316458243370371",
+          "dist": 20.4,
+          "heading": 239.0,
+          "bearing_to_poi": 229.0,
+          "aim_diff": 11.0,
+          "xz": [
+            -153.6,
+            47.0
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1844832765686643",
+          "dist": 19.2,
+          "heading": 245.0,
+          "bearing_to_poi": 228.0,
+          "aim_diff": 17.0,
+          "xz": [
+            -154.7,
+            47.6
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "310618990467789",
+          "dist": 10.3,
+          "heading": 244.0,
+          "bearing_to_poi": 196.0,
+          "aim_diff": 49.0,
+          "xz": [
+            -166.1,
+            50.6
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "809296006664023",
+          "dist": 18.1,
+          "heading": 250.0,
+          "bearing_to_poi": 226.0,
+          "aim_diff": 24.0,
+          "xz": [
+            -155.7,
+            48.0
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "216446949862389",
+          "dist": 21.7,
+          "heading": 243.0,
+          "bearing_to_poi": 229.0,
+          "aim_diff": 14.0,
+          "xz": [
+            -152.4,
+            46.3
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 143,
+      "n_panoramax": 6
+    },
+    {
+      "pid": "poi_osm_n11465367744",
+      "osm": "n/11465367744",
+      "name": "Cecil",
+      "category": "clothes",
+      "pos": [
+        -157.48,
+        6.23,
+        33.47
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "brand": "Cecil",
+        "name": "Cecil",
+        "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-17:00",
+        "shop": "clothes"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "288765526183455",
+          "dist": 11.8,
+          "heading": 355.0,
+          "bearing_to_poi": 4.0,
+          "aim_diff": 8.0,
+          "xz": [
+            -158.3,
+            45.2
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "170159798322010",
+          "dist": 15.3,
+          "heading": 115.0,
+          "bearing_to_poi": 116.0,
+          "aim_diff": 1.0,
+          "xz": [
+            -171.2,
+            26.7
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "850292569203577",
+          "dist": 14.2,
+          "heading": 26.0,
+          "bearing_to_poi": 360.0,
+          "aim_diff": 26.0,
+          "xz": [
+            -157.4,
+            47.7
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2864478597127896",
+          "dist": 16.1,
+          "heading": 13.0,
+          "bearing_to_poi": 33.0,
+          "aim_diff": 20.0,
+          "xz": [
+            -166.2,
+            47.1
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1881157095375622",
+          "dist": 16.4,
+          "heading": 242.0,
+          "bearing_to_poi": 269.0,
+          "aim_diff": 27.0,
+          "xz": [
+            -141.1,
+            33.3
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "299847231581356",
+          "dist": 16.4,
+          "heading": 242.0,
+          "bearing_to_poi": 269.0,
+          "aim_diff": 27.0,
+          "xz": [
+            -141.1,
+            33.3
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "787207008848399",
+          "dist": 16.4,
+          "heading": 242.0,
+          "bearing_to_poi": 269.0,
+          "aim_diff": 27.0,
+          "xz": [
+            -141.1,
+            33.3
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "505095450617148",
+          "dist": 16.4,
+          "heading": 242.0,
+          "bearing_to_poi": 269.0,
+          "aim_diff": 27.0,
+          "xz": [
+            -141.1,
+            33.3
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 147,
+      "n_panoramax": 4
+    },
+    {
+      "pid": "poi_osm_n11465331254",
+      "osm": "n/11465331254",
+      "name": "Street One",
+      "category": "clothes",
+      "pos": [
+        -118.72,
+        5.97,
+        14.7
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "brand": "Street One",
+        "name": "Street One",
+        "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-17:00",
+        "shop": "clothes"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "2756962647949948",
+          "dist": 38.7,
+          "heading": 58.0,
+          "bearing_to_poi": 47.0,
+          "aim_diff": 11.0,
+          "xz": [
+            -147.2,
+            40.9
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "485217056055399",
+          "dist": 40.3,
+          "heading": 32.0,
+          "bearing_to_poi": 48.0,
+          "aim_diff": 16.0,
+          "xz": [
+            -148.6,
+            41.8
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "130367382446986",
+          "dist": 41.2,
+          "heading": 66.0,
+          "bearing_to_poi": 47.0,
+          "aim_diff": 19.0,
+          "xz": [
+            -149.0,
+            42.6
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "368190797905751",
+          "dist": 43.2,
+          "heading": 30.0,
+          "bearing_to_poi": 45.0,
+          "aim_diff": 15.0,
+          "xz": [
+            -149.1,
+            45.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "3919041198210059",
+          "dist": 46.1,
+          "heading": 48.0,
+          "bearing_to_poi": 54.0,
+          "aim_diff": 6.0,
+          "xz": [
+            -156.0,
+            41.8
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "484700686179489",
+          "dist": 36.8,
+          "heading": 82.0,
+          "bearing_to_poi": 43.0,
+          "aim_diff": 39.0,
+          "xz": [
+            -144.1,
+            41.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1960889040725896",
+          "dist": 42.2,
+          "heading": 76.0,
+          "bearing_to_poi": 49.0,
+          "aim_diff": 27.0,
+          "xz": [
+            -150.6,
+            42.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "136824021699428",
+          "dist": 52.1,
+          "heading": 63.0,
+          "bearing_to_poi": 51.0,
+          "aim_diff": 12.0,
+          "xz": [
+            -159.3,
+            47.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 97,
+      "n_panoramax": 5
+    },
+    {
+      "pid": "poi_osm_n4151549032",
+      "osm": "n/4151549032",
+      "name": "NKD",
+      "category": "clothes",
+      "pos": [
+        -196.21,
+        5.47,
+        72.48
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "brand": "NKD",
+        "name": "NKD",
+        "opening_hours": "Mo-Fr 09:30-13:00,14:00-18:00; Sa 09:30-15:00",
+        "phone": "+49 8382 2736958",
+        "shop": "clothes"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "510802866782010",
+          "dist": 11.6,
+          "heading": 257.0,
+          "bearing_to_poi": 208.0,
+          "aim_diff": 49.0,
+          "xz": [
+            -190.8,
+            62.3
+          ],
+          "date": "2016-03-27",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1129782787533850",
+          "dist": 26.3,
+          "heading": 311.0,
+          "bearing_to_poi": 293.0,
+          "aim_diff": 19.0,
+          "xz": [
+            -172.0,
+            82.7
+          ],
+          "date": "2017-09-10",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "163167805711616",
+          "dist": 13.9,
+          "heading": 274.0,
+          "bearing_to_poi": 213.0,
+          "aim_diff": 61.0,
+          "xz": [
+            -188.6,
+            60.8
+          ],
+          "date": "2016-03-27",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "b905dae0-c10c-418c-a1bc-875cd87c29f0",
+          "dist": 30.1,
+          "heading": 79,
+          "bearing_to_poi": 86.0,
+          "aim_diff": 7.0,
+          "xz": [
+            -226.2,
+            74.4
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/b9/05/da/e0/c10c-418c-a1bc-875cd87c29f0/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "172960598038772",
+          "dist": 25.1,
+          "heading": 286.0,
+          "bearing_to_poi": 241.0,
+          "aim_diff": 45.0,
+          "xz": [
+            -174.2,
+            60.4
+          ],
+          "date": "2016-03-27",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1916648861845188",
+          "dist": 26.7,
+          "heading": 252.0,
+          "bearing_to_poi": 212.0,
+          "aim_diff": 40.0,
+          "xz": [
+            -182.0,
+            49.9
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1862953943880053",
+          "dist": 32.8,
+          "heading": 253.0,
+          "bearing_to_poi": 232.0,
+          "aim_diff": 21.0,
+          "xz": [
+            -170.4,
+            52.2
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "602314400725685",
+          "dist": 34.3,
+          "heading": 249.0,
+          "bearing_to_poi": 233.0,
+          "aim_diff": 16.0,
+          "xz": [
+            -168.9,
+            51.7
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 142,
+      "n_panoramax": 6
+    },
+    {
+      "pid": "poi_osm_n4621313060",
+      "osm": "n/4621313060",
+      "name": "REWE City",
+      "category": "supermarket",
+      "pos": [
+        -239.79,
+        5.61,
+        -85.2
+      ],
+      "chunk": "c_-1_-1",
+      "osm_tags": {
+        "brand": "Rewe",
+        "name": "REWE City",
+        "opening_hours": "Mo-Sa 07:00-20:00; PH off",
+        "operator": "REWE Nick Buhmann oHG",
+        "shop": "supermarket",
+        "website": "https://www.rewe.de/marktseite/lindau/562089/rewe-markt-zeppelinstr-6/",
+        "wheelchair": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "777424376469224",
+          "dist": 26.2,
+          "heading": 344.0,
+          "bearing_to_poi": 338.0,
+          "aim_diff": 5.0,
+          "xz": [
+            -230.2,
+            -60.9
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "477507726865102",
+          "dist": 20.1,
+          "heading": 354.0,
+          "bearing_to_poi": 328.0,
+          "aim_diff": 26.0,
+          "xz": [
+            -229.2,
+            -68.2
+          ],
+          "date": "2020-02-11",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "477468463569067",
+          "dist": 15.5,
+          "heading": 2.0,
+          "bearing_to_poi": 319.0,
+          "aim_diff": 43.0,
+          "xz": [
+            -229.7,
+            -73.5
+          ],
+          "date": "2020-02-11",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1443076982700733",
+          "dist": 11.7,
+          "heading": 2.0,
+          "bearing_to_poi": 298.0,
+          "aim_diff": 64.0,
+          "xz": [
+            -229.5,
+            -79.7
+          ],
+          "date": "2020-02-11",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "995509961194347",
+          "dist": 23.7,
+          "heading": 3.0,
+          "bearing_to_poi": 333.0,
+          "aim_diff": 30.0,
+          "xz": [
+            -229.0,
+            -64.2
+          ],
+          "date": "2020-02-11",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "485349139397993",
+          "dist": 27.8,
+          "heading": 3.0,
+          "bearing_to_poi": 337.0,
+          "aim_diff": 25.0,
+          "xz": [
+            -229.2,
+            -59.6
+          ],
+          "date": "2020-02-11",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1444517849219261",
+          "dist": 36.4,
+          "heading": 248.0,
+          "bearing_to_poi": 255.0,
+          "aim_diff": 7.0,
+          "xz": [
+            -204.6,
+            -94.7
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "485082579368273",
+          "dist": 10.7,
+          "heading": 4.0,
+          "bearing_to_poi": 265.0,
+          "aim_diff": 99.0,
+          "xz": [
+            -229.1,
+            -86.1
+          ],
+          "date": "2020-02-11",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 52,
+      "n_panoramax": 0
+    },
+    {
+      "pid": "poi_osm_n1379340392",
+      "osm": "n/1379340392",
+      "name": "Osiander",
+      "category": "books",
+      "pos": [
+        -54.9,
+        5.75,
+        -16.92
+      ],
+      "chunk": "c_-1_-1",
+      "osm_tags": {
+        "brand": "Osiander",
+        "name": "Osiander",
+        "opening_hours": "Apr-Sep: Mo-Sa 09:30-19:00; Apr-Sep: Su 12:00-17:00; Jan-Mar,Oct,Nov: Mo-Sa 09:30-19:00; Dec: Mo-Sa 09:30-19:00; Dec: Su 12:00-17:00",
+        "shop": "books",
+        "wheelchair": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "fdbc5578-a6cf-4286-a154-d16fc2816b61",
+          "dist": 34.9,
+          "heading": 133,
+          "bearing_to_poi": 51.0,
+          "aim_diff": 82.0,
+          "xz": [
+            -81.9,
+            5.2
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/fd/bc/55/78/a6cf-4286-a154-d16fc2816b61/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "42692808-1a7f-444f-995d-89bd8dfe2014",
+          "dist": 59.6,
+          "heading": 93,
+          "bearing_to_poi": 135.0,
+          "aim_diff": 42.0,
+          "xz": [
+            -97.0,
+            -59.0
+          ],
+          "date": "2025-05-09",
+          "author": "rouelibre1",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/42/69/28/08/1a7f-444f-995d-89bd8dfe2014/thumb.jpg"
+        }
+      ],
+      "n_mapillary": 0,
+      "n_panoramax": 2
+    },
+    {
+      "pid": "poi_osm_n476091592",
+      "osm": "n/476091592",
+      "name": "Insel Apotheke",
+      "category": "pharmacy",
+      "pos": [
+        -170.15,
+        6.17,
+        40.01
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "amenity": "pharmacy",
+        "name": "Insel Apotheke",
+        "opening_hours": "Mo-Fr 08:30-18:00; Sa 08:30-12:30",
+        "phone": "+49 8382 4441",
+        "website": "https://insel-apotheke-lindau.de/",
+        "wheelchair": "limited"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "472675150700851",
+          "dist": 13.1,
+          "heading": 335.0,
+          "bearing_to_poi": 338.0,
+          "aim_diff": 3.0,
+          "xz": [
+            -165.2,
+            52.2
+          ],
+          "date": "2017-02-07",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "3381588801944829",
+          "dist": 14.4,
+          "heading": 303.0,
+          "bearing_to_poi": 301.0,
+          "aim_diff": 1.0,
+          "xz": [
+            -157.8,
+            47.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "364457911651665",
+          "dist": 14.3,
+          "heading": 322.0,
+          "bearing_to_poi": 320.0,
+          "aim_diff": 2.0,
+          "xz": [
+            -161.0,
+            51.0
+          ],
+          "date": "2016-03-27",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "208812157457006",
+          "dist": 8.6,
+          "heading": 359.0,
+          "bearing_to_poi": 333.0,
+          "aim_diff": 25.0,
+          "xz": [
+            -166.3,
+            47.7
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1883152161845338",
+          "dist": 13.8,
+          "heading": 2.0,
+          "bearing_to_poi": 341.0,
+          "aim_diff": 21.0,
+          "xz": [
+            -165.7,
+            53.0
+          ],
+          "date": "2017-02-07",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "518540742476416",
+          "dist": 15.2,
+          "heading": 284.0,
+          "bearing_to_poi": 301.0,
+          "aim_diff": 17.0,
+          "xz": [
+            -157.1,
+            47.7
+          ],
+          "date": "2016-03-27",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2864478597127896",
+          "dist": 8.1,
+          "heading": 13.0,
+          "bearing_to_poi": 330.0,
+          "aim_diff": 42.0,
+          "xz": [
+            -166.2,
+            47.1
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "191360532704975",
+          "dist": 18.4,
+          "heading": 153.0,
+          "bearing_to_poi": 143.0,
+          "aim_diff": 10.0,
+          "xz": [
+            -181.2,
+            25.3
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 147,
+      "n_panoramax": 6
+    },
+    {
+      "pid": "poi_osm_n11465562132",
+      "osm": "n/11465562132",
+      "name": "Schiesser Outlet Store",
+      "category": "clothes",
+      "pos": [
+        138.86,
+        4.32,
+        -127.95
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "brand": "Schiesser",
+        "name": "Schiesser Outlet Store",
+        "opening_hours": "Mo-Sa 10:00-18:00",
+        "shop": "clothes",
+        "website": "https://stores.schiesser.com/lindau"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "99aaedd6-cae8-4142-a0c9-11b59266e2ce",
+          "dist": 51.0,
+          "heading": 296,
+          "bearing_to_poi": 284.0,
+          "aim_diff": 12.0,
+          "xz": [
+            188.3,
+            -115.7
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/99/aa/ed/d6/cae8-4142-a0c9-11b59266e2ce/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "591900742180702",
+          "dist": 61.4,
+          "heading": 3.0,
+          "bearing_to_poi": 86.0,
+          "aim_diff": 84.0,
+          "xz": [
+            77.6,
+            -124.0
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "594273578392511",
+          "dist": 62.2,
+          "heading": 341.0,
+          "bearing_to_poi": 80.0,
+          "aim_diff": 99.0,
+          "xz": [
+            77.6,
+            -117.3
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1013799252777285",
+          "dist": 64.1,
+          "heading": 356.0,
+          "bearing_to_poi": 104.0,
+          "aim_diff": 108.0,
+          "xz": [
+            76.6,
+            -143.5
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "4105357052906713",
+          "dist": 56.9,
+          "heading": 282.0,
+          "bearing_to_poi": 72.0,
+          "aim_diff": 149.0,
+          "xz": [
+            84.8,
+            -110.0
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "379238933927821",
+          "dist": 62.1,
+          "heading": 290.0,
+          "bearing_to_poi": 75.0,
+          "aim_diff": 145.0,
+          "xz": [
+            79.0,
+            -111.6
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 5,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n12977387131",
+      "osm": "n/12977387131",
+      "name": "Tom Tailor",
+      "category": "clothes",
+      "pos": [
+        -31.7,
+        5.58,
+        -21.85
+      ],
+      "chunk": "c_-1_-1",
+      "osm_tags": {
+        "brand": "Tom Tailor",
+        "name": "Tom Tailor",
+        "opening_hours": "Mo-Fr 09:30-18:00; Sa 09:30-17:00; Su off",
+        "shop": "clothes"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "fdbc5578-a6cf-4286-a154-d16fc2816b61",
+          "dist": 57.0,
+          "heading": 133,
+          "bearing_to_poi": 62.0,
+          "aim_diff": 71.0,
+          "xz": [
+            -81.9,
+            5.2
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/fd/bc/55/78/a6cf-4286-a154-d16fc2816b61/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "391175076600563",
+          "dist": 66.0,
+          "heading": 69.0,
+          "bearing_to_poi": 338.0,
+          "aim_diff": 91.0,
+          "xz": [
+            -7.1,
+            39.4
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 1,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n11465334296",
+      "osm": "n/11465334296",
+      "name": "BONITA",
+      "category": "clothes",
+      "pos": [
+        61.49,
+        5.75,
+        -20.31
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "brand": "BONITA",
+        "name": "BONITA",
+        "opening_hours": "Tu-Sa 10:00-17:00",
+        "shop": "clothes",
+        "wheelchair": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "c9ff523e-5246-473c-b165-db7917756fc2",
+          "dist": 21.7,
+          "heading": 296,
+          "bearing_to_poi": 218.0,
+          "aim_diff": 78.0,
+          "xz": [
+            74.8,
+            -37.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/c9/ff/52/3e/5246-473c-b165-db7917756fc2/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "483615389424691",
+          "dist": 30.5,
+          "heading": 352.0,
+          "bearing_to_poi": 293.0,
+          "aim_diff": 59.0,
+          "xz": [
+            89.6,
+            -8.3
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "347400976716058",
+          "dist": 28.6,
+          "heading": 352.0,
+          "bearing_to_poi": 286.0,
+          "aim_diff": 66.0,
+          "xz": [
+            89.0,
+            -12.4
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2950083121898163",
+          "dist": 29.9,
+          "heading": 353.0,
+          "bearing_to_poi": 291.0,
+          "aim_diff": 62.0,
+          "xz": [
+            89.4,
+            -9.5
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "223025126289402",
+          "dist": 33.1,
+          "heading": 353.0,
+          "bearing_to_poi": 301.0,
+          "aim_diff": 52.0,
+          "xz": [
+            89.9,
+            -3.3
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "798618781057874",
+          "dist": 29.2,
+          "heading": 353.0,
+          "bearing_to_poi": 289.0,
+          "aim_diff": 65.0,
+          "xz": [
+            89.2,
+            -10.9
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "328968578572543",
+          "dist": 34.1,
+          "heading": 352.0,
+          "bearing_to_poi": 303.0,
+          "aim_diff": 49.0,
+          "xz": [
+            90.1,
+            -1.8
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "160050959279343",
+          "dist": 27.6,
+          "heading": 352.0,
+          "bearing_to_poi": 281.0,
+          "aim_diff": 71.0,
+          "xz": [
+            88.6,
+            -15.1
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 52,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n4838769046",
+      "osm": "n/4838769046",
+      "name": "Telekom Shop",
+      "category": "mobile_phone",
+      "pos": [
+        16.19,
+        5.29,
+        -33.34
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "brand": "Deutsche Telekom",
+        "name": "Telekom Shop",
+        "opening_hours": "Mo-Fr 10:00-18:00; Sa 10:00-13:00",
+        "shop": "mobile_phone",
+        "website": "https://shopseite.telekom.de/sued-ost/lindau/buerstergasse-2"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "c9ff523e-5246-473c-b165-db7917756fc2",
+          "dist": 58.8,
+          "heading": 296,
+          "bearing_to_poi": 266.0,
+          "aim_diff": 30.0,
+          "xz": [
+            74.8,
+            -37.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/c9/ff/52/3e/5246-473c-b165-db7917756fc2/thumb.jpg"
+        }
+      ],
+      "n_mapillary": 0,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n2601630624",
+      "osm": "n/2601630624",
+      "name": "TINTO Kaffeeröster",
+      "category": "coffee",
+      "pos": [
+        111.94,
+        5.78,
+        -92.2
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "description": "Main Shop entrance from Schulplatz In der Grub \"0\"",
+        "name": "TINTO Kaffeeröster",
+        "opening_hours": "Su, We-Fr 13:00-17:00; Sa 10:00-17:00",
+        "operator": "TINTO Kaffeeröster",
+        "shop": "coffee",
+        "website": "https://www.tinto-kaffeeroester.de"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "4105357052906713",
+          "dist": 32.4,
+          "heading": 282.0,
+          "bearing_to_poi": 123.0,
+          "aim_diff": 159.0,
+          "xz": [
+            84.8,
+            -110.0
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "591900742180702",
+          "dist": 46.8,
+          "heading": 3.0,
+          "bearing_to_poi": 133.0,
+          "aim_diff": 130.0,
+          "xz": [
+            77.6,
+            -124.0
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "594273578392511",
+          "dist": 42.5,
+          "heading": 341.0,
+          "bearing_to_poi": 126.0,
+          "aim_diff": 145.0,
+          "xz": [
+            77.6,
+            -117.3
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "379238933927821",
+          "dist": 38.2,
+          "heading": 290.0,
+          "bearing_to_poi": 120.0,
+          "aim_diff": 169.0,
+          "xz": [
+            79.0,
+            -111.6
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "c9ff523e-5246-473c-b165-db7917756fc2",
+          "dist": 66.1,
+          "heading": 296,
+          "bearing_to_poi": 34.0,
+          "aim_diff": 98.0,
+          "xz": [
+            74.8,
+            -37.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/c9/ff/52/3e/5246-473c-b165-db7917756fc2/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "1013799252777285",
+          "dist": 62.3,
+          "heading": 356.0,
+          "bearing_to_poi": 145.0,
+          "aim_diff": 150.0,
+          "xz": [
+            76.6,
+            -143.5
+          ],
+          "date": "2021-09-28",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 5,
+      "n_panoramax": 1
+    },
+    {
+      "pid": "poi_osm_n12977400257",
+      "osm": "n/12977400257",
+      "name": "Geschenke & Souvenirs",
+      "category": "gift",
+      "pos": [
+        -125.87,
+        6.02,
+        18.88
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "name": "Geschenke & Souvenirs",
+        "shop": "gift"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "2756962647949948",
+          "dist": 30.6,
+          "heading": 58.0,
+          "bearing_to_poi": 44.0,
+          "aim_diff": 14.0,
+          "xz": [
+            -147.2,
+            40.9
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "485217056055399",
+          "dist": 32.2,
+          "heading": 32.0,
+          "bearing_to_poi": 45.0,
+          "aim_diff": 13.0,
+          "xz": [
+            -148.6,
+            41.8
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "368190797905751",
+          "dist": 35.2,
+          "heading": 30.0,
+          "bearing_to_poi": 41.0,
+          "aim_diff": 11.0,
+          "xz": [
+            -149.1,
+            45.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "3919041198210059",
+          "dist": 37.8,
+          "heading": 48.0,
+          "bearing_to_poi": 53.0,
+          "aim_diff": 5.0,
+          "xz": [
+            -156.0,
+            41.8
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "130367382446986",
+          "dist": 33.1,
+          "heading": 66.0,
+          "bearing_to_poi": 44.0,
+          "aim_diff": 22.0,
+          "xz": [
+            -149.0,
+            42.6
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "484700686179489",
+          "dist": 29.0,
+          "heading": 82.0,
+          "bearing_to_poi": 39.0,
+          "aim_diff": 43.0,
+          "xz": [
+            -144.1,
+            41.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "1960889040725896",
+          "dist": 34.1,
+          "heading": 76.0,
+          "bearing_to_poi": 46.0,
+          "aim_diff": 30.0,
+          "xz": [
+            -150.6,
+            42.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "136824021699428",
+          "dist": 44.0,
+          "heading": 63.0,
+          "bearing_to_poi": 50.0,
+          "aim_diff": 13.0,
+          "xz": [
+            -159.3,
+            47.4
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 136,
+      "n_panoramax": 5
+    },
+    {
+      "pid": "poi_osm_n922433250",
+      "osm": "n/922433250",
+      "name": "Netto City",
+      "category": "supermarket",
+      "pos": [
+        144.39,
+        4.77,
+        -183.35
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "brand": "Netto City",
+        "name": "Netto City",
+        "opening_hours": "Mo-Sa 07:00-20:00",
+        "operator": "Netto Marken-Discount AG & Co. KG",
+        "shop": "supermarket",
+        "website": "https://www.netto-online.de/filialen/Lindau/Marktplatz-5/7891/",
+        "wheelchair": "yes"
+      },
+      "photo_candidates": [],
+      "n_mapillary": 0,
+      "n_panoramax": 0
+    },
+    {
+      "pid": "poi_osm_n5634184893",
+      "osm": "n/5634184893",
+      "name": "Radinsel Lindau",
+      "category": "bicycle",
+      "pos": [
+        -228.81,
+        5.92,
+        12.35
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "name": "Radinsel Lindau",
+        "opening_hours": "Mo-Su 10:00-18:00",
+        "shop": "bicycle"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "1307116896356438",
+          "dist": 43.9,
+          "heading": 167.0,
+          "bearing_to_poi": 196.0,
+          "aim_diff": 29.0,
+          "xz": [
+            -216.4,
+            -29.7
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "169018055134269",
+          "dist": 38.8,
+          "heading": 224.0,
+          "bearing_to_poi": 276.0,
+          "aim_diff": 52.0,
+          "xz": [
+            -190.3,
+            16.7
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "474935580467159",
+          "dist": 36.4,
+          "heading": 346.0,
+          "bearing_to_poi": 284.0,
+          "aim_diff": 62.0,
+          "xz": [
+            -193.5,
+            20.8
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "896188510945015",
+          "dist": 35.5,
+          "heading": 347.0,
+          "bearing_to_poi": 281.0,
+          "aim_diff": 67.0,
+          "xz": [
+            -193.9,
+            18.9
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "306902684414205",
+          "dist": 37.3,
+          "heading": 347.0,
+          "bearing_to_poi": 286.0,
+          "aim_diff": 61.0,
+          "xz": [
+            -193.0,
+            22.8
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "289805192634503",
+          "dist": 38.2,
+          "heading": 349.0,
+          "bearing_to_poi": 289.0,
+          "aim_diff": 60.0,
+          "xz": [
+            -192.6,
+            24.6
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "527932151566183",
+          "dist": 43.7,
+          "heading": 341.0,
+          "bearing_to_poi": 299.0,
+          "aim_diff": 42.0,
+          "xz": [
+            -190.6,
+            33.6
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2354148598049562",
+          "dist": 34.8,
+          "heading": 350.0,
+          "bearing_to_poi": 278.0,
+          "aim_diff": 72.0,
+          "xz": [
+            -194.3,
+            17.1
+          ],
+          "date": "2018-10-26",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 92,
+      "n_panoramax": 3
+    },
+    {
+      "pid": "poi_osm_n10227748885",
+      "osm": "n/10227748885",
+      "name": "Marktplatz Lindau",
+      "category": "marketplace",
+      "pos": [
+        208.53,
+        4.9,
+        -115.72
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "amenity": "marketplace",
+        "name": "Marktplatz Lindau",
+        "opening_hours": "24/7",
+        "wheelchair": "yes"
+      },
+      "photo_candidates": [
+        {
+          "source": "mapillary",
+          "id": "516394699526847",
+          "dist": 40.6,
+          "heading": -1,
+          "bearing_to_poi": 306.0,
+          "aim_diff": 53.0,
+          "xz": [
+            241.4,
+            -91.8
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "3039909f-976c-4213-ad40-b63e2896dbfb",
+          "dist": 42.6,
+          "heading": 296,
+          "bearing_to_poi": 346.0,
+          "aim_diff": 50.0,
+          "xz": [
+            218.6,
+            -74.3
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/30/39/90/9f/976c-4213-ad40-b63e2896dbfb/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "864167824132727",
+          "dist": 42.9,
+          "heading": -1,
+          "bearing_to_poi": 306.0,
+          "aim_diff": 53.0,
+          "xz": [
+            243.1,
+            -90.3
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "843081949749878",
+          "dist": 45.3,
+          "heading": -1,
+          "bearing_to_poi": 303.0,
+          "aim_diff": 56.0,
+          "xz": [
+            246.6,
+            -91.2
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "99aaedd6-cae8-4142-a0c9-11b59266e2ce",
+          "dist": 20.2,
+          "heading": 296,
+          "bearing_to_poi": 90.0,
+          "aim_diff": 154.0,
+          "xz": [
+            188.3,
+            -115.7
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/99/aa/ed/d6/cae8-4142-a0c9-11b59266e2ce/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "1053793601813335",
+          "dist": 54.0,
+          "heading": -1,
+          "bearing_to_poi": 311.0,
+          "aim_diff": 48.0,
+          "xz": [
+            249.2,
+            -80.2
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "panoramax",
+          "id": "94666157-b01d-4917-a48e-896ce9194366",
+          "dist": 63.5,
+          "heading": 342,
+          "bearing_to_poi": 6.0,
+          "aim_diff": 24.0,
+          "xz": [
+            202.0,
+            -52.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/94/66/61/57/b01d-4917-a48e-896ce9194366/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "1500943613585721",
+          "dist": 41.3,
+          "heading": -1,
+          "bearing_to_poi": 255.0,
+          "aim_diff": 104.0,
+          "xz": [
+            248.4,
+            -126.5
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 18,
+      "n_panoramax": 3
+    },
+    {
+      "pid": "poi_osm_n13026806593",
+      "osm": "n/13026806593",
+      "name": "Cavazzen Museum",
+      "category": "museum",
+      "pos": [
+        163.39,
+        6.43,
+        -101.79
+      ],
+      "chunk": "c_0_-1",
+      "osm_tags": {
+        "description": "Kulturgeschichtliches Museum",
+        "name": "Cavazzen Museum",
+        "opening_hours": "Tu-Su 11:00-17:00; Mo off",
+        "operator": "Stadt Lindau (B)",
+        "phone": "+49 8382 918810",
+        "tourism": "museum",
+        "website": "https://kultur.lindau.de/cavazzen-museum/",
+        "wheelchair": "limited"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "99aaedd6-cae8-4142-a0c9-11b59266e2ce",
+          "dist": 28.6,
+          "heading": 296,
+          "bearing_to_poi": 241.0,
+          "aim_diff": 55.0,
+          "xz": [
+            188.3,
+            -115.7
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/99/aa/ed/d6/cae8-4142-a0c9-11b59266e2ce/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "3039909f-976c-4213-ad40-b63e2896dbfb",
+          "dist": 61.7,
+          "heading": 296,
+          "bearing_to_poi": 296.0,
+          "aim_diff": 0.0,
+          "xz": [
+            218.6,
+            -74.3
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/30/39/90/9f/976c-4213-ad40-b63e2896dbfb/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "94666157-b01d-4917-a48e-896ce9194366",
+          "dist": 62.6,
+          "heading": 342,
+          "bearing_to_poi": 322.0,
+          "aim_diff": 20.0,
+          "xz": [
+            202.0,
+            -52.5
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/94/66/61/57/b01d-4917-a48e-896ce9194366/thumb.jpg"
+        },
+        {
+          "source": "panoramax",
+          "id": "08050cff-daeb-4dd1-9973-97c54879979e",
+          "dist": 68.6,
+          "heading": 245,
+          "bearing_to_poi": 359.0,
+          "aim_diff": 114.0,
+          "xz": [
+            164.3,
+            -33.2
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/08/05/0c/ff/daeb-4dd1-9973-97c54879979e/thumb.jpg"
+        }
+      ],
+      "n_mapillary": 0,
+      "n_panoramax": 4
+    },
+    {
+      "pid": "poi_osm_n184295043",
+      "osm": "n/184295043",
+      "name": "Neues Rathaus",
+      "category": "attraction",
+      "pos": [
+        -43.71,
+        4.86,
+        12.8
+      ],
+      "chunk": "c_-1_0",
+      "osm_tags": {
+        "name": "Neues Rathaus",
+        "tourism": "attraction"
+      },
+      "photo_candidates": [
+        {
+          "source": "panoramax",
+          "id": "fdbc5578-a6cf-4286-a154-d16fc2816b61",
+          "dist": 38.9,
+          "heading": 133,
+          "bearing_to_poi": 101.0,
+          "aim_diff": 32.0,
+          "xz": [
+            -81.9,
+            5.2
+          ],
+          "date": "2026-05-01",
+          "author": "Moosh",
+          "thumb": "https://panoramax.openstreetmap.fr/derivates/fd/bc/55/78/a6cf-4286-a154-d16fc2816b61/thumb.jpg"
+        },
+        {
+          "source": "mapillary",
+          "id": "190589452891375",
+          "dist": 56.8,
+          "heading": 312.0,
+          "bearing_to_poi": 314.0,
+          "aim_diff": 3.0,
+          "xz": [
+            -3.1,
+            52.5
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "165699538792222",
+          "dist": 54.0,
+          "heading": 297.0,
+          "bearing_to_poi": 315.0,
+          "aim_diff": 18.0,
+          "xz": [
+            -5.8,
+            51.3
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "2899701393641219",
+          "dist": 61.0,
+          "heading": 2.0,
+          "bearing_to_poi": 317.0,
+          "aim_diff": 46.0,
+          "xz": [
+            -1.7,
+            57.1
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "295807158825202",
+          "dist": 60.8,
+          "heading": 259.0,
+          "bearing_to_poi": 317.0,
+          "aim_diff": 57.0,
+          "xz": [
+            -1.9,
+            56.9
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "5640433122664612",
+          "dist": 68.2,
+          "heading": -1,
+          "bearing_to_poi": 324.0,
+          "aim_diff": 35.0,
+          "xz": [
+            -3.9,
+            68.1
+          ],
+          "date": "2011-10-02",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "391175076600563",
+          "dist": 45.2,
+          "heading": 69.0,
+          "bearing_to_poi": 306.0,
+          "aim_diff": 123.0,
+          "xz": [
+            -7.1,
+            39.4
+          ],
+          "date": "2024-01-01",
+          "author": null,
+          "thumb": null
+        },
+        {
+          "source": "mapillary",
+          "id": "3066005576972846",
+          "dist": 57.0,
+          "heading": 224.0,
+          "bearing_to_poi": 311.0,
+          "aim_diff": 87.0,
+          "xz": [
+            -0.8,
+            50.2
+          ],
+          "date": "2017-03-03",
+          "author": null,
+          "thumb": null
+        }
+      ],
+      "n_mapillary": 28,
+      "n_panoramax": 2
+    },
+    {
+      "pid": "poi_osm_w969599437",
+      "osm": "w/969599437",
+      "name": "Löwendenkmal",
+      "category": "memorial",
+      "pos": [
+        -33.86,
+        3.21,
+        336.48
+      ],
+      "chunk": "c_-1_1",
+      "osm_tags": {
+        "description": "Löwe, Hafen Lindau",
+        "name": "Löwendenkmal"
+      },
+      "photo_candidates": [],
+      "n_mapillary": 0,
+      "n_panoramax": 0
+    }
+  ],
+  "total_built_pois": 876,
+  "generated": "2026-12-30"
+}

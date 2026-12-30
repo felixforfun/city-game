@@ -169,6 +169,53 @@ def test_business_names_reject_osm_names_and_brands(tmp_path: Path) -> None:
     assert any("OSM name" in message and "KNOWN SQUARE" in message for message in rendered)
 
 
+def test_business_real_name_requires_demo_flag(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    city = repo / "cities" / "demo"
+    brands = repo / "tools" / "data" / "brands.txt"
+    brands.parent.mkdir(parents=True)
+    brands.write_text("# brand list\nAcme\n", encoding="utf-8")
+    osm = city / "cache" / "manual" / "osm" / "demo.osm"
+    osm.parent.mkdir(parents=True)
+    osm.write_text('<osm><node id="1"><tag k="name" v="Known Square"/></node></osm>', encoding="utf-8")
+    write_json(
+        city / "content" / "businesses.json",
+        {"businesses": [{"name": "Real Shop", "fictional": False}]},
+    )
+
+    errors = validate_business_names(city, repo_root=repo)
+    rendered = [error.format() for error in errors]
+    assert len(errors) == 1
+    assert "demo_real_branding" in rendered[0]
+
+
+def test_business_demo_real_branding_allows_real_names_and_warns(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    city = repo / "cities" / "demo"
+    brands = repo / "tools" / "data" / "brands.txt"
+    brands.parent.mkdir(parents=True)
+    brands.write_text("# brand list\nAcme\n", encoding="utf-8")
+    osm = city / "cache" / "manual" / "osm" / "demo.osm"
+    osm.parent.mkdir(parents=True)
+    osm.write_text('<osm><node id="1"><tag k="name" v="Known Square"/></node></osm>', encoding="utf-8")
+    write_json(
+        city / "content" / "businesses.json",
+        {
+            "demo_real_branding": True,
+            "businesses": [
+                {"name": "Acme", "fictional": False},
+                {"name": "Known Square", "fictional": False},
+                {"name": "Morning Crust", "fictional": True},
+            ],
+        },
+    )
+
+    with pytest.warns(RuntimeWarning, match="demo_real_branding"):
+        errors = validate_business_names(city, repo_root=repo)
+
+    assert errors == []
+
+
 def test_business_file_may_be_absent(tmp_path: Path) -> None:
     city = tmp_path / "city"
     (city / "content").mkdir(parents=True)

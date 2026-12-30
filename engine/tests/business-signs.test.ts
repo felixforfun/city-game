@@ -64,4 +64,40 @@ describe("business signs", () => {
     );
     expect(far).toEqual([]);
   });
+
+  it("accepts real-brand entries and colours only with the demo opt-in", () => {
+    const raw = {
+      demo_real_branding: true,
+      businesses: [
+        {
+          poi: "poi_linked",
+          name: "Real Brand",
+          category: "clothes",
+          sign_style: "fascia",
+          fictional: false,
+          sign_bg: "#cc1122",
+          sign_fg: "#ffffff",
+          sign_font: "sans",
+        },
+        { poi: "p2", name: "Bad Colour", category: "shop", fictional: false, sign_bg: "red" },
+        { poi: "p3", name: "No Flag", category: "shop" },
+      ],
+    };
+    const entries = parseBusinesses(raw);
+    expect(entries).toHaveLength(2);
+    expect(entries[0]!.fictional).toBe(false);
+    expect(entries[0]!.sign_bg).toBe("#cc1122");
+    expect(entries[0]!.sign_fg).toBe("#ffffff");
+    expect(entries[0]!.sign_font).toBe("sans");
+    expect(entries[0]!.sign_style).toBe("painted_board");
+    expect(entries[1]!.sign_bg).toBeUndefined();
+
+    const placed = placeBusinessSigns(entries.slice(0, 1), meta);
+    expect(placed).toHaveLength(1);
+    expect(placed[0]!.sign_bg).toBe("#cc1122");
+    expect(placed[0]!.sign_font).toBe("sans");
+
+    // Same real-brand payload without the opt-in is rejected (negative control).
+    expect(parseBusinesses({ businesses: [{ poi: "p1", name: "Real Brand", fictional: false }] })).toEqual([]);
+  });
 });

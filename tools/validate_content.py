@@ -353,6 +353,14 @@ def validate_business_names(
     if not named_businesses:
         return errors
 
+    demo_real = data.get("demo_real_branding") is True
+    if demo_real:
+        warnings.warn(
+            f"{city_dir}: demo_real_branding is enabled — real brand names/colours are DEMO ONLY "
+            "and must be replaced with fictional ones before public release",
+            RuntimeWarning,
+            stacklevel=2,
+        )
     brands = _brand_names(repo_root / "tools" / "data" / "brands.txt", errors)
     osm_files, has_pbf = _osm_xml_files(city_dir, city_config)
     if osm_files:
@@ -366,6 +374,17 @@ def validate_business_names(
         warnings.warn(f"{city_dir}: {reason}", RuntimeWarning, stacklevel=2)
 
     for index, business, name in named_businesses:
+        if business.get("fictional") is False:
+            if not demo_real:
+                errors.append(
+                    Error(
+                        path,
+                        f"businesses.{index}.fictional",
+                        "real business entry requires top-level demo_real_branding: true "
+                        "(demo only; replace before public release)",
+                    )
+                )
+            continue
         normalized = name.casefold()
         if normalized in brands:
             errors.append(
