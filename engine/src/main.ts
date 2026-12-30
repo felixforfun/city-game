@@ -404,7 +404,7 @@ void (async () => {
     const night = time === "night";
     const facadeCanvas = document.createElement("canvas");
     facadeCanvas.width = 8 * 128;
-    facadeCanvas.height = 3 * 128;
+    facadeCanvas.height = 6 * 128;
     paintFacadeAtlas(facadeCanvas.getContext("2d")!);
     const facadeAtlas = new THREE.CanvasTexture(facadeCanvas);
     facadeAtlas.flipY = false;

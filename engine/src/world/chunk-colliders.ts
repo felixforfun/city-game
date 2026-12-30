@@ -62,12 +62,31 @@ export async function chunkColliderData(
 
 /** Prop collider shapes (card A3.1: cylinder for lamps/trees, cuboid
  * for benches; approximations until A2.7 places real prop meshes). */
-const PROP_SHAPES: Record<string, { kind: "cylinder" | "cuboid"; a: number; b: number; h: number }> = {
+export const PROP_SHAPES: Record<string, { kind: "cylinder" | "cuboid"; a: number; b: number; h: number }> = {
   tree: { kind: "cylinder", a: 0.3, b: 0.3, h: 4.3 },
   lamp_street: { kind: "cylinder", a: 0.25, b: 0.25, h: 4.7 },
   bench: { kind: "cuboid", a: 0.9, b: 0.3, h: 0.52 },
   fountain: { kind: "cylinder", a: 1.45, b: 1.45, h: 0.6 },
   cafe_umbrella: { kind: "cylinder", a: 0.36, b: 0.36, h: 2.3 },
+  cafe_table: { kind: "cuboid", a: 0.38, b: 0.8, h: 0.82 },
+  cafe_chair: { kind: "cuboid", a: 0.22, b: 0.22, h: 0.86 },
+  planter: { kind: "cuboid", a: 0.45, b: 0.32, h: 0.75 },
+  sandwich_board: { kind: "cuboid", a: 0.3, b: 0.3, h: 0.96 },
+  display_rack: { kind: "cuboid", a: 0.6, b: 0.3, h: 1.7 },
+  waste_basket: { kind: "cylinder", a: 0.28, b: 0.28, h: 0.95 },
+  bollard: { kind: "cylinder", a: 0.12, b: 0.12, h: 0.95 },
+  vending_machine: { kind: "cuboid", a: 0.46, b: 0.41, h: 1.86 },
+  post_box: { kind: "cuboid", a: 0.29, b: 0.24, h: 1.4 },
+  bicycle_parking: { kind: "cuboid", a: 0.66, b: 0.2, h: 0.8 },
+  bicycle: { kind: "cuboid", a: 0.25, b: 0.85, h: 1.05 },
+  beer_table_set: { kind: "cuboid", a: 1.1, b: 0.72, h: 0.82 },
+  cafe_canopy_stall: { kind: "cuboid", a: 1.6, b: 1.2, h: 2.55 },
+  bar_stool: { kind: "cylinder", a: 0.2, b: 0.2, h: 0.86 },
+  traffic_sign: { kind: "cylinder", a: 0.09, b: 0.09, h: 2.5 },
+  directory_pylon: { kind: "cuboid", a: 0.45, b: 0.25, h: 2.65 },
+  terrace_barrier: { kind: "cuboid", a: 0.62, b: 0.2, h: 0.96 },
+  advertising_column: { kind: "cylinder", a: 0.78, b: 0.78, h: 3.65 },
+  newsstand_kiosk: { kind: "cuboid", a: 1.95, b: 2.17, h: 3.85 },
 };
 
 /** Wall/roof/road/sidewalk/plaza/bridge/pier meshes from a loaded chunk GLB

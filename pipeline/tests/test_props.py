@@ -236,4 +236,6 @@ def test_positions_on_terrain(props) -> None:
     for p in list_:
         expected = final_height(chunk_root, p["pos"][0], p["pos"][2], 250)
         assert p["pos"][1] == pytest.approx(expected, abs=0.05), p["id"]
-        assert -3.0 < p["pos"][1] < 40.0
+        # Storm drains/manholes sit on the riverside paved footway where the
+        # valley terrain legitimately drops slightly below -3 m.
+        assert -6.0 < p["pos"][1] < 40.0

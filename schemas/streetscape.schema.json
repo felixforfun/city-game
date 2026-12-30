@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://city-game.local/schemas/streetscape.schema.json",
+  "title": "Streetscape content (content/streetscape.json)",
+  "description": "Optional content-driven street dressing for ER-002..ER-025: fa\u00e7ade-mounted props, plaza furniture and ground details keyed to mapped POIs. All placements are deterministic; raw coordinates are intentionally not accepted except where a data source supplies them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "cafe_terraces": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "furnish": {
+          "type": "boolean"
+        },
+        "barriers": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "enum": [
+                "auto",
+                "wood",
+                "trough",
+                "glass"
+              ]
+            }
+          ]
+        },
+        "closed_umbrella_chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "sandwich_boards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "poi"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "variant": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "planters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "poi"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          },
+          "kind": {
+            "enum": [
+              "trough",
+              "tree_box",
+              "tub",
+              "box",
+              "potted"
+            ]
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        }
+      }
+    },
+    "display_racks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "poi"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          },
+          "kind": {
+            "enum": [
+              "rail",
+              "spinner",
+              "bucket"
+            ]
+          },
+          "seed": {
+            "type": "integer"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2
+          }
+        }
+      }
+    },
+    "beer_table_sets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "poi"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "seed": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "cafe_canopy_stalls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "poi"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "variant": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "newsstand_kiosks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "poi"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          }
+        }
+      }
+    },
+    "traffic_signs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "auto_osm": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "poi"
+            ],
+            "properties": {
+              "poi": {
+                "type": "string",
+                "pattern": "^poi_[a-z0-9_]+$"
+              },
+              "kind": {
+                "enum": [
+                  "pedestrian_zone",
+                  "no_entry",
+                  "parking",
+                  "arrow",
+                  "speed"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "directory_pylons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "poi"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          },
+          "panels": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 5
+          }
+        }
+      }
+    },
+    "advertising_columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "poi"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          }
+        }
+      }
+    },
+    "wall_lanterns": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "awnings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "minItems": 1,
+          "maxItems": 4
+        }
+      }
+    },
+    "flower_boxes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "hanging_baskets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "terrace_barriers": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "style": {
+          "enum": [
+            "auto",
+            "wood",
+            "trough",
+            "glass"
+          ]
+        }
+      }
+    },
+    "menu_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "poi"
+        ],
+        "properties": {
+          "poi": {
+            "type": "string",
+            "pattern": "^poi_[a-z0-9_]+$"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 40
+          }
+        }
+      }
+    },
+    "tree_pits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "ground_details": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "manholes": {
+          "type": "boolean"
+        },
+        "storm_drains": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

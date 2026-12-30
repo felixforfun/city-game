@@ -29,6 +29,13 @@ STYLE_INDEX = {
 _CACHE: dict[tuple[str, int], dict | None] = {}
 _WHITE = np.array([1.0, 1.0, 1.0, 1.0], dtype=np.float32)
 _FUNCTION_KEYS = ("amenity", "shop", "office", "tourism", "leisure", "craft")
+_SHOP_AMENITIES = {
+    "cafe", "restaurant", "pub", "bar", "biergarten", "fast_food",
+    "ice_cream", "bakery", "bank", "pharmacy", "marketplace",
+}
+# ER-009: fractional _style values select the glazed shopfront atlas rows
+# (3 wide display, 4 door+sidelight, 5 transom). Zero keeps the old front.
+_SHOPFRONT_FRACTIONS = (0.1, 0.2, 0.3)
 
 
 def _hash_unit(n: int) -> float:
@@ -116,9 +123,19 @@ def _pick_tint(identity: dict, bid: int) -> np.ndarray:
     return _hex_linear_rgba(chosen)
 
 
+def _is_shop(tags: dict) -> bool:
+    if tags.get("shop"):
+        return True
+    return tags.get("amenity") in _SHOP_AMENITIES
+
+
 def assign_identity(city, tags: dict, bid: int) -> tuple[float, np.ndarray]:
     """Return (style index, linear RGBA wall tint) for one building."""
     identity = load_identity(city)
     if not identity:
         return 0.0, _WHITE.copy()
-    return float(_pick_style(identity, tags, bid)), _pick_tint(identity, bid)
+    style = _pick_style(identity, tags, bid)
+    if _is_shop(tags):
+        frac = _SHOPFRONT_FRACTIONS[(bid % len(_SHOPFRONT_FRACTIONS))]
+        style = float(style) + frac
+    return float(style), _pick_tint(identity, bid)

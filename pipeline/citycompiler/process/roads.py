@@ -47,6 +47,7 @@ class Way:
     width: float
     sw: tuple[float, float]
     kind: str = "road"      # road | plaza | pier | quay | rail | platform
+    paving: str = "asphalt"  # ER-010 engine surface texture class
     profile: np.ndarray = field(default_factory=lambda: np.zeros(0))
     xy: list = field(default_factory=list)   # profile sample positions
     spacing: float = SPACING
@@ -86,12 +87,14 @@ def collect_ways(layers, built_up: Polygon) -> list[Way]:
             nodes=rec.get("nodes", []), cls=cls, surface=W.surface_class(tags),
             elev="tunnel" if tunnel else "bridge" if bridge else "ground",
             layer=_layer_int(tags), width=W.car_width(tags),
-            sw=W.sidewalk_widths(tags, built_up.intersects(LineString(rec["points"])))))
+            sw=W.sidewalk_widths(tags, built_up.intersects(LineString(rec["points"]))),
+            paving=W.paving_class(tags, "road", cls)))
     for rec in layers.plazas:  # pedestrian areas become plazas
         ways.append(Way(id=rec["id"], tags=rec["tags"], points=rec["points"],
                         nodes=rec.get("nodes", []), cls="plaza",
                         surface="paving_stones", elev="ground", layer=0,
-                        width=0.0, sw=(0.0, 0.0), kind="plaza"))
+                        width=0.0, sw=(0.0, 0.0), kind="plaza",
+                        paving=W.paving_class(rec["tags"], "plaza", "plaza")))
     for rec in layers.railways:
         tags = rec["tags"]
         rail = tags.get("railway", "")
@@ -99,12 +102,14 @@ def collect_ways(layers, built_up: Polygon) -> list[Way]:
             ways.append(Way(id=rec["id"], tags=tags, points=rec["points"],
                             nodes=rec.get("nodes", []), cls=rail,
                             surface="gravel", elev="ground", layer=0,
-                            width=4.0, sw=(0.0, 0.0), kind="rail"))
+                            width=4.0, sw=(0.0, 0.0), kind="rail",
+                            paving="gravel"))
         elif rail == "platform":
             ways.append(Way(id=rec["id"], tags=tags, points=rec["points"],
                             nodes=rec.get("nodes", []), cls="platform",
                             surface="paving_stones", elev="ground", layer=0,
-                            width=0.0, sw=(0.0, 0.0), kind="platform"))
+                            width=0.0, sw=(0.0, 0.0), kind="platform",
+                            paving="slabs"))
     for rec in layers.man_made:
         mm = rec["tags"].get("man_made", "")
         if mm in ("pier", "quay") and not rec.get("area"):
@@ -113,7 +118,7 @@ def collect_ways(layers, built_up: Polygon) -> list[Way]:
                             surface="paving_stones", elev="ground", layer=0,
                             width=float(rec["tags"].get("width", "").rstrip("m")
                                       or PIER_DEFAULT_WIDTH),
-                            sw=(0.0, 0.0), kind=mm))
+                            sw=(0.0, 0.0), kind=mm, paving="slabs"))
     return ways
 
 

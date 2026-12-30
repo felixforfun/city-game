@@ -149,12 +149,16 @@ class MeshSink:
         self.meta: list[dict] = []
 
     def add(self, key: str, kind: str, verts: np.ndarray, tris: np.ndarray,
-            ways: list[str], collider: bool = False) -> None:
+            ways: list[str], collider: bool = False,
+            surface: str | None = None) -> None:
         if len(verts) == 0 or len(tris) == 0:
             return
-        self.meta.append({"key": key, "kind": kind, "i0": len(verts),
-                          "tris": int(len(tris)), "ways": ways,
-                          "collider": collider})
+        meta = {"key": key, "kind": kind, "i0": len(verts),
+                "tris": int(len(tris)), "ways": ways,
+                "collider": collider}
+        if surface:
+            meta["surface"] = surface
+        self.meta.append(meta)
         self.verts.append(verts.astype(np.float32))
         self.tris.append(np.asarray(tris, dtype=np.uint32))
 
@@ -512,6 +516,18 @@ def _plaza_cover(polygons: dict):
     return unary_union(parts) if parts else None
 
 
+def _group_paving(members) -> str:
+    """Representative ER-010 paving class of a same-surface group."""
+    from .widths import paving_class
+    way = members[0]
+    cls = getattr(way, "cls", "")
+    kind = getattr(way, "kind", "road")
+    pave = getattr(way, "paving", None)
+    if pave:
+        return pave
+    return paving_class(getattr(way, "tags", {}) or {}, kind, cls)
+
+
 def write_meshes(out_dir: Path, frame, ways, polygons: dict, sampler,
                  water_polys: list[tuple], flatten: dict | None = None) -> dict:
     sink = MeshSink()
@@ -548,12 +564,20 @@ def write_meshes(out_dir: Path, frame, ways, polygons: dict, sampler,
         drape = (ground_drape if key[2] == "ground" and ground_drape is not None
                  else _group_drape(members, terrain_at))
         verts, tris = _surface_tris(road_poly, drape)
-        sink.add(f"road/{key[0]}/{key[1]}", "road", verts, tris, ids)
+        from .widths import sidewalk_paving
+        road_pave = ("gravel" if key[0] == "gravel" else
+                     "asphalt" if key[0] == "asphalt" else
+                     _group_paving(members))
+        sink.add(f"road/{key[0]}/{key[1]}", "road", verts, tris, ids,
+                 surface=road_pave)
         _marking_mesh(sink, key, members, drape, ids)
         walks = group.get("walks")
         if walks is not None and not walks.is_empty:
             wverts, wtris = _surface_tris(walks, drape)
-            sink.add(f"sidewalk/{key[0]}/{key[1]}", "sidewalk", wverts, wtris, ids)
+            base = _group_paving(members)
+            side_pave = sidewalk_paving(members[0].tags, base)
+            sink.add(f"sidewalk/{key[0]}/{key[1]}", "sidewalk", wverts, wtris,
+                     ids, surface=side_pave)
 
     for way in plazas:
         poly = Polygon(way.points)
@@ -564,7 +588,8 @@ def write_meshes(out_dir: Path, frame, ways, polygons: dict, sampler,
         if poly.is_empty:
             continue
         verts, tris = _surface_tris(poly, plaza_drape)
-        sink.add(f"plaza/{way.id}", "plaza", verts, tris, [way.id])
+        sink.add(f"plaza/{way.id}", "plaza", verts, tris, [way.id],
+                 surface=getattr(way, "paving", "fan_cobble"))
 
     for way in platforms:
         poly = Polygon(way.points) if way.points and way.points[0] == way.points[-1] \
@@ -572,7 +597,8 @@ def write_meshes(out_dir: Path, frame, ways, polygons: dict, sampler,
         if not poly.is_valid:
             poly = poly.buffer(0)
         verts, tris = _surface_tris(poly, terrain_at)
-        sink.add(f"platform/{way.id}", "platform", verts, tris, [way.id])
+        sink.add(f"platform/{way.id}", "platform", verts, tris, [way.id],
+                 surface="slabs")
 
     for way in piers:
         _pier_mesh(sink, way, water_polys)
@@ -989,7 +1015,8 @@ def _pier_mesh(sink, way, water_polys: list[tuple]) -> None:
     tris = tris.copy()
     flip = ny < 0
     tris[flip] = tris[flip][:, ::-1]
-    sink.add(f"pier/{way.id}", "pier", verts, tris, [way.id], collider=True)
+    sink.add(f"pier/{way.id}", "pier", verts, tris, [way.id], collider=True,
+             surface="slabs")
 
 
 def _rail_mesh(sink, way, terrain_at) -> None:

@@ -1,229 +1,62 @@
-/** A2.7-thin props: instanced simple meshes for OSM-mapped vegetation and
- * street furniture — trees (8 species variants when CC0 GLBs are present,
- * procedural fallback otherwise), a simple lamp and a bench. Types and
- * transforms come from each chunk's props.json (instances: type ->
- * [x, y, z, rotDeg, scale, variant?]); the same file feeds A3.1's prop
- * colliders. */
+/** A2.7/ER-002..ER-025 props: instanced street furniture and vegetation.
+ * Types and transforms come from each chunk's props.json (instances: type ->
+ * [x, y, z, rotDeg, scale, variant?, label?]); the same file feeds A3.1's
+ * prop colliders. Selected GLB models replace procedural geometries when
+ * available; failures keep the deterministic procedural fallback. */
 
 import * as THREE from "three";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 import type { CityPack } from "./city-pack";
 import { loadTreeGeometries, TREE_MODEL_URLS } from "./tree-models";
+import {
+  buildBenchGeometry,
+  buildFountainGeometry,
+  buildLampGeometry,
+  buildTreeGeometry,
+  buildUmbrellaGeometry,
+  buildWallGeometry,
+} from "./prop-builders-legacy";
+import {
+  MENU_CASE_HEIGHT,
+  MENU_CASE_MOUNT_Y,
+  MENU_CASE_WIDTH,
+} from "./street-prop-geometry";
+import { menuCaseTexture } from "./sign-paint";
+import { addStallLabel } from "./prop-label-mesh";
+import {
+  MODEL_BY_TYPE,
+  loadPropModelGeometry,
+  modelKeyFor,
+} from "./prop-model-catalog";
+import {
+  buildPropGeometries,
+  materialFor,
+  PROCEDURAL,
+  RENDERED_PROP_SET,
+  sandwichBoardTexture,
+  variantFor,
+} from "./prop-registry";
+
+export {
+  buildTreeGeometry,
+  buildLampGeometry,
+  buildBenchGeometry,
+  buildWallGeometry,
+  buildFountainGeometry,
+  buildUmbrellaGeometry,
+};
+export { UMBRELLA_VARIANTS, PLANTER_KINDS, BOLLARD_VARIANTS } from "./street-prop-geometry";
+export { RENDERED_PROP_TYPES, buildPropGeometries } from "./prop-registry";
 
 export const TREE_VARIANTS = TREE_MODEL_URLS.length;
 
-function colorGeometry(
-  geo: THREE.BufferGeometry,
-  color: number,
-): THREE.BufferGeometry {
-  const c = new THREE.Color(color);
-  const pos = geo.getAttribute("position");
-  const colors = new Float32Array(pos.count * 3);
-  for (let i = 0; i < pos.count; i++) {
-    colors[i * 3] = c.r;
-    colors[i * 3 + 1] = c.g;
-    colors[i * 3 + 2] = c.b;
-  }
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  return geo;
-}
-
-/** Procedural fallback tree: brown trunk + leafy crown, y=0 at ground. */
-export function buildTreeGeometry(): THREE.BufferGeometry {
-  const trunk = colorGeometry(
-    new THREE.CylinderGeometry(0.12, 0.18, 1.6, 6).translate(0, 0.8, 0),
-    0x5a4130,
-  );
-  const crown = colorGeometry(
-    new THREE.SphereGeometry(1.35, 8, 6)
-      .scale(1, 1.25, 1)
-      .translate(0, 2.6, 0),
-    0x3f6b34,
-  );
-  return mergeGeometries([trunk, crown])!;
-}
-
-export function buildLampGeometry(): THREE.BufferGeometry {
-  const pole = new THREE.CylinderGeometry(0.06, 0.08, 4.6, 6);
-  pole.translate(0, 2.3, 0);
-  const head = new THREE.BoxGeometry(0.5, 0.18, 0.24);
-  head.translate(0, 4.6, 0);
-  return mergeGeometries([pole, head])!;
-}
-
-export function buildBenchGeometry(): THREE.BufferGeometry {
-  const seat = new THREE.BoxGeometry(1.6, 0.08, 0.45);
-  seat.translate(0, 0.48, 0);
-  const legs = new THREE.BoxGeometry(1.4, 0.4, 0.36);
-  legs.translate(0, 0.2, 0);
-  return mergeGeometries([seat, legs])!;
-}
-
-/** Unit wall segment: x length 1 (scaled per instance), y height 1, 0.3 m
- * thick, with a whitewashed plaster face and a terracotta tile coping. */
-export function buildWallGeometry(): THREE.BufferGeometry {
-  const body = colorGeometry(
-    new THREE.BoxGeometry(1, 0.92, 0.3).translate(0, 0.46, 0),
-    0xe5dfd2,
-  );
-  const coping = colorGeometry(
-    new THREE.BoxGeometry(1, 0.08, 0.42).translate(0, 0.96, 0),
-    0xb25b38,
-  );
-  return mergeGeometries([body, coping])!;
-}
-
-/** Wall-backed stone fountain: rectangular stele with projecting cornice,
- * recessed relief panel with putti, oval basin on a pedestal, base step and
- * two flanking stone benches with scrolled ends. Local +Z is the front
- * (basin side); the wall sits behind at -Z. Modelled on regional
- * wall fountains (white plaster wall with orange tile coping behind). */
-export function buildFountainGeometry(): THREE.BufferGeometry {
-  const parts: THREE.BufferGeometry[] = [];
-  const stone = 0x9c968a;
-  const stoneLight = 0xb2aa9a;
-  const stoneDark = 0x827b6e;
-  const add = (geo: THREE.BufferGeometry, color: number) => {
-    parts.push(colorGeometry(geo, color));
-  };
-  const box = (w: number, h: number, d: number, x: number, y: number, z: number, color: number) => {
-    add(new THREE.BoxGeometry(w, h, d).translate(x, y, z), color);
-  };
-  // Base step slab spanning stele and benches.
-  box(3.3, 0.14, 1.6, 0, 0.07, -0.02, stoneDark);
-  // Deep rectangular stele whose back reaches the wall plane, plus cornice.
-  box(1.25, 1.9, 0.68, 0, 1.09, -0.44, stone);
-  box(1.5, 0.16, 0.86, 0, 2.12, -0.44, stoneLight);
-  box(1.32, 0.1, 0.78, 0, 2.25, -0.44, stone);
-  // Recessed relief panel on the front face (around y = 1.3..2.0).
-  box(0.96, 0.74, 0.04, 0, 1.65, -0.085, stoneDark);
-  // Two putti in the panel: heads, tilted torsos and reaching arms.
-  for (const side of [-1, 1]) {
-    const x = side * 0.19;
-    add(new THREE.SphereGeometry(0.075, 8, 6).translate(x, 1.83, -0.02), stoneLight);
-    const torso = new THREE.BoxGeometry(0.14, 0.3, 0.055).translate(0, 0, 0);
-    torso.rotateZ(-side * 0.32).translate(x, 1.63, -0.03);
-    add(torso, stoneLight);
-    const arm = new THREE.BoxGeometry(0.045, 0.22, 0.045).translate(0, 0, 0);
-    arm.rotateZ(side * 0.75).translate(side * 0.1, 1.7, -0.02);
-    add(arm, stoneLight);
-  }
-  // Shield at the bottom centre of the panel.
-  box(0.2, 0.24, 0.05, 0, 1.38, -0.04, stoneLight);
-  // Basin pedestal and rounded stone trough projecting forward.
-  box(0.84, 0.18, 0.52, 0, 0.23, 0.3, stoneDark);
-  add(
-    new THREE.CylinderGeometry(0.62, 0.5, 0.62, 16)
-      .scale(1, 1, 0.68)
-      .translate(0, 0.44, 0.32),
-    stone,
-  );
-  add(
-    new THREE.CylinderGeometry(0.67, 0.64, 0.1, 16)
-      .scale(1, 1, 0.7)
-      .translate(0, 0.75, 0.32),
-    stoneLight,
-  );
-  add(
-    new THREE.CylinderGeometry(0.55, 0.55, 0.035, 16)
-      .scale(1, 1, 0.62)
-      .translate(0, 0.805, 0.32),
-    0x4f7f9b,
-  );
-  // Flanking stone benches built against the wall, with scrolled ends.
-  for (const side of [-1, 1]) {
-    box(0.98, 0.14, 0.64, side * 1.12, 0.56, 0.04, stone);
-    box(0.9, 0.35, 0.5, side * 1.12, 0.315, 0.04, stoneDark);
-    box(0.98, 0.56, 0.12, side * 1.12, 0.91, -0.64, stone);
-    add(
-      new THREE.CylinderGeometry(0.23, 0.23, 0.18, 12)
-        .rotateX(Math.PI / 2)
-        .translate(side * 1.64, 0.66, 0.18),
-      stoneLight,
-    );
-    add(
-      new THREE.CylinderGeometry(0.1, 0.1, 0.05, 10)
-        .rotateX(Math.PI / 2)
-        .translate(side * 1.64, 0.66, 0.29),
-      stoneDark,
-    );
-  }
-  return mergeGeometries(parts)!;
-}
-
-/** Cafe patio parasol with pole, weighted base and canvas canopy. */
-export function buildUmbrellaGeometry(): THREE.BufferGeometry {
-  const base = colorGeometry(
-    new THREE.CylinderGeometry(0.32, 0.36, 0.12, 10).translate(0, 0.06, 0),
-    0x4b4a47,
-  );
-  const pole = colorGeometry(
-    new THREE.CylinderGeometry(0.035, 0.045, 2.35, 8).translate(0, 1.175, 0),
-    0x7a6952,
-  );
-  const canopy = colorGeometry(
-    new THREE.ConeGeometry(1.55, 0.55, 8, 1, true).translate(0, 2.35, 0),
-    0xe6ddc8,
-  );
-  const cap = colorGeometry(
-    new THREE.SphereGeometry(0.07, 6, 4).translate(0, 2.66, 0),
-    0x8a6a45,
-  );
-  return mergeGeometries([base, pole, canopy, cap])!;
-}
-
-const MATERIALS: Record<
-  string,
-  { color: number; roughness: number; vertexColors?: boolean }
-> = {
-  tree: { color: 0xffffff, roughness: 0.9, vertexColors: true },
-  lamp_street: { color: 0x3d4246, roughness: 0.6 },
-  bench: { color: 0x6b5638, roughness: 0.85 },
-  wall: { color: 0xffffff, roughness: 0.92, vertexColors: true },
-  fountain: { color: 0xffffff, roughness: 0.75, vertexColors: true },
-  cafe_umbrella: { color: 0xffffff, roughness: 0.8, vertexColors: true },
-};
-
-/** Which props.json types render (parked cars wait for a future card). */
-const RENDERED = new Set([
-  "tree", "lamp_street", "bench", "wall", "fountain", "cafe_umbrella",
-]);
-
 type Geoms = Record<string, THREE.BufferGeometry>;
-
-export function buildPropGeometries(): Geoms {
-  return {
-    tree: buildTreeGeometry(),
-    lamp_street: buildLampGeometry(),
-    bench: buildBenchGeometry(),
-    wall: buildWallGeometry(),
-    fountain: buildFountainGeometry(),
-    cafe_umbrella: buildUmbrellaGeometry(),
-  };
-}
-
-function treeVariantFor(row: number[]): number {
-  const explicit = row[5];
-  if (typeof explicit === "number" && Number.isFinite(explicit)) {
-    return ((Math.round(explicit) % TREE_VARIANTS) + TREE_VARIANTS) % TREE_VARIANTS;
-  }
-  // Legacy props files lack the species column: hash the position so a
-  // stand of trees still gets a natural mix of species.
-  const x = Math.round((row[0] ?? 0) * 10);
-  const z = Math.round((row[2] ?? 0) * 10);
-  let h = Math.imul(x ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(z, 0xc2b2ae35);
-  h ^= h >>> 13;
-  h = Math.imul(h, 0x27d4eb2f);
-  return ((h ^ (h >>> 15)) >>> 0) % TREE_VARIANTS;
-}
 
 export class PropsLayer {
   private readonly geoms: Geoms;
   private readonly treeModelsPromise: Promise<THREE.BufferGeometry[]>;
-  private readonly meshes = new Map<string, THREE.InstancedMesh[]>();
-  private readonly materials = new Map<string, THREE.MeshStandardMaterial>();
+  private readonly modelPromises = new Map<string, Promise<THREE.BufferGeometry | null>>();
+  private readonly meshes = new Map<string, THREE.Object3D[]>();
   private readonly lampChunks = new Map<
     string,
     { mesh: THREE.InstancedMesh; rows: number[][] }
@@ -241,14 +74,27 @@ export class PropsLayer {
     private readonly scene: THREE.Scene,
   ) {
     this.geoms = buildPropGeometries();
-    for (const [type, spec] of Object.entries(MATERIALS)) {
-      this.materials.set(type, new THREE.MeshStandardMaterial(spec));
+    this.treeModelsPromise = loadTreeGeometries().catch(() => []);
+  }
+
+  private modelGeometry(type: string, variant: number): Promise<THREE.BufferGeometry | null> {
+    const key = modelKeyFor(type, variant);
+    if (!key || !MODEL_BY_TYPE[type]) return Promise.resolve(null);
+    let pending = this.modelPromises.get(key);
+    if (!pending) {
+      pending = loadPropModelGeometry(key);
+      this.modelPromises.set(key, pending);
     }
-    // Kick off async CC0 tree loading once; the procedural geometry covers
-    // chunks rendered before the models resolve and any failed fetch.
-    this.treeModelsPromise = loadTreeGeometries(undefined, new GLTFLoader()).catch(
-      () => [],
-    );
+    return pending;
+  }
+
+  private buildGeometry(
+    type: string, variant: number, model: THREE.BufferGeometry | null,
+  ): THREE.BufferGeometry {
+    if (model) return model;
+    const builder = PROCEDURAL[type];
+    if (builder) return builder(variant);
+    return this.geoms[type] ?? new THREE.BoxGeometry(1, 1, 1);
   }
 
   /** Add instanced props for one chunk (idempotent). */
@@ -259,96 +105,224 @@ export class PropsLayer {
     if (!propsFile) return 0;
     const resp = await fetch(this.pack.file(propsFile));
     if (!resp.ok) return 0;
-    const data = (await resp.json()) as {
-      instances?: Record<string, number[][]>;
-    };
+    const data = (await resp.json()) as { instances?: Record<string, number[][]> };
     const instances = data.instances ?? {};
     const treeModels = await this.treeModelsPromise;
     const variantGeoms = treeModels.length
       ? treeModels
       : Array.from({ length: TREE_VARIANTS }, () => this.geoms.tree!);
-    const out: THREE.InstancedMesh[] = [];
+    const out: THREE.Object3D[] = [];
     const m = new THREE.Matrix4();
     const pos = new THREE.Vector3();
     const quat = new THREE.Quaternion();
     const scale = new THREE.Vector3();
     const up = new THREE.Vector3(0, 1, 0);
+
     for (const [type, rows] of Object.entries(instances)) {
-      if (!RENDERED.has(type)) continue;
-      const mat = this.materials.get(type)!;
+      if (!RENDERED_PROP_SET.has(type) || !Array.isArray(rows) || !rows.length) continue;
       if (type === "tree") {
-        const groups: number[][][] = Array.from({ length: TREE_VARIANTS }, () => []);
-        for (const row of rows) groups[treeVariantFor(row)]!.push(row);
-        groups.forEach((group, variant) => {
-          if (!group.length) return;
+        for (const [variant, group] of this.groupByVariant(type, rows)) {
           const geom = variantGeoms[variant] ?? variantGeoms[0]!;
-          const inst = new THREE.InstancedMesh(geom, mat, group.length);
-          inst.name = `props:tree:${variant}`;
-          inst.castShadow = true;
-          inst.receiveShadow = false;
-          group.forEach((row, i) => {
-            pos.set(row[0] ?? 0, row[1] ?? 0, row[2] ?? 0);
-            quat.setFromAxisAngle(up, ((row[3] ?? 0) * Math.PI) / 180);
-            scale.setScalar(row[4] ?? 1);
-            m.compose(pos, quat, scale);
-            inst.setMatrixAt(i, m);
-          });
-          inst.instanceMatrix.needsUpdate = true;
-          this.scene.add(inst);
-          out.push(inst);
-        });
+          this.addInstanced(out, geom, materialFor("tree", true), group, chunkId,
+            `props:tree:${variant}`, { cast: true, receive: false }, "tree", pos, quat, scale, up, m);
+        }
         continue;
       }
-      if (!this.geoms[type]) continue;
-      const isWall = type === "wall";
-      const inst = new THREE.InstancedMesh(this.geoms[type], mat, rows.length);
-      inst.name = `props:${type}`;
-      inst.castShadow = true;
-      inst.receiveShadow = isWall;
-      rows.forEach((row, i) => {
-        pos.set(row[0] ?? 0, row[1] ?? 0, row[2] ?? 0);
-        quat.setFromAxisAngle(up, ((row[3] ?? 0) * Math.PI) / 180);
-        if (isWall) {
-          // Wall rows carry segment length as scale and height as variant.
-          const length = row[4] ?? 1;
-          const height = typeof row[5] === "number" && row[5] > 0 ? row[5] : 2.4;
-          scale.set(length, height, 1);
-        } else {
-          scale.setScalar(row[4] ?? 1);
-        }
-        m.compose(pos, quat, scale);
-        inst.setMatrixAt(i, m);
-      });
-      inst.instanceMatrix.needsUpdate = true;
-      if (type === "lamp_street") {
-        // Knocked lamps change their per-instance matrix; avoid a stale
-        // frustum sphere and apply any transforms already reported.
-        inst.frustumCulled = false;
-        this.lampChunks.set(chunkId, { mesh: inst, rows });
-        this.applyLampOverrides(chunkId);
+      if (type === "wall") {
+        this.addWalls(out, rows, pos, quat, scale, up, m);
+        continue;
       }
-      this.scene.add(inst);
-      out.push(inst);
+      if (type === "sandwich_board"
+          && rows.some((r) => typeof (r as unknown[])[6] === "string")) {
+        for (const row of rows) {
+          await this.addLabeledBoard(out, row);
+        }
+        continue;
+      }
+      if (type === "menu_case"
+          && rows.some((r) => typeof (r as unknown[])[6] === "string")) {
+        for (const row of rows) this.addLabeledMenuCase(out, row);
+        continue;
+      }
+      const grouped = this.groupByVariant(type, rows);
+      for (const [variant, group] of grouped) {
+        const model = await this.modelGeometry(type, variant);
+        const geom = this.buildGeometry(type, variant, model);
+        const mat = materialFor(type, !!geom.getAttribute("color"));
+        const inst = this.addInstanced(
+          out, geom, mat, group, chunkId,
+          grouped.length > 1 ? `props:${type}:${variant}` : `props:${type}`,
+          {
+            cast: type !== "manhole_cover" && type !== "storm_drain",
+            receive: type === "wall" || type === "manhole_cover" || type === "storm_drain",
+          },
+          type, pos, quat, scale, up, m,
+        );
+        if (type === "lamp_street") {
+          inst.frustumCulled = false;
+          if (variant === 0) {
+            this.lampChunks.set(chunkId, { mesh: inst, rows: group.rows });
+            this.applyLampOverrides(chunkId);
+          }
+        }
+      }
+      if (type === "cafe_canopy_stall") {
+        for (const row of rows) addStallLabel(out, row, this.scene);
+      }
     }
     this.meshes.set(chunkId, out);
     return out.length;
   }
 
+  private groupByVariant(type: string, rows: number[][]): Array<[number, { rows: number[][]; count: number }]> {
+    const groups = new Map<number, number[][]>();
+    for (const row of rows) {
+      const v = variantFor(type, row);
+      const list = groups.get(v);
+      if (list) list.push(row);
+      else groups.set(v, [row]);
+    }
+    return [...groups.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([v, group]) => [v, { rows: group, count: group.length }]);
+  }
+
+  private addInstanced(
+    out: THREE.Object3D[],
+    geom: THREE.BufferGeometry,
+    mat: THREE.Material,
+    group: { rows: number[][]; count: number },
+    chunkId: string,
+    name: string,
+    shadow: { cast: boolean; receive: boolean },
+    type: string,
+    pos: THREE.Vector3,
+    quat: THREE.Quaternion,
+    scale: THREE.Vector3,
+    up: THREE.Vector3,
+    m: THREE.Matrix4,
+  ): THREE.InstancedMesh {
+    const inst = new THREE.InstancedMesh(geom, mat, group.count);
+    inst.name = name;
+    inst.castShadow = shadow.cast;
+    inst.receiveShadow = shadow.receive;
+    group.rows.forEach((row, i) => {
+      pos.set(row[0] ?? 0, row[1] ?? 0, row[2] ?? 0);
+      quat.setFromAxisAngle(up, ((row[3] ?? 0) * Math.PI) / 180);
+      if (type === "awning" || type === "flower_box") {
+        scale.set(row[4] ?? 1, 1, 1);
+      } else {
+        scale.setScalar(row[4] ?? 1);
+      }
+      m.compose(pos, quat, scale);
+      inst.setMatrixAt(i, m);
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    this.scene.add(inst);
+    out.push(inst);
+    return inst;
+  }
+
+  private addWalls(
+    out: THREE.Object3D[], rows: number[][],
+    pos: THREE.Vector3, quat: THREE.Quaternion, scale: THREE.Vector3,
+    up: THREE.Vector3, m: THREE.Matrix4,
+  ): void {
+    const mat = materialFor("wall", true);
+    const inst = new THREE.InstancedMesh(this.geoms.wall!, mat, rows.length);
+    inst.name = "props:wall";
+    inst.castShadow = true;
+    inst.receiveShadow = true;
+    rows.forEach((row, i) => {
+      pos.set(row[0] ?? 0, row[1] ?? 0, row[2] ?? 0);
+      quat.setFromAxisAngle(up, ((row[3] ?? 0) * Math.PI) / 180);
+      const length = row[4] ?? 1;
+      const height = typeof row[5] === "number" && row[5] > 0 ? row[5] : 2.4;
+      scale.set(length, height, 1);
+      m.compose(pos, quat, scale);
+      inst.setMatrixAt(i, m);
+    });
+    inst.instanceMatrix.needsUpdate = true;
+    this.scene.add(inst);
+    out.push(inst);
+  }
+
+  private async addLabeledBoard(out: THREE.Object3D[], row: number[]): Promise<void> {
+    const geom = this.buildGeometry("sandwich_board", 0, await this.modelGeometry("sandwich_board", 0));
+    const label = (row as unknown[])[6];
+    const tex = typeof label === "string" ? sandwichBoardTexture(label) : null;
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.85,
+      map: tex,
+      vertexColors: !tex && !!geom.getAttribute("color"),
+    });
+    const mesh = new THREE.Mesh(geom, mat);
+    mesh.name = "props:sandwich_board";
+    mesh.position.set(row[0] ?? 0, row[1] ?? 0, row[2] ?? 0);
+    mesh.rotation.y = ((row[3] ?? 0) * Math.PI) / 180;
+    mesh.scale.setScalar(row[4] ?? 1);
+    mesh.castShadow = true;
+    this.scene.add(mesh);
+    out.push(mesh);
+  }
+
+  private addLabeledMenuCase(out: THREE.Object3D[], row: number[]): void {
+    const group = new THREE.Group();
+    group.name = "props:menu_case";
+    group.position.set(row[0] ?? 0, row[1] ?? 0, row[2] ?? 0);
+    group.rotation.y = ((row[3] ?? 0) * Math.PI) / 180;
+    group.scale.setScalar(row[4] ?? 1);
+    const baseGeo = this.buildGeometry("menu_case", 0, null);
+    const base = new THREE.Mesh(baseGeo, materialFor("menu_case", !!baseGeo.getAttribute("color")));
+    base.name = "props:menu_case:frame";
+    base.castShadow = true;
+    group.add(base);
+    const label = (row as unknown[])[6];
+    const tex = typeof label === "string" ? menuCaseTexture(label) : null;
+    const paperGeo = new THREE.PlaneGeometry(MENU_CASE_WIDTH - 0.08, MENU_CASE_HEIGHT - 0.08);
+    const paperMat = new THREE.MeshStandardMaterial({
+      color: tex ? 0xffffff : 0xefe6d2,
+      map: tex,
+      roughness: 0.8,
+    });
+    const paper = new THREE.Mesh(paperGeo, paperMat);
+    paper.name = "props:menu_case:paper";
+    paper.position.set(0, MENU_CASE_MOUNT_Y, 0.105);
+    group.add(paper);
+    this.scene.add(group);
+    out.push(group);
+  }
+
   remove(chunkId: string): void {
+    const disposeObject = (node: THREE.Object3D): void => {
+      const inst = node as THREE.InstancedMesh;
+      if (inst.isInstancedMesh) {
+        inst.dispose();
+        (inst.material as THREE.Material).dispose?.();
+        return;
+      }
+      const m = node as THREE.Mesh;
+      if (m.isMesh) {
+        m.geometry?.dispose?.();
+        const mat = m.material as THREE.MeshStandardMaterial | undefined;
+        if (mat?.map) mat.map.dispose();
+        mat?.dispose?.();
+      }
+      for (const child of node.children) disposeObject(child);
+    };
     for (const mesh of this.meshes.get(chunkId) ?? []) {
       this.scene.remove(mesh);
-      mesh.dispose();
+      disposeObject(mesh);
     }
     this.meshes.delete(chunkId);
     this.lampChunks.delete(chunkId);
     this.lampOverrides.delete(chunkId);
   }
 
-  /** Update one lamp instance to a knocked/tilted pose. The position is the
-   * geometric ground origin so scale and yaw compose like the original row. */
+  /** Update one lamp instance to a knocked/tilted pose. */
   updateLamp(
-    chunkId: string,
-    index: number,
+    chunkId: string, index: number,
     pos: { x: number; y: number; z: number },
     quat: { x: number; y: number; z: number; w: number },
   ): void {

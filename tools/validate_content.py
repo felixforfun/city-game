@@ -87,6 +87,24 @@ def validate_identity(
     return _validate_with_schema(path, data, schema, "$")
 
 
+def validate_streetscape(
+    city_dir: Path, *, schema_root: Path = SCHEMAS
+) -> list[Error]:
+    """Validate optional content/streetscape.json against its schema."""
+    path = city_dir / "content" / "streetscape.json"
+    if not path.is_file():
+        return []
+    data = _read_json(path)
+    if data is None:
+        return [Error(path, "$", "invalid JSON")]
+    schema_path = schema_root / "streetscape.schema.json"
+    try:
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        return [Error(schema_path, "$", f"cannot read streetscape schema: {exc}")]
+    return _validate_with_schema(path, data, schema, "$")
+
+
 def validate_content(
     city_dir: Path,
     city_config: Any = None,
@@ -103,6 +121,7 @@ def validate_content(
     errors.extend(validate_archetype_params(city_dir, schema_root=schema_root))
     errors.extend(validate_step_params(city_dir))
     errors.extend(validate_identity(city_dir, schema_root=schema_root))
+    errors.extend(validate_streetscape(city_dir, schema_root=schema_root))
     return errors
 
 

@@ -30,7 +30,15 @@ export const FACADE_STYLES: FacadeStyle[] = [
   { id: "glass_office",      floorHeight: 3.6, bayWidth: 3.0, windowW: 0.82, windowH: 0.78, shopfront: true,  shutters: false, frame: "#23282c", tint: "#c8d4dc" },
 ];
 
-/** Atlas variant rows: window / shopfront / door. */
-export const FACADE_VARIANTS = ["window", "shopfront", "door"] as const;
+/** Atlas variant rows: window / shopfront / door / ER-009 shopfront
+ * display variants (wide display, door+sidelight, transom). */
+export const FACADE_VARIANTS = [
+  "window", "shopfront", "door",
+  "shop_wide", "shop_door_sidelight", "shop_transom",
+] as const;
 export const FACADE_VARIANT_ROW: Record<(typeof FACADE_VARIANTS)[number], number> =
-  { window: 0, shopfront: 1, door: 2 };
+  { window: 0, shopfront: 1, door: 2, shop_wide: 3, shop_door_sidelight: 4, shop_transom: 5 };
+export const FACADE_VARIANT_ROWS = FACADE_VARIANTS.length;
+/** Fractional _style encoding (style + 0.1/0.2/0.3) for shop POIs. */
+export const SHOPFRONT_STYLE_FRACTIONS = [0.1, 0.2, 0.3] as const;
+export const SHOPFRONT_VARIANT_ROW: Record<number, number> = { 0: 1, 1: 3, 2: 4, 3: 5 };

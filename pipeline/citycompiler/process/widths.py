@@ -26,6 +26,54 @@ def road_class(tags: dict[str, str]) -> str:
     return tags.get("highway", "")
 
 
+PAVING_CLASSES = ("asphalt", "fan_cobble", "small_setts", "slabs", "gravel")
+
+
+def paving_class(tags: dict[str, str], kind: str = "road",
+                 cls: str = "") -> str:
+    """ER-010 paving texture class from OSM surface/highway tags.
+
+    Pedestrian squares/lanes with no explicit surface default to fan cobble,
+    footways to slabs, carriageways to asphalt; explicit tags win.
+    """
+    surface = (tags.get("surface") or "").lower()
+    if surface in ("cobblestone", "cobblestone:flattened", "unhewn_cobblestone"):
+        return "fan_cobble"
+    if surface == "sett":
+        return "small_setts"
+    if surface == "paving_stones":
+        return "slabs"
+    if surface in ("asphalt", "concrete", "concrete:lanes"):
+        return "asphalt"
+    if surface in ("gravel", "fine_gravel", "pebblestone", "dirt", "ground",
+                   "grass", "sand", "wood", "compacted"):
+        return "gravel"
+    hw = tags.get("highway", "")
+    if kind == "plaza":
+        return "fan_cobble"
+    if cls in ("pedestrian", "pedestrian_zone", "living_street") or hw in (
+            "pedestrian", "pedestrian_zone", "living_street"):
+        return "fan_cobble"
+    if cls in ("footway", "path", "steps", "cycleway", "track") or hw in (
+            "footway", "path", "steps", "cycleway", "track"):
+        return "slabs" if cls in ("footway", "path") else "small_setts"
+    if kind in ("platform", "pier", "quay"):
+        return "slabs"
+    return "asphalt"
+
+
+def sidewalk_paving(tags: dict[str, str], base: str) -> str:
+    """Sidewalk band paving: explicit surface:sidewalk, else paved class."""
+    side = (tags.get("surface:sidewalk") or "").lower()
+    if side:
+        mapped = paving_class({"surface": side})
+        if mapped != "asphalt" or side == "asphalt":
+            return mapped
+    if base in ("fan_cobble", "small_setts", "slabs"):
+        return base
+    return "slabs"
+
+
 def surface_class(tags: dict[str, str]) -> str:
     """One of the playbook surface classes (or a bridge/deck special)."""
     surface = (tags.get("surface") or "").lower()

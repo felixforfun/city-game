@@ -116,8 +116,10 @@ class _Glb:
                     attrs[key] = self.acc(si, 5126, "SCALAR", len(verts))
             ii = self.add(tris, 34963)
             attrs_idx = self.acc(ii, 5125, "SCALAR", len(tris) * 3)
+            extras = {"surface": p["surface"]} if p.get("surface") else None
             mesh.primitives.append(Primitive(attributes=Attributes(**attrs),
-                                             indices=attrs_idx, mode=4))
+                                             indices=attrs_idx, mode=4,
+                                             extras=extras))
         self.gltf.meshes.append(mesh)
         self.gltf.nodes.append(Node(mesh=len(self.gltf.meshes) - 1))
         self.gltf.scenes[0].nodes.append(len(self.gltf.nodes) - 1)
@@ -175,6 +177,8 @@ def _roads_by_chunk(npz, index: list[dict], chunk_of) -> dict:
             cells.setdefault(chunk_of(x, z), []).append(rows[k])
         for chunk, tri_rows in cells.items():
             part = _remap(verts, np.asarray(tri_rows, np.int64))
+            if m.get("surface"):
+                part["surface"] = m["surface"]
             out.setdefault((chunk, name), []).append(part)
     return out
 
@@ -341,6 +345,10 @@ def run_chunks(city, area, work_dir: Path) -> dict:
             v = p["variant"]
             row.append(int(v) if isinstance(v, int) and not isinstance(v, bool)
                        else round(float(v), 2))
+        if isinstance(p.get("label"), str) and p["label"]:
+            if len(row) < 6:
+                row.append(0)              # placeholder variant before label
+            row.append(p["label"])
         inst.append(row)
 
     # ---- per-chunk GLBs --------------------------------------------------------

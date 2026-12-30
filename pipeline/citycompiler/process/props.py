@@ -37,6 +37,14 @@ from shapely.ops import unary_union
 
 from .buildings_osm import final_height
 from .widths import car_width, road_class, sidewalk_widths
+from .street_context import build_street_env
+from .street_dressing import apply_street_dressing
+from .street_terrace import add_bicycles_for_rack, add_terrace_furniture
+from .streetscape_content import (
+    closed_umbrella_chance,
+    load_streetscape,
+    terrace_furnish,
+)
 from ..util.rng import seeded
 
 TREE_ROW_STEP = 8.0
@@ -283,13 +291,20 @@ def run_props(city, area, work_dir: Path) -> dict:
                              for b in json.loads(bodies_path.read_text())])
     blocked = unary_union([g for g in (built, carriageway, water)
                            if not g.is_empty])
+    env = build_street_env(frame, work_dir, chunk_root, layers, built,
+                           carriageway, water, city.dir)
+    st = load_streetscape(city)
+    closed_umbrella = closed_umbrella_chance(st)
+    furnish_terrace = terrace_furnish(st)
 
     props: list[dict] = []
     skipped = {"footprint": 0, "carriageway": 0, "water": 0}
+    terrace_spots: dict[str, list[tuple[float, float]]] = {}
 
     def add(catalog: str, x: float, z: float, pid: str, tags=None,
             rot: float | None = None, validate: bool = True,
-            scale: float | None = None, variant=None) -> bool:
+            scale: float | None = None, variant=None, y_offset: float = 0.0,
+            label: str | None = None) -> bool:
         x, z = round(x, 2), round(z, 2)      # stored pos must match stored y
         p = Point(x, z)
         if validate:
@@ -305,13 +320,15 @@ def run_props(city, area, work_dir: Path) -> dict:
         entry = {
             "id": pid, "catalog": catalog,
             "pos": [x, round(final_height(
-                chunk_root, x, z, chunk_size), 2), z],
+                chunk_root, x, z, chunk_size) + y_offset, 2), z],
             "rot": round(rot if rot is not None else seeded(0, pid)() * 2 * math.pi, 3),
             "chunk": frame.chunk_of(x, z),
             **({"tags": tags} if tags else {}),
         }
         if scale is not None:
             entry["scale"] = round(float(scale), 3)
+        if label is not None:
+            entry["label"] = label
         if catalog == "tree":
             entry["variant"] = tree_variant(tags or {}, pid)
         elif variant is not None:
@@ -366,7 +383,13 @@ def run_props(city, area, work_dir: Path) -> dict:
         amen = rec["tags"].get("amenity", "")
         if amen in FURNITURE and len(rec["points"]) == 1:
             x, z = rec["points"][0][:2]
-            add(FURNITURE[amen], x, z, f"pr_{rec['id']}")
+            rack_rot = None
+            if amen == "bicycle_parking":
+                rack_rot = seeded(0, f"rack_rot_{rec['id']}")() * 2 * math.pi
+            ok = add(FURNITURE[amen], x, z, f"pr_{rec['id']}", rot=rack_rot)
+            if ok and amen == "bicycle_parking":
+                add_bicycles_for_rack(add, f"pr_{rec['id']}", x, z,
+                                      rack_rot or 0.0)
         if rec["tags"].get("highway") == "bus_stop" and len(rec["points"]) == 1:
             x, z = rec["points"][0][:2]
             add("bus_stop", x, z, f"pr_{rec['id']}")
@@ -430,18 +453,53 @@ def run_props(city, area, work_dir: Path) -> dict:
         rng = seeded(0, f"seating_{rec['id']}")
         want = 2 + int(rng() * 3)
         placed = 0
+
+        def emit_umbrella(x: float, z: float, k: int, rot: float) -> bool:
+            ckey = f"umbrella_variant_{rec['id']}_{k}"
+            colour = int(seeded(0, ckey)() * 4) % 4
+            closed = (closed_umbrella > 0.0 and
+                      seeded(0, ckey + "_closed")() < closed_umbrella)
+            variant = colour + (4 if closed else 0)
+            if not add("cafe_umbrella", x, z,
+                       f"pr_umbrella_{rec['id']}_{k}",
+                       validate=True, rot=rot, variant=variant):
+                return False
+            if furnish_terrace:
+                add_terrace_furniture(add, rec["id"], x, z, k)
+            terrace_spots.setdefault(rec["id"], []).append(
+                (round(x, 2), round(z, 2)))
+            return True
+
         for k in range(want):
             for attempt in range(12):
                 ang = rng() * 2 * math.pi
                 rad = 2.2 + rng() * 3.0
                 x, z = cx + math.cos(ang) * rad, cz + math.sin(ang) * rad
-                if add("cafe_umbrella", x, z,
-                       f"pr_umbrella_{rec['id']}_{k}",
-                       validate=True, rot=rng() * 2 * math.pi):
+                if emit_umbrella(x, z, k, rng() * 2 * math.pi):
                     placed += 1
                     break
             if placed >= want:
                 break
+        if placed < want:
+            # OSM POIs often sit inside a large building footprint; fall back
+            # to valid pavement spots along the linked facade.
+            from .facade_geometry import linked_building
+            from .street_props import candidate_spots
+
+            poi_key = f"poi_osm_{str(rec['id']).replace('/', '')}"
+            poi = env.pois.get(poi_key) or {
+                "id": rec["id"], "x": cx, "z": cz, "tags": tags}
+            building = linked_building(env.buildings, poi_key, cx, cz)
+            for x, z, yaw in candidate_spots(
+                    env, poi, building, 2.5, 6.0, margin=0.75):
+                if placed >= want:
+                    break
+                existing = terrace_spots.get(rec["id"], [])
+                if any(math.hypot(x - px, z - pz) < 1.6
+                       for px, pz in existing):
+                    continue
+                if emit_umbrella(x, z, placed, yaw):
+                    placed += 1
 
     # 6: street lamps ----------------------------------------------------------
     mapped_lamps = unary_union([Point(rec["points"][0][:2]).buffer(LAMP_CLEAR)
@@ -481,7 +539,9 @@ def run_props(city, area, work_dir: Path) -> dict:
             pid = f"pr_lamp_{rec['id']}_{k}"
             if mapped_lamps is not None and mapped_lamps.covers(Point(x, z)):
                 continue
-            add("lamp_street", x, z, pid)
+            lamp_variant = 1 if seeded(
+                0, f"lamp_variant_{pid}")() < 0.4 else 0
+            add("lamp_street", x, z, pid, variant=lamp_variant)
 
     # 7: bollards at pedestrian-zone entrances --------------------------------
     for rec in layers.plazas:
@@ -570,6 +630,7 @@ def run_props(city, area, work_dir: Path) -> dict:
                     k += 1
                 x += CAR_L
             z += CAR_W
+    apply_street_dressing(env, st, props, add, terrace_spots)
     qa = {"props": len(props),
           "counts": {c: sum(1 for p in props if p["catalog"] == c)
                      for c in sorted({p["catalog"] for p in props})},

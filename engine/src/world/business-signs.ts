@@ -1,40 +1,42 @@
 /** Shop signs painted onto building facades from content/businesses.json and
- * chunk metadata. All names, colours and styles are content-driven; nothing
- * here knows city names or real brands. Real-brand entries are accepted only
- * when the content explicitly opts into demo_real_branding (demo use only;
- * must be replaced before public release). */
+ * chunk metadata. ER-003 fascia, ER-012 hanging bracket and ER-025 menu-case
+ * styles share the same colour/wordmark pipeline; unknown styles fall back
+ * to painted_board. Real-brand entries require explicit demo opt-in. */
 
 import * as THREE from "three";
 
+import { menuCaseTexture, signBoardTexture } from "./sign-paint";
+import {
+  HANGING_CLEARANCE_MIN,
+  HANGING_PROJECTION_MAX,
+  HANGING_PROJECTION_MIN,
+  SIGN_STYLES,
+  clampFasciaWidth,
+  clampMenuCaseMountY,
+  isSignStyle,
+  type SignStyle,
+} from "./sign-styles";
 
 export interface BusinessEntry {
   poi: string;
   name: string;
   category: string;
-  sign_style?: string;
+  sign_style?: SignStyle;
   fictional: boolean;
   sign_bg?: string;
   sign_fg?: string;
+  sign_accent?: string;
   sign_font?: "serif" | "sans";
 }
 
-interface MetaWall {
-  mid?: number[];
-  dir?: number[];
-  length?: number;
-}
-
+interface MetaWall { mid?: number[]; dir?: number[]; length?: number; }
 interface MetaBuilding {
   id?: string;
   poi?: string;
   centroid?: number[];
   walls?: MetaWall[];
 }
-
-interface MetaPoi {
-  id?: string;
-  pos?: number[];
-}
+interface MetaPoi { id?: string; pos?: number[]; }
 
 export interface SignMeta {
   buildings?: MetaBuilding[];
@@ -45,27 +47,38 @@ export interface SignPlacement {
   id: string;
   name: string;
   category: string;
-  style: string;
+  style: SignStyle;
+  /** Sign centre in world XZ (hanging boards offset from the wall). */
   x: number;
   z: number;
-  /** Yaw so local +Z faces out of the wall and local +X runs along it. */
+  /** Wall anchor at the facade plane. */
+  anchorX: number;
+  anchorZ: number;
+  /** Yaw so local +Z is the board outward normal. Wall boards face out of
+   * the wall; hanging boards face along the wall tangent. */
   yaw: number;
+  wallYaw: number;
   width: number;
   height: number;
+  /** Centre height above ground. */
+  mountY: number;
+  wallOffset: number;
+  doubleSided: boolean;
+  projection?: number;
+  clearance?: number;
   sign_bg?: string;
   sign_fg?: string;
+  sign_accent?: string;
   sign_font?: "serif" | "sans";
 }
 
-const STYLE_IDS = new Set(["painted_board", "hanging_shingle", "lit_box"]);
 const HEX_RE = /^#[0-9a-fA-F]{6}$/;
 
 function colour(value: unknown): string | undefined {
   return typeof value === "string" && HEX_RE.test(value) ? value : undefined;
 }
 
-/** Parse businesses.json. Fictional entries are always accepted; entries with
- * fictional=false need the top-level demo_real_branding opt-in. */
+/** Parse businesses.json. Unknown sign styles fall back to painted_board. */
 export function parseBusinesses(raw: unknown): BusinessEntry[] {
   const root = raw as { businesses?: unknown; demo_real_branding?: unknown } | null;
   const demoReal = root?.demo_real_branding === true;
@@ -79,9 +92,7 @@ export function parseBusinesses(raw: unknown): BusinessEntry[] {
     if (b.name.trim().length < 2) continue;
     if (typeof b.fictional !== "boolean") continue;
     if (b.fictional !== true && !(b.fictional === false && demoReal)) continue;
-    const style = typeof b.sign_style === "string" && STYLE_IDS.has(b.sign_style)
-      ? b.sign_style
-      : "painted_board";
+    const style: SignStyle = isSignStyle(b.sign_style) ? b.sign_style : "painted_board";
     const font = b.sign_font === "serif" || b.sign_font === "sans" ? b.sign_font : undefined;
     out.push({
       poi: b.poi,
@@ -91,6 +102,7 @@ export function parseBusinesses(raw: unknown): BusinessEntry[] {
       fictional: b.fictional,
       sign_bg: colour(b.sign_bg),
       sign_fg: colour(b.sign_fg),
+      sign_accent: colour(b.sign_accent),
       sign_font: font,
     });
   }
@@ -105,10 +117,15 @@ function wallNormal(b: MetaBuilding, mid: [number, number], tx: number, tz: numb
   return dot >= 0 ? n1 : [-n1[0], -n1[1]];
 }
 
+interface WallHit {
+  x: number; z: number; yaw: number; length: number;
+  nx: number; nz: number;
+}
+
 function nearestWallPoint(
   b: MetaBuilding, x: number, z: number, width: number,
-): { x: number; z: number; yaw: number; length: number } | null {
-  let best: { d: number; out: { x: number; z: number; yaw: number; length: number } } | null = null;
+): WallHit | null {
+  let best: { d: number; out: WallHit } | null = null;
   for (const w of b.walls ?? []) {
     const mid = w.mid;
     const dir = w.dir;
@@ -120,10 +137,8 @@ function nearestWallPoint(
     const tx = Number(dir[0]) / len;
     const tz = Number(dir[1]) / len;
     if (!Number.isFinite(tx) || !Number.isFinite(tz)) continue;
-    const along = Math.max(
-      -(len - width) / 2,
-      Math.min((len - width) / 2, (x - mx) * tx + (z - mz) * tz),
-    );
+    const half = Math.max(0, (len - width) / 2);
+    const along = Math.max(-half, Math.min(half, (x - mx) * tx + (z - mz) * tz));
     const px = mx + tx * along;
     const pz = mz + tz * along;
     const d = Math.hypot(x - px, z - pz);
@@ -131,16 +146,20 @@ function nearestWallPoint(
       const [nx, nz] = wallNormal(b, [mx, mz], tx, tz);
       best = {
         d,
-        out: {
-          x: px + nx * 0.2,
-          z: pz + nz * 0.2,
-          yaw: Math.atan2(nx, nz),
-          length: len,
-        },
+        out: { x: px, z: pz, yaw: Math.atan2(nx, nz), length: len, nx, nz },
       };
     }
   }
   return best?.out ?? null;
+}
+
+function requestedWidth(biz: BusinessEntry, style: SignStyle, wallLen: number): number {
+  const spec = SIGN_STYLES[style];
+  const textWidth = biz.name.length * 0.15 + 0.7;
+  let width = Math.max(spec.minWidth, Math.min(spec.maxWidth, textWidth));
+  if (style === "fascia") width = clampFasciaWidth(width, wallLen);
+  else width = Math.min(width, Math.max(0.6, wallLen - 0.3));
+  return Math.max(0.5, width);
 }
 
 /** Place signs for businesses whose POIs appear in one chunk's metadata. */
@@ -159,104 +178,57 @@ export function placeBusinessSigns(
     const x = Number(pos[0]);
     const z = Number(pos[pos.length > 2 ? 2 : 1]);
     if (!Number.isFinite(x) || !Number.isFinite(z)) continue;
+    const style: SignStyle = isSignStyle(biz.sign_style) ? biz.sign_style : "painted_board";
+    const spec = SIGN_STYLES[style];
     const linked = buildings.find((b) => b.poi === biz.poi);
     const candidates = linked ? [linked] : buildings;
-    let best: { b: MetaBuilding; p: { x: number; z: number; yaw: number; length: number }; d: number } | null = null;
-    const minWidth = Math.min(3.6, Math.max(1.2, biz.name.length * 0.15 + 0.7));
+    let best: { b: MetaBuilding; p: WallHit; d: number } | null = null;
+    const probeWidth = Math.max(0.5, Math.min(3.6, biz.name.length * 0.15 + 0.7));
     for (const b of candidates) {
-      const p = nearestWallPoint(b, x, z, minWidth);
+      const p = nearestWallPoint(b, x, z, probeWidth);
       if (!p) continue;
       const d = Math.hypot(x - p.x, z - p.z);
       if (!best || d < best.d) best = { b, p, d };
       if (linked) break;
     }
-    // Unlinked POIs only snap to a building when the shop node is right at
-    // its facade; distant nodes are dropped instead of landing on a wrong wall.
     if (!best || (!linked && best.d > 5)) continue;
     const { p } = best;
-    const width = Math.min(minWidth, Math.max(1.1, p.length - 0.3));
-    out.push({
-      id: biz.poi,
-      name: biz.name,
-      category: biz.category,
-      style: biz.sign_style ?? "painted_board",
-      x: p.x,
-      z: p.z,
-      yaw: p.yaw,
-      width,
-      height: 0.58,
-      sign_bg: biz.sign_bg,
-      sign_fg: biz.sign_fg,
-      sign_font: biz.sign_font,
-    });
+    const width = requestedWidth(biz, style, p.length);
+    const height = spec.height;
+    const mountY = style === "menu_case"
+      ? clampMenuCaseMountY(spec.mountY)
+      : spec.mountY;
+    const wallOffset = spec.wallOffset;
+    if (style === "hanging") {
+      const projection = Math.max(HANGING_PROJECTION_MIN,
+        Math.min(HANGING_PROJECTION_MAX, width));
+      const clearance = mountY - height / 2;
+      if (clearance < HANGING_CLEARANCE_MIN - 1e-6) continue;
+      const dist = wallOffset + projection / 2;
+      out.push({
+        id: biz.poi, name: biz.name, category: biz.category, style,
+        x: p.x + p.nx * dist, z: p.z + p.nz * dist,
+        anchorX: p.x, anchorZ: p.z,
+        yaw: p.yaw - Math.PI / 2, wallYaw: p.yaw,
+        width: projection, height, mountY, wallOffset,
+        doubleSided: true, projection, clearance,
+        sign_bg: biz.sign_bg, sign_fg: biz.sign_fg,
+        sign_accent: biz.sign_accent, sign_font: biz.sign_font,
+      });
+    } else {
+      out.push({
+        id: biz.poi, name: biz.name, category: biz.category, style,
+        x: p.x + p.nx * wallOffset, z: p.z + p.nz * wallOffset,
+        anchorX: p.x, anchorZ: p.z,
+        yaw: p.yaw, wallYaw: p.yaw,
+        width, height, mountY, wallOffset,
+        doubleSided: false,
+        sign_bg: biz.sign_bg, sign_fg: biz.sign_fg,
+        sign_accent: biz.sign_accent, sign_font: biz.sign_font,
+      });
+    }
   }
   return out;
-}
-
-const CATEGORY_TINT: Record<string, string> = {
-  bakery: "#b06a2c",
-  cafe: "#6b3f2a",
-  restaurant: "#7a2f28",
-  pub: "#5b3a21",
-  fast_food: "#a14d1e",
-  ice_cream: "#3d7f8c",
-  books: "#3c5a73",
-  clothes: "#5d4b7a",
-  shoes: "#4c4a47",
-  gift: "#8c4a63",
-  supermarket: "#3c6b47",
-  tea: "#4e6b45",
-  jewelry: "#8a6a2d",
-  photo: "#3f4a5a",
-  bicycle: "#365e70",
-  hairdresser: "#7a5664",
-  antiques: "#6c5638",
-  chemist: "#4d6e59",
-};
-
-interface BoardColours {
-  bg?: string;
-  fg?: string;
-  font?: "serif" | "sans";
-}
-
-function boardTexture(
-  name: string, category: string, style: string, colours: BoardColours = {},
-): THREE.CanvasTexture | null {
-  if (typeof document === "undefined") return null;
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 128;
-  const g = canvas.getContext("2d");
-  if (!g) return null;
-  const dark = colours.fg ?? (style === "lit_box" ? "#181512" : "#3b2b1d");
-  const paper = colours.bg ?? (style === "lit_box" ? "#f3ead6" : "#efe2c8");
-  // Per-brand colours (demo branding) use the foreground for the accent bar;
-  // otherwise keep the category accent stripe.
-  const accent = colours.bg || colours.fg ? dark : (CATEGORY_TINT[category] ?? "#7a5a3a");
-  g.fillStyle = paper;
-  g.fillRect(0, 0, canvas.width, canvas.height);
-  g.strokeStyle = dark;
-  g.lineWidth = 12;
-  g.strokeRect(6, 6, canvas.width - 12, canvas.height - 12);
-  g.fillStyle = accent;
-  g.fillRect(16, 16, 14, canvas.height - 32);
-  g.fillStyle = dark;
-  g.textAlign = "center";
-  g.textBaseline = "middle";
-  const family = colours.font === "sans"
-    ? 'Arial, Helvetica, sans-serif'
-    : 'Georgia, "Times New Roman", serif';
-  let size = 62;
-  do {
-    g.font = `700 ${size}px ${family}`;
-    size -= 2;
-  } while (size > 26 && g.measureText(name).width > canvas.width - 64);
-  g.fillText(name, canvas.width / 2 + 6, canvas.height / 2 + 3);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 2;
-  return tex;
 }
 
 export class BusinessSignLayer {
@@ -280,6 +252,93 @@ export class BusinessSignLayer {
     return this.group.children.length;
   }
 
+  private materialFor(
+    p: SignPlacement, tex: THREE.Texture | null, side: THREE.Side,
+  ): THREE.MeshStandardMaterial {
+    const lit = p.style === "lit_box";
+    return new THREE.MeshStandardMaterial({
+      color: tex ? "#ffffff" : "#efe2c8",
+      map: tex,
+      roughness: lit ? 0.45 : 0.8,
+      metalness: 0.02,
+      emissive: lit ? "#f0dfb8" : "#000000",
+      emissiveIntensity: lit ? 0.35 : 0,
+      side,
+    });
+  }
+
+  private buildPlacement(root: THREE.Group, p: SignPlacement): void {
+    const colours = {
+      bg: p.sign_bg, fg: p.sign_fg, accent: p.sign_accent, font: p.sign_font,
+    };
+    const group = new THREE.Group();
+    group.name = `sign:${p.id}`;
+    group.position.set(p.x, p.mountY, p.z);
+    group.rotation.y = p.yaw;
+    group.userData.mountY = p.mountY;
+    group.userData.style = p.style;
+
+    if (p.style === "menu_case") {
+      const tex = menuCaseTexture(p.name, colours);
+      const frameGeo = new THREE.BoxGeometry(p.width, p.height, 0.06);
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x3d3328, roughness: 0.65 });
+      const frame = new THREE.Mesh(frameGeo, frameMat);
+      frame.name = `sign:${p.id}:case`;
+      group.add(frame);
+      this.disposables.push({ geo: frameGeo, mat: frameMat });
+      const paperGeo = new THREE.PlaneGeometry(p.width - 0.08, p.height - 0.08);
+      const paperMat = this.materialFor(p, tex, THREE.FrontSide);
+      const paper = new THREE.Mesh(paperGeo, paperMat);
+      paper.position.z = 0.032;
+      paper.name = `sign:${p.id}:menu`;
+      group.add(paper);
+      this.disposables.push({ geo: paperGeo, mat: paperMat, tex: tex ?? undefined });
+    } else if (p.style === "hanging") {
+      const tex = signBoardTexture(p.name, p.category, p.style, colours);
+      const boxGeo = new THREE.BoxGeometry(p.width, p.height, 0.04);
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x3b3329, roughness: 0.7 });
+      const board = new THREE.Mesh(boxGeo, frameMat);
+      board.name = `sign:${p.id}:board`;
+      group.add(board);
+      this.disposables.push({ geo: boxGeo, mat: frameMat });
+      // Two textured faces (double-sided perpendicular board).
+      for (const side of [1, -1]) {
+        const faceGeo = new THREE.PlaneGeometry(p.width - 0.06, p.height - 0.06);
+        const faceMat = this.materialFor(p, tex, THREE.DoubleSide);
+        const face = new THREE.Mesh(faceGeo, faceMat);
+        face.position.z = side * 0.022;
+        if (side < 0) face.rotation.y = Math.PI;
+        face.name = `sign:${p.id}:face${side > 0 ? "A" : "B"}`;
+        group.add(face);
+        this.disposables.push({ geo: faceGeo, mat: faceMat, tex: tex ?? undefined });
+      }
+      // Wrought-iron bracket arm from the wall anchor to the board.
+      // For yaw = wallYaw - PI/2, group local +X is the outward wall normal
+      // and local +Z is the wall tangent. The group origin is the board
+      // centre, so the wall sits at local x = -(wallOffset + projection/2).
+      const projection = p.projection ?? p.width;
+      const dist = p.wallOffset + projection / 2;
+      const armGeo = new THREE.BoxGeometry(0.045, 0.045, dist);
+      const armMat = new THREE.MeshStandardMaterial({ color: 0x222528, roughness: 0.6 });
+      const arm = new THREE.Mesh(armGeo, armMat);
+      arm.position.set(-dist / 2, p.height / 2 + 0.09, 0);
+      arm.name = `sign:${p.id}:bracket`;
+      arm.rotation.y = Math.PI / 2;
+      group.add(arm);
+      this.disposables.push({ geo: armGeo, mat: armMat });
+    } else {
+      const tex = signBoardTexture(p.name, p.category, p.style, colours);
+      const depth = p.style === "fascia" ? 0.05 : 0.04;
+      const geo = new THREE.BoxGeometry(p.width, p.height, depth);
+      const mat = this.materialFor(p, tex, THREE.DoubleSide);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.name = `sign:${p.id}`;
+      group.add(mesh);
+      this.disposables.push({ geo, mat, tex: tex ?? undefined });
+    }
+    root.add(group);
+  }
+
   /** Build signs for businesses present in this chunk's metadata. */
   setChunk(chunkId: string, meta: SignMeta): number {
     this.removeChunk(chunkId);
@@ -287,28 +346,7 @@ export class BusinessSignLayer {
     if (!placements.length) return 0;
     const root = new THREE.Group();
     root.name = `business-signs:${chunkId}`;
-    for (const p of placements) {
-      const tex = boardTexture(p.name, p.category, p.style, {
-        bg: p.sign_bg,
-        fg: p.sign_fg,
-        font: p.sign_font,
-      });
-      const mat = new THREE.MeshStandardMaterial({
-        color: tex ? "#ffffff" : "#efe2c8",
-        map: tex ?? null,
-        roughness: p.style === "lit_box" ? 0.45 : 0.8,
-        metalness: 0.02,
-        emissive: p.style === "lit_box" ? "#f0dfb8" : "#000000",
-        emissiveIntensity: p.style === "lit_box" ? 0.35 : 0,
-      });
-      const geo = new THREE.PlaneGeometry(p.width, p.height);
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.name = `sign:${p.id}`;
-      mesh.position.set(p.x, 3.45, p.z);
-      mesh.rotation.y = p.yaw;
-      root.add(mesh);
-      this.disposables.push({ geo, mat, tex: tex ?? undefined });
-    }
+    for (const p of placements) this.buildPlacement(root, p);
     this.group.add(root);
     this.byChunk.set(chunkId, root);
     return placements.length;
@@ -321,12 +359,15 @@ export class BusinessSignLayer {
     this.byChunk.delete(chunkId);
   }
 
-  /** Snap signs to terrain once the chunk collider is available. */
+  /** Snap signs to terrain using each style's mounting height. */
   sync(heightAt: (x: number, z: number) => number | null): void {
     for (const root of this.group.children as THREE.Group[]) {
       for (const child of root.children) {
         const h = heightAt(child.position.x, child.position.z);
-        if (h !== null && Number.isFinite(h)) child.position.y = h + 3.35;
+        const mountY = Number(child.userData.mountY ?? 3.35);
+        if (h !== null && Number.isFinite(h)) {
+          child.position.y = h + (Number.isFinite(mountY) ? mountY : 3.35);
+        }
       }
     }
   }

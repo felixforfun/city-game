@@ -53,10 +53,12 @@ def test_counts_per_readme(layers) -> None:
     assert len(layers.admin) == 3
     assert len(layers.aeroways) == 0
     assert len(layers.barriers) == 0
+    assert len(layers.planters) == 0
+    assert len(layers.traffic_signs) == 0
     unused = {k: v for k, v in c.items() if k not in (
         "highways", "plazas", "water", "waterways", "landuse", "buildings", "building_parts",
         "pois", "entrances", "trees", "tree_rows", "man_made", "railways", "admin", "aeroways",
-        "barriers")}
+        "barriers", "planters", "traffic_signs")}
     assert not unused
 
 

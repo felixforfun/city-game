@@ -8,7 +8,7 @@
 
 import * as THREE from "three";
 
-import { FACADE_STYLES } from "./facade-styles";
+import { FACADE_STYLES, FACADE_VARIANT_ROWS } from "./facade-styles";
 
 export interface FacadeOverride {
   /** Building id carried by the wall mesh `_bid` attribute. */
@@ -116,7 +116,12 @@ int findOverride(float bid) {
 const FACADE = /* glsl */ `
 gOverride = vWall.y > 0.01 ? findOverride(vBid) : -1;
 if (vWall.y > 0.01) {
-  float style = clamp(floor(vStyle + 0.5), 0.0, 7.0);
+  float style = clamp(floor(vStyle + 0.001), 0.0, 7.0);
+  float shopFrac = fract(vStyle + 0.001);
+  float shopRow = 0.0;
+  if (shopFrac > 0.05 && shopFrac < 0.15) shopRow = 3.0;
+  else if (shopFrac >= 0.15 && shopFrac < 0.25) shopRow = 4.0;
+  else if (shopFrac >= 0.25 && shopFrac < 0.35) shopRow = 5.0;
   if (gOverride >= 0 && uOverrideStyle[gOverride] >= -0.5) {
     style = clamp(uOverrideStyle[gOverride], 0.0, 7.0);
   }
@@ -132,14 +137,14 @@ if (vWall.y > 0.01) {
   float floorIdx = floor(cellV);
   float fv = fract(cellV);
   float row = floorIdx < 0.5
-    ? mix(2.0, 1.0, uShopfront[si])   // door or shopfront
+    ? (shopRow > 0.5 ? shopRow : mix(2.0, 1.0, uShopfront[si]))
     : 0.0;                            // window
   bool windowsOn = !(gOverride >= 0 && uOverrideWindows[gOverride] < 0.5);
   if (inField && windowsOn) {
     float inset = 0.5 / 128.0;
     vec2 cell = vec2(
       (style + clamp(fu, inset, 1.0 - inset)) / 8.0,
-      (row + (1.0 - clamp(fv, inset, 1.0 - inset))) / 3.0
+      (row + (1.0 - clamp(fv, inset, 1.0 - inset))) / float(${FACADE_VARIANT_ROWS})
     );
     vec4 a = texture2D(uFacadeAtlas, cell);
     gFacadeMask = a.a;
@@ -147,6 +152,8 @@ if (vWall.y > 0.01) {
     // night: glass pixels (alpha == 1) light up per building/floor/bay
     float lit = step(hash13(vBid, floorIdx, bay), uLitRatio);
     gEmiss = lit * step(0.97, a.a) * 1.4;
+    // ER-009: warm shop display glow at dusk/night (subtle by day)
+    if (shopRow > 0.5) gEmiss += step(0.97, a.a) * (0.12 + lit * 0.55);
   }
 } else {
   // roof shade: slate/tile striping from world metres
@@ -240,7 +247,7 @@ export function createFacadeMaterial(
             "  float pat = uOverridePattern[gOverride];\n" +
             "  if (pat > 0.5 && pat < 1.5) {\n" +
             "    // fresco: painted frieze bands between floors\n" +
-            "    float floorH = max(uStyleParams[int(clamp(floor(uOverrideStyle[gOverride] > -0.5 ? uOverrideStyle[gOverride] : vStyle + 0.5), 0.0, 7.0))].x, 0.1);\n" +
+            "    float floorH = max(uStyleParams[int(clamp(floor(uOverrideStyle[gOverride] > -0.5 ? uOverrideStyle[gOverride] : vStyle + 0.001), 0.0, 7.0))].x, 0.1);\n" +
             "    float fy = fract(vUvM.y / floorH);\n" +
             "    float band = smoothstep(0.80, 0.84, fy) * (1.0 - smoothstep(0.95, 0.98, fy));\n" +
             "    float ornament = 0.5 + 0.5 * sin(vUvM.x * 7.0 + floor(vUvM.y / floorH) * 2.1);\n" +
@@ -256,7 +263,7 @@ export function createFacadeMaterial(
             "    wall *= (0.90 + 0.16 * block) * mix(0.72, 1.0, min(jx, jy));\n" +
             "  } else if (pat > 2.5) {\n" +
             "    // timber frame: posts and floor beams over plaster\n" +
-            "    float floorH = max(uStyleParams[int(clamp(floor(uOverrideStyle[gOverride] > -0.5 ? uOverrideStyle[gOverride] : vStyle + 0.5), 0.0, 7.0))].x, 0.1);\n" +
+            "    float floorH = max(uStyleParams[int(clamp(floor(uOverrideStyle[gOverride] > -0.5 ? uOverrideStyle[gOverride] : vStyle + 0.001), 0.0, 7.0))].x, 0.1);\n" +
             "    float fy = fract(vUvM.y / floorH);\n" +
             "    float hbeam = 1.0 - smoothstep(0.0, 0.055, min(fy, 1.0 - fy));\n" +
             "    float vx = fract(vUvM.x / 2.2);\n" +
@@ -274,7 +281,7 @@ export function createFacadeMaterial(
             "  diffuseColor.rgb = mix(wall, gFacadeColor, gFacadeMask);\n" +
             "} else if (vWall.y > 0.01) {\n" +
             "  vec3 wall = diffuseColor.rgb;\n" +
-            "  int si = int(clamp(floor(vStyle + 0.5), 0.0, 7.0));\n" +
+            "  int si = int(clamp(floor(vStyle + 0.001), 0.0, 7.0));\n" +
             "  float floorH = max(uStyleParams[si].x, 0.1);\n" +
             "  float fy = fract(vUvM.y / floorH);\n" +
             "  // subtle plaster/render mottling at building scale\n" +
