@@ -9,13 +9,24 @@ assets.** Only metadata, thumbnails, contact sheets and GLB downloads were fetch
 `/tmp/opencode/`. Integration waits for owner choices.
 
 ## Visuals (open these)
-- **Interactive gallery:** `cities/lindau/qa/asset-sourcing/gallery.html` — self-contained
+- **Selection page (use this to choose):** `cities/lindau/qa/asset-sourcing/selector.html`
+  — self-contained interactive page with 289 options grouped by ER. Gold `PROPOSED` cards
+  are the default bundle (45 picks); everything else is an alternative or an unearthed
+  extra (12 procedural options have no thumbnail). Click cards to select, then click
+  **Download asset-selection.json** (or Copy JSON) and send that file back. Choices are
+  also autosaved in browser `localStorage`. Buttons: *Select proposed bundle*,
+  *Select CC0-only bundle*, *Clear*. Filters: search, source, proposed-only,
+  selected-only. Add any free-text preference in the notes field before exporting.
+- **Read-only gallery:** `cities/lindau/qa/asset-sourcing/gallery.html` — self-contained
   page with 121 candidate thumbnails grouped by ER, licence badges, sizes/tris notes and
   clickable source pages. Open in any browser.
 - **Contact sheets:** `cities/lindau/qa/asset-sourcing/sheet-1-furniture-shopfronts.jpg`,
   `sheet-2-cafe-garden-signs.jpg`, `sheet-3-street-furniture.jpg`,
   `sheet-4-paving-textures.jpg`. Ledger `asset_ref_asset_sourcing_*` (`reference_only`).
 - Raw thumbnails are in `/tmp/opencode/{ph_model_thumbs,ph_tex_thumbs,g3d_thumbs,sf_thumbs,acg_thumbs,acg_thumbs2}`.
+- Selection export schema (`asset-selection/v1`): `created_at`, `notes`,
+  `selected_count`, `selected[]` (er, source, id, title, licence, kind, proposed, link,
+  note) and `by_er{}`. It records choices; it does not download anything.
 
 ## Sketchfab token status (2026-12-30)
 - A working `SKETCHFAB_API_TOKEN` was previously provided and lives in

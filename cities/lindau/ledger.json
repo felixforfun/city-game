@@ -305,6 +305,23 @@
     "qa/asset-sourcing/gallery.html"
    ],
    "notes": "Self-contained HTML gallery with base64 thumbnails + source links for ER-002..ER-025. Reference only."
+  },
+  {
+   "id": "asset_ref_asset_sourcing_selector",
+   "kind": "photo",
+   "title": "Sourcing selection page — 289 ER-002..ER-025 asset options, click-to-select + JSON export",
+   "author": "compiled from Poly Haven, Grab3D, Sketchfab, ambientCG",
+   "url": "file:research/asset-sourcing/REPORT.md",
+   "licence": "mixed (see notes; thumbnails reference_only)",
+   "licence_url": "",
+   "attribution": "Thumbnails © respective authors: Poly Haven / Grab3D / ambientCG (CC0 1.0), Sketchfab authors (CC-BY 4.0, credit required); compiled reference page, not an in-game asset.",
+   "modified": true,
+   "usage": "reference_only",
+   "retrieved": "2026-12-30",
+   "files": [
+    "qa/asset-sourcing/selector.html"
+   ],
+   "notes": "Interactive selection page: proposed bundle, alternatives, procedural options; downloads asset-selection/v1 JSON. Reference only."
   }
  ]
 }
