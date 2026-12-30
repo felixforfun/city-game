@@ -4,9 +4,30 @@ Question: which requested props/textures in `ENGINE_REQUESTS.md` can be obtained
 known/available asset sources, which source fits a German old-town streetscape, and
 where is procedural engine geometry the better route?
 
-**No asset was downloaded into the repo and no ledger entry was changed.** Only
-metadata, thumbnails, contact sheets and two 1-2 MB GLB header checks were fetched into
+**No asset was downloaded into the repo and no ledger entry was changed for in-game
+assets.** Only metadata, thumbnails, contact sheets and GLB downloads were fetched into
 `/tmp/opencode/`. Integration waits for owner choices.
+
+## Visuals (open these)
+- **Interactive gallery:** `cities/lindau/qa/asset-sourcing/gallery.html` — self-contained
+  page with 121 candidate thumbnails grouped by ER, licence badges, sizes/tris notes and
+  clickable source pages. Open in any browser.
+- **Contact sheets:** `cities/lindau/qa/asset-sourcing/sheet-1-furniture-shopfronts.jpg`,
+  `sheet-2-cafe-garden-signs.jpg`, `sheet-3-street-furniture.jpg`,
+  `sheet-4-paving-textures.jpg`. Ledger `asset_ref_asset_sourcing_*` (`reference_only`).
+- Raw thumbnails are in `/tmp/opencode/{ph_model_thumbs,ph_tex_thumbs,g3d_thumbs,sf_thumbs,acg_thumbs,acg_thumbs2}`.
+
+## Sketchfab token status (2026-12-30)
+- A working `SKETCHFAB_API_TOKEN` was previously provided and lives in
+  `/workspace/projects/handover-2026-12-29/city-game/.env`; it is now also appended to
+  this repo's ignored `.env` (R14; value never printed/committed).
+- Verified with `GET https://api.sketchfab.com/v3/models/<uid>/download` → HTTP 200 and
+  by downloading 10 shortlisted GLBs to `/tmp/opencode/sf_models/` (not in repo):
+  `beer_set_8240`, `german_post_box`, `red_white_bollard`, `street_lantern_2780`,
+  `tree_grate_guard`, `projecting_shop_sign`, `bicycle_lowpoly_3k`, `two_bikes`,
+  `parasol_open_close`, `beverage_vending_4650`. All parse as glTF 2.
+- The download endpoint rate-limits bursts with HTTP 429; space calls ~2.5-5 s and
+  retry with backoff. Metadata/search endpoints are not affected.
 
 ## Sources checked (licence verified 2026-12-30)
 
@@ -14,7 +35,7 @@ metadata, thumbnails, contact sheets and two 1-2 MB GLB header checks were fetch
 |---|---|---|---|
 | Poly Haven | CC0 1.0 (https://polyhaven.com/license) | public API + direct glTF/GLB, needs User-Agent header (default urllib gets 403) | photoreal, European-leaning props; best geometry realism |
 | Grab3D | CC0 1.0 (https://grab3d.com/license/) | public page + direct GLB `https://grab3d.com/dl/<slug>/<slug>.glb` (HEAD 200, valid glTF 2 verified on `trash-can` 1.02 MB, `market-stall` 1.70 MB); account not needed | "Lightweight Stylized", bright/saturated; 2K textures, 1K-4K; good shapes for missing props |
-| Sketchfab | per-model; nearly all candidates are **CC Attribution** (credit required), some Free Standard | public search/metadata API works without auth; **download needs a Sketchfab account/API token** | a few strong authentic German finds (Biergarnitur, Post Box, bollards, street lantern, tree grate) |
+| Sketchfab | per-model; nearly all candidates are **CC Attribution** (credit required), some Free Standard | public search/metadata API works without auth; **downloads work with the owner's token (now in ignored `.env`; see token status above)** | a few strong authentic German finds (Biergarnitur, Post Box, bollards, street lantern, tree grate) |
 | ambientCG | CC0 1.0 (https://ambientcg.com/license) | public API + direct ZIP; **not yet in `engine/assets/ledger.json`** | materials/decals only (no furniture props); best source for fan/arch paving and manhole decals |
 | Kenney / Quaternius | CC0 | direct pack downloads | low-poly/stylized, not German-old-town specific; rejected as primary source |
 
@@ -60,7 +81,7 @@ files are integrated (R4).
   Stylized baked colours, but direct geometry and cheap.
 - **Sketchfab** `awning_656` (656 faces; API licence says CC Attribution despite
   title "CC0 - Awning"), `shop_awning_466` (466), `shop_awning_assembly` (9,396) —
-  would need token + credit; no strong German advantage.
+  would token available + credit; no strong German advantage.
 - **Poly Haven** fabric textures (CC0): `rough_linen`, `hessian_230`,
   `cotton_jersey`, `fabric_pattern_05`/`_07` (checkered/plaid), plus wood textures.
 - **Recommendation:** procedural awning mesh (ER asks seeded palette/stripes and
@@ -98,7 +119,7 @@ files are integrated (R4).
   `wooden_bucket_01`/`_02`, `plastic_crate_01..03`, `CoffeeCart_01` (27,659),
   `Shelf_01` (182), `worn_metal_rack` (6,372), `wooden_display_shelves_01`.
 - **Sketchfab** alternatives: `clothes_rack_2970` (2,970, CC-BY), `clothes_rack_2853`
-  (2,853) — need token.
+  (2,853) — token available.
 - **Recommendation:** G3D `clothes-rack` + `comic-book-spinner` for the two main
   variants; PH buckets/crates for low bucket stand; procedural garment blocks can
   replace G3D's fixed clothes if colour variants are needed.
@@ -219,7 +240,7 @@ files are integrated (R4).
   BisschenHeller, CC Attribution, 8,240 faces — modelled to Wikipedia Biergarnitur
   dimensions: table 2.2x0.5x0.77 m, bench 2.2x0.25x0.475 m. Exact German Bierbank
   fit. https://sketchfab.com/3d-models/biertischgarnitur-german-outdoor-beer-furniture-045aa4a29cd7452fbe5d8b86ffb0c656
-  Also `Biertisch Garnitur` by HACKI (CC-BY, 1,524 faces, 2.0 m). Both need token.
+  Also `Biertisch Garnitur` by HACKI (CC-BY, 1,524 faces, 2.0 m). Both token available.
 - **Grab3D** `tavern-table` (1.90x0.91x0.78 m, 8,172) + `tavern-bench`
   (1.70x0.37x0.46 m, 5,904) — sturdy wood set, CC0, direct GLB, but bench is shorter
   and wider than a true Bierbank; `picnic-table` (1.80x1.62x0.76, attached benches)
@@ -254,7 +275,7 @@ files are integrated (R4).
 - **Sketchfab:** `european_road_signs` (1,968 faces, CC-BY), `road_signs_pack`
   (69,000, 14 European signs), `weathered_signs_26` (70,592, 26 Vienna Convention
   signs), `pedestrian_euro_sign` (328), `no_entry_sign_878` (878),
-  `parking_sign_436` (436) — all need token.
+  `parking_sign_436` (436) — all token available.
 - **Recommendation:** procedural sign posts + canvas icon atlas is the cleanest fit
   for ER-019 (select icons from OSM `traffic_sign`/pedestrian zone, bounded atlas,
   German StVO icon set); G3D `traffic-sign-set` is a quick CC0 alternative if only
@@ -286,7 +307,7 @@ files are integrated (R4).
 - **Recommendation:** PH `Lantern_01` for wall lanterns (photoreal) or G3D
   `castle-wall-sconce` if stylized; G3D `harbor-lamp-post` for decorative lamp-post
   variant; SF `street_lantern_2780` is an ideal classical European lamp head but
-  needs token. Decision depending on photoreal vs stylized mix and SF access.
+  token available. Decision depending on photoreal vs stylized mix and SF access.
 
 ### ER-022 Tree-pit surrounds and tree guards — P2
 - **Sketchfab** `tree_grate_guard` (CC-BY, 19,448 faces, "black round slotted cast
