@@ -361,7 +361,7 @@
       "url": "https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf",
       "licence": "CC-BY-SA-4.0",
       "licence_url": "http://creativecommons.org/licenses/by-sa/4.0/",
-      "attribution": "Lionsharp Studios — \"(FREE) Porsche 911 Carrera 4S\", CC BY-SA 4.0 (adapted: simplified, re-atlased, wheels split and repositioned; ambient traffic variant baked to vertex colours)",
+      "attribution": "Lionsharp Studios \u2014 \"(FREE) Porsche 911 Carrera 4S\", CC BY-SA 4.0 (adapted: simplified, re-atlased, wheels split and repositioned; ambient traffic variant baked to vertex colours)",
       "modified": true,
       "usage": "model",
       "files": [
@@ -379,7 +379,7 @@
       "url": "https://sketchfab.com/3d-models/volkswagen-kombi-micro-bus-d34fd744db1c4f84ad40c854ddbff9e9",
       "licence": "CC-BY-4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "attribution": "winterborn — \"Volkswagen Kombi Micro Bus\", CC BY 4.0 (adapted: simplified, re-atlased, wheels split and repositioned)",
+      "attribution": "winterborn \u2014 \"Volkswagen Kombi Micro Bus\", CC BY 4.0 (adapted: simplified, re-atlased, wheels split and repositioned)",
       "modified": true,
       "usage": "model",
       "files": [
@@ -396,7 +396,7 @@
       "url": "https://sketchfab.com/3d-models/1992-volkswagen-golf-gti-b16328e6147a4d54ab2a548b89ae00d6",
       "licence": "CC-BY-NC-SA-4.0",
       "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "attribution": "OUTPISTON — \"1992 Volkswagen Golf GTI\", CC BY-NC-SA 4.0 (adapted: simplified, re-atlased, wheels split and repositioned)",
+      "attribution": "OUTPISTON \u2014 \"1992 Volkswagen Golf GTI\", CC BY-NC-SA 4.0 (adapted: simplified, re-atlased, wheels split and repositioned)",
       "modified": true,
       "usage": "model",
       "files": [
@@ -414,7 +414,7 @@
       "url": "https://sketchfab.com/3d-models/tesla-cybertruck-foundation-series-2024-b33f210c060d4bb1bdc73512e84c722e",
       "licence": "Sketchfab Free Standard",
       "licence_url": "https://sketchfab.com/licenses",
-      "attribution": "geyges — \"Tesla Cybertruck Foundation Series (2024)\", Sketchfab Free Standard License (adapted: simplified, re-atlased, wheels split and repositioned)",
+      "attribution": "geyges \u2014 \"Tesla Cybertruck Foundation Series (2024)\", Sketchfab Free Standard License (adapted: simplified, re-atlased, wheels split and repositioned)",
       "modified": true,
       "usage": "model",
       "files": [
@@ -432,7 +432,7 @@
       "url": "https://opengameart.org/content/racing-car-engine-sound-loops",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "domasx2 — \"Racing car engine sound loops\", CC0 (adapted: mono, 22.05 kHz, crossfaded and normalised)",
+      "attribution": "domasx2 \u2014 \"Racing car engine sound loops\", CC0 (adapted: mono, 22.05 kHz, crossfaded and normalised)",
       "modified": true,
       "usage": "audio",
       "files": [
@@ -454,7 +454,7 @@
       "url": "https://opengameart.org/content/generic-flat-6-engine-sound",
       "licence": "CC-BY-SA-4.0",
       "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "attribution": "DerMeehdrescher — \"Generic Flat 6 Engine Sound\", CC BY-SA 4.0 (adapted: extracted acc_5500.ogg, mono, 22.05 kHz, crossfaded and normalised)",
+      "attribution": "DerMeehdrescher \u2014 \"Generic Flat 6 Engine Sound\", CC BY-SA 4.0 (adapted: extracted acc_5500.ogg, mono, 22.05 kHz, crossfaded and normalised)",
       "modified": true,
       "usage": "audio",
       "files": [
@@ -471,7 +471,7 @@
       "url": "https://opengameart.org/content/engine-loop-heavy-vehicletank",
       "licence": "CC-BY-3.0",
       "licence_url": "https://creativecommons.org/licenses/by/3.0/",
-      "attribution": "Nayckron (with collaborator qubodup) — \"Engine-loop heavy vehicle/tank\", CC BY 3.0 (adapted: mono, 22.05 kHz, crossfaded and normalised)",
+      "attribution": "Nayckron (with collaborator qubodup) \u2014 \"Engine-loop heavy vehicle/tank\", CC BY 3.0 (adapted: mono, 22.05 kHz, crossfaded and normalised)",
       "modified": true,
       "usage": "audio",
       "files": [
@@ -522,7 +522,7 @@
       "url": "https://freesound.org/people/audible-edge/sounds/71739/",
       "licence": "CC0-1.0",
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "audible-edge — \"Chrysler LHS tire squeal 04\" (freesound.org/people/audible-edge/sounds/71739), CC0 (adapted: 3.0 s excerpt, mono, 22.05 kHz, equal-power crossfaded loop, normalised)",
+      "attribution": "audible-edge \u2014 \"Chrysler LHS tire squeal 04\" (freesound.org/people/audible-edge/sounds/71739), CC0 (adapted: 3.0 s excerpt, mono, 22.05 kHz, equal-power crossfaded loop, normalised)",
       "modified": true,
       "usage": "audio",
       "files": [
@@ -598,6 +598,554 @@
       ],
       "retrieved": "2026-12-27",
       "notes": "AI-assisted original model (author-declared ChatGPT assistance); no third-party photo textures, fonts or logos. glTF 2.0 binary, Y-up, metres 1:1, identity transforms; 217,260 bytes, 7,508 triangles, 10 nodes, 9 mesh primitives/materials, with glazing as a separate BLEND material (alpha 0.36, double-sided). Origin approximately at the main footprint centre at ground level, city-side entrance along +Z; bounds 84.18 x 19.55 x 35.9 m. Interpretive gameplay-scale reception building; tracks, platforms and canopies excluded. Supplied by the user as an asset package and copied under a neutral filename."
+    },
+    {
+      "id": "asset_ph_outdoor_table_chair_set_01",
+      "kind": "model",
+      "title": "Outdoor Table Chair Set 01",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/outdoor_table_chair_set_01.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-002; foldable set 1.83 m, 9,828 tris, photoreal CC0"
+    },
+    {
+      "id": "asset_g3d_cafe_menu_chalkboard_blank",
+      "kind": "model",
+      "title": "Cafe Chalkboard Sign (blank)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/props/cafe-menu-chalkboard-blank/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/cafe-menu-chalkboard-blank.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-004; 0.61x0.56x0.98 m, 12,784 tris, CC0"
+    },
+    {
+      "id": "asset_ph_rough_linen",
+      "kind": "texture",
+      "title": "Poly Haven texture: rough_linen",
+      "author": "colormass (Rico Cilliers)",
+      "url": "https://polyhaven.com/a/rough_linen",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "colormass (Rico Cilliers) (CC0-1.0)",
+      "modified": true,
+      "usage": "texture",
+      "files": [
+        "textures/rough_linen.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-005; procedural awning fabric, CC0"
+    },
+    {
+      "id": "asset_ph_fabric_pattern_05",
+      "kind": "texture",
+      "title": "Poly Haven texture: fabric_pattern_05",
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/fabric_pattern_05",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Rob Tuytel (CC0-1.0)",
+      "modified": true,
+      "usage": "texture",
+      "files": [
+        "textures/fabric_pattern_05_1.jpg",
+        "textures/fabric_pattern_05_2.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-005; striped/patterned cloth, CC0"
+    },
+    {
+      "id": "asset_ph_planter_box_02",
+      "kind": "model",
+      "title": "Planter Box 02",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/planter_box_02",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/planter_box_02.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-006; 1.25x0.47x0.45 m, 10,944 tris, CC0"
+    },
+    {
+      "id": "asset_g3d_street_planter",
+      "kind": "model",
+      "title": "Street Planter (concrete, boxwood)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/city/street-planter/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/street-planter.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-006; 1.20x1.20x1.04 m, 14,468 tris, CC0"
+    },
+    {
+      "id": "asset_g3d_clothes_rack",
+      "kind": "model",
+      "title": "Clothes Rack",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/furniture/clothes-rack/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/clothes-rack.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-008; 1.17x0.46x1.68 m, 16,244 tris, CC0"
+    },
+    {
+      "id": "asset_g3d_comic_book_spinner",
+      "kind": "model",
+      "title": "Comic Book Spinner Rack",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/furniture/comic-book-spinner/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/comic-book-spinner.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-008; 0.61x0.61x1.98 m, 15,320 tris, CC0"
+    },
+    {
+      "id": "asset_ph_wooden_bucket_01",
+      "kind": "model",
+      "title": "Wooden Bucket 01",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/wooden_bucket_01",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/wooden_bucket_01.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-008; 0.37x0.34x0.55 m, 5,116 tris, CC0"
+    },
+    {
+      "id": "asset_acg_pavingstones151",
+      "kind": "texture",
+      "title": "PavingStones151",
+      "author": "ambientCG",
+      "url": "https://ambientcg.com/view?id=PavingStones151",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG (CC0-1.0)",
+      "modified": true,
+      "usage": "texture",
+      "files": [
+        "textures/PavingStones151_color.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-010; fan cobble, beige/grey (BEST pick)"
+    },
+    {
+      "id": "asset_acg_pavingstones119",
+      "kind": "texture",
+      "title": "PavingStones119",
+      "author": "ambientCG",
+      "url": "https://ambientcg.com/view?id=PavingStones119",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG (CC0-1.0)",
+      "modified": true,
+      "usage": "texture",
+      "files": [
+        "textures/PavingStones119_color.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-010; beige small setts"
+    },
+    {
+      "id": "asset_acg_pavingstones042",
+      "kind": "texture",
+      "title": "PavingStones042",
+      "author": "ambientCG",
+      "url": "https://ambientcg.com/view?id=PavingStones042",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG (CC0-1.0)",
+      "modified": true,
+      "usage": "texture",
+      "files": [
+        "textures/PavingStones042_color.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-010; long pale slabs"
+    },
+    {
+      "id": "asset_acg_manholecover010",
+      "kind": "texture",
+      "title": "ManholeCover010",
+      "author": "ambientCG",
+      "url": "https://ambientcg.com/view?id=ManholeCover010",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG (CC0-1.0)",
+      "modified": true,
+      "usage": "decal",
+      "files": [
+        "textures/ManholeCover010_color.jpg",
+        "textures/ManholeCover010_opacity.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-011; flat decal, cast cover in cobble (CC0 decal)"
+    },
+    {
+      "id": "asset_acg_manholecover004",
+      "kind": "texture",
+      "title": "ManholeCover004",
+      "author": "ambientCG",
+      "url": "https://ambientcg.com/view?id=ManholeCover004",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG (CC0-1.0)",
+      "modified": true,
+      "usage": "decal",
+      "files": [
+        "textures/ManholeCover004_color.jpg",
+        "textures/ManholeCover004_opacity.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-011; flat decal, street cover (CC0 decal)"
+    },
+    {
+      "id": "asset_acg_manholecover005",
+      "kind": "texture",
+      "title": "ManholeCover005",
+      "author": "ambientCG",
+      "url": "https://ambientcg.com/view?id=ManholeCover005",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG (CC0-1.0)",
+      "modified": true,
+      "usage": "decal",
+      "files": [
+        "textures/ManholeCover005_color.jpg",
+        "textures/ManholeCover005_opacity.jpg"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-011; flat decal, road cover (CC0 decal)"
+    },
+    {
+      "id": "asset_g3d_storm_drain",
+      "kind": "model",
+      "title": "Storm Drain",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/city/storm-drain/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/storm-drain.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-011; 0.50x0.50x0.40 m, 3,258 tris, CC0"
+    },
+    {
+      "id": "asset_sf_bicycle_stand_7456",
+      "kind": "model",
+      "title": "Bicycle Stand 4",
+      "author": "plaggy",
+      "url": "https://sketchfab.com/3d-models/cc0-bicycle-stand-4-597656d383f94bca8fa098905a126ee1",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "plaggy (CC-BY-4.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/bicycle_stand_7456.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-013; 7,456 faces, CC-BY"
+    },
+    {
+      "id": "asset_sf_bicycle_lowpoly_3k",
+      "kind": "model",
+      "title": "Low Poly Bicycle",
+      "author": "tolotedesign",
+      "url": "https://sketchfab.com/3d-models/low-poly-bicycle-e844c99894c94af297384d9ab937ab49",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "tolotedesign (CC-BY-4.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/bicycle_lowpoly_3k.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-013; 3,050 faces, CC-BY (parked bike pick)"
+    },
+    {
+      "id": "asset_g3d_trash_can",
+      "kind": "model",
+      "title": "Trash Can (octagonal bronze)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/city/trash-can/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/trash-can.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-014; 0.59x0.59x0.94 m, 5,064 tris, CC0"
+    },
+    {
+      "id": "asset_g3d_dock_bollard",
+      "kind": "model",
+      "title": "Dock Bollard (cast iron)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/props/dock-bollard/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/dock-bollard.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-015; 1.22x0.73x0.70 m, 6,652 tris, CC0"
+    },
+    {
+      "id": "asset_g3d_vending_machine",
+      "kind": "model",
+      "title": "Vending Machine (red drinks)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/city/vending-machine/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/vending-machine.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-016; 0.91x0.85x1.85 m, 17,700 tris, CC0"
+    },
+    {
+      "id": "asset_sf_german_post_box",
+      "kind": "model",
+      "title": "German Post Box (photoscan)",
+      "author": "Eydeet",
+      "url": "https://sketchfab.com/3d-models/german-post-box-22599c98c2834dafaadcae21e048ebc9",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Eydeet (CC-BY-4.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/german_post_box.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-016; 24,992 faces, CC-BY (needs token)"
+    },
+    {
+      "id": "asset_sf_beer_set_8240",
+      "kind": "model",
+      "title": "Biertischgarnitur (Biergarnitur)",
+      "author": "BisschenHeller",
+      "url": "https://sketchfab.com/3d-models/biertischgarnitur-german-outdoor-beer-furniture-045aa4a29cd7452fbe5d8b86ffb0c656",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "BisschenHeller (CC-BY-4.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/beer_set_8240.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-017; 8,240 faces, CC-BY; table 2.2x0.5x0.77 + bench 2.2x0.25x0.475 m"
+    },
+    {
+      "id": "asset_g3d_market_stall",
+      "kind": "model",
+      "title": "Market Stall (striped canopy)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/buildings/market-stall/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/market-stall.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-018; 3.64x2.66x2.65 m, 28,580 tris, CC0"
+    },
+    {
+      "id": "asset_g3d_tavern_stool",
+      "kind": "model",
+      "title": "Tavern Stool",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/furniture/tavern-stool/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/tavern-stool.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-018; 0.39x0.39x0.46 m, 3,716 tris, CC0"
+    },
+    {
+      "id": "asset_g3d_advertising_column",
+      "kind": "model",
+      "title": "Advertising Column (Litfasssaeule)",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/city/advertising-column/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/advertising-column.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-020; 1.49x1.49x3.76 m, 8,128 tris, CC0; bonus German prop"
+    },
+    {
+      "id": "asset_sf_street_lantern_2780",
+      "kind": "model",
+      "title": "Classical European Street Lantern",
+      "author": "Samuel F. Angrick-Johanns (Oneironauticus)",
+      "url": "https://sketchfab.com/3d-models/street-lantern-b1bf5198ec564eecb50f319609c671c3",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Samuel F. Angrick-Johanns (Oneironauticus) (CC-BY-4.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/street_lantern_2780.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-021; 2,780 faces, CC-BY, 2K PBR incl. emission"
+    },
+    {
+      "id": "asset_sf_tree_grate",
+      "kind": "model",
+      "title": "Tree Grate",
+      "author": "nathanielmoore",
+      "url": "https://sketchfab.com/3d-models/tree-grate-fc7d2a72160d43569c6338fa8aea48ee",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "nathanielmoore (CC-BY-4.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/tree_grate.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-022; 13,123 faces, CC-BY"
+    },
+    {
+      "id": "asset_g3d_hanging_basket",
+      "kind": "model",
+      "title": "Hanging Flower Basket",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/nature/hanging-basket/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/hanging-basket.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-023; 0.32x0.30x0.45 m, 14,968 tris, CC0"
+    },
+    {
+      "id": "asset_ph_planter_box_01",
+      "kind": "model",
+      "title": "planter_box_01 (window box base)",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/planter_box_01",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/planter_box_01.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-023; 0.91x0.41x0.43 m, 8,094 tris, CC0"
+    },
+    {
+      "id": "asset_ph_potted_plant_04",
+      "kind": "model",
+      "title": "Potted Plant 04",
+      "author": "James Ray Cock",
+      "url": "https://polyhaven.com/a/potted_plant_04",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/potted_plant_04.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-023; 170 x 186 x 268 mm, 6097 tris, CC0"
+    },
+    {
+      "id": "asset_g3d_newsstand_kiosk",
+      "kind": "model",
+      "title": "Newsstand Kiosk",
+      "author": "Grab3D",
+      "url": "https://grab3d.com/models/buildings/newsstand-kiosk/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D (CC0-1.0)",
+      "modified": true,
+      "usage": "model",
+      "files": [
+        "models/props/newsstand-kiosk.glb"
+      ],
+      "retrieved": "2026-12-30",
+      "notes": "ER-018; kiosk, not canopy stall; 3.90 \u00d7 4.34 \u00d7 3.84 m, 17,788 tris, CC0"
     }
   ],
   "sources": [
@@ -831,6 +1379,358 @@
       "modified": true,
       "retrieved": "2026-12-26",
       "notes": "OpenGameArt audio asset offered under CC BY 3.0 or GPL 3.0; adapted under CC BY 3.0. Source engine_heavy_loop_0.wav, 44.1 kHz stereo 3.992 s."
+    },
+    {
+      "id": "src_ph_outdoor_table_chair_set_01",
+      "title": "Outdoor Table Chair Set 01",
+      "url": "https://polyhaven.com/a/outdoor_table_chair_set_01",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock / PH (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-002 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_cafe_menu_chalkboard_blank",
+      "title": "Cafe Chalkboard Sign (blank)",
+      "url": "https://grab3d.com/models/props/cafe-menu-chalkboard-blank/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-004 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_ph_rough_linen",
+      "title": "Poly Haven texture: rough_linen",
+      "url": "https://polyhaven.com/a/rough_linen",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "colormass (Rico Cilliers) / PH (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-005 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_ph_fabric_pattern_05",
+      "title": "Poly Haven texture: fabric_pattern_05",
+      "url": "https://polyhaven.com/a/fabric_pattern_05",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Rob Tuytel / PH (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-005 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_ph_planter_box_02",
+      "title": "Planter Box 02",
+      "url": "https://polyhaven.com/a/planter_box_02",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock / PH (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-006 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_street_planter",
+      "title": "Street Planter (concrete, boxwood)",
+      "url": "https://grab3d.com/models/city/street-planter/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-006 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_clothes_rack",
+      "title": "Clothes Rack",
+      "url": "https://grab3d.com/models/furniture/clothes-rack/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-008 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_comic_book_spinner",
+      "title": "Comic Book Spinner Rack",
+      "url": "https://grab3d.com/models/furniture/comic-book-spinner/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-008 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_ph_wooden_bucket_01",
+      "title": "Wooden Bucket 01",
+      "url": "https://polyhaven.com/a/wooden_bucket_01",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock / PH (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-008 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_acg_pavingstones151",
+      "title": "PavingStones151",
+      "url": "https://ambientcg.com/view?id=PavingStones151",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG / ACG (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-010 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_acg_pavingstones119",
+      "title": "PavingStones119",
+      "url": "https://ambientcg.com/view?id=PavingStones119",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG / ACG (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-010 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_acg_pavingstones042",
+      "title": "PavingStones042",
+      "url": "https://ambientcg.com/view?id=PavingStones042",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG / ACG (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-010 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_acg_manholecover010",
+      "title": "ManholeCover010",
+      "url": "https://ambientcg.com/view?id=ManholeCover010",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG / ACG (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-011 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_acg_manholecover004",
+      "title": "ManholeCover004",
+      "url": "https://ambientcg.com/view?id=ManholeCover004",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG / ACG (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-011 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_acg_manholecover005",
+      "title": "ManholeCover005",
+      "url": "https://ambientcg.com/view?id=ManholeCover005",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "ambientCG / ACG (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-011 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_storm_drain",
+      "title": "Storm Drain",
+      "url": "https://grab3d.com/models/city/storm-drain/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-011 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_sf_bicycle_stand_7456",
+      "title": "Bicycle Stand 4",
+      "url": "https://sketchfab.com/3d-models/cc0-bicycle-stand-4-597656d383f94bca8fa098905a126ee1",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "plaggy / SF (CC-BY-4.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-013 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_sf_bicycle_lowpoly_3k",
+      "title": "Low Poly Bicycle",
+      "url": "https://sketchfab.com/3d-models/low-poly-bicycle-e844c99894c94af297384d9ab937ab49",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "tolotedesign / SF (CC-BY-4.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-013 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_trash_can",
+      "title": "Trash Can (octagonal bronze)",
+      "url": "https://grab3d.com/models/city/trash-can/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-014 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_dock_bollard",
+      "title": "Dock Bollard (cast iron)",
+      "url": "https://grab3d.com/models/props/dock-bollard/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-015 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_vending_machine",
+      "title": "Vending Machine (red drinks)",
+      "url": "https://grab3d.com/models/city/vending-machine/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-016 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_sf_german_post_box",
+      "title": "German Post Box (photoscan)",
+      "url": "https://sketchfab.com/3d-models/german-post-box-22599c98c2834dafaadcae21e048ebc9",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Eydeet / SF (CC-BY-4.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-016 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_sf_beer_set_8240",
+      "title": "Biertischgarnitur (Biergarnitur)",
+      "url": "https://sketchfab.com/3d-models/biertischgarnitur-german-outdoor-beer-furniture-045aa4a29cd7452fbe5d8b86ffb0c656",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "BisschenHeller / SF (CC-BY-4.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-017 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_market_stall",
+      "title": "Market Stall (striped canopy)",
+      "url": "https://grab3d.com/models/buildings/market-stall/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-018 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_tavern_stool",
+      "title": "Tavern Stool",
+      "url": "https://grab3d.com/models/furniture/tavern-stool/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-018 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_advertising_column",
+      "title": "Advertising Column (Litfasssaeule)",
+      "url": "https://grab3d.com/models/city/advertising-column/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-020 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_sf_street_lantern_2780",
+      "title": "Classical European Street Lantern",
+      "url": "https://sketchfab.com/3d-models/street-lantern-b1bf5198ec564eecb50f319609c671c3",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Samuel F. Angrick-Johanns (Oneironauticus) / SF (CC-BY-4.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-021 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_sf_tree_grate",
+      "title": "Tree Grate",
+      "url": "https://sketchfab.com/3d-models/tree-grate-fc7d2a72160d43569c6338fa8aea48ee",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "nathanielmoore / SF (CC-BY-4.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-022 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_hanging_basket",
+      "title": "Hanging Flower Basket",
+      "url": "https://grab3d.com/models/nature/hanging-basket/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-023 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_ph_planter_box_01",
+      "title": "planter_box_01 (window box base)",
+      "url": "https://polyhaven.com/a/planter_box_01",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock / PH (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-023 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_ph_potted_plant_04",
+      "title": "Potted Plant 04",
+      "url": "https://polyhaven.com/a/potted_plant_04",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "James Ray Cock / PH (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-023 in asset-selection/v1; optimized/repackaged copy under engine/assets."
+    },
+    {
+      "id": "src_g3d_newsstand_kiosk",
+      "title": "Newsstand Kiosk",
+      "url": "https://grab3d.com/models/buildings/newsstand-kiosk/",
+      "licence": "CC0-1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Grab3D / G3D (CC0-1.0)",
+      "modified": true,
+      "retrieved": "2026-12-30",
+      "notes": "Selected for ER-018 in asset-selection/v1; optimized/repackaged copy under engine/assets."
     }
   ]
 }
